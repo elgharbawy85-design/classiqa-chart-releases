@@ -20,6 +20,7 @@
       this.instances = new Map(); // instanceId -> InstanceState
       this.STORAGE_KEY = 'classiqa_script_active_v1';
       this.LEGACY_STORAGE_KEY = 'classiqa_active_indicators_v2';
+      this.DEFAULTS_STORAGE_KEY = 'classiqa_script_defaults_v1';
       this.CONTRAST_KEY = 'classiqa_script_contrast_safety';
       this.contrastSafety = true;
       try {
@@ -109,7 +110,14 @@
 
       const candles = this._getCandles();
       const ctx = this.getChartContext() || {};
-      const result = Engine.run(source, candles, customInputs, ctx);
+      const hasCustomInputs = customInputs && Object.keys(customInputs).length > 0;
+      let savedDef = (!options.ignoreSavedDefaults && options.scriptId)
+        ? this.getIndicatorDefault(options.scriptId, options.titleOverride)
+        : null;
+      let effectiveInputs = (!hasCustomInputs && savedDef && savedDef.inputs)
+        ? Object.assign({}, savedDef.inputs)
+        : customInputs;
+      let result = Engine.run(source, candles, effectiveInputs, ctx);
       if (!result.success) {
         return {
           success: false,
@@ -119,6 +127,13 @@
       }
 
       const title = options.titleOverride || result.meta.title || 'Custom Indicator';
+      if (!savedDef && !options.ignoreSavedDefaults) {
+        savedDef = this.getIndicatorDefault(options.scriptId, title);
+        if (!hasCustomInputs && savedDef && savedDef.inputs && Object.keys(savedDef.inputs).length > 0) {
+          const rerun = Engine.run(source, candles, Object.assign({}, savedDef.inputs), ctx);
+          if (rerun && rerun.success) result = rerun;
+        }
+      }
       let instanceId = options.instanceId || null;
 
       // Prevent duplicate stacking when re-applying same scriptId or title+source
@@ -141,6 +156,8 @@
         plotStyles = JSON.parse(JSON.stringify(options.plotStyles));
       } else if (!options.resetPlotStyles && prevInst && prevInst.source === source && prevInst.plotStyles) {
         plotStyles = JSON.parse(JSON.stringify(prevInst.plotStyles));
+      } else if (!options.resetPlotStyles && !prevInst && savedDef && savedDef.plotStyles && typeof savedDef.plotStyles === 'object') {
+        plotStyles = JSON.parse(JSON.stringify(savedDef.plotStyles));
       }
 
       let visibility = null;
@@ -148,6 +165,8 @@
         visibility = options.visibility ? JSON.parse(JSON.stringify(options.visibility)) : null;
       } else if (prevInst && prevInst.visibility) {
         visibility = JSON.parse(JSON.stringify(prevInst.visibility));
+      } else if (!prevInst && savedDef && savedDef.visibility !== undefined) {
+        visibility = savedDef.visibility ? JSON.parse(JSON.stringify(savedDef.visibility)) : null;
       }
 
       if (prevInst) {
@@ -817,6 +836,68 @@
 
     getAllActive() {
       return Array.from(this.instances.values());
+    }
+
+    _getDefaultsKey(scriptId, title) {
+      if (scriptId) return String(scriptId);
+      const t = String(title || '').trim();
+      return t ? ('title:' + t) : '';
+    }
+
+    _readDefaultsMap() {
+      try {
+        if (typeof localStorage === 'undefined') return {};
+        const raw = localStorage.getItem(this.DEFAULTS_STORAGE_KEY);
+        if (!raw) return {};
+        const parsed = JSON.parse(raw);
+        return (parsed && typeof parsed === 'object' && !Array.isArray(parsed)) ? parsed : {};
+      } catch (_) {
+        return {};
+      }
+    }
+
+    getIndicatorDefault(scriptId, title) {
+      const key = this._getDefaultsKey(scriptId, title);
+      if (!key) return null;
+      const map = this._readDefaultsMap();
+      return map[key] || null;
+    }
+
+    saveIndicatorDefault(instanceId) {
+      const inst = this.instances.get(instanceId);
+      if (!inst) return false;
+      const key = this._getDefaultsKey(inst.scriptId, inst.title);
+      if (!key) return false;
+      try {
+        if (typeof localStorage === 'undefined') return false;
+        const map = this._readDefaultsMap();
+        map[key] = {
+          inputs: inst.inputs ? JSON.parse(JSON.stringify(inst.inputs)) : {},
+          plotStyles: inst.plotStyles ? JSON.parse(JSON.stringify(inst.plotStyles)) : {},
+          visibility: inst.visibility ? JSON.parse(JSON.stringify(inst.visibility)) : null
+        };
+        localStorage.setItem(this.DEFAULTS_STORAGE_KEY, JSON.stringify(map));
+        this.saveState();
+        return true;
+      } catch (_) {
+        return false;
+      }
+    }
+
+    clearIndicatorDefault(scriptId, title) {
+      const key = this._getDefaultsKey(scriptId, title);
+      if (!key) return false;
+      try {
+        if (typeof localStorage === 'undefined') return false;
+        const map = this._readDefaultsMap();
+        if (Object.prototype.hasOwnProperty.call(map, key)) {
+          delete map[key];
+          localStorage.setItem(this.DEFAULTS_STORAGE_KEY, JSON.stringify(map));
+        }
+        return true;
+      } catch (_) {
+        return false;
+      }
     }
 
     saveState() {

@@ -2849,6 +2849,7 @@
           }
           inst.visibility = defaultVisibility();
           mgr?.resetPlotStyles?.(inst.id, { save: false });
+          mgr?.clearIndicatorDefault?.(inst.scriptId, inst.title);
           renderPineIndicatorSettings(inst);
           showMobileToast('Indicator settings reset');
         }
@@ -2859,7 +2860,7 @@
       if (currentIndTarget?.kind === 'builtin') {
         window.saveStoredConfig?.(window.indicatorConfig);
       } else if (currentIndTarget?.kind === 'pine') {
-        window.classiqaScriptManager?.saveState?.();
+        window.classiqaScriptManager?.saveIndicatorDefault?.(currentIndTarget.id);
       }
       showMobileToast('Saved as default');
     });

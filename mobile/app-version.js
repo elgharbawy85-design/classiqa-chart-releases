@@ -2,11 +2,11 @@
 (function (root) {
   'use strict';
   var info = Object.freeze({
-    "version": "1.0.3",
+    "version": "1.0.5",
     "date": "Dec. 2026",
     "year": 2026,
-    "commit": "123f2dd",
-    "displayLabel": "Version v1.0.3 • Dec. 2026"
+    "commit": "df5ff5b",
+    "displayLabel": "Version v1.0.5 • Dec. 2026"
   });
   if (root) root.CQ_APP_VERSION = info;
   if (typeof module !== 'undefined' && module.exports) module.exports = info;

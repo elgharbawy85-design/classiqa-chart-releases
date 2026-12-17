@@ -2797,14 +2797,14 @@ button, select { font-family: inherit; }
 .fng-gauge-svg { display: block; overflow: visible; }
 .fng-gauge-center-text {
   position: absolute;
-  bottom: 0px;
+  bottom: -6px;
   left: 0;
   right: 0;
   text-align: center;
   pointer-events: none;
 }
 .fng-score-num {
-  font-size: 28px;
+  font-size: 24px;
   font-weight: 700;
   line-height: 1.1;
   color: #EAF6FF;
@@ -2827,14 +2827,17 @@ button, select { font-family: inherit; }
   display: flex;
   align-items: center;
   justify-content: space-between;
-  padding: 2.5px 8px;
+  gap: 6px;
+  padding: 2.5px 6px;
   border-radius: 6px;
-  font-size: 11.5px;
+  font-size: 11px;
+  white-space: nowrap;
   transition: background-color 0.15s ease;
 }
 .fng-range-badge {
   font-weight: 700;
-  min-width: 50px;
+  min-width: 46px;
+  white-space: nowrap;
   font-variant-numeric: tabular-nums;
   padding: 1px 4px;
   border-radius: 4px;
@@ -2842,6 +2845,7 @@ button, select { font-family: inherit; }
 .fng-range-name {
   font-weight: 600;
   text-align: right;
+  white-space: nowrap;
 }
 .fng-range-row.active {
   background: rgba(255, 255, 255, 0.08);
@@ -2849,6 +2853,31 @@ button, select { font-family: inherit; }
 }
 .fng-range-row.active .fng-range-badge {
   background: rgba(255, 255, 255, 0.12);
+}
+.fng-tab-btn.active {
+  background: rgba(18, 214, 232, 0.12) !important;
+  border-bottom-color: var(--accent) !important;
+  color: #EAF6FF !important;
+}
+.fng-factors {
+  padding: 8px 12px 4px;
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+  font-size: 11.5px;
+}
+.fng-factor-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 8px;
+  color: var(--muted);
+}
+.fng-factor-row span:last-child {
+  color: #EAF6FF;
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
 }
 
 .fng-card-footer {
@@ -4379,6 +4408,7 @@ body.cq-touch #priceChart div[style*="row-resize"][style*="z-index: 50"] { top: 
               <option value="ADAUSDT">ADAUSDT</option>
             </select>
           </div>
+          <button type="button" id="symbolSentimentBadge" class="symbol-sentiment-badge" hidden style="font-size:11px;font-weight:600;padding:2px 7px;border-radius:999px;border:1px solid var(--line);background:rgba(11,32,50,0.85);color:#EAF6FF;white-space:nowrap;cursor:pointer;line-height:1.3;flex-shrink:0;" aria-label="Open Local Sentiment"></button>
 
           <div id="timeframes" class="timeframe-group" role="group" aria-label="Timeframe selector">
             <button type="button" class="tf-btn" data-tf="1m" aria-pressed="false" title="1 minute">1m</button>
@@ -4432,6 +4462,10 @@ body.cq-touch #priceChart div[style*="row-resize"][style*="z-index: 50"] { top: 
                   </svg>
                 </button>
               </div>
+              <div class="fng-tabs" role="tablist" style="display:flex;gap:4px;padding:4px 12px 0;border-bottom:1px solid var(--line);">
+                <button type="button" id="fngTabMarket" class="fng-tab-btn" role="tab" aria-selected="false" style="flex:1;padding:4px 8px;font-size:11px;font-weight:600;background:none;border:none;border-bottom:2px solid transparent;color:var(--muted);cursor:pointer;">Market</button>
+                <button type="button" id="fngTabSymbol" class="fng-tab-btn active" role="tab" aria-selected="true" style="flex:1;padding:4px 8px;font-size:11px;font-weight:600;background:none;border:none;border-bottom:2px solid var(--accent);color:var(--text);cursor:pointer;">Symbol</button>
+              </div>
 
               <div class="fng-card-body">
                 <div class="fng-gauge-col">
@@ -4481,6 +4515,9 @@ body.cq-touch #priceChart div[style*="row-resize"][style*="z-index: 50"] { top: 
                   </div>
                 </div>
               </div>
+
+              <div class="fng-factors" id="fngFactors" hidden></div>
+              <div class="fng-global-secondary" id="fngGlobalSecondary" style="font-size:11px;color:var(--muted);padding:4px 12px 0;border-top:1px solid var(--line);margin-top:6px;">Global BTC F&amp;G: --</div>
 
               <div class="fng-card-footer">
                 <div class="fng-update-time">
@@ -5635,65 +5672,130 @@ body.cq-touch #priceChart div[style*="row-resize"][style*="z-index: 50"] { top: 
 
         <div class="form-grid">
           <div class="form-field">
-            <label for="inputWavePeriod">Wave Period (H/C/L)</label>
-            <input type="number" id="inputWavePeriod" min="2" max="200" step="1" />
-            <span class="field-error-msg" id="errWavePeriod"></span>
+            <label for="inputFilterPeriod">Filter EMA Length</label>
+            <input type="number" id="inputFilterPeriod" min="1" max="500" step="1" value="10" placeholder="10" />
+            <span class="field-error-msg" id="errFilterPeriod"></span>
           </div>
           <div class="form-field">
-            <label for="inputTunnelFast">Tunnel Fast EMA</label>
-            <input type="number" id="inputTunnelFast" min="5" max="500" step="1" />
+            <label for="inputWaveHighPeriod">Wave High EMA Length</label>
+            <input type="number" id="inputWaveHighPeriod" min="1" max="500" step="1" />
+            <span class="field-error-msg" id="errWaveHighPeriod"></span>
+          </div>
+          <div class="form-field">
+            <label for="inputWaveClosePeriod">Wave Close EMA Length</label>
+            <input type="number" id="inputWaveClosePeriod" min="1" max="500" step="1" />
+            <span class="field-error-msg" id="errWaveClosePeriod"></span>
+          </div>
+          <div class="form-field">
+            <label for="inputWaveLowPeriod">Wave Low EMA Length</label>
+            <input type="number" id="inputWaveLowPeriod" min="1" max="500" step="1" />
+            <span class="field-error-msg" id="errWaveLowPeriod"></span>
+          </div>
+          <div class="form-field">
+            <label for="inputTunnelFast">Tunnel Fast EMA Length</label>
+            <input type="number" id="inputTunnelFast" min="1" max="500" step="1" />
             <span class="field-error-msg" id="errTunnelFast"></span>
           </div>
           <div class="form-field">
-            <label for="inputTunnelSlow">Tunnel Slow EMA</label>
-            <input type="number" id="inputTunnelSlow" min="5" max="500" step="1" />
+            <label for="inputTunnelSlow">Tunnel Slow EMA Length</label>
+            <input type="number" id="inputTunnelSlow" min="1" max="500" step="1" />
             <span class="field-error-msg" id="errTunnelSlow"></span>
+          </div>
+          <div class="form-field">
+            <label for="inputWtEwoFast">EWO Fast Length</label>
+            <input type="number" id="inputWtEwoFast" min="1" max="500" step="1" />
+            <span class="field-error-msg" id="errWtEwoFast"></span>
+          </div>
+          <div class="form-field">
+            <label for="inputWtEwoSlow">EWO Slow Length</label>
+            <input type="number" id="inputWtEwoSlow" min="1" max="500" step="1" />
+            <span class="field-error-msg" id="errWtEwoSlow"></span>
           </div>
         </div>
 
         <div class="form-grid">
           <div class="form-field">
-            <label>Wave Close Line</label>
+            <label><input type="checkbox" id="checkFilterVisible" checked /> Filter EMA</label>
             <div class="color-picker-row">
-              <input type="color" id="inputWaveCloseColor" title="Wave Close line color" />
+              <input type="color" id="inputFilterColor" title="Filter EMA color" />
+              <select id="inputFilterWidth" class="width-select" aria-label="Filter EMA width">
+                <option value="1">1 px</option>
+                <option value="2">2 px</option>
+                <option value="3">3 px</option>
+                <option value="4">4 px</option>
+              </select>
+            </div>
+          </div>
+          <div class="form-field">
+            <label><input type="checkbox" id="checkWaveHighVisible" checked /> Wave High EMA</label>
+            <div class="color-picker-row">
+              <input type="color" id="inputWaveHighColor" title="Wave High EMA color" />
+              <select id="inputWaveHighWidth" class="width-select" aria-label="Wave High width">
+                <option value="1">1 px</option>
+                <option value="2">2 px</option>
+                <option value="3">3 px</option>
+                <option value="4">4 px</option>
+              </select>
+            </div>
+          </div>
+          <div class="form-field">
+            <label><input type="checkbox" id="checkWaveCloseVisible" checked /> Wave Close EMA</label>
+            <div class="color-picker-row">
+              <input type="color" id="inputWaveCloseColor" title="Wave Close EMA color" />
               <select id="inputWaveCloseWidth" class="width-select" aria-label="Wave Close width">
                 <option value="1">1 px</option>
                 <option value="2">2 px</option>
                 <option value="3">3 px</option>
+                <option value="4">4 px</option>
               </select>
             </div>
           </div>
           <div class="form-field">
-            <label>Wave High/Low Band</label>
+            <label><input type="checkbox" id="checkWaveLowVisible" checked /> Wave Low EMA</label>
             <div class="color-picker-row">
-              <input type="color" id="inputWaveBandColor" title="Wave High/Low line color" />
-              <select id="inputWaveBandWidth" class="width-select" aria-label="Wave Band width">
+              <input type="color" id="inputWaveLowColor" title="Wave Low EMA color" />
+              <select id="inputWaveLowWidth" class="width-select" aria-label="Wave Low width">
                 <option value="1">1 px</option>
                 <option value="2">2 px</option>
                 <option value="3">3 px</option>
+                <option value="4">4 px</option>
               </select>
             </div>
           </div>
           <div class="form-field">
-            <label>Tunnel Fast Line</label>
+            <label><input type="checkbox" id="checkTunnelFastVisible" checked /> Tunnel Fast EMA</label>
             <div class="color-picker-row">
-              <input type="color" id="inputTunnelFastColor" title="Tunnel Fast line color" />
+              <input type="color" id="inputTunnelFastColor" title="Tunnel Fast EMA color" />
               <select id="inputTunnelFastWidth" class="width-select" aria-label="Tunnel Fast width">
                 <option value="1">1 px</option>
                 <option value="2">2 px</option>
                 <option value="3">3 px</option>
+                <option value="4">4 px</option>
               </select>
             </div>
           </div>
           <div class="form-field">
-            <label>Tunnel Slow Line</label>
+            <label><input type="checkbox" id="checkTunnelSlowVisible" checked /> Tunnel Slow EMA</label>
             <div class="color-picker-row">
-              <input type="color" id="inputTunnelSlowColor" title="Tunnel Slow line color" />
+              <input type="color" id="inputTunnelSlowColor" title="Tunnel Slow EMA color" />
               <select id="inputTunnelSlowWidth" class="width-select" aria-label="Tunnel Slow width">
                 <option value="1">1 px</option>
                 <option value="2">2 px</option>
                 <option value="3">3 px</option>
+                <option value="4">4 px</option>
               </select>
+            </div>
+          </div>
+          <div class="form-field">
+            <label>EWO Bullish (&ge; 0)</label>
+            <div class="color-picker-row">
+              <input type="color" id="inputWtEwoUpColor" title="EWO Bullish bar color" />
+            </div>
+          </div>
+          <div class="form-field">
+            <label>EWO Bearish (&lt; 0)</label>
+            <div class="color-picker-row">
+              <input type="color" id="inputWtEwoDownColor" title="EWO Bearish bar color" />
             </div>
           </div>
         </div>
@@ -6404,73 +6506,128 @@ This software incorporates several parts of tslib (https://github.com/Microsoft/
     return BIH.formatColorWithOpacity(cfg[hexKey], cfg[opKey] ?? 100);
   }
 
-  // 1. Wavy Tunnel Definition (Provisional EMA Band)
-  const WT_PLOTS = [{ p: 'waveClose' }, { p: 'waveBand' }, { p: 'tunnelFast' }, { p: 'tunnelSlow' }];
+  // 1. Wavy Tunnel Definition (Full Classic Setup: EMA 12 + 34 H/C/L + 144/169 + EWO 5,35)
+  const WT_PLOTS = [
+    { p: 'filter' },
+    { p: 'waveHigh' },
+    { p: 'waveClose' },
+    { p: 'waveLow' },
+    { p: 'tunnelFast' },
+    { p: 'tunnelSlow' }
+  ];
   const wavyTunnelDef = {
     id: 'wavyTunnel',
     name: 'Wavy Tunnel',
     shortName: 'WT',
     pane: 'overlay',
-    provenance: 'Provisional EMA approximation',
+    provenance: 'Classic Wavy Tunnel (EMA 12, 34 H/C/L, 144/169, EWO 5/35)',
     defaultConfig: {
       enabled: true,
-      wavePeriod: 34,
+      filterPeriod: 10,
+      waveHighPeriod: 34,
+      waveClosePeriod: 34,
+      waveLowPeriod: 34,
       tunnelFastPeriod: 144,
       tunnelSlowPeriod: 169,
+      ewoFastPeriod: 5,
+      ewoSlowPeriod: 35,
+      filterColor: '#ef4444',
+      filterWidth: 2,
+      waveHighColor: '#B66CFF',
+      waveHighWidth: 1,
       waveCloseColor: '#B66CFF',
       waveCloseWidth: 2,
-      waveBandColor: '#26B8FF',
-      waveBandWidth: 1,
+      waveLowColor: '#B66CFF',
+      waveLowWidth: 1,
       tunnelFastColor: '#FFB547',
       tunnelFastWidth: 2,
       tunnelSlowColor: '#F58B46',
       tunnelSlowWidth: 1,
+      ewoUpColor: '#08D7B0',
+      ewoDownColor: '#FF5268',
       ...BIH.linePlotDefaults(WT_PLOTS)
     },
     validate(raw) {
       const errors = {};
       const d = this.defaultConfig;
-      const wp = parseInt(raw.wavePeriod, 10);
-      if (!Number.isInteger(wp) || wp < 2 || wp > 200) {
-        errors.wavePeriod = 'Must be an integer between 2 and 200.';
+      const fp = parseInt(raw.filterPeriod, 10);
+      if (!Number.isInteger(fp) || fp < 1 || fp > 500) {
+        errors.filterPeriod = 'Must be an integer between 1 and 500.';
+      }
+      const whp = parseInt(raw.waveHighPeriod ?? raw.wavePeriod, 10);
+      if (!Number.isInteger(whp) || whp < 1 || whp > 500) {
+        errors.waveHighPeriod = 'Must be an integer between 1 and 500.';
+      }
+      const wcp = parseInt(raw.waveClosePeriod ?? raw.wavePeriod, 10);
+      if (!Number.isInteger(wcp) || wcp < 1 || wcp > 500) {
+        errors.waveClosePeriod = 'Must be an integer between 1 and 500.';
+      }
+      const wlp = parseInt(raw.waveLowPeriod ?? raw.wavePeriod, 10);
+      if (!Number.isInteger(wlp) || wlp < 1 || wlp > 500) {
+        errors.waveLowPeriod = 'Must be an integer between 1 and 500.';
       }
       const tf = parseInt(raw.tunnelFastPeriod, 10);
-      if (!Number.isInteger(tf) || tf < 5 || tf > 500) {
-        errors.tunnelFast = 'Must be an integer between 5 and 500.';
+      if (!Number.isInteger(tf) || tf < 1 || tf > 500) {
+        errors.tunnelFast = 'Must be an integer between 1 and 500.';
       }
       const ts = parseInt(raw.tunnelSlowPeriod, 10);
-      if (!Number.isInteger(ts) || ts < 5 || ts > 500) {
-        errors.tunnelSlow = 'Must be an integer between 5 and 500.';
+      if (!Number.isInteger(ts) || ts < 1 || ts > 500) {
+        errors.tunnelSlow = 'Must be an integer between 1 and 500.';
       } else if (Number.isInteger(tf) && tf > ts) {
         errors.tunnelSlow = 'Tunnel slow period must be ≥ fast period (' + tf + ').';
+      }
+      const ef = parseInt(raw.ewoFastPeriod, 10);
+      if (!Number.isInteger(ef) || ef < 1 || ef > 500) {
+        errors.ewoFastPeriod = 'Must be an integer between 1 and 500.';
+      }
+      const es = parseInt(raw.ewoSlowPeriod, 10);
+      if (!Number.isInteger(es) || es < 1 || es > 500) {
+        errors.ewoSlowPeriod = 'Must be an integer between 1 and 500.';
+      } else if (Number.isInteger(ef) && ef >= es) {
+        errors.ewoSlowPeriod = 'EWO slow period must be > fast period (' + ef + ').';
       }
 
       const hexPattern = /^#([0-9A-Fa-f]{6})$/;
       const colorFields = [
+        ['filterColor', raw.filterColor],
+        ['waveHighColor', raw.waveHighColor ?? raw.waveBandColor],
         ['waveCloseColor', raw.waveCloseColor],
-        ['waveBandColor', raw.waveBandColor],
+        ['waveLowColor', raw.waveLowColor ?? raw.waveBandColor],
         ['tunnelFastColor', raw.tunnelFastColor],
-        ['tunnelSlowColor', raw.tunnelSlowColor]
+        ['tunnelSlowColor', raw.tunnelSlowColor],
+        ['ewoUpColor', raw.ewoUpColor],
+        ['ewoDownColor', raw.ewoDownColor]
       ];
       colorFields.forEach(([k, v]) => {
-        if (!v || !hexPattern.test(v)) {
+        if (v !== undefined && !hexPattern.test(v)) {
           errors[k] = 'Must be a valid 6-character hex color (e.g. #12D6E8).';
         }
       });
 
       const clean = {
         enabled: Boolean(raw.enabled ?? d.enabled),
-        wavePeriod: Number.isInteger(wp) ? wp : d.wavePeriod,
-        tunnelFastPeriod: Number.isInteger(tf) ? tf : d.tunnelFastPeriod,
-        tunnelSlowPeriod: Number.isInteger(ts) ? ts : d.tunnelSlowPeriod,
+        filterPeriod: Number.isInteger(fp) && fp >= 1 ? fp : d.filterPeriod,
+        waveHighPeriod: Number.isInteger(whp) && whp >= 1 ? whp : d.waveHighPeriod,
+        waveClosePeriod: Number.isInteger(wcp) && wcp >= 1 ? wcp : d.waveClosePeriod,
+        waveLowPeriod: Number.isInteger(wlp) && wlp >= 1 ? wlp : d.waveLowPeriod,
+        tunnelFastPeriod: Number.isInteger(tf) && tf >= 1 ? tf : d.tunnelFastPeriod,
+        tunnelSlowPeriod: Number.isInteger(ts) && ts >= 1 ? ts : d.tunnelSlowPeriod,
+        ewoFastPeriod: Number.isInteger(ef) && ef >= 1 ? ef : d.ewoFastPeriod,
+        ewoSlowPeriod: Number.isInteger(es) && es >= 1 ? es : d.ewoSlowPeriod,
+        filterColor: hexPattern.test(raw.filterColor) ? raw.filterColor : d.filterColor,
+        filterWidth: Math.min(4, Math.max(1, parseInt(raw.filterWidth, 10) || d.filterWidth)),
+        waveHighColor: hexPattern.test(raw.waveHighColor ?? raw.waveBandColor) ? (raw.waveHighColor ?? raw.waveBandColor) : d.waveHighColor,
+        waveHighWidth: Math.min(4, Math.max(1, parseInt(raw.waveHighWidth ?? raw.waveBandWidth, 10) || d.waveHighWidth)),
         waveCloseColor: hexPattern.test(raw.waveCloseColor) ? raw.waveCloseColor : d.waveCloseColor,
         waveCloseWidth: Math.min(4, Math.max(1, parseInt(raw.waveCloseWidth, 10) || d.waveCloseWidth)),
-        waveBandColor: hexPattern.test(raw.waveBandColor) ? raw.waveBandColor : d.waveBandColor,
-        waveBandWidth: Math.min(4, Math.max(1, parseInt(raw.waveBandWidth, 10) || d.waveBandWidth)),
+        waveLowColor: hexPattern.test(raw.waveLowColor ?? raw.waveBandColor) ? (raw.waveLowColor ?? raw.waveBandColor) : d.waveLowColor,
+        waveLowWidth: Math.min(4, Math.max(1, parseInt(raw.waveLowWidth ?? raw.waveBandWidth, 10) || d.waveLowWidth)),
         tunnelFastColor: hexPattern.test(raw.tunnelFastColor) ? raw.tunnelFastColor : d.tunnelFastColor,
         tunnelFastWidth: Math.min(4, Math.max(1, parseInt(raw.tunnelFastWidth, 10) || d.tunnelFastWidth)),
         tunnelSlowColor: hexPattern.test(raw.tunnelSlowColor) ? raw.tunnelSlowColor : d.tunnelSlowColor,
         tunnelSlowWidth: Math.min(4, Math.max(1, parseInt(raw.tunnelSlowWidth, 10) || d.tunnelSlowWidth)),
+        ewoUpColor: hexPattern.test(raw.ewoUpColor) ? raw.ewoUpColor : d.ewoUpColor,
+        ewoDownColor: hexPattern.test(raw.ewoDownColor) ? raw.ewoDownColor : d.ewoDownColor,
         ...BIH.validateLinePlots(raw, d, WT_PLOTS)
       };
 
@@ -6482,13 +6639,18 @@ This software incorporates several parts of tslib (https://github.com/Microsoft/
       const close = candleList.map(c => c.close);
       const high = candleList.map(c => c.high);
       const low = candleList.map(c => c.low);
+      const fp = config.filterPeriod ?? 10;
+      const whp = config.waveHighPeriod ?? config.wavePeriod ?? 34;
+      const wcp = config.waveClosePeriod ?? config.wavePeriod ?? 34;
+      const wlp = config.waveLowPeriod ?? config.wavePeriod ?? 34;
 
       return {
-        waveClose: toSeriesData(times, ema(close, config.wavePeriod)),
-        waveHigh: toSeriesData(times, ema(high, config.wavePeriod)),
-        waveLow: toSeriesData(times, ema(low, config.wavePeriod)),
-        tunnelFast: toSeriesData(times, ema(close, config.tunnelFastPeriod)),
-        tunnelSlow: toSeriesData(times, ema(close, config.tunnelSlowPeriod))
+        filter: toSeriesData(times, ema(close, fp)),
+        waveHigh: toSeriesData(times, ema(high, whp)),
+        waveClose: toSeriesData(times, ema(close, wcp)),
+        waveLow: toSeriesData(times, ema(low, wlp)),
+        tunnelFast: toSeriesData(times, ema(close, config.tunnelFastPeriod ?? 144)),
+        tunnelSlow: toSeriesData(times, ema(close, config.tunnelSlowPeriod ?? 169))
       };
     }
   };
@@ -7151,8 +7313,16 @@ This software incorporates several parts of tslib (https://github.com/Microsoft/
   let WATCHLIST_SYMBOLS = loadSavedWatchlist();
   let symbol = 'SOLUSDT';
   window.symbol = symbol;
-  const isMobileInitial = (typeof window !== 'undefined') && (window.innerWidth < 768 || !!window.Capacitor);
-  let interval = isMobileInitial ? '1h' : '3m';
+  const LAST_TF_STORAGE_KEY = 'cq_last_timeframe';
+  const VALID_TIMEFRAMES = new Set(['1m', '3m', '5m', '15m', '30m', '1h', '2h', '4h', '6h', '8h', '12h', '1d', '3d', '1w', '1M']);
+  function loadSavedTimeframe(sym) {
+    try {
+      const saved = String(localStorage.getItem(LAST_TF_STORAGE_KEY) || '').trim();
+      if (saved && VALID_TIMEFRAMES.has(saved)) return saved;
+    } catch (e) {}
+    return isEgxSym(sym) ? '1d' : '1h';
+  }
+  let interval = loadSavedTimeframe(symbol);
   window.interval = interval;
   let candles = [];
   let calculatedIndicatorData = {};
@@ -7327,10 +7497,17 @@ This software incorporates several parts of tslib (https://github.com/Microsoft/
     wickDownColor: COLORS.red
   });
 
-  // Wavy Tunnel Lines (Provisional EMA Band)
+  // Wavy Tunnel Lines (Classic Setup: EMA 12 Filter + 34 H/C/L Wave + 144/169 Tunnel)
+  const emaFilter = priceChart.addSeries(LightweightCharts.LineSeries, {
+    color: indicatorConfig.wavyTunnel.filterColor,
+    lineWidth: indicatorConfig.wavyTunnel.filterWidth,
+    priceLineVisible: false,
+    lastValueVisible: false,
+    crosshairMarkerVisible: false
+  });
   const emaWaveHigh = priceChart.addSeries(LightweightCharts.LineSeries, {
-    color: indicatorConfig.wavyTunnel.waveBandColor,
-    lineWidth: indicatorConfig.wavyTunnel.waveBandWidth,
+    color: indicatorConfig.wavyTunnel.waveHighColor,
+    lineWidth: indicatorConfig.wavyTunnel.waveHighWidth,
     priceLineVisible: false,
     lastValueVisible: false,
     crosshairMarkerVisible: false
@@ -7343,8 +7520,8 @@ This software incorporates several parts of tslib (https://github.com/Microsoft/
     crosshairMarkerVisible: false
   });
   const emaWaveLow = priceChart.addSeries(LightweightCharts.LineSeries, {
-    color: indicatorConfig.wavyTunnel.waveBandColor,
-    lineWidth: indicatorConfig.wavyTunnel.waveBandWidth,
+    color: indicatorConfig.wavyTunnel.waveLowColor,
+    lineWidth: indicatorConfig.wavyTunnel.waveLowWidth,
     priceLineVisible: false,
     lastValueVisible: false,
     crosshairMarkerVisible: false
@@ -7476,7 +7653,7 @@ This software incorporates several parts of tslib (https://github.com/Microsoft/
   // Register primary core runtimes (keeping original LWC series references intact)
   runtimeMap.set('wavyTunnel', {
     id: 'wavyTunnel', type: 'wavyTunnel', isPrimaryCore: true, paneId: null,
-    series: { waveHigh: emaWaveHigh, waveClose: emaWaveClose, waveLow: emaWaveLow, tunnelFast: emaTunnelFast, tunnelSlow: emaTunnelSlow }
+    series: { filter: emaFilter, waveHigh: emaWaveHigh, waveClose: emaWaveClose, waveLow: emaWaveLow, tunnelFast: emaTunnelFast, tunnelSlow: emaTunnelSlow }
   });
   runtimeMap.set('volume', {
     id: 'volume', type: 'volume', isPrimaryCore: true, paneId: null,
@@ -7619,8 +7796,12 @@ This software incorporates several parts of tslib (https://github.com/Microsoft/
         });
         series = { up, down };
       } else if (inst.type === 'wavyTunnel') {
+        const filter = priceChart.addSeries(LightweightCharts.LineSeries, {
+          color: c.filterColor, lineWidth: c.filterWidth, visible: c.enabled,
+          priceLineVisible: false, lastValueVisible: false, crosshairMarkerVisible: false
+        });
         const waveHigh = priceChart.addSeries(LightweightCharts.LineSeries, {
-          color: c.waveBandColor, lineWidth: c.waveBandWidth, visible: c.enabled,
+          color: c.waveHighColor, lineWidth: c.waveHighWidth, visible: c.enabled,
           priceLineVisible: false, lastValueVisible: false, crosshairMarkerVisible: false
         });
         const waveClose = priceChart.addSeries(LightweightCharts.LineSeries, {
@@ -7628,7 +7809,7 @@ This software incorporates several parts of tslib (https://github.com/Microsoft/
           priceLineVisible: false, lastValueVisible: false, crosshairMarkerVisible: false
         });
         const waveLow = priceChart.addSeries(LightweightCharts.LineSeries, {
-          color: c.waveBandColor, lineWidth: c.waveBandWidth, visible: c.enabled,
+          color: c.waveLowColor, lineWidth: c.waveLowWidth, visible: c.enabled,
           priceLineVisible: false, lastValueVisible: false, crosshairMarkerVisible: false
         });
         const tunnelFast = priceChart.addSeries(LightweightCharts.LineSeries, {
@@ -7639,7 +7820,7 @@ This software incorporates several parts of tslib (https://github.com/Microsoft/
           color: c.tunnelSlowColor, lineWidth: c.tunnelSlowWidth, visible: c.enabled,
           priceLineVisible: false, lastValueVisible: false, crosshairMarkerVisible: false
         });
-        series = { waveHigh, waveClose, waveLow, tunnelFast, tunnelSlow };
+        series = { filter, waveHigh, waveClose, waveLow, tunnelFast, tunnelSlow };
       } else if (inst.type === 'volume') {
         const bars = priceChart.addSeries(LightweightCharts.HistogramSeries, {
           priceFormat: { type: 'volume' }, priceScaleId: 'volume', visible: c.enabled,
@@ -8215,9 +8396,10 @@ This software incorporates several parts of tslib (https://github.com/Microsoft/
     }
     switch (inst.type) {
       case 'wavyTunnel':
+        applyLinePlot(s.filter, c, 'filterColor', 'filterWidth', 'filter', 2);
+        applyLinePlot(s.waveHigh, c, 'waveHighColor', 'waveHighWidth', 'waveHigh', 1);
         applyLinePlot(s.waveClose, c, 'waveCloseColor', 'waveCloseWidth', 'waveClose', 2);
-        applyLinePlot(s.waveHigh, c, 'waveBandColor', 'waveBandWidth', 'waveBand', 1);
-        applyLinePlot(s.waveLow, c, 'waveBandColor', 'waveBandWidth', 'waveBand', 1);
+        applyLinePlot(s.waveLow, c, 'waveLowColor', 'waveLowWidth', 'waveLow', 1);
         applyLinePlot(s.tunnelFast, c, 'tunnelFastColor', 'tunnelFastWidth', 'tunnelFast', 2);
         applyLinePlot(s.tunnelSlow, c, 'tunnelSlowColor', 'tunnelSlowWidth', 'tunnelSlow', 1);
         break;
@@ -8365,8 +8547,29 @@ This software incorporates several parts of tslib (https://github.com/Microsoft/
     }
   }
 
+  function syncWavyTunnelToEwo() {
+    const wtInst = builtinIndicatorManager.resolve('wavyTunnel');
+    const ewoInst = builtinIndicatorManager.resolve('ewo');
+    if (!wtInst || !wtInst.config || !ewoInst || !ewoInst.config) return;
+    const wt = wtInst.config;
+    if (wt.enabled) {
+      ewoInst.config.enabled = true;
+      if (Number.isInteger(wt.ewoFastPeriod) && wt.ewoFastPeriod >= 1) ewoInst.config.fastPeriod = wt.ewoFastPeriod;
+      if (Number.isInteger(wt.ewoSlowPeriod) && wt.ewoSlowPeriod >= 1) ewoInst.config.slowPeriod = wt.ewoSlowPeriod;
+      if (wt.ewoUpColor) ewoInst.config.upColor = wt.ewoUpColor;
+      if (wt.ewoDownColor) ewoInst.config.downColor = wt.ewoDownColor;
+    } else if (syncWavyTunnelToEwo._lastWtEnabled === true) {
+      ewoInst.config.enabled = false;
+    }
+    syncWavyTunnelToEwo._lastWtEnabled = Boolean(wt.enabled);
+    if (indicatorConfig && indicatorConfig.ewo) {
+      Object.assign(indicatorConfig.ewo, ewoInst.config);
+    }
+  }
+
   function applySeriesStyles() {
     syncLegacyConfigMirrors();
+    syncWavyTunnelToEwo();
     syncBuiltinSeriesAliases();
 
     for (const inst of builtinState.instances) {
@@ -8462,11 +8665,20 @@ This software incorporates several parts of tslib (https://github.com/Microsoft/
     const macd = indicatorConfig.macd;
     const bi = getBuiltinApi();
 
+    const wtFilter = wt.filterPeriod ?? 10;
+    const wtWh = wt.waveHighPeriod ?? wt.wavePeriod ?? 34;
+    const wtWc = wt.waveClosePeriod ?? wt.wavePeriod ?? 34;
+    const wtWl = wt.waveLowPeriod ?? wt.wavePeriod ?? 34;
+    const wtWaveLbl = (wtWh === wtWc && wtWc === wtWl) ? `${wtWc} H/C/L` : `${wtWh}/${wtWc}/${wtWl} H/C/L`;
+    const wtEwoFast = wt.ewoFastPeriod ?? ewo.fastPeriod ?? 5;
+    const wtEwoSlow = wt.ewoSlowPeriod ?? ewo.slowPeriod ?? 35;
+
     let legendHtml = `
-      <span class="legend-item"><i class="swatch" style="background:${wt.waveCloseColor}"></i>EMA ${wt.wavePeriod} Close</span>
-      <span class="legend-item"><i class="swatch" style="background:${wt.waveBandColor}"></i>EMA ${wt.wavePeriod} H/L</span>
-      <span class="legend-item"><i class="swatch" style="background:${wt.tunnelFastColor}"></i>EMA ${wt.tunnelFastPeriod}</span>
-      <span class="legend-item"><i class="swatch" style="background:${wt.tunnelSlowColor}"></i>EMA ${wt.tunnelSlowPeriod}</span>
+      <span class="legend-item"><i class="swatch" style="background:${wt.filterColor || '#ef4444'}"></i>Wavy Tunnel EMA ${wtFilter}</span>
+      <span class="legend-item"><i class="swatch" style="background:${wt.waveCloseColor || '#B66CFF'}"></i>${wtWaveLbl}</span>
+      <span class="legend-item"><i class="swatch" style="background:${wt.tunnelFastColor || '#FFB547'}"></i>${wt.tunnelFastPeriod}</span>
+      <span class="legend-item"><i class="swatch" style="background:${wt.tunnelSlowColor || '#F58B46'}"></i>${wt.tunnelSlowPeriod}</span>
+      <span class="legend-item"><i class="swatch" style="background:${wt.ewoUpColor || ewo.upColor || '#08D7B0'}"></i>EWO (${wtEwoFast},${wtEwoSlow})</span>
     `;
 
     for (const inst of builtinState.instances) {
@@ -8561,6 +8773,7 @@ This software incorporates several parts of tslib (https://github.com/Microsoft/
     const s = rt.series;
     switch (inst.type) {
       case 'wavyTunnel':
+        s.filter?.setData(data.filter);
         s.waveHigh?.setData(data.waveHigh);
         s.waveClose?.setData(data.waveClose);
         s.waveLow?.setData(data.waveLow);
@@ -8647,6 +8860,9 @@ This software incorporates several parts of tslib (https://github.com/Microsoft/
   /* Recalculate all registered indicators and update series */
   function recalc() {
     if (!candles.length) return;
+    if (typeof FearGreedWidget !== 'undefined' && FearGreedWidget.updateFromCandles) {
+      FearGreedWidget.updateFromCandles(candles, loadedChart.symbol || symbol, loadedChart.interval || interval);
+    }
 
     calculatedInstanceData.clear();
     const compatData = {};
@@ -10815,17 +11031,36 @@ This software incorporates several parts of tslib (https://github.com/Microsoft/
 
     // 1. Wavy Tunnel
     $('checkWavyEnabled').checked = Boolean(wt.enabled);
-    $('inputWavePeriod').value = wt.wavePeriod;
+    const fpVal = parseInt(wt.filterPeriod, 10);
+    $('inputFilterPeriod').value = (Number.isInteger(fpVal) && fpVal >= 1) ? fpVal : 10;
+    $('inputWaveHighPeriod').value = wt.waveHighPeriod ?? wt.wavePeriod ?? 34;
+    $('inputWaveClosePeriod').value = wt.waveClosePeriod ?? wt.wavePeriod ?? 34;
+    $('inputWaveLowPeriod').value = wt.waveLowPeriod ?? wt.wavePeriod ?? 34;
     $('inputTunnelFast').value = wt.tunnelFastPeriod;
     $('inputTunnelSlow').value = wt.tunnelSlowPeriod;
-    $('inputWaveCloseColor').value = wt.waveCloseColor;
-    $('inputWaveCloseWidth').value = wt.waveCloseWidth;
-    $('inputWaveBandColor').value = wt.waveBandColor;
-    $('inputWaveBandWidth').value = wt.waveBandWidth;
-    $('inputTunnelFastColor').value = wt.tunnelFastColor;
-    $('inputTunnelFastWidth').value = wt.tunnelFastWidth;
-    $('inputTunnelSlowColor').value = wt.tunnelSlowColor;
-    $('inputTunnelSlowWidth').value = wt.tunnelSlowWidth;
+    $('inputWtEwoFast').value = wt.ewoFastPeriod ?? ewo.fastPeriod ?? 5;
+    $('inputWtEwoSlow').value = wt.ewoSlowPeriod ?? ewo.slowPeriod ?? 35;
+
+    $('checkFilterVisible').checked = wt.filterVisible !== false;
+    $('inputFilterColor').value = wt.filterColor || '#ef4444';
+    $('inputFilterWidth').value = wt.filterWidth ?? 2;
+    $('checkWaveHighVisible').checked = wt.waveHighVisible !== false;
+    $('inputWaveHighColor').value = wt.waveHighColor || '#B66CFF';
+    $('inputWaveHighWidth').value = wt.waveHighWidth ?? 1;
+    $('checkWaveCloseVisible').checked = wt.waveCloseVisible !== false;
+    $('inputWaveCloseColor').value = wt.waveCloseColor || '#B66CFF';
+    $('inputWaveCloseWidth').value = wt.waveCloseWidth ?? 2;
+    $('checkWaveLowVisible').checked = wt.waveLowVisible !== false;
+    $('inputWaveLowColor').value = wt.waveLowColor || '#B66CFF';
+    $('inputWaveLowWidth').value = wt.waveLowWidth ?? 1;
+    $('checkTunnelFastVisible').checked = wt.tunnelFastVisible !== false;
+    $('inputTunnelFastColor').value = wt.tunnelFastColor || '#FFB547';
+    $('inputTunnelFastWidth').value = wt.tunnelFastWidth ?? 2;
+    $('checkTunnelSlowVisible').checked = wt.tunnelSlowVisible !== false;
+    $('inputTunnelSlowColor').value = wt.tunnelSlowColor || '#F58B46';
+    $('inputTunnelSlowWidth').value = wt.tunnelSlowWidth ?? 1;
+    $('inputWtEwoUpColor').value = wt.ewoUpColor || ewo.upColor || '#08D7B0';
+    $('inputWtEwoDownColor').value = wt.ewoDownColor || ewo.downColor || '#FF5268';
 
     // 2. EWO
     $('checkEwoEnabled').checked = Boolean(ewo.enabled);
@@ -11015,28 +11250,50 @@ This software incorporates several parts of tslib (https://github.com/Microsoft/
   }
 
   function readConfigFromForm() {
+    const wtEnabled = $('checkWavyEnabled').checked;
+    const wtEwoFast = parseInt($('inputWtEwoFast').value, 10);
+    const wtEwoSlow = parseInt($('inputWtEwoSlow').value, 10);
+    const wtEwoUp = $('inputWtEwoUpColor').value;
+    const wtEwoDown = $('inputWtEwoDownColor').value;
     const res = {
       wavyTunnel: {
-        enabled: $('checkWavyEnabled').checked,
-        wavePeriod: parseInt($('inputWavePeriod').value, 10),
+        enabled: wtEnabled,
+        filterPeriod: parseInt($('inputFilterPeriod').value, 10),
+        waveHighPeriod: parseInt($('inputWaveHighPeriod').value, 10),
+        waveClosePeriod: parseInt($('inputWaveClosePeriod').value, 10),
+        waveLowPeriod: parseInt($('inputWaveLowPeriod').value, 10),
         tunnelFastPeriod: parseInt($('inputTunnelFast').value, 10),
         tunnelSlowPeriod: parseInt($('inputTunnelSlow').value, 10),
+        ewoFastPeriod: wtEwoFast,
+        ewoSlowPeriod: wtEwoSlow,
+        filterVisible: $('checkFilterVisible').checked,
+        filterColor: $('inputFilterColor').value,
+        filterWidth: parseInt($('inputFilterWidth').value, 10),
+        waveHighVisible: $('checkWaveHighVisible').checked,
+        waveHighColor: $('inputWaveHighColor').value,
+        waveHighWidth: parseInt($('inputWaveHighWidth').value, 10),
+        waveCloseVisible: $('checkWaveCloseVisible').checked,
         waveCloseColor: $('inputWaveCloseColor').value,
         waveCloseWidth: parseInt($('inputWaveCloseWidth').value, 10),
-        waveBandColor: $('inputWaveBandColor').value,
-        waveBandWidth: parseInt($('inputWaveBandWidth').value, 10),
+        waveLowVisible: $('checkWaveLowVisible').checked,
+        waveLowColor: $('inputWaveLowColor').value,
+        waveLowWidth: parseInt($('inputWaveLowWidth').value, 10),
+        tunnelFastVisible: $('checkTunnelFastVisible').checked,
         tunnelFastColor: $('inputTunnelFastColor').value,
         tunnelFastWidth: parseInt($('inputTunnelFastWidth').value, 10),
+        tunnelSlowVisible: $('checkTunnelSlowVisible').checked,
         tunnelSlowColor: $('inputTunnelSlowColor').value,
-        tunnelSlowWidth: parseInt($('inputTunnelSlowWidth').value, 10)
+        tunnelSlowWidth: parseInt($('inputTunnelSlowWidth').value, 10),
+        ewoUpColor: wtEwoUp,
+        ewoDownColor: wtEwoDown
       },
       ewo: {
-        enabled: $('checkEwoEnabled').checked,
-        fastPeriod: parseInt($('inputEwoFast').value, 10),
-        slowPeriod: parseInt($('inputEwoSlow').value, 10),
+        enabled: wtEnabled ? true : $('checkEwoEnabled').checked,
+        fastPeriod: Number.isInteger(wtEwoFast) ? wtEwoFast : parseInt($('inputEwoFast').value, 10),
+        slowPeriod: Number.isInteger(wtEwoSlow) ? wtEwoSlow : parseInt($('inputEwoSlow').value, 10),
         source: $('inputEwoSource').value,
-        upColor: $('inputEwoUpColor').value,
-        downColor: $('inputEwoDownColor').value
+        upColor: wtEwoUp || $('inputEwoUpColor').value,
+        downColor: wtEwoDown || $('inputEwoDownColor').value
       },
       rsi: {
         enabled: $('checkRsiEnabled').checked,
@@ -11218,6 +11475,7 @@ This software incorporates several parts of tslib (https://github.com/Microsoft/
     if (!clean) return Promise.resolve();
     interval = clean;
     window.interval = interval;
+    try { localStorage.setItem(LAST_TF_STORAGE_KEY, interval); } catch (e) {}
     setActiveTimeframeUi(interval);
     return load();
   }
@@ -11229,9 +11487,11 @@ This software incorporates several parts of tslib (https://github.com/Microsoft/
   });
   setActiveTimeframeUi(interval);
 
-  // Wavy Tunnel visibility toggle
+  // Wavy Tunnel visibility toggle (auto-syncs EWO sub-pane)
   $('tunnelToggle').addEventListener('click', () => {
-    indicatorConfig.wavyTunnel.enabled = !indicatorConfig.wavyTunnel.enabled;
+    const nextEnabled = !indicatorConfig.wavyTunnel.enabled;
+    indicatorConfig.wavyTunnel.enabled = nextEnabled;
+    indicatorConfig.ewo.enabled = nextEnabled;
     saveStoredConfig(indicatorConfig);
     applySeriesStyles();
     recalc();
@@ -13260,8 +13520,15 @@ This software incorporates several parts of tslib (https://github.com/Microsoft/
       const wtRow = $('mobileWtLegendRow');
       if (wtRow && typeof indicatorConfig !== 'undefined' && indicatorConfig.wavyTunnel) {
         const wt = indicatorConfig.wavyTunnel;
+        const f = wt.filterPeriod ?? 10;
+        const wh = wt.waveHighPeriod ?? wt.wavePeriod ?? 34;
+        const wc = wt.waveClosePeriod ?? wt.wavePeriod ?? 34;
+        const wl = wt.waveLowPeriod ?? wt.wavePeriod ?? 34;
+        const waveLbl = (wh === wc && wc === wl) ? `${wc} H/C/L` : `${wh}/${wc}/${wl} H/C/L`;
+        const ef = wt.ewoFastPeriod ?? 5;
+        const es = wt.ewoSlowPeriod ?? 35;
         wtRow.classList.toggle('is-muted', !wt.enabled);
-        wtRow.innerHTML = `<span class="mobile-ind-name">Wavy Tunnel</span><span class="mobile-ind-params">EMA ${wt.wavePeriod} Close · H/L · ${wt.tunnelFastPeriod} · ${wt.tunnelSlowPeriod}</span>`;
+        wtRow.innerHTML = `<span class="mobile-ind-name">Wavy Tunnel</span><span class="mobile-ind-params">EMA ${f} · ${waveLbl} · ${wt.tunnelFastPeriod} · ${wt.tunnelSlowPeriod} · EWO (${ef},${es})</span>`;
       }
       if (!pineOverlayList) return;
       const bi = window.ClassiQaBuiltinIndicators;
