@@ -1,0 +1,649 @@
+/* =========================================================
+   ClassiQa Chart — Shared TradingView-Style Indicator Settings UI & Popovers
+   Works across Mobile (360x800+) & Desktop, Dark & Light themes.
+   ========================================================= */
+
+.cq-tv-section-label {
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: #787b86;
+  padding-top: 6px;
+  margin-top: 2px;
+}
+
+.cq-tv-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+}
+
+.cq-tv-row.is-disabled .mob-set-label {
+  color: #787b86;
+}
+
+.cq-tv-row.is-disabled .cq-tv-num-input {
+  background: rgba(255, 255, 255, 0.06);
+  color: #787b86;
+  border-color: transparent;
+  cursor: not-allowed;
+}
+
+:root[data-theme="light"] .cq-tv-row.is-disabled .cq-tv-num-input,
+body.theme-light .cq-tv-row.is-disabled .cq-tv-num-input {
+  background: #f0f3fa;
+  color: #9598a1;
+  border-color: #e6e9ef;
+}
+
+.cq-tv-control-wrap {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  flex: 0 0 auto;
+}
+
+.cq-tv-num-input {
+  width: 118px;
+  height: 38px;
+}
+
+.cq-tv-select {
+  min-width: 118px;
+  max-width: 168px;
+  height: 38px;
+}
+
+.cq-tv-info-btn {
+  width: 22px;
+  height: 22px;
+  border-radius: 50%;
+  border: none;
+  background: #50535e;
+  color: #e0e3eb;
+  font-size: 12px;
+  font-weight: 700;
+  line-height: 1;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  flex: 0 0 auto;
+  padding: 0;
+}
+
+:root[data-theme="light"] .cq-tv-info-btn,
+body.theme-light .cq-tv-info-btn {
+  background: #b2b5be;
+  color: #ffffff;
+}
+
+.cq-tv-info-btn.is-popover-open {
+  outline: 2px solid #2962ff;
+  outline-offset: 2px;
+}
+
+.cq-tv-plot-check {
+  flex: 1 1 auto;
+  min-width: 0;
+}
+
+.cq-tv-plot-check .mob-set-label {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.cq-swatch-line-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  height: 38px;
+  padding: 4px 10px 4px 5px;
+  border-radius: 8px;
+  border: 1px solid #2a2e39;
+  background: transparent;
+  color: inherit;
+  cursor: pointer;
+}
+
+.cq-swatch-line-btn.cq-swatch-only {
+  padding: 4px 5px;
+}
+
+:root[data-theme="light"] .cq-swatch-line-btn,
+body.theme-light .cq-swatch-line-btn {
+  border-color: #e0e3eb;
+}
+
+.cq-swatch-line-btn.is-popover-open,
+.cq-plot-type-btn.is-popover-open {
+  border-color: #2962ff !important;
+  box-shadow: 0 0 0 1px #2962ff;
+}
+
+.cq-swatch-checker {
+  position: relative;
+  display: inline-flex;
+  width: 26px;
+  height: 26px;
+  border-radius: 6px;
+  overflow: hidden;
+  background-color: #ffffff;
+  background-image:
+    linear-gradient(45deg, #d1d4dc 25%, transparent 25%),
+    linear-gradient(-45deg, #d1d4dc 25%, transparent 25%),
+    linear-gradient(45deg, transparent 75%, #d1d4dc 75%),
+    linear-gradient(-45deg, transparent 75%, #d1d4dc 75%);
+  background-size: 8px 8px;
+  background-position: 0 0, 0 4px, 4px -4px, -4px 0;
+  border: 1px solid rgba(130, 145, 168, 0.35);
+}
+
+.cq-swatch-checker .mob-swatch-fill {
+  width: 100%;
+  height: 100%;
+  border: none;
+  border-radius: 0;
+}
+
+.cq-line-preview {
+  display: inline-flex;
+  align-items: center;
+  width: 36px;
+  height: 14px;
+}
+
+.cq-line-preview svg {
+  width: 36px;
+  height: 12px;
+}
+
+.cq-hidden-color-input {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  opacity: 0;
+  pointer-events: none;
+}
+
+.cq-plot-type-btn {
+  width: 38px;
+  height: 38px;
+  border-radius: 8px;
+  border: 1px solid #2a2e39;
+  background: transparent;
+  color: inherit;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  padding: 0;
+}
+
+:root[data-theme="light"] .cq-plot-type-btn,
+body.theme-light .cq-plot-type-btn {
+  border-color: #e0e3eb;
+}
+
+.cq-plot-type-btn svg {
+  width: 22px;
+  height: 18px;
+}
+
+.cq-empty-note {
+  color: #787b86;
+  font-size: 14px;
+  padding: 6px 0;
+}
+
+/* --- Floating Popovers (Color Picker, Plot Type, Tooltip) --- */
+.cq-tv-popover {
+  position: fixed;
+  z-index: 12050;
+  border-radius: 12px;
+  background: #1e222d;
+  color: #e0e3eb;
+  border: 1px solid #2a2e39;
+  box-shadow: 0 12px 32px rgba(0, 0, 0, 0.55);
+  box-sizing: border-box;
+  font-family: inherit;
+}
+
+:root[data-theme="light"] .cq-tv-popover,
+body.theme-light .cq-tv-popover {
+  background: #ffffff;
+  color: #131722;
+  border-color: #e0e3eb;
+  box-shadow: 0 10px 28px rgba(15, 23, 42, 0.16);
+}
+
+.cq-color-popover {
+  width: 268px;
+  max-width: calc(100vw - 16px);
+  padding: 12px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.cq-color-grid {
+  display: grid;
+  grid-template-columns: repeat(10, 1fr);
+  gap: 4px;
+}
+
+.cq-color-cell {
+  width: 100%;
+  aspect-ratio: 1 / 1;
+  border-radius: 4px;
+  border: 1px solid rgba(128, 134, 145, 0.28);
+  padding: 0;
+  cursor: pointer;
+  position: relative;
+}
+
+.cq-color-cell.is-selected {
+  outline: 2px solid #ffffff;
+  outline-offset: 1px;
+  z-index: 1;
+}
+
+:root[data-theme="light"] .cq-color-cell.is-selected,
+body.theme-light .cq-color-cell.is-selected {
+  outline-color: #131722;
+}
+
+.cq-pop-divider {
+  height: 1px;
+  background: #2a2e39;
+  margin: 2px 0;
+}
+
+:root[data-theme="light"] .cq-pop-divider,
+body.theme-light .cq-pop-divider {
+  background: #e0e3eb;
+}
+
+.cq-custom-color-row {
+  display: flex;
+  align-items: center;
+}
+
+.cq-custom-color-btn {
+  position: relative;
+  width: 28px;
+  height: 28px;
+  border-radius: 6px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 20px;
+  line-height: 1;
+  cursor: pointer;
+  color: inherit;
+}
+
+.cq-custom-color-btn:hover {
+  background: rgba(128, 134, 145, 0.16);
+}
+
+.cq-custom-color-input {
+  position: absolute;
+  inset: 0;
+  opacity: 0;
+  width: 100%;
+  height: 100%;
+  cursor: pointer;
+}
+
+.cq-pop-section {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.cq-pop-label {
+  font-size: 12px;
+  color: #868993;
+  font-weight: 500;
+}
+
+.cq-opacity-row {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.cq-opacity-track {
+  position: relative;
+  flex: 1 1 auto;
+  height: 12px;
+  border-radius: 999px;
+  overflow: visible;
+  background-color: #ffffff;
+  background-image:
+    linear-gradient(45deg, #b2b5be 25%, transparent 25%),
+    linear-gradient(-45deg, #b2b5be 25%, transparent 25%),
+    linear-gradient(45deg, transparent 75%, #b2b5be 75%),
+    linear-gradient(-45deg, transparent 75%, #b2b5be 75%);
+  background-size: 8px 8px;
+  background-position: 0 0, 0 4px, 4px -4px, -4px 0;
+}
+
+.cq-opacity-grad {
+  position: absolute;
+  inset: 0;
+  border-radius: 999px;
+  pointer-events: none;
+}
+
+.cq-opacity-slider {
+  position: relative;
+  width: 100%;
+  height: 12px;
+  margin: 0;
+  -webkit-appearance: none;
+  appearance: none;
+  background: transparent;
+  cursor: pointer;
+}
+
+.cq-opacity-slider::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  width: 16px;
+  height: 16px;
+  border-radius: 50%;
+  background: #ffffff;
+  border: 2.5px solid #131722;
+  box-shadow: 0 1px 4px rgba(0, 0, 0, 0.35);
+}
+
+.cq-opacity-slider::-moz-range-thumb {
+  width: 16px;
+  height: 16px;
+  border-radius: 50%;
+  background: #ffffff;
+  border: 2.5px solid #131722;
+  box-shadow: 0 1px 4px rgba(0, 0, 0, 0.35);
+}
+
+.cq-opacity-val {
+  min-width: 48px;
+  height: 28px;
+  padding: 0 6px;
+  border-radius: 6px;
+  border: 1px solid #2a2e39;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 12px;
+  font-variant-numeric: tabular-nums;
+}
+
+:root[data-theme="light"] .cq-opacity-val,
+body.theme-light .cq-opacity-val {
+  border-color: #e0e3eb;
+}
+
+.cq-seg-group {
+  display: grid;
+  border: 1px solid #2a2e39;
+  border-radius: 8px;
+  overflow: hidden;
+}
+
+:root[data-theme="light"] .cq-seg-group,
+body.theme-light .cq-seg-group {
+  border-color: #e0e3eb;
+}
+
+.cq-thick-group {
+  grid-template-columns: repeat(4, 1fr);
+}
+
+.cq-style-group {
+  grid-template-columns: repeat(3, 1fr);
+}
+
+.cq-seg-btn {
+  height: 34px;
+  border: none;
+  border-right: 1px solid #2a2e39;
+  background: transparent;
+  color: inherit;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  padding: 0 6px;
+}
+
+:root[data-theme="light"] .cq-seg-btn,
+body.theme-light .cq-seg-btn {
+  border-right-color: #e0e3eb;
+}
+
+.cq-seg-btn:last-child {
+  border-right: none;
+}
+
+.cq-seg-btn.is-active {
+  background: #2962ff;
+  color: #ffffff;
+}
+
+:root[data-theme="light"] .cq-seg-btn.is-active,
+body.theme-light .cq-seg-btn.is-active {
+  background: #131722;
+  color: #ffffff;
+}
+
+.cq-thick-bar {
+  display: block;
+  width: 24px;
+  background: currentColor;
+  border-radius: 1px;
+}
+
+.cq-seg-btn svg {
+  width: 32px;
+  height: 12px;
+}
+
+/* --- Plot Type Popover --- */
+.cq-plottype-popover {
+  width: 236px;
+  max-width: calc(100vw - 16px);
+  max-height: calc(100vh - 24px);
+  overflow-y: auto;
+  padding: 6px 0;
+}
+
+.cq-priceline-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 8px 14px;
+}
+
+.cq-priceline-lbl {
+  font-size: 14px;
+  font-weight: 500;
+}
+
+.cq-tv-switch {
+  width: 38px;
+  height: 22px;
+  border-radius: 999px;
+  border: none;
+  background: #434651;
+  padding: 2px;
+  display: inline-flex;
+  align-items: center;
+  cursor: pointer;
+  transition: background-color 0.15s ease;
+}
+
+:root[data-theme="light"] .cq-tv-switch,
+body.theme-light .cq-tv-switch {
+  background: #b2b5be;
+}
+
+.cq-tv-switch.is-on {
+  background: #2962ff !important;
+}
+
+.cq-tv-switch-thumb {
+  width: 18px;
+  height: 18px;
+  border-radius: 50%;
+  background: #ffffff;
+  transition: transform 0.15s ease;
+}
+
+.cq-tv-switch.is-on .cq-tv-switch-thumb {
+  transform: translateX(16px);
+}
+
+.cq-plottype-list {
+  display: flex;
+  flex-direction: column;
+}
+
+.cq-plottype-item {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  width: 100%;
+  min-height: 36px;
+  padding: 6px 14px;
+  border: none;
+  background: transparent;
+  color: inherit;
+  font-size: 14px;
+  text-align: left;
+  cursor: pointer;
+}
+
+.cq-plottype-item:hover {
+  background: rgba(128, 134, 145, 0.14);
+}
+
+.cq-plottype-item.is-active {
+  background: #2a2e39;
+  color: #ffffff;
+}
+
+:root[data-theme="light"] .cq-plottype-item.is-active,
+body.theme-light .cq-plottype-item.is-active {
+  background: #131722;
+  color: #ffffff;
+}
+
+.cq-plottype-ico {
+  width: 22px;
+  height: 18px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex: 0 0 auto;
+}
+
+.cq-plottype-ico svg {
+  width: 22px;
+  height: 16px;
+}
+
+/* --- Tooltip Popover --- */
+.cq-tooltip-popover {
+  max-width: min(260px, calc(100vw - 24px));
+  padding: 10px 12px;
+  font-size: 12.5px;
+  line-height: 1.45;
+  z-index: 12100;
+}
+
+/* --- Desktop Per-Instance Modal Overrides for Shared TV Rows --- */
+#builtinInstanceSettingsModal .indicator-modal-pane .cq-tv-row,
+#builtinInstanceSettingsModal .indicator-modal-pane .cq-tv-plot-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 10px;
+}
+
+#builtinInstanceSettingsModal .indicator-modal-pane .cq-tv-check-row,
+#builtinInstanceSettingsModal .indicator-modal-pane .cq-tv-plot-check {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 13px;
+  cursor: pointer;
+  min-height: 26px;
+}
+
+#builtinInstanceSettingsModal .indicator-modal-pane .cq-tv-check-row {
+  margin-bottom: 10px;
+  width: 100%;
+}
+
+#builtinInstanceSettingsModal .indicator-modal-pane .mob-set-line-controls {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+}
+
+#builtinInstanceSettingsModal .indicator-modal-pane .mob-set-label {
+  font-size: 13px;
+}
+
+#builtinInstanceSettingsModal .indicator-modal-pane .cq-tv-section-label {
+  margin-top: 8px;
+  margin-bottom: 8px;
+}
+
+#builtinInstanceSettingsModal .indicator-modal-pane .tv-mob-set-input,
+#builtinInstanceSettingsModal .indicator-modal-pane .mob-set-select {
+  height: 32px;
+  padding: 0 10px;
+  border-radius: 6px;
+  font-size: 13px;
+  color: inherit;
+  border: 1px solid var(--line, #1e2c40);
+  background: rgba(6, 19, 33, 0.7);
+  font-variant-numeric: tabular-nums;
+}
+
+#builtinInstanceSettingsModal .indicator-modal-pane .mob-set-select option {
+  background: #0b2032;
+  color: #eaf6ff;
+}
+
+body.theme-light #builtinInstanceSettingsModal .indicator-modal-pane .mob-set-select option,
+:root[data-theme="light"] #builtinInstanceSettingsModal .indicator-modal-pane .mob-set-select option {
+  background: #ffffff;
+  color: #0f172a;
+}
+
+body.theme-light #builtinInstanceSettingsModal .indicator-modal-pane .tv-mob-set-input,
+body.theme-light #builtinInstanceSettingsModal .indicator-modal-pane .mob-set-select,
+:root[data-theme="light"] #builtinInstanceSettingsModal .indicator-modal-pane .tv-mob-set-input,
+:root[data-theme="light"] #builtinInstanceSettingsModal .indicator-modal-pane .mob-set-select {
+  background: #ffffff;
+  border-color: #cbd5e1;
+  color: #0f172a;
+}
+
+#builtinInstanceSettingsModal .indicator-modal-pane .cq-swatch-line-btn,
+#builtinInstanceSettingsModal .indicator-modal-pane .cq-plot-type-btn {
+  height: 32px;
+  border-color: var(--line, #1e2c40);
+}
+
+#builtinInstanceSettingsModal .indicator-modal-pane .cq-plot-type-btn {
+  width: 32px;
+}
