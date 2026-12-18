@@ -537,7 +537,8 @@
       const list = Array.isArray(all[d.toolId]) ? all[d.toolId] : [];
       const tpl = {
         name: name || (getDrawingDisplayName(d) + ' preset ' + (list.length + 1)),
-        style: JSON.parse(JSON.stringify(d.style || {}))
+        style: JSON.parse(JSON.stringify(d.style || {})),
+        props: JSON.parse(JSON.stringify(d.props || {}))
       };
       list.push(tpl);
       all[d.toolId] = list;
@@ -598,6 +599,16 @@
             ev.stopPropagation();
             applyStyleUpdate(drw => {
               drw.style = Object.assign({}, drw.style, JSON.parse(JSON.stringify(tpl.style || {})));
+              if (tpl.props && typeof tpl.props === 'object') {
+                const nextProps = JSON.parse(JSON.stringify(tpl.props));
+                if (nextProps.text === undefined && drw.props?.text !== undefined) {
+                  delete nextProps.text;
+                }
+                drw.props = Object.assign({}, drw.props, nextProps);
+                if (typeof drw.props.text === 'string' && drw.props.text.trim() !== '') {
+                  drw.style.showText = true;
+                }
+              }
             });
             closePopover();
           });
@@ -1945,29 +1956,29 @@
       <section class="tv-mob-sheet tv-mob-sheet-more" id="mobileMoreSheet" role="dialog" aria-modal="true" aria-label="Analysis hub" hidden>
         <div class="tv-mob-handle-wrap" id="mobileMoreHandle"><div class="tv-mob-handle" aria-hidden="true"></div></div>
         <div class="tv-mob-sheet-head">
-          <h2 class="tv-mob-sheet-title">Analysis hub</h2>
+          <h2 class="tv-mob-sheet-title" data-i18n="hub.title">Analysis hub</h2>
           <button type="button" class="tv-mob-close-btn" id="mobileMoreCloseBtn" aria-label="Close analysis hub">${CLOSE_SVG}</button>
         </div>
         <div class="tv-mob-more-body">
           <div class="tv-mob-hub-grid">
             <button type="button" class="tv-mob-hub-card" id="hubChartSettingsBtn">
               ${GEAR_SVG}
-              <span>Chart settings</span>
+              <span data-i18n="hub.chart_settings">Chart settings</span>
             </button>
             <button type="button" class="tv-mob-hub-card" id="hubResetViewBtn">
               <svg viewBox="0 0 24 24"><path d="M3 12a9 9 0 1 0 3-6.7L3 8"/><path d="M3 3v5h5"/></svg>
-              <span>Reset view</span>
+              <span data-i18n="hub.reset_view">Reset view</span>
             </button>
             <button type="button" class="tv-mob-hub-card" id="hubRefreshBtn">
               <svg viewBox="0 0 24 24"><path d="M21 12a9 9 0 0 1-15 6.7L3 16"/><path d="M3 12a9 9 0 0 1 15-6.7L21 8"/><path d="M21 3v5h-5"/></svg>
-              <span>Refresh</span>
+              <span data-i18n="hub.refresh">Refresh</span>
             </button>
           </div>
-          <div class="tv-mob-tf-subh" style="margin:2px 0 0">Tools</div>
+          <div class="tv-mob-tf-subh" style="margin:2px 0 0" data-i18n="hub.tools">Tools</div>
           <div class="tv-mob-hub-grid tv-mob-hub-grid-2">
             <button type="button" class="tv-mob-hub-card filled" id="hubIndicatorsBtn">
               <svg viewBox="0 0 24 24"><path d="M3 16l4.5-5 3.5 3.5L16.5 8 21 12"/><path d="M3 20l4.5-3.5 3.5 2.5L16.5 14 21 17" opacity="0.65"/></svg>
-              <span>Indicators</span>
+              <span data-i18n="hub.indicators">Indicators</span>
             </button>
             <button type="button" class="tv-mob-hub-card filled" id="hubPineStudioBtn">
               <svg viewBox="0 0 24 24"><path d="M8 9l-4 3 4 3M16 9l4 3-4 3M13 6l-2 12"/></svg>
@@ -3141,12 +3152,14 @@
     const moreCtrl = createSheetController(moreBackdrop, moreSheet, document.getElementById('mobileMoreHandle'));
 
     function syncMoreHubLabels() {
+      const t = (k, fb) => (window.cqI18n && typeof window.cqI18n.t === 'function') ? window.cqI18n.t(k, fb) : fb;
       const isLight = document.documentElement.getAttribute('data-theme') === 'light' || document.body.classList.contains('theme-light');
       const lblTheme = document.getElementById('hubThemeLabel');
-      if (lblTheme) lblTheme.textContent = isLight ? 'Night mode' : 'Day mode';
+      if (lblTheme) lblTheme.textContent = isLight ? t('hub.night_mode', 'Night mode') : t('hub.day_mode', 'Day mode');
       const lblLeg = document.getElementById('hubLegendLabel');
-      if (lblLeg && window.cqLayout) lblLeg.textContent = window.cqLayout.isLegendHidden() ? 'Show legend' : 'Hide legend';
+      if (lblLeg && window.cqLayout) lblLeg.textContent = window.cqLayout.isLegendHidden() ? t('hub.show_legend', 'Show legend') : t('hub.hide_legend', 'Hide legend');
     }
+    window.addEventListener('cq:lang-changed', syncMoreHubLabels);
 
     document.getElementById('mobileMoreCloseBtn')?.addEventListener('click', moreCtrl.close);
     document.getElementById('hubChartSettingsBtn')?.addEventListener('click', () => {
@@ -4688,13 +4701,16 @@
       wlFilterBar.setAttribute('role', 'tablist');
       wlFilterBar.setAttribute('aria-label', 'Watchlist market filter');
       wlFilterBar.innerHTML = `
-        <button type="button" class="mobile-wl-filter-tab active" data-wl-market="all" role="tab" aria-selected="true">All</button>
-        <button type="button" class="mobile-wl-filter-tab" data-wl-market="crypto" role="tab" aria-selected="false">Crypto</button>
-        <button type="button" class="mobile-wl-filter-tab" data-wl-market="egx" role="tab" aria-selected="false">EGX</button>
-        <button type="button" class="mobile-wl-filter-tab" data-wl-market="forex" role="tab" aria-selected="false">Forex</button>
-        <button type="button" class="mobile-wl-filter-tab" data-wl-market="metals" role="tab" aria-selected="false">Metals</button>
+        <button type="button" class="mobile-wl-filter-tab active" data-wl-market="all" role="tab" aria-selected="true" data-i18n="watchlist.filter_all">All</button>
+        <button type="button" class="mobile-wl-filter-tab" data-wl-market="crypto" role="tab" aria-selected="false" data-i18n="watchlist.filter_crypto">Crypto</button>
+        <button type="button" class="mobile-wl-filter-tab" data-wl-market="egx" role="tab" aria-selected="false" data-i18n="watchlist.filter_egx">EGX</button>
+        <button type="button" class="mobile-wl-filter-tab" data-wl-market="forex" role="tab" aria-selected="false" data-i18n="watchlist.filter_forex">Forex</button>
+        <button type="button" class="mobile-wl-filter-tab" data-wl-market="metals" role="tab" aria-selected="false" data-i18n="watchlist.filter_metals">Metals</button>
       `;
       wlSearch.insertAdjacentElement('afterend', wlFilterBar);
+      if (window.cqI18n && typeof window.cqI18n.applyTranslations === 'function') {
+        window.cqI18n.applyTranslations(wlFilterBar);
+      }
     }
 
     if (wlSection && !egxWlSection) {
@@ -5303,13 +5319,35 @@
       return { text: 'Loading…', cls: 'is-loading' };
     }
 
+    function tr(key, fallback) {
+      return (window.cqI18n && typeof window.cqI18n.t === 'function') ? window.cqI18n.t(key, fallback) : fallback;
+    }
+
+    function translateZoneLabel(label) {
+      const map = {
+        'Extreme Fear': 'sentiment.extreme_fear',
+        'Fear': 'sentiment.fear',
+        'Neutral': 'sentiment.neutral',
+        'Greed': 'sentiment.greed',
+        'Extreme Greed': 'sentiment.extreme_greed'
+      };
+      const k = map[String(label || '').trim()];
+      return k ? tr(k, label) : label;
+    }
+
     function syncDashboardBias() {
       if (!biasValEl) return;
       const b = computeLiveMarketBias();
-      biasValEl.textContent = b.text;
+      const biasKeyMap = {
+        'Bullish': 'bias.bullish',
+        'Bearish': 'bias.bearish',
+        'Neutral': 'bias.neutral'
+      };
+      const localizedText = biasKeyMap[b.text] ? tr(biasKeyMap[b.text], b.text) : b.text;
+      biasValEl.textContent = localizedText;
       biasValEl.className = 'mob-dash-bias-val ' + b.cls;
       if (biasBtn) {
-        biasBtn.setAttribute('aria-label', `Market Bias: ${b.text}. Tap for Multi-timeframe details.`);
+        biasBtn.setAttribute('aria-label', `${tr('header.market_bias', 'Market Bias')}: ${localizedText}.`);
       }
     }
 
@@ -5358,7 +5396,8 @@
       }
 
       const score = Math.max(0, Math.min(100, Number(data.value)));
-      const label = data.valueClassification || (window.FearAndGreedAPI?.classify?.(score)?.label) || '';
+      const rawLabel = data.valueClassification || (window.FearAndGreedAPI?.classify?.(score)?.label) || '';
+      const label = translateZoneLabel(rawLabel);
       const color = fngSentimentColor(score, data.key);
 
       fngScoreEl.textContent = String(score);
@@ -5376,6 +5415,11 @@
         fngBtn.setAttribute('aria-label', `Fear and Greed Index: ${score} ${label}`);
       }
     }
+
+    window.addEventListener('cq:lang-changed', () => {
+      syncDashboardBias();
+      syncDashboardFng();
+    });
 
     brandBtn?.addEventListener('click', (e) => {
       e.stopPropagation();
@@ -5486,20 +5530,19 @@
             </div>
             <div class="mob-about-brand-divider" aria-hidden="true"></div>
             <div class="mob-about-brand-text">
-              <div class="mob-about-brand-name">ClassiQa <span class="mob-about-brand-accent">Chart</span></div>
-              <div class="mob-about-brand-sub">Professional Multi-Asset Charting Platform</div>
+              <div class="mob-about-brand-name" dir="ltr">ClassiQa <span class="mob-about-brand-accent">Chart</span></div>
+              <div class="mob-about-brand-sub" data-i18n="about.subtitle">Professional Multi-Asset Charting Platform</div>
             </div>
           </div>
 
           <div class="mob-about-version-pill" id="mobileAboutVersionPill" title="${escapeHtml(buildTooltip)}" data-commit="${escapeHtml(commitStr)}">
             ${verInfo.version && verInfo.date
-              ? `<span>${escapeHtml(versionStr)}</span> <span class="mob-about-version-dot" aria-hidden="true">\u2022</span> <span>${escapeHtml(dateStr)}</span>`
+              ? `<span data-i18n="about.version_prefix">Version</span> <span dir="ltr">${escapeHtml(verInfo.version)}</span> <span class="mob-about-version-dot" aria-hidden="true">\u2022</span> <span>${escapeHtml(dateStr)}</span>`
               : `<span>${escapeHtml(displayLabel)}</span>`}
           </div>
 
-          <p class="mob-about-intro">
-            ClassiQa Chart is a powerful and easy-to-use multi-market charting platform covering financial markets, forex, metals, and crypto — designed for traders who want
-            <strong class="mob-about-hl">more insights, better tools</strong>.
+          <p class="mob-about-intro" data-i18n="about.intro">
+            ClassiQa Chart is a powerful and easy-to-use multi-market charting platform covering financial markets, forex, metals, and crypto — designed for traders who want more insights, better tools.
           </p>
         </div>
 
@@ -5508,7 +5551,7 @@
             <svg class="mob-about-head-icon" viewBox="0 0 24 24" aria-hidden="true">
               <path d="M12 2.4l2.85 5.78 6.38.93-4.62 4.5 1.09 6.36L12 16.96l-5.7 3.01 1.09-6.36-4.62-4.5 6.38-.93L12 2.4z" fill="currentColor"/>
             </svg>
-            <h2>Key Features</h2>
+            <h2 data-i18n="about.key_features">Key Features</h2>
           </div>
 
           <div class="mob-about-features-grid">
@@ -5517,25 +5560,25 @@
                 <span class="mob-about-feat-icon is-cyan" aria-hidden="true">
                   <svg viewBox="0 0 24 24"><line x1="6" y1="4" x2="6" y2="20" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/><rect x="4" y="8" width="4" height="8" rx="0.8" fill="currentColor"/><line x1="12" y1="3" x2="12" y2="19" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/><rect x="10" y="6" width="4" height="9" rx="0.8" fill="currentColor"/><line x1="18" y1="6" x2="18" y2="21" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/><rect x="16" y="10" width="4" height="7" rx="0.8" fill="currentColor"/></svg>
                 </span>
-                <span class="mob-about-feat-label">Advanced Charting Tools</span>
+                <span class="mob-about-feat-label" data-i18n="about.feat_charting">Advanced Charting Tools</span>
               </div>
               <div class="mob-about-feat-item">
                 <span class="mob-about-feat-icon is-cyan" aria-hidden="true">
                   <svg viewBox="0 0 24 24"><path d="M18 5H7l6.5 7L7 19h11" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"/></svg>
                 </span>
-                <span class="mob-about-feat-label">Powerful Indicators</span>
+                <span class="mob-about-feat-label" data-i18n="about.feat_indicators">Powerful Indicators</span>
               </div>
               <div class="mob-about-feat-item">
                 <span class="mob-about-feat-icon is-cyan" aria-hidden="true">
                   <svg viewBox="0 0 24 24"><path d="M8.5 7.5L3.5 12l5 4.5M15.5 7.5l5 4.5-5 4.5M13.5 5.5l-3 13" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
                 </span>
-                <span class="mob-about-feat-label">Pine Script v5/v6 Support</span>
+                <span class="mob-about-feat-label" data-i18n="about.feat_pine">Pine Script v5/v6 Support</span>
               </div>
               <div class="mob-about-feat-item">
                 <span class="mob-about-feat-icon is-cyan" aria-hidden="true">
                   <svg viewBox="0 0 24 24"><rect x="3.5" y="3.5" width="7.5" height="7.5" rx="1.6" fill="currentColor"/><rect x="13" y="3.5" width="7.5" height="7.5" rx="1.6" fill="currentColor" opacity="0.82"/><rect x="3.5" y="13" width="7.5" height="7.5" rx="1.6" fill="currentColor" opacity="0.82"/><rect x="13" y="13" width="7.5" height="7.5" rx="1.6" fill="currentColor"/></svg>
                 </span>
-                <span class="mob-about-feat-label">Multi-Timeframe Analysis</span>
+                <span class="mob-about-feat-label" data-i18n="about.feat_mtf">Multi-Timeframe Analysis</span>
               </div>
             </div>
 
@@ -5546,7 +5589,7 @@
                 <span class="mob-about-feat-icon is-magenta" aria-hidden="true">
                   <svg viewBox="0 0 24 24"><path d="M9.5 4.5a3 3 0 0 0-3 2.8A3 3 0 0 0 4 10.2a3.1 3.1 0 0 0 1.4 2.6A3 3 0 0 0 7 18.2a2.8 2.8 0 0 0 4.5 1.3V4.5h-2zm5 0a3 3 0 0 1 3 2.8 3 3 0 0 1 2.5 2.9 3.1 3.1 0 0 1-1.4 2.6 3 3 0 0 1-1.6 5.4 2.8 2.8 0 0 1-4.5 1.3V4.5h2z" fill="currentColor"/><path d="M9 9.5c-.9.3-1.4 1-1.4 1.9M15 9.5c.9.3 1.4 1 1.4 1.9M9.2 14.5c-.7.3-1.1.9-1.1 1.6M14.8 14.5c.7.3 1.1.9 1.1 1.6" fill="none" stroke="#180828" stroke-width="1.3" stroke-linecap="round"/></svg>
                 </span>
-                <span class="mob-about-feat-label">Market Bias Intelligence</span>
+                <span class="mob-about-feat-label" data-i18n="about.feat_bias">Market Bias Intelligence</span>
               </div>
               <div class="mob-about-feat-item">
                 <span class="mob-about-feat-icon is-violet" aria-hidden="true">
@@ -5563,19 +5606,19 @@
                     <circle cx="12" cy="15.5" r="2.1" fill="#38bdf8"/>
                   </svg>
                 </span>
-                <span class="mob-about-feat-label">Fear &amp; Greed Index</span>
+                <span class="mob-about-feat-label" data-i18n="about.feat_fng">Fear &amp; Greed Index</span>
               </div>
               <div class="mob-about-feat-item">
                 <span class="mob-about-feat-icon is-cyan" aria-hidden="true">
                   <svg viewBox="0 0 24 24"><path d="M12 3a9 9 0 1 0 0 18h1.2a2.3 2.3 0 0 0 1.6-3.9 1.8 1.8 0 0 1 1.3-3.1H18a3 3 0 0 0 3-3A8 8 0 0 0 12 3z" fill="currentColor"/><circle cx="7.8" cy="10.2" r="1.3" fill="#061529"/><circle cx="11.2" cy="7.5" r="1.3" fill="#061529"/><circle cx="15.4" cy="8.5" r="1.3" fill="#061529"/><circle cx="8.2" cy="14.5" r="1.3" fill="#061529"/></svg>
                 </span>
-                <span class="mob-about-feat-label">Light &amp; Dark Themes</span>
+                <span class="mob-about-feat-label" data-i18n="about.feat_themes">Light &amp; Dark Themes</span>
               </div>
               <div class="mob-about-feat-item">
                 <span class="mob-about-feat-icon is-gold" aria-hidden="true">
                   <svg viewBox="0 0 24 24"><path d="M13.5 2.5L5.5 13h5.8l-1.1 8.5L18.5 11h-5.8l.8-8.5z" fill="currentColor"/></svg>
                 </span>
-                <span class="mob-about-feat-label">High Performance</span>
+                <span class="mob-about-feat-label" data-i18n="about.feat_perf">High Performance</span>
               </div>
             </div>
           </div>
@@ -5588,13 +5631,13 @@
               <line x1="12" y1="10.6" x2="12" y2="16.4" stroke="#041020" stroke-width="2.2" stroke-linecap="round"/>
               <circle cx="12" cy="7.4" r="1.3" fill="#041020"/>
             </svg>
-            <h2>About the Developer</h2>
+            <h2 data-i18n="about.dev_title">About the Developer</h2>
           </div>
-          <p class="mob-about-dev-body">
+          <p class="mob-about-dev-body" data-i18n="about.dev_body">
             Developed with passion for the trading community and the love of technology.
           </p>
           <div class="mob-about-signature-wrap">
-            <span class="mob-about-signature">ClassiQa Team</span>
+            <span class="mob-about-signature" dir="ltr">ClassiQa Team</span>
           </div>
         </section>
 
@@ -5604,8 +5647,8 @@
               <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="1.8"/><ellipse cx="12" cy="12" rx="4.2" ry="9" fill="none" stroke="currentColor" stroke-width="1.6"/><line x1="3.3" y1="9" x2="20.7" y2="9" stroke="currentColor" stroke-width="1.5"/><line x1="3.3" y1="15" x2="20.7" y2="15" stroke="currentColor" stroke-width="1.5"/></svg>
             </span>
             <span class="mob-about-link-text">
-              <span class="mob-about-link-title">Website</span>
-              <span class="mob-about-link-sub is-accent">www.ClassiQaChart.com</span>
+              <span class="mob-about-link-title" data-i18n="about.website">Website</span>
+              <span class="mob-about-link-sub is-accent" dir="ltr">www.ClassiQaChart.com</span>
             </span>
             <span class="mob-about-link-chev" aria-hidden="true">
               <svg viewBox="0 0 24 24"><path d="M9 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
@@ -5617,8 +5660,8 @@
               <svg viewBox="0 0 24 24"><rect x="3" y="5.5" width="18" height="13" rx="2" fill="currentColor"/><path d="M4 7l8 5.8L20 7" fill="none" stroke="#061529" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/></svg>
             </span>
             <span class="mob-about-link-text">
-              <span class="mob-about-link-title">Support</span>
-              <span class="mob-about-link-sub is-accent">support@ClassiQaChart.com</span>
+              <span class="mob-about-link-title" data-i18n="about.support">Support</span>
+              <span class="mob-about-link-sub is-accent" dir="ltr">support@ClassiQaChart.com</span>
             </span>
             <span class="mob-about-link-chev" aria-hidden="true">
               <svg viewBox="0 0 24 24"><path d="M9 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
@@ -5630,8 +5673,8 @@
               <svg viewBox="0 0 24 24"><circle cx="12" cy="8.2" r="3" fill="currentColor"/><path d="M6.8 18.2c0-2.7 2.3-4.7 5.2-4.7s5.2 2 5.2 4.7" fill="currentColor"/><circle cx="6.2" cy="10" r="2.2" fill="currentColor" opacity="0.82"/><path d="M2.5 18.2c0-2 1.5-3.5 3.6-3.7" fill="currentColor" opacity="0.82"/><circle cx="17.8" cy="10" r="2.2" fill="currentColor" opacity="0.82"/><path d="M21.5 18.2c0-2-1.5-3.5-3.6-3.7" fill="currentColor" opacity="0.82"/></svg>
             </span>
             <span class="mob-about-link-text">
-              <span class="mob-about-link-title">Join Our Community</span>
-              <span class="mob-about-link-sub">Be part of our growing community</span>
+              <span class="mob-about-link-title" data-i18n="about.community_title">Join Our Community</span>
+              <span class="mob-about-link-sub" data-i18n="about.community_sub">Be part of our growing community</span>
             </span>
             <span class="mob-about-link-chev" aria-hidden="true">
               <svg viewBox="0 0 24 24"><path d="M9 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
@@ -5639,7 +5682,7 @@
           </button>
         </nav>
 
-        <footer class="mob-about-footer">
+        <footer class="mob-about-footer" style="padding-bottom: calc(28px + env(safe-area-inset-bottom, 0px));">
           <div class="mob-about-footer-ornament" aria-hidden="true">
             <span class="mob-about-gold-line is-left"></span>
             <svg class="mob-about-gold-candles" viewBox="0 0 36 24">
@@ -5652,8 +5695,8 @@
             </svg>
             <span class="mob-about-gold-line is-right"></span>
           </div>
-          <div class="mob-about-tagline">Trade Smarter... with ClassiQa</div>
-          <div class="mob-about-copyright">© ${escapeHtml(String(currentYear))} ClassiQa Chart. All rights reserved.</div>
+          <div class="mob-about-tagline" data-i18n="about.footer_tagline">Trade Smarter... with ClassiQa</div>
+          <div class="mob-about-copyright">© <span dir="ltr">${escapeHtml(String(currentYear))} ClassiQa Chart.</span> <span data-i18n="about.copyright">All rights reserved.</span></div>
         </footer>
       </div>
     `;

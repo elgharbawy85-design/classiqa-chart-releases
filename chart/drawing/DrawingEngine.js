@@ -925,10 +925,12 @@
       const isMobileViewport = typeof window !== 'undefined' && window.innerWidth < 768;
 
       // Anchors / handles (cap multi-point freehand paths to start/end handles)
-      const isFreehand = pts.length > 6 && (drawing.toolId === 'brush' || drawing.toolId === 'highlighter');
-      pts.forEach((p, idx) => {
-        if (!p) return;
-        if (isFreehand && idx !== 0 && idx !== pts.length - 1) return;
+      // Hide handles completely when locked
+      if (!drawing.locked) {
+        const isFreehand = pts.length > 6 && (drawing.toolId === 'brush' || drawing.toolId === 'highlighter');
+        pts.forEach((p, idx) => {
+          if (!p) return;
+          if (isFreehand && idx !== 0 && idx !== pts.length - 1) return;
         let hx = p.x;
         const hy = p.y;
         if (isMobileViewport && drawing.toolId === 'horizontal_line') {
@@ -966,14 +968,15 @@
         if (isSelected) {
           anchor.style.filter = isMobileViewport ? 'none' : `drop-shadow(0 0 5px ${drawing.style?.color || '#12D6E8'})`;
         }
-        if (drawing.style?.showHandles === false && !isSelected) {
+        if (!isSelected || drawing.style?.showHandles === false) {
           anchor.style.display = 'none';
         }
 
         anchorG.appendChild(hitCircle);
         anchorG.appendChild(anchor);
         group.appendChild(anchorG);
-      });
+        });
+      }
 
       this.svgOverlay.appendChild(group);
     }

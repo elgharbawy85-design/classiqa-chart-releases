@@ -1670,6 +1670,7 @@
 
   const CATEGORIES = [
     { id: 'all', label: 'All' },
+    { id: 'classiqa', label: 'ClassiQa Indicators' },
     { id: 'trend', label: 'Trend / Overlays' },
     { id: 'momentum', label: 'Momentum / Oscillators' },
     { id: 'volume', label: 'Volume' }
@@ -1683,8 +1684,8 @@
       short: 'Wavy Tunnel',
       sub: 'EMA 34 · 144 · 169 · Overlay',
       pane: 'overlay',
-      category: 'trend',
-      categories: ['trend'],
+      category: 'classiqa',
+      categories: ['classiqa'],
       keywords: ['wt', 'wavy', 'tunnel', 'ema', 'band'],
       isCore: true,
       inputsSchema: [
@@ -1698,6 +1699,19 @@
         { type: 'tvPlot', label: 'Tunnel Fast EMA', visibleKey: 'tunnelFastVisible', colorKey: 'tunnelFastColor', opacityKey: 'tunnelFastOpacity', widthKey: 'tunnelFastWidth', lineStyleKey: 'tunnelFastLineStyle' },
         { type: 'tvPlot', label: 'Tunnel Slow EMA', visibleKey: 'tunnelSlowVisible', colorKey: 'tunnelSlowColor', opacityKey: 'tunnelSlowOpacity', widthKey: 'tunnelSlowWidth', lineStyleKey: 'tunnelSlowLineStyle' }
       ]
+    },
+    {
+      id: 'smcEmaPivot',
+      name: 'SMC + EMA + Pivot Points Ramy85',
+      short: 'SMC+EMA+PP',
+      sub: 'SMC · 5 EMAs · D/W/M Pivots · Overlay',
+      pane: 'overlay',
+      category: 'classiqa',
+      categories: ['classiqa'],
+      keywords: ['smc', 'ema', 'pivot', 'ramy85', 'order block', 'bos', 'choch', 'fvg'],
+      isCore: true,
+      inputsSchema: [],
+      styleSchema: []
     },
     {
       id: 'sma',

@@ -243,7 +243,7 @@
             <rect x="16.5" y="3" width="4.5" height="18" rx="1.4"/>
           </svg>
           <span class="mob-dash-bias-meta">
-            <span class="mob-dash-bias-label">Market Bias</span>
+            <span class="mob-dash-bias-label" data-i18n="header.market_bias">Market Bias</span>
             <span class="mob-dash-bias-val" id="mpeBiasVal">Neutral</span>
           </span>
           <svg class="mob-dash-chev" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>

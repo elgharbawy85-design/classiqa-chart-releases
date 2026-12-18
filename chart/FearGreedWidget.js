@@ -475,6 +475,36 @@
     });
   }
 
+  function tr(key, fallback) {
+    return (typeof window !== 'undefined' && window.cqI18n && typeof window.cqI18n.t === 'function')
+      ? window.cqI18n.t(key, fallback)
+      : fallback;
+  }
+
+  function translateZone(label) {
+    const map = {
+      'Extreme Fear': 'sentiment.extreme_fear',
+      'Fear': 'sentiment.fear',
+      'Neutral': 'sentiment.neutral',
+      'Greed': 'sentiment.greed',
+      'Extreme Greed': 'sentiment.extreme_greed'
+    };
+    const k = map[String(label || '').trim()];
+    return k ? tr(k, label) : label;
+  }
+
+  function translateFactorName(name) {
+    const map = {
+      'Momentum (RSI 14)': 'sentiment.momentum_rsi',
+      'Trend (EMA 20/200)': 'sentiment.trend_ema',
+      'Range (50)': 'sentiment.range_50',
+      'Volatility (ATR 14)': 'sentiment.volatility_atr',
+      'Directional Volume (20)': 'sentiment.dir_volume'
+    };
+    const k = map[String(name || '').trim()];
+    return k ? tr(k, name) : name;
+  }
+
   function renderMarket3Panel() {
     getDOM();
     if (!DOM.card) return;
@@ -483,13 +513,13 @@
     if (!panel) return;
 
     const cardTitle = DOM.card.querySelector('.fng-card-title');
-    if (cardTitle) cardTitle.textContent = 'Market Sentiment F&G';
+    if (cardTitle) cardTitle.textContent = tr('sentiment.market_title', 'Market Sentiment F&G');
     if (DOM.updateTimeText) {
-      DOM.updateTimeText.textContent = 'EGX: Delayed (Cairo) · BTC: Live · Gold/DXY: Daily';
+      DOM.updateTimeText.textContent = tr('sentiment.footer_feeds', 'EGX: Delayed (Cairo) • BTC: Live • Gold/DXY: Daily');
     }
     const disclaimer = DOM.card.querySelector('.fng-disclaimer');
     if (disclaimer) {
-      disclaimer.textContent = 'Market-wide sentiment indices, informational only. Not trading advice.';
+      disclaimer.textContent = tr('sentiment.disclaimer', 'Market-wide sentiment indices, informational only. Not trading advice.');
     }
 
     const egx30 = _market3Data.egx30;
@@ -499,7 +529,7 @@
     const dxy = _market3Data.dxy;
 
     const fmtVal = (d) => (d && d.available && d.value !== null && !isNaN(d.value)) ? String(d.value) : '—';
-    const fmtZone = (d) => (d && d.available && d.valueClassification) ? d.valueClassification : 'N/A';
+    const fmtZone = (d) => (d && d.available && d.valueClassification) ? translateZone(d.valueClassification) : 'N/A';
     const fmtColor = (d) => (d && d.available && d.color) ? d.color : '#8AA5BA';
     const fmtMetric = (v) => (v !== null && v !== undefined && v !== '') ? String(v) : '—';
 
@@ -510,79 +540,79 @@
 
     panel.innerHTML = `<div class="fng-market-grid">
       <div class="fng-mp-card">
-        <div class="fng-mp-title">EGX30 Index</div>
+        <div class="fng-mp-title">${tr('sentiment.egx30_index', 'EGX30 Index')}</div>
         ${buildMiniGaugeSvg(egx30 && egx30.available ? egx30.value : null)}
         <div class="fng-mp-score-row">
           <span class="fng-mp-score" style="color:${fmtColor(egx30)}">${fmtVal(egx30)}</span>
           <span class="fng-mp-zone" style="color:${fmtColor(egx30)}">${fmtZone(egx30)}</span>
         </div>
         <div class="fng-mp-metrics">
-          <div class="fng-mp-metric"><span>Momentum</span><strong>${fmtMetric(m1.momentum)}</strong></div>
-          <div class="fng-mp-metric"><span>Trend</span><strong>${fmtMetric(m1.trend)}</strong></div>
-          <div class="fng-mp-metric"><span>Range</span><strong>${fmtMetric(m1.range)}</strong></div>
-          <div class="fng-mp-metric"><span>Volatility</span><strong>${fmtMetric(m1.volatility)}</strong></div>
+          <div class="fng-mp-metric"><span>${tr('sentiment.momentum', 'Momentum')}</span><strong>${fmtMetric(m1.momentum)}</strong></div>
+          <div class="fng-mp-metric"><span>${tr('sentiment.trend', 'Trend')}</span><strong>${fmtMetric(m1.trend)}</strong></div>
+          <div class="fng-mp-metric"><span>${tr('sentiment.range', 'Range')}</span><strong>${fmtMetric(m1.range)}</strong></div>
+          <div class="fng-mp-metric"><span>${tr('sentiment.volatility', 'Volatility')}</span><strong>${fmtMetric(m1.volatility)}</strong></div>
         </div>
-        <div class="fng-mp-foot">EGX30 Index Only</div>
+        <div class="fng-mp-foot">${tr('sentiment.egx30_only', 'EGX30 Index Only')}</div>
       </div>
       <div class="fng-mp-card">
-        <div class="fng-mp-title">EGX Breadth</div>
+        <div class="fng-mp-title">${tr('sentiment.egx_breadth', 'EGX Breadth')}</div>
         ${buildMiniGaugeSvg(breadth && breadth.available ? breadth.value : null)}
         <div class="fng-mp-score-row">
           <span class="fng-mp-score" style="color:${fmtColor(breadth)}">${fmtVal(breadth)}</span>
           <span class="fng-mp-zone" style="color:${fmtColor(breadth)}">${fmtZone(breadth)}</span>
         </div>
         <div class="fng-mp-metrics">
-          <div class="fng-mp-metric"><span>Above EMA50</span><strong>${fmtMetric(m2.aboveEma50)}</strong></div>
-          <div class="fng-mp-metric"><span>Advancing</span><strong>${fmtMetric(m2.advancing)}</strong></div>
-          <div class="fng-mp-metric"><span>30D Highs</span><strong>${fmtMetric(m2.highs30d)}</strong></div>
+          <div class="fng-mp-metric"><span>${tr('sentiment.above_ema50', 'Above EMA50')}</span><strong>${fmtMetric(m2.aboveEma50)}</strong></div>
+          <div class="fng-mp-metric"><span>${tr('sentiment.advancing', 'Advancing')}</span><strong>${fmtMetric(m2.advancing)}</strong></div>
+          <div class="fng-mp-metric"><span>${tr('sentiment.highs_30d', '30D Highs')}</span><strong>${fmtMetric(m2.highs30d)}</strong></div>
         </div>
-        <div class="fng-mp-foot">30 EGX Stocks</div>
+        <div class="fng-mp-foot">${tr('sentiment.egx_stocks_30', 'EGX Stocks 30')}</div>
       </div>
       <div class="fng-mp-card">
-        <div class="fng-mp-title">BTC Global</div>
+        <div class="fng-mp-title">${tr('sentiment.btc_global', 'BTC Global')}</div>
         ${buildMiniGaugeSvg(btc && btc.available ? btc.value : null)}
         <div class="fng-mp-score-row">
           <span class="fng-mp-score" style="color:${fmtColor(btc)}">${fmtVal(btc)}</span>
           <span class="fng-mp-zone" style="color:${fmtColor(btc)}">${fmtZone(btc)}</span>
         </div>
         <div class="fng-mp-metrics">
-          <div class="fng-mp-metric"><span>Score</span><strong>${btc && btc.available ? `${btc.value} / 100` : '—'}</strong></div>
-          <div class="fng-mp-metric"><span>Zone</span><strong>${btc && btc.available ? btc.valueClassification : '—'}</strong></div>
-          <div class="fng-mp-metric"><span>Source</span><strong>Alt.me</strong></div>
+          <div class="fng-mp-metric"><span>${tr('sentiment.score', 'Score')}</span><strong>${btc && btc.available ? `${btc.value} / 100` : '—'}</strong></div>
+          <div class="fng-mp-metric"><span>${tr('sentiment.zone', 'Zone')}</span><strong>${btc && btc.available ? translateZone(btc.valueClassification) : '—'}</strong></div>
+          <div class="fng-mp-metric"><span>${tr('sentiment.source', 'Source')}</span><strong>Alt.me</strong></div>
         </div>
-        <div class="fng-mp-foot">Bitcoin Index</div>
+        <div class="fng-mp-foot">${tr('sentiment.bitcoin_index', 'Bitcoin Index')}</div>
       </div>
     </div>
     <div class="fng-market-grid-row2">
       <div class="fng-mp-card">
-        <div class="fng-mp-title">Gold (XAU)</div>
+        <div class="fng-mp-title">${tr('sentiment.gold_xau', 'Gold (XAU)')}</div>
         ${buildMiniGaugeSvg(gold && gold.available ? gold.value : null)}
         <div class="fng-mp-score-row">
           <span class="fng-mp-score" style="color:${fmtColor(gold)}">${fmtVal(gold)}</span>
           <span class="fng-mp-zone" style="color:${fmtColor(gold)}">${fmtZone(gold)}</span>
         </div>
         <div class="fng-mp-metrics">
-          <div class="fng-mp-metric"><span>Momentum</span><strong>${fmtMetric(m4.momentum)}</strong></div>
-          <div class="fng-mp-metric"><span>Trend</span><strong>${fmtMetric(m4.trend)}</strong></div>
-          <div class="fng-mp-metric"><span>Range</span><strong>${fmtMetric(m4.range)}</strong></div>
-          <div class="fng-mp-metric"><span>Volatility</span><strong>${fmtMetric(m4.volatility)}</strong></div>
+          <div class="fng-mp-metric"><span>${tr('sentiment.momentum', 'Momentum')}</span><strong>${fmtMetric(m4.momentum)}</strong></div>
+          <div class="fng-mp-metric"><span>${tr('sentiment.trend', 'Trend')}</span><strong>${fmtMetric(m4.trend)}</strong></div>
+          <div class="fng-mp-metric"><span>${tr('sentiment.range', 'Range')}</span><strong>${fmtMetric(m4.range)}</strong></div>
+          <div class="fng-mp-metric"><span>${tr('sentiment.volatility', 'Volatility')}</span><strong>${fmtMetric(m4.volatility)}</strong></div>
         </div>
-        <div class="fng-mp-foot">XAUUSD Daily</div>
+        <div class="fng-mp-foot">${tr('sentiment.xauusd_daily', 'XAUUSD Daily')}</div>
       </div>
       <div class="fng-mp-card">
-        <div class="fng-mp-title">DXY (USD)</div>
+        <div class="fng-mp-title">${tr('sentiment.dxy_usd', 'DXY (USD)')}</div>
         ${buildMiniGaugeSvg(dxy && dxy.available ? dxy.value : null)}
         <div class="fng-mp-score-row">
           <span class="fng-mp-score" style="color:${fmtColor(dxy)}">${fmtVal(dxy)}</span>
           <span class="fng-mp-zone" style="color:${fmtColor(dxy)}">${fmtZone(dxy)}</span>
         </div>
         <div class="fng-mp-metrics">
-          <div class="fng-mp-metric"><span>Momentum</span><strong>${fmtMetric(m5.momentum)}</strong></div>
-          <div class="fng-mp-metric"><span>Trend</span><strong>${fmtMetric(m5.trend)}</strong></div>
-          <div class="fng-mp-metric"><span>Range</span><strong>${fmtMetric(m5.range)}</strong></div>
-          <div class="fng-mp-metric"><span>Volatility</span><strong>${fmtMetric(m5.volatility)}</strong></div>
+          <div class="fng-mp-metric"><span>${tr('sentiment.momentum', 'Momentum')}</span><strong>${fmtMetric(m5.momentum)}</strong></div>
+          <div class="fng-mp-metric"><span>${tr('sentiment.trend', 'Trend')}</span><strong>${fmtMetric(m5.trend)}</strong></div>
+          <div class="fng-mp-metric"><span>${tr('sentiment.range', 'Range')}</span><strong>${fmtMetric(m5.range)}</strong></div>
+          <div class="fng-mp-metric"><span>${tr('sentiment.volatility', 'Volatility')}</span><strong>${fmtMetric(m5.volatility)}</strong></div>
         </div>
-        <div class="fng-mp-foot">US Dollar Index</div>
+        <div class="fng-mp-foot">${tr('sentiment.us_dollar_index', 'US Dollar Index')}</div>
       </div>
     </div>`;
   }
@@ -696,8 +726,8 @@
       const cardTitle = DOM.card.querySelector('.fng-card-title');
       const disclaimer = DOM.card.querySelector('.fng-disclaimer');
       if (data.symbol) {
-        if (cardTitle) cardTitle.textContent = 'Local Sentiment';
-        if (disclaimer) disclaimer.textContent = 'For the selected symbol and timeframe.';
+        if (cardTitle) cardTitle.textContent = tr('sentiment.local_title', 'Local Sentiment');
+        if (disclaimer) disclaimer.textContent = tr('sentiment.local_desc', 'For the selected symbol and timeframe.');
       } else if (data.label === 'EGX F&G' || _activeMarket === 'egx') {
         if (cardTitle) cardTitle.textContent = 'EGX F&G';
         if (disclaimer) disclaimer.textContent = 'EGX market sentiment, informational only. Delayed data. Not trading advice.';
@@ -834,9 +864,9 @@
         return;
       }
       el.innerHTML = factors.map(f => {
-        const mainRow = `<div class="fng-factor-row"><span>${f.name}</span><span>${f.score} (${f.weight}%)</span></div>`;
+        const mainRow = `<div class="fng-factor-row"><span>${translateFactorName(f.name)}</span><span>${f.score} (${f.weight}%)</span></div>`;
         const subRows = Array.isArray(f.subComponents)
-          ? f.subComponents.map(s => `<div class="fng-factor-row fng-factor-sub" style="padding-left:12px;opacity:0.85;font-size:11px;"><span>${s.name}</span><span>${s.score} (${s.weight}%)</span></div>`).join('')
+          ? f.subComponents.map(s => `<div class="fng-factor-row fng-factor-sub" style="padding-left:12px;opacity:0.85;font-size:11px;"><span>${translateFactorName(s.name)}</span><span>${s.score} (${s.weight}%)</span></div>`).join('')
           : '';
         return mainRow + subRows;
       }).join('');
@@ -847,7 +877,7 @@
       const f = factors[k];
       if (!f) return '';
       const valText = f.available ? `${f.score} (${f.weight}%)` : 'N/A (skipped)';
-      return `<div class="fng-factor-row"><span>${f.label}</span><span>${valText}</span></div>`;
+      return `<div class="fng-factor-row"><span>${translateFactorName(f.label)}</span><span>${valText}</span></div>`;
     }).join('');
   }
 
