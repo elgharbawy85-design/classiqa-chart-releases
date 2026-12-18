@@ -4488,6 +4488,12 @@ body.cq-touch #priceChart div[style*="row-resize"][style*="z-index: 50"] { top: 
 <link rel="stylesheet" href="chart/indicator-settings-ui.css" />
 <link rel="stylesheet" href="mobile/mobile.css" />
 <link rel="stylesheet" href="mobile/pine-editor.css" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <meta name="apple-mobile-web-app-title" content="ClassiQa Chart" />
+  <meta name="theme-color" content="#061321" />
+  <link rel="apple-touch-icon" href="./icons/apple-touch-icon.png" />
+  <link rel="manifest" href="./manifest.webmanifest" />
 </head>
 <body>
 <div class="app-container" id="appContainer">
@@ -8023,6 +8029,18 @@ This software incorporates several parts of tslib (https://github.com/Microsoft/
           try { upper.attachPrimitive(fillPrimitive); } catch (e) { fillPrimitive = null; }
         }
         series = { basis, upper, lower, fill: fillPrimitive };
+      } else if (inst.type === 'emaStack') {
+        const mkEma = (col, vis) => priceChart.addSeries(LightweightCharts.LineSeries, {
+          color: col, lineWidth: c.emaWidth || 3, visible: Boolean(c.enabled && vis),
+          priceLineVisible: false, lastValueVisible: false, crosshairMarkerVisible: true
+        });
+        series = {
+          ema1: mkEma(c.ema1Color || '#FF3B30', c.showEMA10 !== false),
+          ema2: mkEma(c.ema2Color || '#22C55E', c.showEMA20 !== false),
+          ema3: mkEma(c.ema3Color || '#3B82F6', c.showEMA50 !== false),
+          ema4: mkEma(c.ema4Color || '#A855F7', c.showEMA100 !== false),
+          ema5: mkEma(c.ema5Color || '#F97316', c.showEMA200 !== false)
+        };
       } else if (inst.type === 'supertrend') {
         const up = priceChart.addSeries(LightweightCharts.LineSeries, {
           color: c.upColor, lineWidth: c.lineWidth, visible: c.enabled,
@@ -8752,6 +8770,13 @@ This software incorporates several parts of tslib (https://github.com/Microsoft/
         }
         break;
       }
+      case 'emaStack':
+        s.ema1?.applyOptions({ color: c.ema1Color || '#FF3B30', lineWidth: c.emaWidth || 3, visible: Boolean(c.enabled && c.showEMA10 !== false) });
+        s.ema2?.applyOptions({ color: c.ema2Color || '#22C55E', lineWidth: c.emaWidth || 3, visible: Boolean(c.enabled && c.showEMA20 !== false) });
+        s.ema3?.applyOptions({ color: c.ema3Color || '#3B82F6', lineWidth: c.emaWidth || 3, visible: Boolean(c.enabled && c.showEMA50 !== false) });
+        s.ema4?.applyOptions({ color: c.ema4Color || '#A855F7', lineWidth: c.emaWidth || 3, visible: Boolean(c.enabled && c.showEMA100 !== false) });
+        s.ema5?.applyOptions({ color: c.ema5Color || '#F97316', lineWidth: c.emaWidth || 3, visible: Boolean(c.enabled && c.showEMA200 !== false) });
+        break;
       case 'supertrend':
         applyLinePlot(s.up, c, 'upColor', 'lineWidth', 'up', 2);
         applyLinePlot(s.down, c, 'downColor', 'downWidth', 'down', 2);
@@ -9069,6 +9094,13 @@ This software incorporates several parts of tslib (https://github.com/Microsoft/
         if (fill) fill.setPairs(data.fillPairs);
         break;
       }
+      case 'emaStack':
+        s.ema1?.setData((data.series && data.series.ema1) || []);
+        s.ema2?.setData((data.series && data.series.ema2) || []);
+        s.ema3?.setData((data.series && data.series.ema3) || []);
+        s.ema4?.setData((data.series && data.series.ema4) || []);
+        s.ema5?.setData((data.series && data.series.ema5) || []);
+        break;
       case 'supertrend':
         s.up?.setData(data.upLine);
         s.down?.setData(data.downLine);
@@ -9429,6 +9461,14 @@ This software incorporates several parts of tslib (https://github.com/Microsoft/
     if (!isEgxSym(cleanSym) && exchangeInfoLoaded && !spotSymbolMap.has(cleanSym)) {
       showError(`Symbol "${cleanSym}" is not an active Binance Spot trading pair.`);
       return;
+    }
+
+    if (typeof window.cqClearScannerTradeLines === 'function' && cleanSym !== symbol) {
+      window.cqClearScannerTradeLines();
+      try { window.dispatchEvent(new CustomEvent('cq-scanner-manual-symbol', { detail: { symbol: cleanSym } })); } catch (_) {}
+    }
+    if (cleanSym !== symbol && window.smcEmaPivotController && typeof window.smcEmaPivotController.clear === 'function') {
+      window.smcEmaPivotController.clear();
     }
 
     symbol = cleanSym;
@@ -10307,6 +10347,92 @@ This software incorporates several parts of tslib (https://github.com/Microsoft/
   window.MTIEngine = MTIEngine;
   window.priceChart = priceChart;
   window.candleSeries = candleSeries;
+
+  (function initScannerTradeLines() {
+    let activeLines = [];
+    let activePayload = null;
+
+    function clearScannerTradeLines() {
+      if (typeof candleSeries !== 'undefined' && candleSeries && typeof candleSeries.removePriceLine === 'function') {
+        activeLines.forEach(line => {
+          try { candleSeries.removePriceLine(line); } catch (_) {}
+        });
+      }
+      activeLines = [];
+      activePayload = null;
+    }
+
+    function setScannerTradeLines(opts) {
+      clearScannerTradeLines();
+      if (!opts || typeof candleSeries === 'undefined' || !candleSeries || typeof candleSeries.createPriceLine !== 'function') {
+        return;
+      }
+      const t = (k, fb) => (window.cqI18n && typeof window.cqI18n.t === 'function') ? window.cqI18n.t(k, fb) : fb;
+      const lineStyleDashed = (typeof LightweightCharts !== 'undefined' && LightweightCharts.LineStyle) ? LightweightCharts.LineStyle.Dashed : 2;
+      const lineStyleSolid = (typeof LightweightCharts !== 'undefined' && LightweightCharts.LineStyle) ? LightweightCharts.LineStyle.Solid : 0;
+
+      const specs = [
+        { key: 'entry', price: Number(opts.entry), color: '#38BDF8', lineStyle: lineStyleSolid, title: t('scanner.line_entry', 'Entry') },
+        { key: 'target', price: Number(opts.target), color: '#22C55E', lineStyle: lineStyleDashed, title: t('scanner.line_target', 'Target') },
+        { key: 'stopLoss', price: Number(opts.stopLoss), color: '#EF4444', lineStyle: lineStyleDashed, title: t('scanner.line_sl', 'Stop Loss') }
+      ];
+
+      let created = 0;
+      specs.forEach(s => {
+        if (!Number.isFinite(s.price)) return;
+        try {
+          const line = candleSeries.createPriceLine({
+            price: s.price,
+            color: s.color,
+            lineWidth: 2,
+            lineStyle: s.lineStyle,
+            axisLabelVisible: true,
+            title: s.title
+          });
+          if (line) {
+            activeLines.push(line);
+            created++;
+          }
+        } catch (_) {}
+      });
+
+      if (created > 0) {
+        activePayload = {
+          symbol: opts.symbol || (typeof symbol !== 'undefined' ? symbol : ''),
+          entry: opts.entry,
+          target: opts.target,
+          stopLoss: opts.stopLoss
+        };
+      }
+    }
+
+    window.cqSetScannerTradeLines = setScannerTradeLines;
+    window.cqClearScannerTradeLines = clearScannerTradeLines;
+
+    window.addEventListener('cq:lang-changed', () => {
+      if (activePayload) {
+        const snapshot = Object.assign({}, activePayload);
+        setScannerTradeLines(snapshot);
+      }
+    });
+
+    if (typeof window.recalculateIndicators === 'function') {
+      const origRecalc = window.recalculateIndicators;
+      window.recalculateIndicators = function (...args) {
+        const res = origRecalc.apply(this, args);
+        if (activePayload && (!activePayload.symbol || activePayload.symbol === (typeof symbol !== 'undefined' ? symbol : ''))) {
+          const snapshot = Object.assign({}, activePayload);
+          setScannerTradeLines(snapshot);
+        }
+        try {
+          if (typeof priceChart !== 'undefined' && priceChart) {
+            priceChart.priceScale('right').applyOptions({ autoScale: true });
+          }
+        } catch (_) {}
+        return res;
+      };
+    }
+  })();
   window.indicatorConfig = indicatorConfig;
   window.indicatorRegistry = indicatorRegistry;
   window.baseChartOptions = baseChartOptions;
@@ -14280,7 +14406,9 @@ This software incorporates several parts of tslib (https://github.com/Microsoft/
       const s = emaSeries[k];
       if (!s) continue;
       s.applyOptions({ color: cfg[colKey], lineWidth: cfg.emaWidth, visible: Boolean(on && cfg[showKey]) });
-      s.setData(on && cfg[showKey] ? (lastResult.emas[k] || []) : []);
+      const rawPts = (on && cfg[showKey] && Array.isArray(lastResult.emas[k])) ? lastResult.emas[k] : [];
+      const cleanPts = rawPts.filter(pt => pt && Number.isFinite(pt.value) && pt.value > 0);
+      s.setData(cleanPts);
     }
   }
 
@@ -14612,7 +14740,16 @@ This software incorporates several parts of tslib (https://github.com/Microsoft/
     if (typeof origOpen === 'function') return origOpen(id, ...rest);
   };
 
-  window.smcEmaPivotController = { recompute, openSettingsModal, getConfig: () => cfg };
+  function clearSmcEmaPivot() {
+    lastResult = null;
+    syncEmaSeries();
+    if (canvas && hostEl) {
+      const ctx = canvas.getContext('2d');
+      if (ctx) ctx.clearRect(0, 0, canvas.width, canvas.height);
+    }
+  }
+
+  window.smcEmaPivotController = { recompute, clear: clearSmcEmaPivot, openSettingsModal, getConfig: () => cfg };
 })();
 </script>
 <script src="mobile/app-version.js"></script>
@@ -14620,5 +14757,13 @@ This software incorporates several parts of tslib (https://github.com/Microsoft/
 <script src="mobile/pine-editor.js"></script>
 <script src="news/NewsFeedAPI.js"></script>
 <script src="news/NewsPanel.js"></script>
+<script src="mobile/pwa-cors-proxy.js"></script>
+<script>
+if ('serviceWorker' in navigator && !window.Capacitor && (location.protocol === 'https:' || location.hostname === '127.0.0.1' || location.hostname === 'localhost')) {
+  window.addEventListener('load', function () {
+    navigator.serviceWorker.register('./sw.js', { scope: './' }).catch(function () {});
+  });
+}
+</script>
 </body>
 </html>
