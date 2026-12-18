@@ -10901,6 +10901,7 @@ This software incorporates several parts of tslib (https://github.com/Microsoft/
           applyPriceScaleForLoad(loadSymbol, loadInterval);
           refitWhenAxisSettles(thisLoadId);
         }
+        try { window.dispatchEvent(new CustomEvent('cq-candles-loaded', { detail: { symbol: loadSymbol, interval: loadInterval } })); } catch (_) {}
         setStatus(yahooFeedStatusText(loadSymbol, 'connected'), true);
         if (typeof MTIEngine !== 'undefined' && MTIEngine.loadAll) MTIEngine.loadAll(loadSymbol);
         loadSymbolMeta(loadSymbol);
@@ -10958,6 +10959,7 @@ This software incorporates several parts of tslib (https://github.com/Microsoft/
       }
       connectLive();
       connectTicker();
+      try { window.dispatchEvent(new CustomEvent('cq-candles-loaded', { detail: { symbol: loadSymbol, interval: loadInterval } })); } catch (_) {}
       // After the candles (and never awaited): multi-timeframe table, symbol tick size / asset names for Pine (syminfo.*)
       if (typeof MTIEngine !== 'undefined' && MTIEngine.loadAll) MTIEngine.loadAll(loadSymbol);
       loadSymbolMeta(loadSymbol);
