@@ -4266,8 +4266,95 @@ html, body {
   }
   .mob-scanner-card-sub-row {
     display: flex;
+    flex-wrap: wrap;
     align-items: center;
-    gap: 6px;
+    gap: 5px;
+  }
+  .mob-scanner-wte-filter-row[hidden] {
+    display: none !important;
+  }
+  .mob-scanner-wte-filter-row {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 5px;
+    padding-top: 2px;
+  }
+  .mob-scanner-wte-chip {
+    font-size: 11px;
+    padding: 3px 8px;
+  }
+  .mob-scanner-wte-badge {
+    font-size: 10px;
+    font-weight: 700;
+    padding: 2px 6px;
+    border-radius: 5px;
+    white-space: nowrap;
+  }
+  .mob-scanner-wte-badge.is-wte-bo {
+    background: rgba(18, 214, 232, 0.16);
+    color: #12D6E8;
+  }
+  .mob-scanner-wte-badge.is-wte-pw {
+    background: rgba(255, 181, 71, 0.16);
+    color: #FFB547;
+  }
+  .mob-scanner-wte-badge.is-wte-fg {
+    background: rgba(182, 108, 255, 0.16);
+    color: #B66CFF;
+  }
+  .mob-scanner-wte-cat {
+    font-size: 10px;
+    font-weight: 600;
+    padding: 2px 6px;
+    border-radius: 5px;
+    border: 1px solid rgba(138, 165, 186, 0.35);
+    color: var(--muted, #8AA5BA);
+    white-space: nowrap;
+  }
+  .mob-scanner-wte-cat.is-trend {
+    border-color: rgba(8, 215, 176, 0.35);
+    color: #08D7B0;
+  }
+  .mob-scanner-wte-cat.is-eot {
+    border-color: rgba(255, 181, 71, 0.35);
+    color: #FFB547;
+  }
+  .mob-scanner-wte-meta {
+    font-size: 10px;
+    color: var(--muted, #8AA5BA);
+    font-variant-numeric: tabular-nums;
+    white-space: nowrap;
+  }
+  .mob-scanner-wte-meta strong {
+    color: var(--text, #EAF6FF);
+  }
+  .mob-scanner-levels-wte {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(56px, 1fr));
+    gap: 4px 6px;
+  }
+  :root[data-theme="light"] .mob-scanner-wte-badge.is-wte-bo,
+  body.theme-light .mob-scanner-wte-badge.is-wte-bo {
+    background: rgba(14, 116, 144, 0.12);
+    color: #0e7490;
+  }
+  :root[data-theme="light"] .mob-scanner-wte-badge.is-wte-pw,
+  body.theme-light .mob-scanner-wte-badge.is-wte-pw {
+    background: rgba(180, 83, 9, 0.12);
+    color: #b45309;
+  }
+  :root[data-theme="light"] .mob-scanner-wte-badge.is-wte-fg,
+  body.theme-light .mob-scanner-wte-badge.is-wte-fg {
+    background: rgba(126, 34, 206, 0.12);
+    color: #7e22ce;
+  }
+  :root[data-theme="light"] .mob-scanner-wte-cat.is-trend,
+  body.theme-light .mob-scanner-wte-cat.is-trend {
+    color: #047857;
+  }
+  :root[data-theme="light"] .mob-scanner-wte-cat.is-eot,
+  body.theme-light .mob-scanner-wte-cat.is-eot {
+    color: #b45309;
   }
   .mob-scanner-card-body {
     display: grid;
@@ -4509,4 +4596,85 @@ html, body {
   font-size: 11px;
   font-weight: 600;
   color: var(--teal, #08D7B0);
+}
+
+/* Desktop Docked Right-Side Panels (>= 1024px) */
+@media (min-width: 1024px) {
+  #panelScanner .mob-scanner-sheet.cq-docked-scanner {
+    position: static;
+    inset: auto;
+    width: 100%;
+    height: 100%;
+    z-index: auto;
+    border-radius: 0;
+    box-shadow: none;
+  }
+  #panelScanner .mob-scanner-sheet.cq-docked-scanner #scannerBackBtn {
+    display: none;
+  }
+  .cq-desk-sentiment-card {
+    background: var(--bg-panel, #0b2032);
+    border: 1px solid var(--border, #15334a);
+    border-radius: 10px;
+    padding: 16px;
+    text-align: center;
+  }
+  .cq-desk-sentiment-title {
+    font-size: 13px;
+    font-weight: 600;
+    color: var(--text, #eaf6ff);
+    margin-bottom: 10px;
+  }
+  .cq-desk-sentiment-score {
+    font-size: 36px;
+    font-weight: 800;
+    line-height: 1.1;
+    font-variant-numeric: tabular-nums;
+  }
+  .cq-desk-sentiment-label {
+    font-size: 14px;
+    font-weight: 600;
+    margin-top: 4px;
+  }
+  .cq-desk-sentiment-note {
+    font-size: 11px;
+    color: var(--muted, #8aa5ba);
+    margin-top: 12px;
+    line-height: 1.4;
+  }
+  .cq-desk-sentiment-src {
+    font-size: 10px;
+    color: var(--muted-dark, #647d92);
+    margin-top: 6px;
+  }
+}
+
+/* Desktop-only Watchlist Market Tabs */
+@media (min-width: 768px) {
+  #desktopWlMarketTabs {
+    display: flex;
+    gap: 4px;
+    padding: 6px 8px 4px;
+    border-bottom: 1px solid var(--border, #15334a);
+  }
+  #desktopWlMarketTabs .desk-ind-cat-btn {
+    flex: 1;
+    padding: 5px 6px;
+    font-size: 11px;
+    font-weight: 600;
+  }
+}
+@media (max-width: 767px) {
+  #desktopWlMarketTabs {
+    display: none !important;
+  }
+}
+@media (min-width: 1024px) {
+  #panelScanner .mob-scanner-sheet.cq-docked-scanner {
+    display: flex !important;
+    flex-direction: column;
+    opacity: 1 !important;
+    transform: none !important;
+    pointer-events: auto !important;
+  }
 }

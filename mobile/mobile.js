@@ -1,1 +1,7035 @@
-(()=>{"use strict";if(window.__cqMobileInitialized)return;window.__cqMobileInitialized=!0;const e="classiqa_drawing_templates_v1",t=["#2962ff","#12D6E8","#089981","#f23645","#ff9800","#f59e0b","#b66cff","#ec4899","#ffffff","#b2b5be","#787b86","#131722"];function n(e){return String(null==e?"":e).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;")}function i(e){let t=document.getElementById("mobileDrawingToast");t||(t=document.createElement("div"),t.id="mobileDrawingToast",t.style.cssText=["position:fixed","left:50%","bottom:132px","transform:translateX(-50%)","z-index:95","padding:8px 14px","border-radius:8px","background:rgba(19,23,34,0.92)","color:#ffffff","font-size:12.5px","font-weight:500","box-shadow:0 4px 16px rgba(0,0,0,0.35)","pointer-events:none","max-width:calc(100vw - 32px)","text-align:center","transition:opacity 0.2s ease"].join(";"),document.body.appendChild(t)),t.textContent=e,t.style.opacity="1",clearTimeout(t._timer),t._timer=setTimeout(()=>{t.style.opacity="0"},2200)}function o(){try{const t=localStorage.getItem(e),n=t?JSON.parse(t):{};return n&&"object"==typeof n?n:{}}catch(e){return{}}}function a(s=0){const l=window.drawingEngine;if(!l)return void(s<20&&setTimeout(()=>a(s+1),50));const r=document.getElementById("mobileChartBar"),d=document.getElementById("mobileDrawingQuickDock"),c=document.getElementById("mobileDockToolBtn"),u=document.getElementById("mobileDockToolIcon"),m=document.getElementById("mobileDockMagnetBtn"),b=document.getElementById("mobileDockMagnetBadge"),p=document.getElementById("mobileDockStayBtn"),g=document.getElementById("mobileDockHideBtn"),h=document.getElementById("mobileDockTreeBtn"),y=document.getElementById("mobileDockExitBtn"),f=document.getElementById("mobileDrawingToolbar"),v=document.getElementById("mobileFlDrag"),w=document.getElementById("mobileFlTemplateBtn"),S=document.getElementById("mobileFlColorBtn"),E=document.getElementById("mobileFlColorBar"),C=document.getElementById("mobileFlTextColorBtn"),F=document.getElementById("mobileFlTextColorBar"),k=document.getElementById("mobileFlWidthBtn"),I=document.getElementById("mobileFlWidthLabel"),M=document.getElementById("mobileFlStyleBtn"),x=document.getElementById("mobileFlStyleIcon"),A=document.getElementById("mobileFlExtendBtn"),B=document.getElementById("mobileFlDeleteBtn"),L=document.getElementById("mobileFlMoreBtn"),T=document.getElementById("mobileDrawingPopover"),D=document.getElementById("mobileDrawingContextBackdrop"),P=document.getElementById("mobileDrawingContextSheet"),q=document.getElementById("mobileDrawingContextHandle"),$=document.getElementById("mobileCtxSubhead"),N=document.getElementById("mobileCtxBackBtn"),O=document.getElementById("mobileCtxSubheadTitle"),R=document.getElementById("mobileCtxMainList"),U=document.getElementById("mobileCtxSubList"),H=document.getElementById("mobileCtxAlertLabel"),G=document.getElementById("mobileCtxLockLabel"),_=document.getElementById("mobileCtxHideLabel"),X=document.getElementById("mobileObjectTreeBackdrop"),W=document.getElementById("mobileObjectTreeSheet"),V=document.getElementById("mobileObjectTreeHandle"),j=document.getElementById("mobileObjectTreeList"),J=document.getElementById("mobileObjectTreeCloseBtn"),Y=document.getElementById("mobileSettingsBackdrop"),Q=document.getElementById("mobileDrawingSettingsModal"),K=document.getElementById("mobileSettingsTitle"),z=document.getElementById("mobileSettingsTitleInput"),Z=document.getElementById("mobileSettingsRenameBtn"),ee=document.getElementById("mobileSettingsCloseBtn"),te=document.getElementById("mobileSettingsMoreBtn"),ne=document.getElementById("mobileSettingsCancelBtn"),ie=document.getElementById("mobileSettingsOkBtn"),oe='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 12s3.8-6.5 10-6.5S22 12 22 12s-3.8 6.5-10 6.5S2 12 2 12z" fill="none" stroke="currentColor" stroke-width="1.8"/><circle cx="12" cy="12" r="2.8" fill="none" stroke="currentColor" stroke-width="1.8"/></svg>',ae='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M17.9 17.9A10.9 10.9 0 0 1 12 19c-7 0-11-7-11-7a21.5 21.5 0 0 1 5.1-5.9M9.9 4.2A9.1 9.1 0 0 1 12 4c7 0 11 7 11 7a21.8 21.8 0 0 1-2.2 3.2M1 1l22 22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>',se='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h16M9 6V4h6v2M7 6l1 14h8l1-14M10 10.5v5.5M14 10.5v5.5" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg>',le='<svg viewBox="0 0 28 18" aria-hidden="true"><line x1="4" y1="9" x2="22" y2="9" stroke="currentColor" stroke-width="2"/><circle cx="22" cy="9" r="3" fill="none" stroke="currentColor" stroke-width="1.8"/></svg>';let re="trendline",de=null,ce=null,ue=null,me=null,be=null;function pe(){return window.innerWidth<768}function ge(){const e=l.getSelectedDrawingId();return e&&l.drawings.find(t=>t.id===e)||null}function he(e){if(!e)return"Drawing";if(e.props&&e.props.title&&String(e.props.title).trim())return String(e.props.title).trim();const t=l.tools.get(e.toolId);return t&&t.label?t.label:e.toolId}function ye(){ce=null,T&&(T.hidden=!0,T.innerHTML=""),f?.querySelectorAll(".mobile-fl-btn").forEach(e=>e.classList.remove("is-active"))}function fe(e,t){const n=document.getElementById("mobileHeader")?.getBoundingClientRect(),i=(d&&!d.hidden?d:r)?.getBoundingClientRect(),o=(n?n.bottom:54)+4,a=f?.offsetWidth||336,s=f?.offsetHeight||42,l=Math.max(o,(i?i.top:window.innerHeight-100)-s-6),c=Math.max(8,window.innerWidth-a-8);return{left:Math.round(Math.max(8,Math.min(c,e))),top:Math.round(Math.max(o,Math.min(l,t)))}}function ve(){if(!f||f.hidden)return;const e=document.getElementById("mobileHeader")?.getBoundingClientRect(),t=f.offsetWidth||336,n=Math.max(8,Math.round((window.innerWidth-t)/2)),i=(e?e.bottom:56)+8,o=fe(de?de.left:n,de?de.top:i);f.style.left=o.left+"px",f.style.top=o.top+"px"}function we(){if(!pe())return r&&(r.hidden=!1),d&&(d.hidden=!0),f&&(f.hidden=!0),void ye();l.activeToolId&&"crosshair"!==l.activeToolId&&(re=l.activeToolId);const e=ge();e&&e.toolId&&(re=e.toolId);const t="crosshair"!==l.activeToolId||l.selectedIds.size>0;if(r&&(r.hidden=t),d&&(d.hidden=!t),t){const t="crosshair"!==l.activeToolId?l.activeToolId:e?.toolId||re||"trendline",n=l.tools.get(t)||l.tools.get("trendline");if(u&&n?.icon&&(u.innerHTML=n.icon),m){const e=l.magnetMode&&"none"!==l.magnetMode;m.setAttribute("aria-pressed",e?"true":"false"),m.title="strong"===l.magnetMode?"Magnet Mode: Strong":"weak"===l.magnetMode?"Magnet Mode: Weak":"Magnet Mode: Off",b&&(b.hidden=!e,b.textContent="strong"===l.magnetMode?"S":"W")}p&&p.setAttribute("aria-pressed",l.stayInDrawingMode?"true":"false"),g&&(g.setAttribute("aria-pressed",l.hideAll?"true":"false"),g.innerHTML=l.hideAll?ae:oe)}const n=!(!e||l.hideAll);if(f)if(f.hidden=!n,n){const t=e.style?.color||"#2962ff",n=e.style?.textColor||t,i=Number(e.style?.lineWidth)||2,o=e.style?.lineStyle||"solid";if(E&&(E.style.background=t),F&&(F.style.background=n),I&&(I.textContent=i+"px"),x){const e=x.querySelector("line");e&&("dashed"===o?e.setAttribute("stroke-dasharray","4 3"):"dotted"===o?e.setAttribute("stroke-dasharray","1.5 3"):e.removeAttribute("stroke-dasharray"))}A?.classList.toggle("is-active",!(!e.style?.extendLeft&&!e.style?.extendRight)),requestAnimationFrame(ve)}else ye()}"function"==typeof l.subscribe&&l.subscribe(we),window.addEventListener("classiqa:drawing-autolocked",e=>{if(!pe())return;i(`🔒 ${e?.detail?.label||"Fibonacci"} auto-locked (double-tap to unlock)`)}),window.addEventListener("classiqa:drawing-lock-toggled",e=>{if(!pe())return;const t=e?.detail?.label||"Drawing";i(!!e?.detail?.locked?`🔒 ${t} locked (double-tap to unlock)`:`🔓 ${t} unlocked`)}),c?.addEventListener("click",e=>{e.stopPropagation(),document.getElementById("mobileDrawBtn")?.click()}),m?.addEventListener("click",e=>{e.stopPropagation(),"function"==typeof l.cycleMagnetMode?l.cycleMagnetMode():(l.magnetMode="none"===l.magnetMode?"weak":"weak"===l.magnetMode?"strong":"none",we()),i("strong"===l.magnetMode?"Magnet: Strong":"weak"===l.magnetMode?"Magnet: Weak":"Magnet: Off")}),p?.addEventListener("click",e=>{e.stopPropagation(),"function"==typeof l.toggleStayInDrawingMode?l.toggleStayInDrawingMode():(l.stayInDrawingMode=!l.stayInDrawingMode,we()),i(l.stayInDrawingMode?"Stay in drawing mode: On":"Stay in drawing mode: Off")}),g?.addEventListener("click",e=>{e.stopPropagation(),"function"==typeof l.toggleHideAll?l.toggleHideAll():(l.hideAll=!l.hideAll,l.render())}),h?.addEventListener("click",e=>{e.stopPropagation(),Pe()}),y?.addEventListener("click",e=>{e.stopPropagation(),ye(),"crosshair"!==l.activeToolId&&(l.tempAnchors=[],l.hoverPos=null,l.setTool("crosshair")),l.selectedIds.size>0&&l.deselectAll(),we()});let Se=null;v?.addEventListener("pointerdown",e=>{if(!f)return;e.preventDefault(),e.stopPropagation();const t=f.getBoundingClientRect();Se={pointerId:e.pointerId,startX:e.clientX,startY:e.clientY,origLeft:t.left,origTop:t.top};try{v.setPointerCapture(e.pointerId)}catch(e){}}),window.addEventListener("pointermove",e=>{if(!Se||e.pointerId!==Se.pointerId||!f)return;e.preventDefault();const t=fe(Se.origLeft+(e.clientX-Se.startX),Se.origTop+(e.clientY-Se.startY));de=t,f.style.left=t.left+"px",f.style.top=t.top+"px",ye()},{passive:!1});const Ee=e=>{Se&&e.pointerId===Se.pointerId&&(Se=null)};function Ce(e,t,n){if(!T||!t)return;if(ce===e&&!T.hidden)return void ye();ye(),ce=e,t.classList.add("is-active"),T.innerHTML="",n(T),T.hidden=!1;const i=t.getBoundingClientRect(),o=T.getBoundingClientRect(),a=o.width||180,s=o.height||140,l=Math.max(8,Math.min(window.innerWidth-a-8,i.left+i.width/2-a/2));let r=(f?.getBoundingClientRect().bottom||i.bottom)+6;r+s>window.innerHeight-110&&(r=Math.max(56,(f?.getBoundingClientRect().top||i.top)-s-6)),T.style.left=Math.round(l)+"px",T.style.top=Math.round(r)+"px"}function Fe(e,i,o,a){Ce(e,i,e=>{const i=document.createElement("div");i.className="mob-pop-swatches",t.forEach(e=>{const t=document.createElement("button");t.type="button",t.className="mob-pop-swatch"+(String(o).toLowerCase()===e.toLowerCase()?" is-selected":""),t.style.background=e,"#ffffff"===e.toLowerCase()&&(t.style.borderColor="#cbd5e1"),t.setAttribute("aria-label","Color "+e),t.addEventListener("click",t=>{t.stopPropagation(),a(e),ye()}),i.appendChild(t)}),e.appendChild(i);const s=document.createElement("label");s.className="mob-pop-custom-row",s.innerHTML=`<span>Custom color</span><input type="color" value="${n(o||"#2962ff")}" aria-label="Custom color picker" />`,s.querySelector("input").addEventListener("input",e=>{a(e.target.value)}),e.appendChild(s)})}function ke(e){const t=ge();t&&(l.pushUndo(),e(t),l.saveDrawings(),l.render())}function Ie(t,n){if(!t)return;const a=o(),s=Array.isArray(a[t.toolId])?a[t.toolId]:[],l={name:n||he(t)+" preset "+(s.length+1),style:JSON.parse(JSON.stringify(t.style||{})),props:JSON.parse(JSON.stringify(t.props||{}))};s.push(l),a[t.toolId]=s,function(t){try{localStorage.setItem(e,JSON.stringify(t))}catch(e){}}(a),i('Saved template "'+l.name+'"')}function Me(e){if(!e)return;const t=l.tools.get(e.toolId);l.pushUndo(),e.style=Object.assign({},t?.defaultStyle||{color:"#12D6E8",lineWidth:2,lineStyle:"solid"}),l.saveDrawings(),l.render(),i("Applied default template")}function xe(){$&&($.hidden=!0),R&&(R.hidden=!1),U&&(U.hidden=!0,U.innerHTML="")}function Ae(e,t){$&&R&&U&&(R.hidden=!0,$.hidden=!1,O&&(O.textContent=e),U.innerHTML="",t.forEach(e=>{const t=document.createElement("button");t.type="button",t.className="mobile-ctx-item",t.innerHTML=`<span class="mobile-ctx-label">${n(e.label)}</span>`+(e.swatch?`<span style="width:14px;height:14px;border-radius:4px;background:${n(e.swatch)}"></span>`:""),t.addEventListener("click",t=>{t.stopPropagation(),e.onClick()}),U.appendChild(t)}),U.hidden=!1)}function Be(e){const t=e||l.getSelectedDrawingId(),n=l.drawings.find(e=>e.id===t);if(!n||!P||!D)return;ue=n.id,l.selectedIds.clear(),l.selectedIds.add(n.id);const i=he(n);H&&(H.textContent=`Add alert on ${i.toLowerCase()}...`),G&&(G.textContent=n.locked?"Unlock":"Lock"),_&&(_.textContent=!1===n.visible?"Show":"Hide"),xe(),D.hidden=!1,P.hidden=!1,requestAnimationFrame(()=>{D.classList.add("is-open"),P.classList.add("is-open")})}function Le(){P&&D&&(D.classList.remove("is-open"),P.classList.remove("is-open"),D.hidden=!0,P.hidden=!0,P.style.transform="",xe())}window.addEventListener("pointerup",Ee),window.addEventListener("pointercancel",Ee),S?.addEventListener("click",e=>{e.stopPropagation();const t=ge();t&&Fe("color",S,t.style?.color||"#2962ff",e=>{ke(t=>{t.style.color=e})})}),C?.addEventListener("click",e=>{e.stopPropagation();const t=ge();t&&Fe("textColor",C,t.style?.textColor||t.style?.color||"#2962ff",e=>{ke(t=>{t.style.textColor=e})})}),k?.addEventListener("click",e=>{e.stopPropagation();const t=ge();if(!t)return;const n=Number(t.style?.lineWidth)||2;Ce("width",k,e=>{const t=document.createElement("div");t.className="mob-pop-list",[1,2,3,4].forEach(e=>{const i=document.createElement("button");i.type="button",i.className="mob-pop-item"+(n===e?" is-selected":""),i.innerHTML=`<span>${e}px</span><span class="mob-pop-line-preview" style="border-top-width:${e}px"></span>`,i.addEventListener("click",t=>{t.stopPropagation(),ke(t=>{t.style.lineWidth=e}),ye()}),t.appendChild(i)}),e.appendChild(t)})}),M?.addEventListener("click",e=>{e.stopPropagation();const t=ge();if(!t)return;const n=t.style?.lineStyle||"solid";Ce("lineStyle",M,e=>{const t=document.createElement("div");t.className="mob-pop-list",[{id:"solid",label:"Solid",border:"solid"},{id:"dashed",label:"Dashed",border:"dashed"},{id:"dotted",label:"Dotted",border:"dotted"}].forEach(e=>{const i=document.createElement("button");i.type="button",i.className="mob-pop-item"+(n===e.id?" is-selected":""),i.innerHTML=`<span>${e.label}</span><span class="mob-pop-line-preview" style="border-top-width:2px;border-top-style:${e.border}"></span>`,i.addEventListener("click",t=>{t.stopPropagation(),ke(t=>{t.style.lineStyle=e.id}),ye()}),t.appendChild(i)}),e.appendChild(t)})}),A?.addEventListener("click",e=>{e.stopPropagation();const t=ge();t&&(ye(),ut(t.id,"style"))}),w?.addEventListener("click",e=>{e.stopPropagation();const t=ge();t&&Ce("template",w,e=>{const i=document.createElement("div");i.className="mob-pop-list";const a=document.createElement("button");a.type="button",a.className="mob-pop-item",a.textContent="Save drawing template...",a.addEventListener("click",e=>{e.stopPropagation();const n=window.prompt("Template name:",he(t)+" Preset");n&&n.trim()&&Ie(t,n.trim()),ye()}),i.appendChild(a);const s=document.createElement("button");s.type="button",s.className="mob-pop-item",s.textContent="Apply default",s.addEventListener("click",e=>{e.stopPropagation(),Me(t),ye()}),i.appendChild(s);(o()[t.toolId]||[]).forEach((e,t)=>{const o=document.createElement("button");o.type="button",o.className="mob-pop-item",o.innerHTML=`<span>${n(e.name)}</span><span style="display:inline-block;width:12px;height:12px;border-radius:3px;background:${n(e.style?.color||"#2962ff")}"></span>`,o.addEventListener("click",t=>{t.stopPropagation(),ke(t=>{if(t.style=Object.assign({},t.style,JSON.parse(JSON.stringify(e.style||{}))),e.props&&"object"==typeof e.props){const n=JSON.parse(JSON.stringify(e.props));void 0===n.text&&void 0!==t.props?.text&&delete n.text,t.props=Object.assign({},t.props,n),"string"==typeof t.props.text&&""!==t.props.text.trim()&&(t.style.showText=!0)}}),ye()}),o.dataset.tplIdx=String(t),i.appendChild(o)}),e.appendChild(i)})}),B?.addEventListener("click",e=>{e.stopPropagation();const t=ge();t&&(t.locked||l.lockAll?i("Drawing is locked — unlock to delete"):(ye(),l.deleteSelected()))}),L?.addEventListener("click",e=>{e.stopPropagation();const t=ge();t&&(ye(),Be(t.id))}),D?.addEventListener("click",Le),N?.addEventListener("click",e=>{e.stopPropagation(),xe()}),document.getElementById("mobileCtxAlertBtn")?.addEventListener("click",()=>{const e=he(l.drawings.find(e=>e.id===ue));Le(),i(`Alerts on ${e} — Coming soon`)}),document.getElementById("mobileCtxTemplateBtn")?.addEventListener("click",()=>{const e=l.drawings.find(e=>e.id===ue);if(!e)return;Ae("Template",[{label:"Save drawing template...",onClick:()=>{const t=window.prompt("Template name:",he(e)+" Preset");t&&t.trim()&&Ie(e,t.trim()),Le()}},{label:"Apply default",onClick:()=>{Me(e),Le()}},...(o()[e.toolId]||[]).map(t=>({label:t.name,swatch:t.style?.color||"#2962ff",onClick:()=>{l.pushUndo(),e.style=Object.assign({},e.style,JSON.parse(JSON.stringify(t.style||{}))),l.saveDrawings(),l.render(),Le()}}))])}),document.getElementById("mobileCtxOrderBtn")?.addEventListener("click",()=>{const e=ue;Ae("Visual order",[{label:"Bring to front",onClick:()=>{l.bringToFront(e),Le()}},{label:"Send to back",onClick:()=>{l.sendToBack(e),Le()}},{label:"Bring forward",onClick:()=>{l.bringForward(e),Le()}},{label:"Send backward",onClick:()=>{l.sendBackward(e),Le()}}])}),document.getElementById("mobileCtxVisibilityBtn")?.addEventListener("click",()=>{const e=ue;Le(),e&&ut(e,"visibility")}),document.getElementById("mobileCtxObjectTreeBtn")?.addEventListener("click",()=>{Le(),Pe()}),document.getElementById("mobileCtxCloneBtn")?.addEventListener("click",()=>{ue&&(l.selectedIds.clear(),l.selectedIds.add(ue),l.cloneSelected()),Le()}),document.getElementById("mobileCtxLockBtn")?.addEventListener("click",()=>{ue&&(l.selectedIds.clear(),l.selectedIds.add(ue),l.lockSelected()),Le()}),document.getElementById("mobileCtxHideBtn")?.addEventListener("click",()=>{ue&&(l.selectedIds.clear(),l.selectedIds.add(ue),l.toggleVisibilitySelected()),Le()}),document.getElementById("mobileCtxRemoveBtn")?.addEventListener("click",()=>{const e=l.drawings.find(e=>e.id===ue);Le(),e&&(e.locked||l.lockAll?i("Drawing is locked — unlock to remove"):(l.selectedIds.clear(),l.selectedIds.add(e.id),l.deleteSelected()))}),document.getElementById("mobileCtxSettingsBtn")?.addEventListener("click",()=>{const e=ue;Le(),e&&ut(e,"style")});let Te=null;function De(){if(!j)return;const e=window.symbol||l.symbol,t=l.drawings.filter(t=>t.symbol===e);let i='<div class="mobile-tree-section-label">Drawings</div>';t.length?t.slice().reverse().forEach(e=>{const t=l.tools.get(e.toolId),o=he(e),a=l.selectedIds.has(e.id),s=!1!==e.visible,r=!!e.locked;i+=`\n            <div class="mobile-tree-row${a?" is-selected":""}" data-tree-draw-id="${n(e.id)}">\n              <div class="mobile-tree-row-main" data-tree-select="${n(e.id)}">\n                <span class="mobile-tree-row-icon" style="color:${n(e.style?.color||"#2962ff")}">${t?.icon||""}</span>\n                <span class="mobile-tree-row-name">${n(o)}</span>\n              </div>\n              <div class="mobile-tree-row-actions">\n                <button type="button" class="mobile-tree-act-btn${s?"":" is-active"}" data-tree-vis="${n(e.id)}" aria-label="${s?"Hide drawing":"Show drawing"}">${s?oe:ae}</button>\n                <button type="button" class="mobile-tree-act-btn${r?" is-active":""}" data-tree-lock="${n(e.id)}" aria-label="${r?"Unlock drawing":"Lock drawing"}">${r?'<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="10" width="14" height="10" rx="2" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M8 10V7a4 4 0 0 1 8 0v3" fill="none" stroke="currentColor" stroke-width="1.8"/></svg>':'<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="10" width="14" height="10" rx="2" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M8 10V7a4 4 0 0 1 7.4-2" fill="none" stroke="currentColor" stroke-width="1.8"/></svg>'}</button>\n                <button type="button" class="mobile-tree-act-btn" data-tree-del="${n(e.id)}" aria-label="Delete drawing">${se}</button>\n              </div>\n            </div>`}):i+='<div class="mobile-tree-empty">No drawings on this chart.</div>',i+='<div class="mobile-tree-section-label">Indicators</div>';const o=[],a=window.ClassiQaBuiltinIndicators;if(window.builtinIndicatorManager&&"function"==typeof window.builtinIndicatorManager.getActiveOnChart)window.builtinIndicatorManager.getActiveOnChart().forEach(e=>{const t=a&&a.formatInstanceLabel?a.formatInstanceLabel(e.type,e.config):e.type.toUpperCase();o.push({kind:"builtin",id:e.id,canDelete:e.id!==e.type,label:t,enabled:!(!e.config||!e.config.enabled)})});else if(void 0!==window.indicatorConfig){const e=window.indicatorConfig;(a&&Array.isArray(a.CATALOG)?a.CATALOG:[{id:"wavyTunnel",short:"Wavy Tunnel",isCore:!0},{id:"ewo",short:"EWO",isCore:!0},{id:"rsi",short:"RSI",isCore:!0},{id:"macd",short:"MACD",isCore:!0},{id:"volume",short:"Volume",isCore:!0}]).forEach(t=>{e[t.id]&&void 0!==e[t.id].enabled&&(t.isCore||e[t.id].enabled)&&o.push({kind:"builtin",id:t.id,canDelete:!1,label:t.short||t.name,enabled:!!e[t.id].enabled})})}window.classiqaScriptManager&&"function"==typeof window.classiqaScriptManager.getAllActive&&window.classiqaScriptManager.getAllActive().forEach(e=>{o.push({kind:"pine",id:e.id,canDelete:!0,label:e.title||"Script Indicator",enabled:!1!==e.enabled})}),o.length?o.forEach(e=>{i+=`\n            <div class="mobile-tree-row">\n              <div class="mobile-tree-row-main">\n                <span class="mobile-tree-row-name">${n(e.label)}</span>\n              </div>\n              <div class="mobile-tree-row-actions">\n                <button type="button" class="mobile-tree-act-btn${e.enabled?"":" is-active"}" data-tree-ind-kind="${e.kind}" data-tree-ind-id="${n(e.id)}" aria-label="Toggle indicator visibility">${e.enabled?oe:ae}</button>\n                ${e.canDelete?`<button type="button" class="mobile-tree-act-btn" data-tree-ind-del-kind="${e.kind}" data-tree-ind-del-id="${n(e.id)}" aria-label="Remove indicator">${se}</button>`:""}\n              </div>\n            </div>`}):i+='<div class="mobile-tree-empty">No indicators loaded.</div>',j.innerHTML=i}function Pe(){W&&X&&(De(),X.hidden=!1,W.hidden=!1,requestAnimationFrame(()=>{X.classList.add("is-open"),W.classList.add("is-open")}))}function qe(){W&&X&&(X.classList.remove("is-open"),W.classList.remove("is-open"),X.hidden=!0,W.hidden=!0,W.style.transform="")}q?.addEventListener("touchstart",e=>{e.touches&&e.touches.length&&(Te=e.touches[0].clientY)},{passive:!0}),q?.addEventListener("touchmove",e=>{if(null===Te||!e.touches||!e.touches.length||!P)return;const t=Math.max(0,e.touches[0].clientY-Te);P.style.transform=`translateY(${t}px)`},{passive:!0}),q?.addEventListener("touchend",e=>{if(null===Te||!P)return;const t=(e.changedTouches&&e.changedTouches.length?e.changedTouches[0].clientY:Te)-Te;Te=null,t>80?Le():P.style.transform=""}),j?.addEventListener("click",e=>{const t=e.target.closest("[data-tree-select]");if(t){const e=t.getAttribute("data-tree-select");return l.drawings.find(t=>t.id===e)&&(l.setTool("crosshair"),l.selectedIds.clear(),l.selectedIds.add(e),l.render()),void qe()}const n=e.target.closest("[data-tree-vis]");if(n){const e=n.getAttribute("data-tree-vis"),t=l.drawings.find(t=>t.id===e);return void(t&&(l.pushUndo(),t.visible=!1===t.visible,l.saveDrawings(),l.render(),De()))}const o=e.target.closest("[data-tree-lock]");if(o){const e=o.getAttribute("data-tree-lock"),t=l.drawings.find(t=>t.id===e);return void(t&&(l.pushUndo(),t.locked=!t.locked,l.saveDrawings(),l.render(),De()))}const a=e.target.closest("[data-tree-del]");if(a){const e=a.getAttribute("data-tree-del"),t=l.drawings.find(t=>t.id===e);if(!t)return;return t.locked||l.lockAll?void i("Drawing is locked — unlock to delete"):(l.pushUndo(),l.drawings=l.drawings.filter(t=>t.id!==e),l.selectedIds.delete(e),l.saveDrawings(),l.render(),void De())}const s=e.target.closest("[data-tree-ind-del-id]");if(s){const e=s.getAttribute("data-tree-ind-del-kind"),t=s.getAttribute("data-tree-ind-del-id");return"builtin"===e&&window.builtinIndicatorManager?window.builtinIndicatorManager.removeInstance(t):"pine"===e&&window.classiqaScriptManager&&window.classiqaScriptManager.removeInstance(t),window.cqMobile?.syncMobileLegend?.(),void De()}const r=e.target.closest("[data-tree-ind-id]");if(r){const e=r.getAttribute("data-tree-ind-kind"),t=r.getAttribute("data-tree-ind-id");"builtin"===e?window.builtinIndicatorManager?window.builtinIndicatorManager.toggleInstance(t):window.indicatorConfig&&window.indicatorConfig[t]&&(window.indicatorConfig[t].enabled=!window.indicatorConfig[t].enabled,window.applySeriesStyles?.(),window.recalc?.()):"pine"===e&&window.classiqaScriptManager&&window.classiqaScriptManager.toggleInstance(t),window.cqMobile?.syncMobileLegend?.(),De()}}),X?.addEventListener("click",qe),J?.addEventListener("click",qe);let $e=null;V?.addEventListener("touchstart",e=>{e.touches&&e.touches.length&&($e=e.touches[0].clientY)},{passive:!0}),V?.addEventListener("touchmove",e=>{if(null===$e||!e.touches||!e.touches.length||!W)return;const t=Math.max(0,e.touches[0].clientY-$e);W.style.transform=`translateY(${t}px)`},{passive:!0}),V?.addEventListener("touchend",e=>{if(null===$e||!W)return;const t=(e.changedTouches&&e.changedTouches.length?e.changedTouches[0].clientY:$e)-$e;$e=null,t>80?qe():W.style.transform=""});const Ne=document.getElementById("mobStyleColorInput"),Oe=document.getElementById("mobStyleColorSwatch"),Re=document.getElementById("mobStyleWidthSelect"),Ue=document.getElementById("mobStyleLineStyleSelect"),He=document.getElementById("mobStyleLeftEndBtn"),Ge=document.getElementById("mobStyleRightEndBtn"),_e=document.getElementById("mobStyleExtendSelect"),Xe=document.getElementById("mobStyleMiddlePoint"),We=document.getElementById("mobStylePriceLabels"),Ve=document.getElementById("mobStyleStatsSelect"),je=document.getElementById("mobStyleStatsPosSelect"),Je=document.getElementById("mobStyleAlwaysStats"),Ye=document.getElementById("mobStyleExtraContainer"),Qe=document.getElementById("mobTextColorInput"),Ke=document.getElementById("mobTextColorSwatch"),ze=document.getElementById("mobTextFontSize"),Ze=document.getElementById("mobTextBoldBtn"),et=document.getElementById("mobTextItalicBtn"),tt=document.getElementById("mobTextArea"),nt=document.getElementById("mobTextVAlign"),it=document.getElementById("mobTextHAlign"),ot=document.getElementById("mobCoordsList"),at=document.getElementById("mobCoordsError"),st=document.getElementById("mobVisError"),lt=[{key:"ticks",chk:"mobVisTicks",hasRange:!1},{key:"seconds",chk:"mobVisSeconds",min:"mobVisSecondsMin",max:"mobVisSecondsMax",lo:1,hi:59,hasRange:!0},{key:"minutes",chk:"mobVisMinutes",min:"mobVisMinutesMin",max:"mobVisMinutesMax",lo:1,hi:59,hasRange:!0},{key:"hours",chk:"mobVisHours",min:"mobVisHoursMin",max:"mobVisHoursMax",lo:1,hi:24,hasRange:!0},{key:"days",chk:"mobVisDays",min:"mobVisDaysMin",max:"mobVisDaysMax",lo:1,hi:366,hasRange:!0},{key:"weeks",chk:"mobVisWeeks",min:"mobVisWeeksMin",max:"mobVisWeeksMax",lo:1,hi:52,hasRange:!0},{key:"months",chk:"mobVisMonths",min:"mobVisMonthsMin",max:"mobVisMonthsMax",lo:1,hi:12,hasRange:!0}];function rt(){return me&&l.drawings.find(e=>e.id===me)||null}function dt(e){["style","text","coordinates","visibility"].forEach(t=>{const n=t.charAt(0).toUpperCase()+t.slice(1),i=document.getElementById("mobTabBtn"+n),o=document.getElementById("mobTabPane"+n),a=t===e;i&&(i.classList.toggle("active",a),i.setAttribute("aria-selected",a?"true":"false")),o&&(o.hidden=!a)})}function ct(e){const t="arrow"===e?.style?.leftEnd,n="arrow"===e?.style?.rightEnd;He&&(He.classList.toggle("is-arrow",t),He.innerHTML=t?'<svg viewBox="0 0 28 18" aria-hidden="true"><line x1="6" y1="9" x2="24" y2="9" stroke="currentColor" stroke-width="2"/><path d="M10 4L4 9l6 5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>':le,He.setAttribute("aria-pressed",t?"true":"false")),Ge&&(Ge.classList.toggle("is-arrow",n),Ge.innerHTML=n?'<svg viewBox="0 0 28 18" aria-hidden="true"><line x1="4" y1="9" x2="22" y2="9" stroke="currentColor" stroke-width="2"/><path d="M18 4l6 5-6 5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>':le,Ge.setAttribute("aria-pressed",n?"true":"false"))}function ut(e,t="style"){const i=e||l.getSelectedDrawingId(),o=l.drawings.find(e=>e.id===i);if(!o||!Q)return;me=o.id,be=JSON.parse(JSON.stringify({anchors:o.anchors,style:o.style,props:o.props,visibility:o.visibility,locked:o.locked,visible:o.visible,zIndex:o.zIndex})),K&&(K.textContent=he(o),K.hidden=!1),z&&(z.value=he(o),z.hidden=!0);const a=o.style?.color||"#2962ff";if(Ne&&(Ne.value=a),Oe&&(Oe.style.background=a),Re&&(Re.value=String(o.style?.lineWidth||2)),Ue&&(Ue.value=o.style?.lineStyle||"solid"),ct(o),_e){const e=o.style?.extendLeft&&o.style?.extendRight?"both":o.style?.extendLeft?"left":o.style?.extendRight?"right":"none";_e.value=e}Xe&&(Xe.checked=!!o.style?.showMiddlePoint),We&&(We.checked=!!o.style?.showPriceLabels),Ve&&(Ve.value=o.style?.statsMode||"hidden"),je&&(je.value=o.style?.statsPosition||"right"),Je&&(Je.checked=!!o.style?.alwaysShowStats),function(e){if(!Ye)return;Ye.innerHTML="";const t=l.tools.get(e.toolId),i=new Set(["color","lineWidth","lineStyle","extendLeft","extendRight","showPriceLabels","showMiddlePoint","statsMode","statsPosition","alwaysShowStats"]);(t?.settingsSchema||[]).filter(e=>!i.has(e.key)).forEach(i=>{const o=void 0!==e.style?.[i.key]?e.style[i.key]:t.defaultStyle?.[i.key]??"";if("boolean"===i.type){const t=document.createElement("label");t.className="mob-set-check-row",t.innerHTML=`<input type="checkbox" ${o?"checked":""} /><span>${n(i.label)}</span>`,t.querySelector("input").addEventListener("change",t=>{e.style[i.key]=t.target.checked,l.render()}),Ye.appendChild(t)}else if("select"===i.type){const t=document.createElement("div");t.className="mob-set-row";const a=(i.options||[]).map(e=>`<option value="${n(e)}"${e===o?" selected":""}>${n(e)}</option>`).join("");t.innerHTML=`<span class="mob-set-label">${n(i.label)}</span><select class="mob-set-select">${a}</select>`,t.querySelector("select").addEventListener("change",t=>{e.style[i.key]=t.target.value,l.render()}),Ye.appendChild(t)}})}(o);const s=o.style?.textColor||a||"#2962ff";Qe&&(Qe.value=s),Ke&&(Ke.style.background=s),ze&&(ze.value=String(o.style?.fontSize||14)),Ze&&Ze.setAttribute("aria-pressed",o.style?.bold?"true":"false"),et&&et.setAttribute("aria-pressed",o.style?.italic?"true":"false"),tt&&(tt.value=o.props?.text||""),nt&&(nt.value=o.style?.textVAlign||"top"),it&&(it.value=o.style?.textHAlign||"center"),function(e){if(!ot)return;ot.innerHTML="",at&&(at.hidden=!0);const t="horizontal_line"===e.toolId;e.anchors.forEach((n,i)=>{const o=l._timeToBar(n.time),a=document.createElement("div");a.className="mob-coord-row",a.innerHTML=`\n          <span class="mob-coord-label">#${i+1} (${t?"price":"price, bar"})</span>\n          <div class="mob-coord-inputs">\n            <input type="number" step="any" class="mob-coord-input mob-coord-price" data-coord-idx="${i}" value="${Number(n.price).toFixed(2)}" aria-label="Point ${i+1} price" />\n            ${t?"":`<input type="number" step="1" class="mob-coord-input mob-coord-bar" data-coord-idx="${i}" value="${o}" aria-label="Point ${i+1} bar" />`}\n          </div>`;const s=a.querySelector(".mob-coord-price"),r=a.querySelector(".mob-coord-bar");s?.addEventListener("input",()=>{const t=parseFloat(s.value);!isNaN(t)&&isFinite(t)&&t>0?(s.classList.remove("invalid"),e.anchors[i].price=t,l.render()):s.classList.add("invalid")}),r?.addEventListener("input",()=>{const t=parseInt(r.value,10);!isNaN(t)&&isFinite(t)?(r.classList.remove("invalid"),e.anchors[i].time=l._barToTime(t),l.render()):r.classList.add("invalid")}),ot.appendChild(a)})}(o);const r=o.visibility||l.model.defaultVisibility();st&&(st.hidden=!0),lt.forEach(e=>{const t=document.getElementById(e.chk),n=r[e.key]||{},i=!1!==n.enabled;if(t&&(t.checked=i),e.hasRange){const t=document.getElementById(e.min),o=document.getElementById(e.max);t&&(t.value=n.min??e.lo,t.disabled=!i),o&&(o.value=n.max??e.hi,o.disabled=!i)}}),dt(t||"style"),Y&&(Y.hidden=!1,requestAnimationFrame(()=>Y.classList.add("is-open"))),Q.hidden=!1}function mt(){Y&&(Y.classList.remove("is-open"),Y.hidden=!0),Q&&(Q.hidden=!0)}function bt(){const e=rt();e&&be&&(e.anchors=JSON.parse(JSON.stringify(be.anchors)),e.style=JSON.parse(JSON.stringify(be.style)),e.props=JSON.parse(JSON.stringify(be.props)),e.visibility=JSON.parse(JSON.stringify(be.visibility)),e.locked=be.locked,e.visible=be.visible,e.zIndex=be.zIndex,l.render()),me=null,be=null,mt()}Y?.addEventListener("click",bt),document.querySelectorAll(".mobile-settings-tab[data-mob-tab]").forEach(e=>{e.addEventListener("click",()=>dt(e.dataset.mobTab))}),Z?.addEventListener("click",()=>{const e=rt();if(e&&K&&z)if(z.hidden)z.value=he(e),K.hidden=!0,z.hidden=!1,z.focus(),z.select();else{const t=z.value.trim();t?e.props.title=t:delete e.props.title,K.textContent=he(e),z.hidden=!0,K.hidden=!1}}),z?.addEventListener("keydown",e=>{"Enter"===e.key&&(e.preventDefault(),Z?.click())}),Ne?.addEventListener("input",e=>{const t=rt();t&&(t.style.color=e.target.value,Oe&&(Oe.style.background=e.target.value),l.render())}),Re?.addEventListener("change",e=>{const t=rt();t&&(t.style.lineWidth=parseInt(e.target.value,10)||2,l.render())}),Ue?.addEventListener("change",e=>{const t=rt();t&&(t.style.lineStyle=e.target.value,l.render())}),He?.addEventListener("click",()=>{const e=rt();e&&(e.style.leftEnd="arrow"===e.style.leftEnd?"normal":"arrow",ct(e),l.render())}),Ge?.addEventListener("click",()=>{const e=rt();e&&(e.style.rightEnd="arrow"===e.style.rightEnd?"normal":"arrow",ct(e),l.render())}),_e?.addEventListener("change",e=>{const t=rt();if(!t)return;const n=e.target.value;t.style.extendLeft="left"===n||"both"===n,t.style.extendRight="right"===n||"both"===n,l.render()}),Xe?.addEventListener("change",e=>{const t=rt();t&&(t.style.showMiddlePoint=e.target.checked,l.render())}),We?.addEventListener("change",e=>{const t=rt();t&&(t.style.showPriceLabels=e.target.checked,l.render())}),Ve?.addEventListener("change",e=>{const t=rt();t&&(t.style.statsMode=e.target.value,l.render())}),je?.addEventListener("change",e=>{const t=rt();t&&(t.style.statsPosition=e.target.value,l.render())}),Je?.addEventListener("change",e=>{const t=rt();t&&(t.style.alwaysShowStats=e.target.checked,l.render())}),Qe?.addEventListener("input",e=>{const t=rt();t&&(t.style.textColor=e.target.value,Ke&&(Ke.style.background=e.target.value),l.render())}),ze?.addEventListener("change",e=>{const t=rt();t&&(t.style.fontSize=parseInt(e.target.value,10)||14,l.render())}),Ze?.addEventListener("click",()=>{const e=rt();e&&(e.style.bold=!e.style.bold,Ze.setAttribute("aria-pressed",e.style.bold?"true":"false"),l.render())}),et?.addEventListener("click",()=>{const e=rt();e&&(e.style.italic=!e.style.italic,et.setAttribute("aria-pressed",e.style.italic?"true":"false"),l.render())}),tt?.addEventListener("input",e=>{const t=rt();t&&(t.props.text=e.target.value,l.render())}),nt?.addEventListener("change",e=>{const t=rt();t&&(t.style.textVAlign=e.target.value,l.render())}),it?.addEventListener("change",e=>{const t=rt();t&&(t.style.textHAlign=e.target.value,l.render())}),lt.forEach(e=>{const t=document.getElementById(e.chk),n=e.hasRange?document.getElementById(e.min):null,i=e.hasRange?document.getElementById(e.max):null,o=()=>{const o=rt();if(!o)return;o.visibility||(o.visibility=l.model.defaultVisibility());const a=!t||t.checked;if(e.hasRange){n&&(n.disabled=!a),i&&(i.disabled=!a);const t=parseInt(n?.value,10),s=parseInt(i?.value,10);o.visibility[e.key]={enabled:a,min:isNaN(t)?e.lo:t,max:isNaN(s)?e.hi:s}}else o.visibility[e.key]={enabled:a};st&&(st.hidden=!0),l.render()};t?.addEventListener("change",o),n?.addEventListener("input",o),i?.addEventListener("input",o)}),ee?.addEventListener("click",bt),ne?.addEventListener("click",bt),ie?.addEventListener("click",function(){const e=rt();if(!e)return void mt();const t=ot?.querySelectorAll(".mob-coord-input.invalid");if(t&&t.length>0)return at&&(at.textContent="Enter valid positive numeric prices and integer bar indices.",at.hidden=!1),void dt("coordinates");for(const e of lt){if(!e.hasRange)continue;const t=document.getElementById(e.chk),n=document.getElementById(e.min),i=document.getElementById(e.max);if(t?.checked){const t=parseInt(n?.value,10),o=parseInt(i?.value,10);if(isNaN(t)||isNaN(o)||t<e.lo||o>e.hi||t>o)return st&&(st.textContent=`${e.key.charAt(0).toUpperCase()+e.key.slice(1)} must be between ${e.lo} and ${e.hi}, with Min ≤ Max.`,st.hidden=!1),void dt("visibility")}}if(z&&!z.hidden){const t=z.value.trim();e.props.title=t||void 0,t||delete e.props.title,K&&(K.textContent=he(e),K.hidden=!1),z.hidden=!0}if(be){const t=l.drawings.map(t=>t.id===e.id?Object.assign({},t,be):t);l.undoStack.push(JSON.stringify(t)),l.undoStack.length>50&&l.undoStack.shift(),l.redoStack=[]}l.saveDrawings(),l.render(),me=null,be=null,mt()}),te?.addEventListener("click",()=>{me&&Be(me)}),document.addEventListener("pointerdown",e=>{T&&!T.hidden&&(e.target.closest("#mobileDrawingPopover")||e.target.closest("#mobileDrawingToolbar")||ye())}),window.addEventListener("resize",()=>{pe()||(ye(),Le(),qe(),Q&&!Q.hidden&&bt()),we()}),window.addEventListener("keydown",e=>{if("Escape"===e.key){if(Q&&!Q.hidden)return void bt();if(W&&!W.hidden)return void qe();if(P&&!P.hidden)return void Le();if(T&&!T.hidden)return void ye()}}),window.cqMobileDrawing={openSettings:ut,closeSettings:bt,openContextSheet:Be,closeContextSheet:Le,openObjectTree:Pe,closeObjectTree:qe,syncUI:we},we()}function s(){const e="classiqa_fav_indicators_v1",t="classiqa_chart_prefs_v1",o='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M18 6L6 18M6 6l12 12"/></svg>',a='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2l8.5 5v10L12 22l-8.5-5V7L12 2z"/><circle cx="12" cy="12" r="3"/></svg>',s=window.ClassiQaBuiltinIndicators&&Array.isArray(window.ClassiQaBuiltinIndicators.CATALOG)?window.ClassiQaBuiltinIndicators.CATALOG:[{id:"wavyTunnel",name:"Wavy Tunnel",short:"Wavy Tunnel",sub:"EMA 34 · 144 · 169 · Overlay",category:"classiqa",categories:["classiqa"]},{id:"smcEmaPivot",name:"SMC + EMA + Pivot Points Ramy85",short:"SMC+EMA+PP",sub:"SMC · 5 EMAs · D/W/M Pivots · Overlay",category:"classiqa",categories:["classiqa"]},{id:"emaStack",name:"Ramy85 EMA 10 / 20 / 50 / 100 / 200",short:"Ramy85 EMA",sub:"EMA 10 · 20 · 50 · 100 · 200 · Overlay",category:"classiqa",categories:["classiqa"]},{id:"ewo",name:"Elliott Wave Oscillator (EWO)",short:"EWO",sub:"SMA(5) - SMA(34) · Sub-pane",category:"momentum",categories:["momentum"]},{id:"rsi",name:"Relative Strength Index (RSI)",short:"RSI",sub:"Wilder RSI 14 · Sub-pane",category:"momentum",categories:["momentum"]},{id:"macd",name:"MACD",short:"MACD",sub:"12 26 close 9 · Sub-pane",category:"momentum",categories:["momentum"]},{id:"volume",name:"Volume",short:"Vol",sub:"Volume & MA · Overlay",category:"volume",categories:["volume"]}],l=[{key:"ticks",label:"Ticks",hasRange:!1},{key:"seconds",label:"Seconds",lo:1,hi:59,hasRange:!0},{key:"minutes",label:"Minutes",lo:1,hi:59,hasRange:!0},{key:"hours",label:"Hours",lo:1,hi:24,hasRange:!0},{key:"days",label:"Days",lo:1,hi:366,hasRange:!0},{key:"weeks",label:"Weeks",lo:1,hi:52,hasRange:!0},{key:"months",label:"Months",lo:1,hi:12,hasRange:!0}];function r(e,t){if(!e)return!0;const n=String(t||window.interval||"1h").trim().match(/^(\d+)([smhdwM])$/);if(!n)return!0;const i=parseInt(n[1],10),o=n[2],a=e["s"===o?"seconds":"m"===o?"minutes":"h"===o?"hours":"d"===o?"days":"w"===o?"weeks":"months"];return!a||!1!==a.enabled&&(!(void 0!==a.min&&i<a.min)&&!(void 0!==a.max&&i>a.max))}function d(){return window.innerWidth<768}const c=function(){try{const t=localStorage.getItem(e);if(null===t){const t=["rsi","wavyTunnel"];return localStorage.setItem(e,JSON.stringify(t)),new Set(t)}const n=JSON.parse(t);return new Set(Array.isArray(n)?n:[])}catch(e){return new Set(["rsi","wavyTunnel"])}}();function u(e,t,n){function i(){e&&t&&(e.classList.remove("is-open"),t.classList.remove("is-open"),e.hidden=!0,t.hidden=!0,t.style.transform="")}e?.addEventListener("click",i);let o=null;return n?.addEventListener("touchstart",e=>{e.touches&&e.touches.length&&(o=e.touches[0].clientY)},{passive:!0}),n?.addEventListener("touchmove",e=>{if(null===o||!e.touches||!e.touches.length||!t)return;const n=Math.max(0,e.touches[0].clientY-o);t.style.transform=`translateY(${n}px)`},{passive:!0}),n?.addEventListener("touchend",e=>{if(null===o||!t)return;const n=(e.changedTouches&&e.changedTouches.length?e.changedTouches[0].clientY:o)-o;o=null,n>80?i():t.style.transform=""}),{open:function(){e&&t&&(e.hidden=!1,t.hidden=!1,requestAnimationFrame(()=>{e.classList.add("is-open"),t.classList.add("is-open")}))},close:i,isOpen:()=>!(!t||t.hidden)}}!function(e){const t=document.createElement("div");for(t.innerHTML=e.trim();t.firstElementChild;)document.body.appendChild(t.firstElementChild)}(`\n      <div class="tv-mob-sheet-backdrop" id="mobileIndicatorsBackdrop" hidden></div>\n      <section class="tv-mob-sheet tv-mob-sheet-indicators" id="mobileIndicatorsSheet" role="dialog" aria-modal="true" aria-label="Indicators" hidden>\n        <div class="tv-mob-handle-wrap" id="mobileIndicatorsHandle"><div class="tv-mob-handle" aria-hidden="true"></div></div>\n        <div class="tv-mob-sheet-head">\n          <h2 class="tv-mob-sheet-title">Indicators</h2>\n          <button type="button" class="tv-mob-close-btn" id="mobileIndicatorsCloseBtn" aria-label="Close indicators">${o}</button>\n        </div>\n        <div class="tv-mob-search-wrap">\n          <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg>\n          <input type="search" id="mobileIndSearchInput" placeholder="Search" autocomplete="off" aria-label="Search indicators" />\n          <button type="button" class="tv-mob-search-clear" id="mobileIndSearchClear" aria-label="Clear search" hidden>✕</button>\n        </div>\n        <div class="tv-mob-pill-tabs" role="tablist" aria-label="Indicator categories">\n          <button type="button" class="tv-mob-pill-tab" data-ind-cat="favorites" role="tab" aria-selected="false">Favorites</button>\n          <button type="button" class="tv-mob-pill-tab active" data-ind-cat="technicals" role="tab" aria-selected="true">Technicals</button>\n          <button type="button" class="tv-mob-pill-tab" data-ind-cat="scripts" role="tab" aria-selected="false">My scripts</button>\n        </div>\n        <div class="tv-mob-subcat-tabs" id="mobileIndSubcatTabs" role="tablist" aria-label="Technical indicator groups">\n          <button type="button" class="tv-mob-subcat-tab active" data-ind-subcat="all" role="tab" aria-selected="true">All</button>\n          <button type="button" class="tv-mob-subcat-tab" data-ind-subcat="classiqa" role="tab" aria-selected="false" data-i18n="indicators.cat_classiqa">${n(window.cqI18n&&"function"==typeof window.cqI18n.t?window.cqI18n.t("indicators.cat_classiqa","ClassiQa Indicators"):"ClassiQa Indicators")}</button>\n          <button type="button" class="tv-mob-subcat-tab" data-ind-subcat="trend" role="tab" aria-selected="false">Trend / Overlays</button>\n          <button type="button" class="tv-mob-subcat-tab" data-ind-subcat="momentum" role="tab" aria-selected="false">Momentum / Oscillators</button>\n          <button type="button" class="tv-mob-subcat-tab" data-ind-subcat="volume" role="tab" aria-selected="false">Volume</button>\n        </div>\n        <div class="tv-mob-ind-studio-bar" id="mobileIndStudioBar" hidden>\n          <button type="button" class="tv-mob-ind-studio-btn primary" id="mobileIndOpenStudioBtn">⚡ Open ClassiQa Script</button>\n          <button type="button" class="tv-mob-ind-studio-btn" id="mobileIndNewScriptBtn">+ New Script</button>\n        </div>\n        <div class="tv-mob-ind-list" id="mobileIndList"></div>\n      </section>\n\n      <div class="tv-mob-sheet-backdrop" id="mobileIndSettingsBackdrop" hidden></div>\n      <section class="tv-mob-sheet tv-mob-sheet-full" id="mobileIndSettingsModal" role="dialog" aria-modal="true" aria-labelledby="mobileIndSetTitle" hidden>\n        <div class="tv-mob-sheet-head">\n          <h2 class="tv-mob-sheet-title" id="mobileIndSetTitle">Indicator</h2>\n          <button type="button" class="tv-mob-close-btn" id="mobileIndSetCloseBtn" aria-label="Close indicator settings">${o}</button>\n        </div>\n        <div class="tv-mob-set-tabs" role="tablist" aria-label="Indicator settings tabs">\n          <button type="button" class="tv-mob-set-tab active" role="tab" id="mobIndTabBtnInputs" data-ind-tab="inputs" aria-selected="true">Inputs</button>\n          <button type="button" class="tv-mob-set-tab" role="tab" id="mobIndTabBtnStyle" data-ind-tab="style" aria-selected="false">Style</button>\n          <button type="button" class="tv-mob-set-tab" role="tab" id="mobIndTabBtnVisibility" data-ind-tab="visibility" aria-selected="false">Visibility</button>\n        </div>\n        <div class="tv-mob-set-body">\n          <div class="mobile-settings-pane" id="mobIndPaneInputs" role="tabpanel" aria-labelledby="mobIndTabBtnInputs"></div>\n          <div class="mobile-settings-pane" id="mobIndPaneStyle" role="tabpanel" aria-labelledby="mobIndTabBtnStyle" hidden></div>\n          <div class="mobile-settings-pane" id="mobIndPaneVisibility" role="tabpanel" aria-labelledby="mobIndTabBtnVisibility" hidden></div>\n        </div>\n        <div class="mobile-settings-footer">\n          <button type="button" class="mobile-settings-more-btn" id="mobileIndSetMoreBtn" aria-label="More options" title="More options">•••</button>\n          <div class="mobile-settings-footer-actions">\n            <button type="button" class="mobile-settings-cancel-btn" id="mobileIndSetCancelBtn">Cancel</button>\n            <button type="button" class="mobile-settings-ok-btn" id="mobileIndSetOkBtn">Ok</button>\n          </div>\n        </div>\n      </section>\n\n      <div class="tv-mob-sheet-backdrop" id="mobileIndMoreBackdrop" hidden></div>\n      <section class="tv-mob-sheet tv-mob-sheet-mini" id="mobileIndMoreSheet" role="dialog" aria-modal="true" aria-label="Settings actions" hidden>\n        <div class="tv-mob-handle-wrap" id="mobileIndMoreHandle"><div class="tv-mob-handle" aria-hidden="true"></div></div>\n        <div class="mobile-ctx-list">\n          <button type="button" class="mobile-ctx-item" id="mobileIndCloneBtn"><span class="mobile-ctx-label">Clone</span></button>\n          <button type="button" class="mobile-ctx-item" id="mobileIndResetBtn"><span class="mobile-ctx-label">Reset settings</span></button>\n          <button type="button" class="mobile-ctx-item" id="mobileIndSaveDefBtn"><span class="mobile-ctx-label">Save as default</span></button>\n        </div>\n      </section>\n\n      <div class="tv-mob-sheet-backdrop" id="mobileTfBackdrop" hidden></div>\n      <section class="tv-mob-sheet tv-mob-sheet-tf" id="mobileTfSheet" role="dialog" aria-modal="true" aria-label="Timeframe and date range" hidden>\n        <div class="tv-mob-handle-wrap" id="mobileTfHandle"><div class="tv-mob-handle" aria-hidden="true"></div></div>\n        <div class="tv-mob-tf-body">\n          <div>\n            <h3 class="tv-mob-tf-h">Date range</h3>\n            <div class="tv-mob-tf-row" id="mobileTfRangeRow">\n              <button type="button" class="tv-mob-tf-tile tv-mob-tf-range-pill" data-mob-range="1d">1D</button>\n              <button type="button" class="tv-mob-tf-tile tv-mob-tf-range-pill" data-mob-range="5d">5D</button>\n              <button type="button" class="tv-mob-tf-tile tv-mob-tf-range-pill" data-mob-range="1m">1M</button>\n              <button type="button" class="tv-mob-tf-tile tv-mob-tf-range-pill" data-mob-range="3m">3M</button>\n              <button type="button" class="tv-mob-tf-tile tv-mob-tf-range-pill" data-mob-range="6m">6M</button>\n              <button type="button" class="tv-mob-tf-tile tv-mob-tf-range-pill" data-mob-range="ytd">YTD</button>\n              <button type="button" class="tv-mob-tf-tile tv-mob-tf-range-pill" data-mob-range="1y">1Y</button>\n              <button type="button" class="tv-mob-tf-tile tv-mob-tf-range-pill" data-mob-range="5y">5Y</button>\n              <button type="button" class="tv-mob-tf-tile tv-mob-tf-range-pill" data-mob-range="all">All</button>\n            </div>\n          </div>\n          <div class="tv-mob-tf-divider"></div>\n          <div class="tv-mob-tf-intervals-sec">\n            <h3 class="tv-mob-tf-h">Interval</h3>\n            <div class="tv-mob-tf-fav-wrap" id="mobileTfFavWrap" hidden>\n              <div class="tv-mob-tf-subh">Favorites</div>\n              <div class="tv-mob-tf-row" id="mobileTfFavRow"></div>\n            </div>\n            <div id="mobileTfGroups"></div>\n          </div>\n        </div>\n        <div class="tv-mob-tf-footer">\n          <button type="button" class="tv-mob-tf-add-btn" id="mobileAddCustomTfBtn">+ Add custom interval</button>\n        </div>\n      </section>\n\n      <div class="tv-mob-sheet-backdrop tv-mob-custom-tf-backdrop" id="mobileCustomTfBackdrop" hidden></div>\n      <section class="tv-mob-custom-tf-modal" id="mobileCustomTfModal" role="dialog" aria-modal="true" aria-labelledby="mobileCustomTfTitle" hidden>\n        <h2 class="tv-mob-custom-tf-title" id="mobileCustomTfTitle">Add custom interval</h2>\n        <div class="tv-mob-custom-tf-fields">\n          <input type="number" id="mobileCustomTfVal" class="tv-mob-custom-tf-input" inputmode="numeric" min="1" max="999" value="10" aria-label="Interval value" />\n          <select id="mobileCustomTfUnit" class="tv-mob-custom-tf-select" aria-label="Interval unit">\n            <option value="m">Minutes</option>\n            <option value="h">Hours</option>\n            <option value="d">Days</option>\n            <option value="w">Weeks</option>\n            <option value="M">Months</option>\n          </select>\n        </div>\n        <div class="tv-mob-custom-tf-err" id="mobileCustomTfErr" hidden>Enter an integer from 1 to 999.</div>\n        <div class="tv-mob-custom-tf-actions">\n          <button type="button" class="tv-mob-custom-tf-btn muted" id="mobileCustomTfResetBtn">Reset</button>\n          <div class="tv-mob-custom-tf-right">\n            <button type="button" class="tv-mob-custom-tf-btn" id="mobileCustomTfCancelBtn">Cancel</button>\n            <button type="button" class="tv-mob-custom-tf-btn primary" id="mobileCustomTfAddBtn">Add</button>\n          </div>\n        </div>\n      </section>\n\n      <div class="tv-mob-sheet-backdrop" id="mobileMoreBackdrop" hidden></div>\n      <section class="tv-mob-sheet tv-mob-sheet-more" id="mobileMoreSheet" role="dialog" aria-modal="true" aria-label="Analysis hub" hidden>\n        <div class="tv-mob-handle-wrap" id="mobileMoreHandle"><div class="tv-mob-handle" aria-hidden="true"></div></div>\n        <div class="tv-mob-sheet-head">\n          <h2 class="tv-mob-sheet-title" data-i18n="hub.title">Analysis hub</h2>\n          <button type="button" class="tv-mob-close-btn" id="mobileMoreCloseBtn" aria-label="Close analysis hub">${o}</button>\n        </div>\n        <div class="tv-mob-more-body">\n          <div class="tv-mob-hub-grid">\n            <button type="button" class="tv-mob-hub-card" id="hubChartSettingsBtn">\n              ${a}\n              <span data-i18n="hub.chart_settings">Chart settings</span>\n            </button>\n            <button type="button" class="tv-mob-hub-card" id="hubResetViewBtn">\n              <svg viewBox="0 0 24 24"><path d="M3 12a9 9 0 1 0 3-6.7L3 8"/><path d="M3 3v5h5"/></svg>\n              <span data-i18n="hub.reset_view">Reset view</span>\n            </button>\n            <button type="button" class="tv-mob-hub-card" id="hubRefreshBtn">\n              <svg viewBox="0 0 24 24"><path d="M21 12a9 9 0 0 1-15 6.7L3 16"/><path d="M3 12a9 9 0 0 1 15-6.7L21 8"/><path d="M21 3v5h-5"/></svg>\n              <span data-i18n="hub.refresh">Refresh</span>\n            </button>\n          </div>\n          <div class="tv-mob-tf-subh" style="margin:2px 0 0" data-i18n="hub.tools">Tools</div>\n          <div class="tv-mob-hub-grid tv-mob-hub-grid-2">\n            <button type="button" class="tv-mob-hub-card filled" id="hubIndicatorsBtn">\n              <svg viewBox="0 0 24 24"><path d="M3 16l4.5-5 3.5 3.5L16.5 8 21 12"/><path d="M3 20l4.5-3.5 3.5 2.5L16.5 14 21 17" opacity="0.65"/></svg>\n              <span data-i18n="hub.indicators">Indicators</span>\n            </button>\n            <button type="button" class="tv-mob-hub-card filled" id="hubPineStudioBtn">\n              <svg viewBox="0 0 24 24"><path d="M8 9l-4 3 4 3M16 9l4 3-4 3M13 6l-2 12"/></svg>\n              <span>ClassiQa Script</span>\n            </button>\n            <button type="button" class="tv-mob-hub-card filled" id="hubScannerBtn">\n              <svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4.35-4.35"/><path d="M8 11h6M11 8v6"/></svg>\n              <span data-i18n="scanner.title">Scanner</span>\n            </button>\n            <button type="button" class="tv-mob-hub-card filled" id="hubThemeBtn">\n              <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>\n              <span id="hubThemeLabel">Day / Night</span>\n            </button>\n            <button type="button" class="tv-mob-hub-card filled" id="hubLegendBtn">\n              <svg viewBox="0 0 24 24"><path d="M1 12s4-7 11-7 11 7 11 7-4 7-11 7-11-7-11-7z"/><circle cx="12" cy="12" r="3"/></svg>\n              <span id="hubLegendLabel">Hide legend</span>\n            </button>\n          </div>\n        </div>\n      </section>\n\n      <div class="tv-mob-sheet-backdrop" id="mobileChartSettingsBackdrop" hidden></div>\n      <section class="tv-mob-sheet tv-mob-sheet-full" id="mobileChartSettingsModal" role="dialog" aria-modal="true" aria-labelledby="mobileChartSetTitle" hidden>\n        <div class="tv-mob-sheet-head">\n          <div style="display:flex;align-items:center;gap:8px;min-width:0">\n            <button type="button" class="tv-mob-back-title-btn" id="mobileChartSetBackBtn" aria-label="Back to settings" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 18l-6-6 6-6"/></svg></button>\n            <h2 class="tv-mob-sheet-title" id="mobileChartSetTitle">Settings</h2>\n          </div>\n          <button type="button" class="tv-mob-close-btn" id="mobileChartSetCloseBtn" aria-label="Close chart settings">${o}</button>\n        </div>\n        <div class="tv-mob-set-body" id="mobileChartSetBody"></div>\n        <div class="mobile-settings-footer">\n          <button type="button" class="mobile-settings-more-btn" id="mobileChartSetResetBtn" title="Reset chart settings">Reset</button>\n          <div class="mobile-settings-footer-actions">\n            <button type="button" class="mobile-settings-cancel-btn" id="mobileChartSetCancelBtn">Cancel</button>\n            <button type="button" class="mobile-settings-ok-btn" id="mobileChartSetOkBtn">Ok</button>\n          </div>\n        </div>\n      </section>\n    `);const m=document.getElementById("mobileIndicatorsBackdrop"),b=document.getElementById("mobileIndicatorsSheet"),p=document.getElementById("mobileIndicatorsHandle"),g=document.getElementById("mobileIndSearchInput"),h=document.getElementById("mobileIndSearchClear"),y=document.getElementById("mobileIndList"),f=document.getElementById("mobileIndStudioBar"),v=document.getElementById("mobileIndSubcatTabs"),w=u(m,b,p);let S="technicals",E="all",C=[];function F(){if(!y)return;const e=(g?.value||"").trim().toLowerCase();h&&(h.hidden=!e),f&&(f.hidden="scripts"!==S),v&&(v.hidden="technicals"!==S||!!e);const t=s.map(e=>{const t=(n=e.id,window.builtinIndicatorManager&&"function"==typeof window.builtinIndicatorManager.countByType?window.builtinIndicatorManager.countByType(n):window.indicatorConfig&&window.indicatorConfig[n]&&window.indicatorConfig[n].enabled?1:0);var n;return{kind:"builtin",id:e.id,favKey:"b:"+e.id,name:e.name,short:e.short||e.name,sub:e.sub,category:e.category||"trend",categories:Array.isArray(e.categories)?e.categories:[e.category||"trend"],keywords:Array.isArray(e.keywords)?e.keywords:[],count:t,active:t>0}}),i=window.classiqaScriptManager&&"function"==typeof window.classiqaScriptManager.getAllActive?window.classiqaScriptManager.getAllActive():[],o=(C||[]).map(e=>{const t=String(e.name||"").toLowerCase(),n=i.filter(n=>n.scriptId===e.id||String(n.title||"").toLowerCase()===t).length;return{kind:"script",id:e.id,favKey:"s:"+e.id,name:e.name||"ClassiQa Script",sub:e.badge||"ClassiQa Script",scriptObj:e,count:n,active:n>0}});let l=[];if(l=e?[...t,...o].filter(t=>"builtin"===t.kind&&window.ClassiQaBuiltinIndicators?.matchesCatalogQuery?window.ClassiQaBuiltinIndicators.matchesCatalogQuery(t,e):t.name.toLowerCase().includes(e)||t.sub.toLowerCase().includes(e)):"favorites"===S?[...t,...o].filter(e=>c.has(e.favKey)||c.has(e.id)):"scripts"===S?o:"all"!==E?t.filter(e=>e.categories.includes(E)):t,!l.length)return void(y.innerHTML=`<div class="mobile-drawings-empty">${e?"No matching indicators found.":"scripts"===S?"No saved Pine scripts yet. Tap + New Script above.":"No favorite indicators yet. Tap ☆ to save one."}</div>`);const r=e=>{const t=c.has(e.favKey)||c.has(e.id);return`\n          <div class="tv-mob-ind-row" data-ind-kind="${e.kind}" data-ind-id="${n(e.id)}" data-fav-key="${n(e.favKey)}" role="button" tabindex="0">\n            <button type="button" class="tv-mob-ind-star${t?" is-fav":""}" data-ind-star="${n(e.favKey)}" aria-label="${t?"Remove from favorites":"Add to favorites"}">${t?"★":"☆"}</button>\n            <div class="tv-mob-ind-main">\n              <div class="tv-mob-ind-title">${n(e.name)}</div>\n              <div class="tv-mob-ind-sub">${n(e.sub)}</div>\n            </div>\n            ${e.count>0?`<span class="tv-mob-ind-badge" data-count="${e.count}">✓ ${e.count}</span>`:""}\n            ${"builtin"===e.kind?`<button type="button" class="tv-mob-ind-gear" data-ind-gear="${n(e.id)}" aria-label="Configure ${n(e.name)}">${a}</button>`:""}\n          </div>\n        `};if(e||"technicals"!==S||"all"!==E)y.innerHTML=l.map(r).join("");else{const e=[{id:"classiqa",label:window.cqI18n&&"function"==typeof window.cqI18n.t?window.cqI18n.t("indicators.cat_classiqa","ClassiQa Indicators"):"ClassiQa Indicators"},{id:"trend",label:"Trend / Overlays"},{id:"momentum",label:"Momentum / Oscillators"},{id:"volume",label:"Volume"}];y.innerHTML=e.map(e=>{const t=l.filter(t=>t.category===e.id);return t.length?`<div class="tv-mob-ind-sec-label">${n(e.label)}</div>`+t.map(r).join(""):""}).join("")}}async function k(){w.open(),F(),await async function(){const e=window.ClassiQaScript&&window.ClassiQaScript.Storage;if("function"!=typeof e)return[];try{const t=new e;C=t.getAll()}catch(e){C=[]}return C}(),w.isOpen()&&F()}document.getElementById("mobileIndicatorsCloseBtn")?.addEventListener("click",w.close),g?.addEventListener("input",F),h?.addEventListener("click",()=>{g&&(g.value=""),F(),g?.focus()}),document.querySelectorAll(".tv-mob-pill-tab[data-ind-cat]").forEach(e=>{e.addEventListener("click",()=>{S=e.dataset.indCat||"technicals",document.querySelectorAll(".tv-mob-pill-tab[data-ind-cat]").forEach(t=>{const n=t===e;t.classList.toggle("active",n),t.setAttribute("aria-selected",n?"true":"false")}),F()})}),document.querySelectorAll(".tv-mob-subcat-tab[data-ind-subcat]").forEach(e=>{e.addEventListener("click",()=>{E=e.dataset.indSubcat||"all",document.querySelectorAll(".tv-mob-subcat-tab[data-ind-subcat]").forEach(t=>{const n=t===e;t.classList.toggle("active",n),t.setAttribute("aria-selected",n?"true":"false")}),F()})}),y?.addEventListener("click",t=>{const n=t.target.closest("[data-ind-star]");if(n){t.stopPropagation();const i=n.getAttribute("data-ind-star"),o=i.replace(/^[bs]:/,"");return c.has(i)||c.has(o)?(c.delete(i),c.delete(o)):c.add(i),function(){try{localStorage.setItem(e,JSON.stringify([...c]))}catch(e){}}(),void F()}const o=t.target.closest("[data-ind-gear]");if(o){t.stopPropagation();const e=o.getAttribute("data-ind-gear");let n=e;if(window.builtinIndicatorManager){const t=window.builtinIndicatorManager.getByType(e);let i=t.length?t[t.length-1]:null;i&&(i.id!==i.type||i.config.enabled)||(i=window.builtinIndicatorManager.addInstance(e)),i&&(n=i.id)}return w.close(),void W({kind:"builtin",id:n})}const a=t.target.closest(".tv-mob-ind-row");if(!a)return;const s=a.getAttribute("data-ind-kind"),l=a.getAttribute("data-ind-id");if("builtin"===s)!function(e){if(window.builtinIndicatorManager&&"function"==typeof window.builtinIndicatorManager.addInstance){const t=window.builtinIndicatorManager.addInstance(e);if(t){const n=window.ClassiQaBuiltinIndicators?.formatInstanceLabel?.(t.type,t.config)||t.type.toUpperCase(),o=window.builtinIndicatorManager.countByType(e);i(`Added ${n}`+(o>1?` (${o})`:""))}return t}const t=window.indicatorConfig;t&&t[e]&&(t[e].enabled=!0,"function"==typeof window.applySeriesStyles&&window.applySeriesStyles(),"function"==typeof window.recalc&&window.recalc(),window.cqMobile?.syncMobileLegend?.())}(l),F();else if("script"===s){const e=C.find(e=>String(e.id)===String(l));e&&async function(e){const t=window.classiqaScriptManager;if(!t||!e)return;w.close();const n=t.applyScript(e.code||e.content,{},{scriptId:e.id,titleOverride:e.name});window.cqMobile?.syncMobileLegend?.(),n&&n.success?i(`Added "${n.title}"`):i("Failed to add script indicator")}(e)}}),document.getElementById("mobileIndOpenStudioBtn")?.addEventListener("click",()=>{w.close(),"function"==typeof window.openClassiqaScript?window.openClassiqaScript("code"):document.getElementById("btnToggleClassiqaScriptBottom")?.click()}),document.getElementById("mobileIndNewScriptBtn")?.addEventListener("click",()=>{w.close(),"function"==typeof window.openClassiqaScript&&window.openClassiqaScript("code"),window.classiqaScriptPanel?.newScript?.()});const I=document.getElementById("mobileIndSettingsBackdrop"),M=document.getElementById("mobileIndSettingsModal"),x=document.getElementById("mobileIndSetTitle"),A=document.getElementById("mobIndPaneInputs"),B=document.getElementById("mobIndPaneStyle"),L=document.getElementById("mobIndPaneVisibility"),T=u(document.getElementById("mobileIndMoreBackdrop"),document.getElementById("mobileIndMoreSheet"),document.getElementById("mobileIndMoreHandle"));let D=null,P=null;function q(e){window.ClassiQaIndicatorSettingsUI?.closePopovers?.(),["inputs","style","visibility"].forEach(t=>{const n=t.charAt(0).toUpperCase()+t.slice(1),i=document.getElementById("mobIndTabBtn"+n),o=document.getElementById("mobIndPane"+n),a=t===e;i&&(i.classList.toggle("active",a),i.setAttribute("aria-selected",a?"true":"false")),o&&(o.hidden=!a)})}function $(e,t,i,o,a,s){const l=document.createElement("div");l.className="mob-set-row",l.innerHTML=`<span class="mob-set-label">${n(e)}</span><input type="number" class="tv-mob-set-input" value="${n(t)}" ${null!=i?`min="${i}"`:""} ${null!=o?`max="${o}"`:""} step="${a||1}" />`;const r=l.querySelector("input");return r.addEventListener("input",()=>{const e=a&&a<1?parseFloat(r.value):parseInt(r.value,10);!isNaN(e)&&(null==i||e>=i)&&(null==o||e<=o)?(r.classList.remove("invalid"),s(e)):r.classList.add("invalid")}),l}function N(e,t,i,o){const a=document.createElement("div");a.className="mob-set-row";const s=t.map(e=>`<option value="${n(e.value??e)}"${String(e.value??e)===String(i)?" selected":""}>${n(e.label??e)}</option>`).join("");return a.innerHTML=`<span class="mob-set-label">${n(e)}</span><select class="mob-set-select">${s}</select>`,a.querySelector("select").addEventListener("change",e=>o(e.target.value)),a}function O(e,t,i){const o=document.createElement("label");return o.className="mob-set-check-row",o.innerHTML=`<input type="checkbox" ${t?"checked":""} /><span>${n(e)}</span>`,o.querySelector("input").addEventListener("change",e=>i(e.target.checked)),o}function R(e,t="#2962ff"){if("string"!=typeof e)return t;const n=e.trim();if(/^#[0-9a-f]{6}$/i.test(n))return n.toLowerCase();let i=/^#([0-9a-f]{3})$/i.exec(n);if(i)return("#"+i[1][0]+i[1][0]+i[1][1]+i[1][1]+i[1][2]+i[1][2]).toLowerCase();if(i=/^#([0-9a-f]{6})[0-9a-f]{2}$/i.exec(n),i)return("#"+i[1]).toLowerCase();if(i=/^rgba?\(\s*(\d+(?:\.\d+)?)\s*,\s*(\d+(?:\.\d+)?)\s*,\s*(\d+(?:\.\d+)?)/i.exec(n),i){const e=e=>Math.max(0,Math.min(255,Math.round(Number(e)))).toString(16).padStart(2,"0");return`#${e(i[1])}${e(i[2])}${e(i[3])}`}const o=window.ClassiQaScript?.TA?.resolveColor?.(n,null);return o&&o!==n?R(o,t):t}function U(e,t,i,o,a){const s=document.createElement("div");s.className="mob-set-row";const l=R(t,"#2962ff");s.innerHTML=`\n        <span class="mob-set-label">${n(e)}</span>\n        <div class="mob-set-line-pill">\n          <label class="mob-swatch-box"><input type="color" value="${n(l)}" /><span class="mob-swatch-fill" style="background:${n(l)}"></span></label>\n          ${a?`<select class="mob-inline-select">${[1,2,3,4].map(e=>`<option value="${e}"${Number(i)===e?" selected":""}>${e} px</option>`).join("")}</select>`:""}\n        </div>`;const r=s.querySelector('input[type="color"]'),d=s.querySelector(".mob-swatch-fill"),c=e=>{const t=R(e.target.value,l);d.style.background=t,o(t)};return r.addEventListener("input",c),r.addEventListener("change",c),a&&s.querySelector("select").addEventListener("change",e=>a(parseInt(e.target.value,10)||1)),s}function H(e,t,n){e.innerHTML="",l.forEach(i=>{const o=t[i.key]||(i.hasRange?{enabled:!0,min:i.lo,max:i.hi}:{enabled:!0});if(!i.hasRange){const a=O(i.label,!1!==o.enabled,e=>{t[i.key]={enabled:e},n()});return void e.appendChild(a)}const a=document.createElement("div");a.className="mob-vis-row";const s=!1!==o.enabled;a.innerHTML=`\n          <label class="mob-set-check-row"><input type="checkbox" ${s?"checked":""} /><span>${i.label}</span></label>\n          <div class="mob-vis-ranges">\n            <input type="number" class="mob-vis-input" value="${o.min??i.lo}" min="${i.lo}" max="${i.hi}" ${s?"":"disabled"} aria-label="${i.label} min" />\n            <span class="mob-vis-dash">–</span>\n            <input type="number" class="mob-vis-input" value="${o.max??i.hi}" min="${i.lo}" max="${i.hi}" ${s?"":"disabled"} aria-label="${i.label} max" />\n          </div>`;const l=a.querySelector('input[type="checkbox"]'),[r,d]=a.querySelectorAll(".mob-vis-input"),c=()=>{const e=l.checked;r.disabled=!e,d.disabled=!e;const o=Math.max(i.lo,Math.min(i.hi,parseInt(r.value,10)||i.lo)),a=Math.max(o,Math.min(i.hi,parseInt(d.value,10)||i.hi));t[i.key]={enabled:e,min:o,max:a},n()};l.addEventListener("change",c),r.addEventListener("input",c),d.addEventListener("input",c),e.appendChild(a)})}function G(){const e=window.builtinIndicatorManager&&"function"==typeof window.builtinIndicatorManager.getAll?window.builtinIndicatorManager.getAll().map(e=>e.config):window.indicatorConfig?Object.values(window.indicatorConfig):[];let t=!1;e.forEach(e=>{if(e&&e.visibility){const n=r(e.visibility,window.interval);!n&&e.enabled?(e._hiddenByInterval=!0,e.enabled=!1,t=!0):n&&e._hiddenByInterval&&(e._hiddenByInterval=!1,e.enabled=!0,t=!0)}}),t&&(window.applySeriesStyles?.(),window.recalc?.())}function _(e){const t=window.builtinIndicatorManager,n=t?t.resolve(e):null,i=n?n.type:e,o=n?n.config:window.indicatorConfig?.[e];if(!o)return;o.visibility||(o.visibility={ticks:{enabled:!0},seconds:{enabled:!0,min:1,max:59},minutes:{enabled:!0,min:1,max:59},hours:{enabled:!0,min:1,max:24},days:{enabled:!0,min:1,max:366},weeks:{enabled:!0,min:1,max:52},months:{enabled:!0,min:1,max:12}});const a=s.find(e=>e.id===i),l=window.ClassiQaBuiltinIndicators,r=()=>n&&n.id!==n.type&&l?.formatInstanceLabel?l.formatInstanceLabel(i,o):a?a.short:i.toUpperCase();x&&(x.textContent=r());const d=()=>{x&&(x.textContent=r()),window.applySeriesStyles?.(),window.recalc?.()};A.innerHTML="",B.innerHTML="";const c=window.ClassiQaIndicatorSettingsUI;if(Boolean(c&&a&&(a.hasOutputInputSections||Array.isArray(a.styleSchema)&&a.styleSchema.some(e=>"tvPlot"===e.type||"tvFill"===e.type)))){const e=()=>{c.renderStyleTab(B,a,o,{onChange:d})};c.renderInputsTab(A,a,o,{onChange:d,onRerenderStyle:e}),e()}else{const e=document.createElement("div");if(e.className="mob-set-section-label",e.textContent=(a?a.short:i)+" SETTINGS",A.appendChild(e),"wavyTunnel"===i)A.appendChild($("Wave Period (H/C/L)",o.wavePeriod,2,200,1,e=>{o.wavePeriod=e,d()})),A.appendChild($("Tunnel Fast EMA",o.tunnelFastPeriod,5,500,1,e=>{o.tunnelFastPeriod=e,d()})),A.appendChild($("Tunnel Slow EMA",o.tunnelSlowPeriod,5,500,1,e=>{o.tunnelSlowPeriod=e,d()})),B.appendChild(O("Show Wavy Tunnel",!!o.enabled,e=>{o.enabled=e,d()})),B.appendChild(U("Wave Close",o.waveCloseColor,o.waveCloseWidth,e=>{o.waveCloseColor=e,d()},e=>{o.waveCloseWidth=e,d()})),B.appendChild(U("Wave High/Low Band",o.waveBandColor,o.waveBandWidth,e=>{o.waveBandColor=e,d()},e=>{o.waveBandWidth=e,d()})),B.appendChild(U("Tunnel Fast EMA",o.tunnelFastColor,o.tunnelFastWidth,e=>{o.tunnelFastColor=e,d()},e=>{o.tunnelFastWidth=e,d()})),B.appendChild(U("Tunnel Slow EMA",o.tunnelSlowColor,o.tunnelSlowWidth,e=>{o.tunnelSlowColor=e,d()},e=>{o.tunnelSlowWidth=e,d()}));else if("ewo"===i)A.appendChild($("Fast SMA Period",o.fastPeriod,1,100,1,e=>{o.fastPeriod=e,d()})),A.appendChild($("Slow SMA Period",o.slowPeriod,2,300,1,e=>{o.slowPeriod=e,d()})),A.appendChild(N("Source",["hl2","close","hlc3","ohlc4"],o.source||"hl2",e=>{o.source=e,d()})),B.appendChild(O("Show EWO",!!o.enabled,e=>{o.enabled=e,d()})),B.appendChild(U("Bullish Bar",o.upColor,null,e=>{o.upColor=e,d()})),B.appendChild(U("Bearish Bar",o.downColor,null,e=>{o.downColor=e,d()}));else if("rsi"===i)A.appendChild($("RSI Length",o.period,2,100,1,e=>{o.period=e,d()})),A.appendChild(N("Source",["Close"],"Close",()=>{})),B.appendChild(O("RSI",!!o.enabled,e=>{o.enabled=e,d()})),B.appendChild(U("RSI Line",o.lineColor,o.lineWidth,e=>{o.lineColor=e,d()},e=>{o.lineWidth=e,d()})),B.appendChild($("RSI Upper Band",o.upperBound,50,95,1,e=>{o.upperBound=e,d()})),B.appendChild($("RSI Lower Band",o.lowerBound,5,50,1,e=>{o.lowerBound=e,d()})),B.appendChild(U("Band Lines",o.boundColor,null,e=>{o.boundColor=e,d()}));else if("macd"===i)A.appendChild($("Fast Length",o.fastPeriod,1,100,1,e=>{o.fastPeriod=e,d()})),A.appendChild($("Slow Length",o.slowPeriod,2,200,1,e=>{o.slowPeriod=e,d()})),A.appendChild($("Signal Smoothing",o.signalPeriod,1,100,1,e=>{o.signalPeriod=e,d()})),B.appendChild(O("Show MACD",!!o.enabled,e=>{o.enabled=e,d()})),B.appendChild(U("MACD",o.macdColor,o.macdWidth,e=>{o.macdColor=e,d()},e=>{o.macdWidth=e,d()})),B.appendChild(U("Signal",o.signalColor,o.signalWidth,e=>{o.signalColor=e,d()},e=>{o.signalWidth=e,d()})),B.appendChild(U("Histogram Grow",o.histUpColor,null,e=>{o.histUpColor=e,d()})),B.appendChild(U("Histogram Fall",o.histDownColor,null,e=>{o.histDownColor=e,d()}));else if("volume"===i)A.appendChild($("Volume MA Length",o.maPeriod,2,200,1,e=>{o.maPeriod=e,d()})),B.appendChild(O("Show Volume",!!o.enabled,e=>{o.enabled=e,d()})),B.appendChild(U("Volume MA",o.maColor,null,e=>{o.maColor=e,d()}));else if(a&&(a.inputsSchema||a.styleSchema)){const e=Array.isArray(a.inputsSchema)?a.inputsSchema:[];if(e.length)e.forEach(e=>{"select"===e.type?A.appendChild(N(e.label,e.options||[],o[e.key],t=>{o[e.key]=t,d()})):A.appendChild($(e.label,o[e.key],e.min,e.max,e.step||("float"===e.type?.1:1),t=>{o[e.key]=t,d()}))});else{const e=document.createElement("div");e.style.cssText="color:#787b86;font-size:14px;padding:6px 0",e.textContent="This indicator has no configurable inputs.",A.appendChild(e)}B.appendChild(O("Show "+(a.short||i.toUpperCase()),!!o.enabled,e=>{o.enabled=e,d()})),(a.styleSchema||[]).forEach(e=>{"colorWidth"===e.type?B.appendChild(U(e.label,o[e.key],o[e.widthKey],t=>{o[e.key]=t,d()},t=>{o[e.widthKey]=t,d()})):"color"===e.type?B.appendChild(U(e.label,o[e.key],null,t=>{o[e.key]=t,d()})):"checkbox"===e.type?B.appendChild(O(e.label,!1!==o[e.key],t=>{o[e.key]=t,d()})):"num"===e.type&&B.appendChild($(e.label,o[e.key],e.min,e.max,e.step||1,t=>{o[e.key]=t,d()}))})}}H(L,o.visibility,G)}function X(e){if(e){if(e.visibility||(e.visibility={ticks:{enabled:!0},seconds:{enabled:!0,min:1,max:59},minutes:{enabled:!0,min:1,max:59},hours:{enabled:!0,min:1,max:24},days:{enabled:!0,min:1,max:366},weeks:{enabled:!0,min:1,max:52},months:{enabled:!0,min:1,max:12}}),x&&(x.textContent=e.title||"Indicator"),A.innerHTML="",B.innerHTML="",e.inputDefs&&e.inputDefs.length){const t=new Map;e.inputDefs.forEach(e=>{const n=e.group||"General Settings";t.has(n)||t.set(n,[]),t.get(n).push(e)}),t.forEach((t,i)=>{const o=document.createElement("div");o.className="mob-set-section-label",o.textContent=i,A.appendChild(o),t.forEach(t=>{const i=e.inputs&&void 0!==e.inputs[t.varName]?e.inputs[t.varName]:t.defval,o=t.title||t.varName;if(t.options&&Array.isArray(t.options)&&t.options.length)A.appendChild(N(o,t.options,i,n=>{e.inputs[t.varName]=n}));else if("bool"===t.type)A.appendChild(O(o,!!i,n=>{e.inputs[t.varName]=n}));else if("color"===t.type)A.appendChild(U(o,i,null,n=>{e.inputs[t.varName]=n}));else if("int"===t.type||"float"===t.type)A.appendChild($(o,i,t.minval,t.maxval,t.step||("float"===t.type?.1:1),n=>{e.inputs[t.varName]=n}));else{const a=document.createElement("div");a.className="mob-set-row",a.innerHTML=`<span class="mob-set-label">${n(o)}</span><input type="text" class="tv-mob-set-input" value="${n(i??"")}" />`,a.querySelector("input").addEventListener("input",n=>{e.inputs[t.varName]=n.target.value}),A.appendChild(a)}})})}else A.innerHTML='<div style="color:#787b86;font-size:14px">This indicator has no configurable inputs.</div>';B.appendChild(O("Show Indicator",!1!==e.enabled,t=>{const n=window.classiqaScriptManager;n&&Boolean(e.enabled)!==t&&n.toggleInstance(e.id)})),Array.isArray(e.seriesList)&&e.seriesList.forEach((t,n)=>{const i=t.id||"plot_"+n,o=t.title||"Plot "+(n+1),a=e.plotStyles&&e.plotStyles[i]||{},s=a.color||t.baseColor||"#12D6E8",l=a.linewidth||t.def&&t.def.linewidth||2,r="histogram"===t.style,d=U(o,s,r?null:l,n=>{const o=window.classiqaScriptManager;if(o&&"function"==typeof o.setPlotStyle)o.setPlotStyle(e.id,i,{color:n});else{t.baseColor=n;try{t.series?.applyOptions({color:n})}catch(e){}}},r?null:n=>{const o=window.classiqaScriptManager;if(o&&"function"==typeof o.setPlotStyle)o.setPlotStyle(e.id,i,{linewidth:n});else{t.def&&(t.def.linewidth=n);try{t.series?.applyOptions({lineWidth:n})}catch(e){}}});d.setAttribute("data-plot-id",i),B.appendChild(d)}),H(L,e.visibility,()=>{const t=r(e.visibility,window.interval),n=window.classiqaScriptManager;n&&(t||!1===e.enabled?t&&!1===e.enabled&&n.toggleInstance(e.id):n.toggleInstance(e.id))})}}function W(e){if(M&&e){if("builtin"===e.kind){const t=window.builtinIndicatorManager?window.builtinIndicatorManager.resolve(e.id):null,n=t?t.config:window.indicatorConfig?.[e.id];if(!n)return;D={kind:"builtin",id:t?t.id:e.id},P=JSON.parse(JSON.stringify(n)),_(D.id)}else{if("pine"!==e.kind)return;{D=e;const t=window.classiqaScriptManager,n=t?.instances?.get(e.id);if(!n)return;P=JSON.parse(JSON.stringify({inputs:n.inputs||{},enabled:!1!==n.enabled,visibility:n.visibility||null,plotStyles:n.plotStyles||{}})),X(n)}}q("inputs"),I&&(I.hidden=!1,requestAnimationFrame(()=>I.classList.add("is-open"))),M.hidden=!1,requestAnimationFrame(()=>M.classList.add("is-open"))}}function V(){window.ClassiQaIndicatorSettingsUI?.closePopovers?.(),T.close(),I&&(I.classList.remove("is-open"),I.hidden=!0),M&&(M.classList.remove("is-open"),M.hidden=!0)}function j(){if(D&&P)if("builtin"===D.kind){const e=window.builtinIndicatorManager?.resolve(D.id),t=e?e.config:window.indicatorConfig?.[D.id];t&&(Object.keys(t).forEach(e=>delete t[e]),Object.assign(t,JSON.parse(JSON.stringify(P))),window.applySeriesStyles?.(),window.recalc?.())}else if("pine"===D.kind&&window.classiqaScriptManager){const e=window.classiqaScriptManager,t=e.instances?.get(D.id);t&&(t.inputs=JSON.parse(JSON.stringify(P.inputs||{})),t.visibility=P.visibility,"function"==typeof e.setPlotStyles&&e.setPlotStyles(t.id,P.plotStyles||{},{save:!1}),Boolean(t.enabled)!==Boolean(P.enabled)&&e.toggleInstance(t.id))}D=null,P=null,V()}document.querySelectorAll(".tv-mob-set-tab[data-ind-tab]").forEach(e=>{e.addEventListener("click",()=>q(e.dataset.indTab))}),I?.addEventListener("click",j),document.getElementById("mobileIndSetCloseBtn")?.addEventListener("click",j),document.getElementById("mobileIndSetCancelBtn")?.addEventListener("click",j),document.getElementById("mobileIndSetOkBtn")?.addEventListener("click",function(){if(D){if("builtin"===D.kind)window.applySeriesStyles?.(),window.recalc?.(),window.saveStoredConfig?.(window.indicatorConfig);else if("pine"===D.kind&&window.classiqaScriptManager){const e=window.classiqaScriptManager,t=e.instances?.get(D.id);if(t){const n=P?.inputs||{},i=t.inputs||{};JSON.stringify(n)!==JSON.stringify(i)?e.updateInputs(t.id,Object.assign({},i)):"function"==typeof e.setPlotStyles?e.setPlotStyles(t.id,t.plotStyles||{},{save:!0}):e.saveState?.()}}window.cqMobile?.syncMobileLegend?.()}D=null,P=null,V()}),document.getElementById("mobileIndSetMoreBtn")?.addEventListener("click",()=>{window.ClassiQaIndicatorSettingsUI?.closePopovers?.(),T.open()}),document.getElementById("mobileIndCloneBtn")?.addEventListener("click",()=>{if(T.close(),D){if("builtin"===D.kind){window.applySeriesStyles?.(),window.recalc?.();const e=window.builtinIndicatorManager?.cloneInstance(D.id);if(e){i(`Cloned ${window.ClassiQaBuiltinIndicators?.formatInstanceLabel?.(e.type,e.config)||e.type.toUpperCase()}`)}}else if("pine"===D.kind){const e=window.classiqaScriptManager?.cloneInstance?.(D.id);window.cqMobile?.syncMobileLegend?.(),e&&i(`Cloned ${e.title||"Indicator"}`)}D=null,P=null,V()}}),document.getElementById("mobileIndResetBtn")?.addEventListener("click",()=>{if(window.ClassiQaIndicatorSettingsUI?.closePopovers?.(),T.close(),D)if("builtin"===D.kind){if(window.builtinIndicatorManager?.resetInstanceToDefault(D.id))_(D.id),i("Indicator settings reset");else if(window.DEFAULT_CONFIG?.[D.id]&&window.indicatorConfig){const e=!!window.indicatorConfig[D.id]?.enabled;window.indicatorConfig[D.id]=JSON.parse(JSON.stringify(window.DEFAULT_CONFIG[D.id])),window.indicatorConfig[D.id].enabled=e,_(D.id),window.applySeriesStyles?.(),window.recalc?.(),i("Indicator settings reset")}}else if("pine"===D.kind){const e=window.classiqaScriptManager,t=e?.instances?.get(D.id);t&&(Array.isArray(t.inputDefs)&&t.inputDefs.forEach(e=>{t.inputs[e.varName]=e.defval}),t.visibility={ticks:{enabled:!0},seconds:{enabled:!0,min:1,max:59},minutes:{enabled:!0,min:1,max:59},hours:{enabled:!0,min:1,max:24},days:{enabled:!0,min:1,max:366},weeks:{enabled:!0,min:1,max:52},months:{enabled:!0,min:1,max:12}},e?.resetPlotStyles?.(t.id,{save:!1}),e?.clearIndicatorDefault?.(t.scriptId,t.title),X(t),i("Indicator settings reset"))}}),document.getElementById("mobileIndSaveDefBtn")?.addEventListener("click",()=>{T.close(),"builtin"===D?.kind?window.saveStoredConfig?.(window.indicatorConfig):"pine"===D?.kind&&window.classiqaScriptManager?.saveIndicatorDefault?.(D.id),i("Saved as default")});const J="cq_custom_intervals",Y="cq_favorite_intervals",Q=["15m","1h","4h","1d"],K=[{unit:"m",title:"MINUTES",items:["1m","2m","3m","5m","10m","15m","30m","45m"]},{unit:"h",title:"HOURS",items:["1h","2h","3h","4h","6h","8h","12h"]},{unit:"d",title:"DAYS",items:["1d","2d","3d"]},{unit:"w",title:"WEEKS",items:["1w"]},{unit:"M",title:"MONTHS",items:["1M"]}],z=new Set(K.flatMap(e=>e.items));function Z(e){const t=String(e||"").trim().match(/^(\d+)([mhdwM])$/);if(!t)return null;const n=parseInt(t[1],10),i=t[2];return!Number.isFinite(n)||n<1||n>999?null:{id:`${n}${i}`,num:n,unit:i}}function ee(e){const t=Z(e);return t?"d"===t.unit||"w"===t.unit||"M"===t.unit?`${t.num}${t.unit.toUpperCase()}`:t.id:String(e||"")}function te(e){try{localStorage.setItem(J,JSON.stringify(e))}catch(e){}}function ne(e){try{localStorage.setItem(Y,JSON.stringify(e))}catch(e){}}let ie=function(){try{const e=localStorage.getItem(J),t=e?JSON.parse(e):[];if(!Array.isArray(t))return[];const n=[];return t.forEach(e=>{const t=Z(e);!t||z.has(t.id)||n.includes(t.id)||n.push(t.id)}),n}catch(e){return[]}}(),oe=function(){try{const e=localStorage.getItem(Y);if(null===e)return localStorage.setItem(Y,JSON.stringify(Q)),[...Q];const t=JSON.parse(e);if(!Array.isArray(t))return[...Q];const n=[];return t.forEach(e=>{const t=Z(e);t&&!n.includes(t.id)&&n.push(t.id)}),n}catch(e){return[...Q]}}();const ae=document.getElementById("mobileTfBackdrop"),se=document.getElementById("mobileTfSheet"),le=u(ae,se,document.getElementById("mobileTfHandle")),re=document.getElementById("mobileTfGroups"),de=document.getElementById("mobileTfFavWrap"),ce=document.getElementById("mobileTfFavRow");document.getElementById("mobileFavTfStrip")?.remove();const ue=document.getElementById("mobileCustomTfBackdrop"),me=document.getElementById("mobileCustomTfModal"),be=document.getElementById("mobileCustomTfVal"),pe=document.getElementById("mobileCustomTfUnit"),ge=document.getElementById("mobileCustomTfErr"),he=document.getElementById("mobileCustomTfResetBtn");function ye(){!function(){const e=window.interval||"1h",t=new Set(oe);de&&ce&&(oe.length?(de.hidden=!1,ce.innerHTML=oe.map(t=>`<button type="button" class="tv-mob-tf-tile tv-mob-tf-fav-chip${t===e?" active":""}" data-mob-tf="${n(t)}"><span class="tv-mob-tf-star-dot" aria-hidden="true">★</span>${n(ee(t))}</button>`).join("")):(de.hidden=!0,ce.innerHTML="")),re&&(re.innerHTML=K.map(i=>{const o=ie.filter(e=>Z(e)?.unit===i.unit),a=[...i.items,...o].sort((e,t)=>(Z(e)?.num||0)-(Z(t)?.num||0));return`\n            <div class="tv-mob-tf-group">\n              <div class="tv-mob-tf-subh">${n(i.title)}</div>\n              <div class="tv-mob-tf-grid">\n                ${a.map(i=>{const o=!z.has(i),a=t.has(i),s=i===e,l=ee(i);return`<div class="tv-mob-tf-tile-wrap${o?" is-custom":""}${s?" is-active":""}">\n                    <button type="button" class="tv-mob-tf-tile${s?" active":""}" data-mob-tf="${n(i)}">${n(l)}</button>\n                    <button type="button" class="tv-mob-tf-fav${a?" is-fav":""}" data-mob-tf-fav="${n(i)}" aria-label="${a?"Unpin":"Pin"} ${n(l)} favorite" aria-pressed="${a?"true":"false"}">${a?"★":"☆"}</button>\n                    ${o?`<button type="button" class="tv-mob-tf-del" data-mob-tf-del="${n(i)}" aria-label="Delete custom interval ${n(l)}" title="Delete">✕</button>`:""}\n                  </div>`}).join("")}\n              </div>\n            </div>\n          `}).join(""))}();const e=document.querySelector(".range-btn.active")?.getAttribute("data-range")||"all";se?.querySelectorAll("[data-mob-range]").forEach(t=>{t.classList.toggle("active",t.getAttribute("data-mob-range")===e)})}function fe(){ye(),le.open()}function ve(e){if("function"==typeof window.cqSetTimeframe)window.cqSetTimeframe(e);else{const t=document.querySelector(`#tfMenu [data-tf="${e}"]`)||document.querySelector(`.tf-btn[data-tf="${e}"]`);t?.click()}setTimeout(G,80)}function we(){ue&&me&&(be&&(be.value="10"),pe&&(pe.value="m"),ge&&(ge.hidden=!0),ue.hidden=!1,me.hidden=!1,requestAnimationFrame(()=>{ue.classList.add("is-open"),me.classList.add("is-open"),be?.focus(),be?.select()}))}function Se(){ue&&me&&(ue.classList.remove("is-open"),me.classList.remove("is-open"),ue.hidden=!0,me.hidden=!0)}function Ee(){const e=String(be?.value||"").trim(),t=Number(e);if(!/^\d+$/.test(e)||!Number.isInteger(t)||t<1||t>999)return ge&&(ge.hidden=!1),void be?.focus();const n=`${t}${pe?.value||"m"}`;z.has(n)||ie.includes(n)||(ie.push(n),te(ie)),Se(),le.close(),ve(n),i(`Interval ${ee(n)} applied`)}ue?.addEventListener("click",Se),document.getElementById("mobileAddCustomTfBtn")?.addEventListener("click",we),document.getElementById("mobileCustomTfCancelBtn")?.addEventListener("click",Se),he?.addEventListener("click",()=>{be&&(be.value="1"),pe&&(pe.value="m"),ge&&(ge.hidden=!0)}),be?.addEventListener("input",()=>{ge&&(ge.hidden=!0)}),document.getElementById("mobileCustomTfAddBtn")?.addEventListener("click",Ee),be?.addEventListener("keydown",e=>{"Enter"===e.key&&(e.preventDefault(),Ee())}),window.addEventListener("classiqa:timeframe-changed",()=>{se&&!se.hidden&&ye()}),se?.addEventListener("click",e=>{const t=e.target.closest("[data-mob-tf-fav]");if(t){e.stopPropagation();const n=t.getAttribute("data-mob-tf-fav"),i=oe.indexOf(n);return i>=0?oe.splice(i,1):oe.push(n),ne(oe),void ye()}const n=e.target.closest("[data-mob-tf-del]");if(n){e.stopPropagation();const t=n.getAttribute("data-mob-tf-del");return ie=ie.filter(e=>e!==t),te(ie),oe=oe.filter(e=>e!==t),ne(oe),window.interval===t&&ve("1h"),ye(),void i(`Removed ${ee(t)}`)}const o=e.target.closest("[data-mob-tf]");if(o){const e=o.getAttribute("data-mob-tf");return le.close(),void ve(e)}const a=e.target.closest("[data-mob-range]");if(a){const e=a.getAttribute("data-mob-range");le.close(),"function"==typeof window.cqApplyDateRange?window.cqApplyDateRange(e):document.querySelector(`.range-btn[data-range="${e}"]`)?.click()}});const Ce=u(document.getElementById("mobileMoreBackdrop"),document.getElementById("mobileMoreSheet"),document.getElementById("mobileMoreHandle"));function Fe(){const e=(e,t)=>window.cqI18n&&"function"==typeof window.cqI18n.t?window.cqI18n.t(e,t):t,t="light"===document.documentElement.getAttribute("data-theme")||document.body.classList.contains("theme-light"),n=document.getElementById("hubThemeLabel");n&&(n.textContent=t?e("hub.night_mode","Night mode"):e("hub.day_mode","Day mode"));const i=document.getElementById("hubLegendLabel");i&&window.cqLayout&&(i.textContent=window.cqLayout.isLegendHidden()?e("hub.show_legend","Show legend"):e("hub.hide_legend","Hide legend"))}window.addEventListener("cq:lang-changed",Fe),document.getElementById("mobileMoreCloseBtn")?.addEventListener("click",Ce.close),document.getElementById("hubChartSettingsBtn")?.addEventListener("click",()=>{Ce.close(),$e()}),document.getElementById("hubResetViewBtn")?.addEventListener("click",()=>{Ce.close(),document.getElementById("btnMainChartAutoScale")?.click()}),document.getElementById("hubRefreshBtn")?.addEventListener("click",()=>{Ce.close(),document.getElementById("reloadBtn")?.click()}),document.getElementById("hubIndicatorsBtn")?.addEventListener("click",()=>{Ce.close(),k()}),document.getElementById("hubPineStudioBtn")?.addEventListener("click",()=>{Ce.close(),"function"==typeof window.openClassiqaScript?window.openClassiqaScript("code"):document.getElementById("btnToggleClassiqaScriptBottom")?.click()}),document.getElementById("hubScannerBtn")?.addEventListener("click",()=>{Ce.close(),window.cqMobileScanner?.open?.()}),document.getElementById("hubThemeBtn")?.addEventListener("click",()=>{document.getElementById("themeToggleBtn")?.click(),Fe()}),document.getElementById("hubLegendBtn")?.addEventListener("click",()=>{window.cqLayout&&window.cqLayout.setLegendHidden(!window.cqLayout.isLegendHidden()),Fe()});const ke=document.getElementById("mobileChartSettingsBackdrop"),Ie=document.getElementById("mobileChartSettingsModal"),Me=document.getElementById("mobileChartSetTitle"),xe=document.getElementById("mobileChartSetBackBtn"),Ae=document.getElementById("mobileChartSetBody"),Be={upColor:"#089981",downColor:"#f23645",showGrid:!0};let Le=function(){try{const e=localStorage.getItem(t);return e?Object.assign({},Be,JSON.parse(e)):Object.assign({},Be)}catch(e){return Object.assign({},Be)}}(),Te=null,De="root";function Pe(e){if(window.candleSeries&&"function"==typeof window.candleSeries.applyOptions&&window.candleSeries.applyOptions({upColor:e.upColor,borderUpColor:e.upColor,wickUpColor:e.upColor,downColor:e.downColor,borderDownColor:e.downColor,wickDownColor:e.downColor}),window.priceChart&&"function"==typeof window.priceChart.applyOptions){const t="light"===document.documentElement.getAttribute("data-theme")||document.body.classList.contains("theme-light"),n=e.showGrid?t?"#F1F5F9":"#0d2235":"transparent";window.priceChart.applyOptions({grid:{vertLines:{color:n},horzLines:{color:n}}})}}function qe(){if(!Ae)return;Ae.innerHTML="",xe&&(xe.hidden="root"===De);if(Me&&(Me.textContent={root:"Settings",symbol:"Symbol",scales:"Scales and lines",canvas:"Canvas"}[De]||"Settings"),"root"===De){return void[{id:"symbol",label:"Symbol",icon:'<svg viewBox="0 0 24 24"><path d="M7 4v16M7 8h3v8H7zM17 4v16M17 6h3v10h-3z"/></svg>'},{id:"scales",label:"Scales and lines",icon:'<svg viewBox="0 0 24 24"><path d="M5 19V5M5 19h14M9 13h6M9 9h4"/></svg>'},{id:"canvas",label:"Canvas",icon:'<svg viewBox="0 0 24 24"><rect x="4" y="4" width="16" height="16" rx="2"/><path d="M4 15l5-5 4 4 3-3 4 4"/></svg>'}].forEach(e=>{const t=document.createElement("button");t.type="button",t.className="tv-mob-cat-row",t.innerHTML=`${e.icon}<span>${e.label}</span><span class="tv-mob-cat-chev">›</span>`,t.addEventListener("click",()=>{De=e.id,qe()}),Ae.appendChild(t)})}if("symbol"===De){const e=document.createElement("div");e.className="mob-set-section-label",e.textContent="CANDLES",Ae.appendChild(e),Ae.appendChild(U("Bullish Body & Wick",Le.upColor,null,e=>{Le.upColor=e,Pe(Le)})),Ae.appendChild(U("Bearish Body & Wick",Le.downColor,null,e=>{Le.downColor=e,Pe(Le)}))}else if("scales"===De){const e="true"===document.getElementById("scaleLog")?.getAttribute("aria-pressed")?"log":"true"===document.getElementById("scalePct")?.getAttribute("aria-pressed")?"pct":"auto";Ae.appendChild(N("Price Scale Mode",[{value:"auto",label:"Regular (Auto)"},{value:"log",label:"Logarithmic"},{value:"pct",label:"Percentage"}],e,e=>{document.getElementById({auto:"scaleAuto",log:"scaleLog",pct:"scalePct"}[e])?.click()})),Ae.appendChild(O("Hide Indicator Legend",!!window.cqLayout?.isLegendHidden?.(),e=>{window.cqLayout?.setLegendHidden(e)}))}else if("canvas"===De){const e="light"===document.documentElement.getAttribute("data-theme")||document.body.classList.contains("theme-light");Ae.appendChild(N("Color Theme",[{value:"dark",label:"Dark (Night)"},{value:"light",label:"Light (Day)"}],e?"light":"dark",e=>{window.setAppTheme?.(e),Pe(Le)})),Ae.appendChild(O("Show Grid Lines",!1!==Le.showGrid,e=>{Le.showGrid=e,Pe(Le)}))}}function $e(){Ie&&(Te=Object.assign({},Le),De="root",qe(),ke&&(ke.hidden=!1,requestAnimationFrame(()=>ke.classList.add("is-open"))),Ie.hidden=!1,requestAnimationFrame(()=>Ie.classList.add("is-open")))}function Ne(){ke&&(ke.classList.remove("is-open"),ke.hidden=!0),Ie&&(Ie.classList.remove("is-open"),Ie.hidden=!0)}function Oe(){Te&&(Le=Object.assign({},Te),Pe(Le)),Te=null,Ne()}localStorage.getItem(t)&&Pe(Le),xe?.addEventListener("click",()=>{De="root",qe()}),ke?.addEventListener("click",Oe),document.getElementById("mobileChartSetCloseBtn")?.addEventListener("click",Oe),document.getElementById("mobileChartSetCancelBtn")?.addEventListener("click",Oe),document.getElementById("mobileChartSetOkBtn")?.addEventListener("click",function(){try{localStorage.setItem(t,JSON.stringify(Le))}catch(e){}Te=null,Ne()}),document.getElementById("mobileChartSetResetBtn")?.addEventListener("click",()=>{Le=Object.assign({},Be),Pe(Le),qe(),i("Chart settings reset")});const Re=document.getElementById("mobileWtLegendRow");let Ue=document.getElementById("mobileVolLegendRow");function He(){if(!Ue||!window.indicatorConfig?.volume)return;const e=window.indicatorConfig.volume;Ue.classList.toggle("is-muted",!e.enabled),Ue.innerHTML=`<span class="mobile-ind-name">Vol</span><span class="mobile-ind-params">MA ${e.maPeriod}</span>`}if(Re&&!Ue&&(Ue=document.createElement("div"),Ue.id="mobileVolLegendRow",Ue.className="mobile-pine-overlay-row",Ue.setAttribute("data-indicator-kind","builtin"),Ue.setAttribute("data-indicator-id","volume"),Ue.setAttribute("role","button"),Ue.setAttribute("tabindex","0"),Re.insertAdjacentElement("afterend",Ue)),He(),window.cqMobile&&"function"==typeof window.cqMobile.syncMobileLegend){const e=window.cqMobile.syncMobileLegend;window.cqMobile.syncMobileLegend=()=>{e(),He()}}let Ge={kind:"builtin",id:"wavyTunnel"};if(document.addEventListener("click",e=>{if(!d())return;if(e.target.closest("#mobileWtLegendRow")||e.target.closest("#legend"))return void(Ge={kind:"builtin",id:"wavyTunnel"});if(e.target.closest("#mobileVolLegendRow"))return void(Ge={kind:"builtin",id:"volume"});const t=e.target.closest(".mobile-pine-overlay-row[data-builtin-overlay-id]");if(t)return void(Ge={kind:"builtin",id:t.getAttribute("data-builtin-overlay-id")});const n=e.target.closest(".mobile-pine-overlay-row[data-instance-id]");if(n)return void(Ge={kind:"pine",id:n.getAttribute("data-instance-id")});const i=e.target.closest("#nativePaneHeaders .native-pane-header");if(i){const e=i.dataset?i.dataset.paneId:null;if("ewoHead"===i.id)Ge={kind:"builtin",id:"ewo"};else if("rsiHead"===i.id)Ge={kind:"builtin",id:"rsi"};else if("macdHead"===i.id)Ge={kind:"builtin",id:"macd"};else if(e&&(window.builtinIndicatorManager?.get(e)||window.indicatorConfig?.[e]))Ge={kind:"builtin",id:e};else if(window.classiqaScriptManager?.instances)for(const e of window.classiqaScriptManager.instances.values())if(e.subpane&&e.subpane.header===i){Ge={kind:"pine",id:e.id};break}}},!0),document.querySelectorAll("[data-tf]").forEach(e=>{e.addEventListener("click",()=>{d()&&setTimeout(G,60)})}),document.getElementById("mobileIndicatorsBtn")?.addEventListener("click",e=>{d()&&(e.preventDefault(),e.stopImmediatePropagation(),w.isOpen()?w.close():k())},!0),document.getElementById("mobileTfBtn")?.addEventListener("click",e=>{d()&&(e.preventDefault(),e.stopImmediatePropagation(),le.isOpen()?le.close():fe())},!0),document.getElementById("mobileMoreBtn")?.addEventListener("click",e=>{d()&&(e.preventDefault(),e.stopImmediatePropagation(),Ce.isOpen()?Ce.close():(Fe(),Ce.open()))},!0),document.getElementById("mobilePillSettings")?.addEventListener("click",e=>{d()&&(e.preventDefault(),e.stopImmediatePropagation(),window.cqMobile?.closeIndicatorPill?.(),W(Ge||{kind:"builtin",id:"wavyTunnel"}))},!0),"function"==typeof window.openSettingsModal){const e=window.openSettingsModal;window.openSettingsModal=function(){if(!d())return e.apply(this,arguments);W({kind:"builtin",id:"wavyTunnel"})}}if("function"==typeof window.openPineIndicatorConfigModal){const e=window.openPineIndicatorConfigModal;window.openPineIndicatorConfigModal=function(t){if(!d()||!t)return e.apply(this,arguments);W({kind:"pine",id:t.id})}}window.addEventListener("resize",()=>{d()||(w.close(),Se(),le.close(),Ce.close(),M&&!M.hidden&&j(),Ie&&!Ie.hidden&&Oe())}),window.addEventListener("keydown",e=>{if("Escape"===e.key&&d()){if(T.isOpen())return void T.close();if(me&&!me.hidden)return void Se();if(Ie&&!Ie.hidden)return void Oe();if(M&&!M.hidden)return void j();if(w.isOpen())return void w.close();if(le.isOpen())return void le.close();if(Ce.isOpen())return void Ce.close()}}),window.cqMobileParity={openIndicatorsSheet:k,closeIndicatorsSheet:w.close,openIndicatorSettings:W,closeIndicatorSettings:j,openTfSheet:fe,closeTfSheet:le.close,openCustomTfModal:we,closeCustomTfModal:Se,openMoreSheet:()=>{Fe(),Ce.open()},closeMoreSheet:Ce.close,openChartSettingsModal:$e,closeChartSettings:Oe,closeIndMoreSheet:T.close}}window.cqEgxProvider=function(){const e=["https://query1.finance.yahoo.com","https://query2.finance.yahoo.com"],t=new Set(["USD","EUR","GBP","JPY","CHF","CAD","AUD","NZD","EGP","SAR","AED","KWD","TRY","CNY","SEK","NOK","SGD","HKD","ZAR","MXN","INR"]),n={USD:"US Dollar",EUR:"Euro",GBP:"British Pound",JPY:"Japanese Yen",CHF:"Swiss Franc",CAD:"Canadian Dollar",AUD:"Australian Dollar",NZD:"New Zealand Dollar",EGP:"Egyptian Pound",SAR:"Saudi Riyal",AED:"UAE Dirham",KWD:"Kuwaiti Dinar",TRY:"Turkish Lira",CNY:"Chinese Yuan",SEK:"Swedish Krona",NOK:"Norwegian Krone",SGD:"Singapore Dollar",HKD:"Hong Kong Dollar",ZAR:"South African Rand",MXN:"Mexican Peso",INR:"Indian Rupee"},i=(e,t,n)=>({symbol:"EGX:"+e,yahooSymbol:e+".CA",baseAsset:e,quoteAsset:"EGP",category:"egx",feedLabel:"EGX",displayTitle:e+" / EGP",iconText:n||e.slice(0,2),desc:t}),o=[{symbol:"EGX:EGX30",yahooSymbol:"^CASE30",baseAsset:"EGX30",quoteAsset:"EGP",category:"egx",feedLabel:"EGX",displayTitle:"EGX 30 Index",iconText:"30",desc:"EGX 30 Benchmark Index · EGP"},i("COMI","Commercial International Bank (CIB)","CO"),i("TMGH","Talaat Moustafa Group","TM"),i("HRHO","EFG Holding","HR"),i("SWDY","Elsewedy Electric","SW"),i("EAST","Eastern Company","EA"),i("ETEL","Telecom Egypt","TE"),i("ABUK","Abou Kir Fertilizers","AK"),i("MFPC","Misr Fertilizers Production (MOPCO)","MF"),i("SKPC","Sidi Kerir Petrochemicals","SK"),i("AMOC","Alexandria Mineral Oils","AM"),i("ESRS","Ezz Steel","EZ"),i("FWRY","Fawry for Banking Technology","FW"),i("EFIH","e-finance for Digital & Financial Investments","EF"),i("ORAS","Orascom Construction","OC"),i("ORHD","Orascom Development Egypt","OD"),i("PHDC","Palm Hills Developments","PH"),i("EMFD","Emaar Misr for Development","EM"),i("HELI","Heliopolis Housing & Development","HE"),i("MNHD","Madinet Masr","MM"),i("ADIB","Abu Dhabi Islamic Bank Egypt","AD"),i("CIEB","Credit Agricole Egypt","CA"),i("FAITA","Faisal Islamic Bank of Egypt","FA"),i("BTFH","Beltone Financial Holding","BT"),i("CIRA","Cairo for Investment & Real Estate (CIRA)","CI"),i("JUFO","Juhayna Food Industries","JU"),i("EFID","Edita Food Industries","ED"),i("EKHO","Egypt Kuwait Holding","EK"),i("GBCO","GB Corp","GB"),i("ALCN","Alexandria Container & Cargo Handling","AL"),i("ORWE","Oriental Weavers Carpet","OW")],a=[i("OCDI","SODIC (Sixth of October Development)"),i("CCAP","Qalaa Holdings"),i("EGAL","Egypt Aluminum"),i("ASCM","ASEC Company for Mining (ASCOM)"),i("CSAG","Canal Shipping Agencies"),i("CLHO","Cleopatra Hospital"),i("ISPH","Ibnsina Pharma"),i("RMDA","Tenth of Ramadan Pharmaceutical (Rameda)"),i("PHAR","Egyptian International Pharmaceuticals (EIPICO)"),i("MPCO","Mansoura Poultry"),i("POUL","Cairo Poultry"),i("ISMA","Ismailia Misr Poultry"),i("OBRI","El Obour Real Estate Investment"),i("ARCC","Arabian Cement"),i("MCQE","Misr Cement (Qena)"),i("SCEM","Sinai Cement"),i("SVCE","South Valley Cement"),i("EGCH","Egyptian Chemical Industries (KIMA)"),i("PAIN","Pachin (Paints & Chemical Industries)"),i("EFIC","Egyptian Financial & Industrial"),i("KZPC","Kafr El Zayat Pesticides"),i("ATLC","Al Tawfeek Leasing (AT Lease)"),i("CNFN","Contact Financial Holding"),i("CICH","CI Capital Holding"),i("OFH","Orascom Financial Holding"),i("OIH","Orascom Investment Holding"),i("RAYA","Raya Holding for Financial Investments"),i("RACC","Raya Contact Center"),i("DSCW","Dice Sport & Casual Wear"),i("KABO","El Nasr Clothing & Textiles (KABO)"),i("ACGC","Arab Cotton Ginning"),i("SPMD","Speed Medical"),i("MTIE","MM Group for Industry & International Trade"),i("MPRC","Egyptian Media Production City"),i("NDRL","National Drilling"),i("MOIL","Maridive & Oil Services"),i("ZMID","Zahraa Maadi Investment & Development"),i("ELSH","El Shams Housing & Urbanization"),i("UNIT","United Housing & Development"),i("ELKA","El Kahera Housing"),i("UEGC","Elsaeed Contracting & Real Estate"),i("NCCW","Nasr Company for Civil Works"),i("GSSC","General Silos & Storage"),i("CEFM","Middle Egypt Flour Mills"),i("AFMC","Alexandria Flour Mills"),i("WCDF","Middle & West Delta Flour Mills"),i("SCFM","South Cairo & Giza Mills"),i("UEFM","Upper Egypt Flour Mills"),i("SDTI","Sharm Dreams Co. for Tourism Investment"),i("EGTS","Egyptian for Tourism Resorts"),i("MENA","Mena Touristic & Real Estate Investment"),i("AMER","Amer Group Holding"),i("PRCL","General Co. for Ceramic & Porcelain (Sheeni)"),i("ECAP","Al Ezz Ceramics & Porcelain (GEMMA)"),i("LCSW","Lecico Egypt"),i("BIOC","Glaxo SmithKline Egypt"),i("APSW","Alexandria Spinning & Weaving (SPINALEX)"),i("ATQA","Misr National Steel (Ataqa)"),i("RUBX","Rubex International for Plastic & Acrylic"),i("ARAB","Arab Developers Holding"),i("EHDR","Egyptians for Housing & Development"),i("PRDC","Pioneers Properties for Urban Development"),i("ASPI","Aspire Capital Holding"),i("GGCC","Giza General Contracting"),i("MEPA","Medical Packaging"),i("TAQA","TAQA Arabia"),i("ACTF","Act Financial")],s=[...o,...a],l=[{symbol:"XAUUSD",yahooSymbol:"GC=F",baseAsset:"XAU",quoteAsset:"USD",category:"metals",feedLabel:"METALS",displayTitle:"Gold / US Dollar",iconText:"AU",desc:"Gold Spot / COMEX Futures · USD",aliases:["GOLD","XAUUSD","XAU/USD","XAU-USD"]},{symbol:"XAGUSD",yahooSymbol:"SI=F",baseAsset:"XAG",quoteAsset:"USD",category:"metals",feedLabel:"METALS",displayTitle:"Silver / US Dollar",iconText:"AG",desc:"Silver Spot / COMEX Futures · USD",aliases:["SILVER","XAGUSD","XAG/USD","XAG-USD"]},{symbol:"XPTUSD",yahooSymbol:"PL=F",baseAsset:"XPT",quoteAsset:"USD",category:"metals",feedLabel:"METALS",displayTitle:"Platinum / US Dollar",iconText:"PT",desc:"Platinum NYMEX Futures · USD",aliases:["PLATINUM","XPTUSD","XPT/USD","XPT-USD"]},{symbol:"XPDUSD",yahooSymbol:"PA=F",baseAsset:"XPD",quoteAsset:"USD",category:"metals",feedLabel:"METALS",displayTitle:"Palladium / US Dollar",iconText:"PD",desc:"Palladium NYMEX Futures · USD",aliases:["PALLADIUM","XPDUSD","XPD/USD","XPD-USD"]},{symbol:"COPPER",yahooSymbol:"HG=F",baseAsset:"XCU",quoteAsset:"USD",category:"metals",feedLabel:"METALS",displayTitle:"Copper / US Dollar",iconText:"CU",desc:"Copper COMEX Futures · USD",aliases:["COPPER","XCUUSD","XCU/USD","XCU-USD"]}],r=[{symbol:"EURUSD",yahooSymbol:"EURUSD=X",baseAsset:"EUR",quoteAsset:"USD",category:"forex",feedLabel:"FOREX",displayTitle:"EUR / USD",iconText:"EU",desc:"Euro / US Dollar"},{symbol:"GBPUSD",yahooSymbol:"GBPUSD=X",baseAsset:"GBP",quoteAsset:"USD",category:"forex",feedLabel:"FOREX",displayTitle:"GBP / USD",iconText:"GB",desc:"British Pound / US Dollar"},{symbol:"USDJPY",yahooSymbol:"USDJPY=X",baseAsset:"USD",quoteAsset:"JPY",category:"forex",feedLabel:"FOREX",displayTitle:"USD / JPY",iconText:"UJ",desc:"US Dollar / Japanese Yen"},{symbol:"GBPJPY",yahooSymbol:"GBPJPY=X",baseAsset:"GBP",quoteAsset:"JPY",category:"forex",feedLabel:"FOREX",displayTitle:"GBP / JPY",iconText:"GJ",desc:"British Pound / Japanese Yen"},{symbol:"EURJPY",yahooSymbol:"EURJPY=X",baseAsset:"EUR",quoteAsset:"JPY",category:"forex",feedLabel:"FOREX",displayTitle:"EUR / JPY",iconText:"EJ",desc:"Euro / Japanese Yen"},{symbol:"USDCHF",yahooSymbol:"USDCHF=X",baseAsset:"USD",quoteAsset:"CHF",category:"forex",feedLabel:"FOREX",displayTitle:"USD / CHF",iconText:"UC",desc:"US Dollar / Swiss Franc"},{symbol:"AUDUSD",yahooSymbol:"AUDUSD=X",baseAsset:"AUD",quoteAsset:"USD",category:"forex",feedLabel:"FOREX",displayTitle:"AUD / USD",iconText:"AU",desc:"Australian Dollar / US Dollar"},{symbol:"USDCAD",yahooSymbol:"USDCAD=X",baseAsset:"USD",quoteAsset:"CAD",category:"forex",feedLabel:"FOREX",displayTitle:"USD / CAD",iconText:"CA",desc:"US Dollar / Canadian Dollar"},{symbol:"NZDUSD",yahooSymbol:"NZDUSD=X",baseAsset:"NZD",quoteAsset:"USD",category:"forex",feedLabel:"FOREX",displayTitle:"NZD / USD",iconText:"NZ",desc:"New Zealand Dollar / US Dollar"},{symbol:"USDEGP",yahooSymbol:"USDEGP=X",baseAsset:"USD",quoteAsset:"EGP",category:"forex",feedLabel:"FOREX",displayTitle:"USD / EGP",iconText:"EG",desc:"US Dollar / Egyptian Pound"}],d=[...s,...l,...r],c=new Map(d.map(e=>[e.symbol,e])),u=new Map(d.map(e=>[e.yahooSymbol,e])),m=new Map;l.forEach(e=>{(e.aliases||[]).forEach(t=>m.set(t,e))});const b={"1m":{yfInterval:"1m",yfRange:"5d",aggSec:0,aggCal:null},"3m":{yfInterval:"1m",yfRange:"5d",aggSec:180,aggCal:null},"5m":{yfInterval:"5m",yfRange:"1mo",aggSec:0,aggCal:null},"15m":{yfInterval:"15m",yfRange:"60d",aggSec:0,aggCal:null},"30m":{yfInterval:"30m",yfRange:"60d",aggSec:0,aggCal:null},"1h":{yfInterval:"1h",yfRange:"1y",aggSec:0,aggCal:null},"4h":{yfInterval:"1h",yfRange:"1y",aggSec:14400,aggCal:null},"1d":{yfInterval:"1d",yfRange:"2y",aggSec:0,aggCal:"1d"},"1w":{yfInterval:"1wk",yfRange:"5y",aggSec:0,aggCal:"1w"}},p=new Map,g=new Map,h=new Map,y=new Map;function f(e){return String(e||"").trim().toUpperCase()}function v(e){const i=f(e);if(!i)return null;if("EGX30"===i||"EGX:EGX30"===i||"^CASE30"===i||"EGX:^CASE30"===i)return Object.assign({},c.get("EGX:EGX30"));if(i.startsWith("EGX:")){let e=i.slice(4).trim();if(e.endsWith(".CA")&&(e=e.slice(0,-3).trim()),!e)return null;const t="EGX:"+e,n=c.get(t);return n?Object.assign({},n):{symbol:t,yahooSymbol:e+".CA",baseAsset:e,quoteAsset:"EGP",category:"egx",feedLabel:"EGX",displayTitle:e+" / EGP",iconText:e.slice(0,2),desc:e+".CA · EGX · EGP"}}if(i.endsWith(".CA")){const e=i.slice(0,-3).trim();if(!e)return null;const t=u.get(i);return{symbol:i,yahooSymbol:i,baseAsset:e,quoteAsset:"EGP",category:"egx",feedLabel:"EGX",displayTitle:e+" / EGP",iconText:e.slice(0,2),desc:t?t.desc:i+" · EGX · EGP"}}const o=i.replace(/^(COMEX|NYMEX|OANDA|FX|TVC|FOREXCOM|CFD):/,""),a=m.get(o)||m.get(i);if(a){const e=Object.assign({},a);return"XCUUSD"!==o&&"XCU/USD"!==o&&"XCU-USD"!==o||(e.symbol="XCUUSD"),e}if(/^[A-Z0-9._-]{1,12}=F$/.test(i)){const e=u.get(i);if(e)return Object.assign({},e);const t=i.slice(0,-2);return{symbol:i,yahooSymbol:i,baseAsset:t,quoteAsset:"USD",category:"metals",feedLabel:"METALS",displayTitle:t+" / US Dollar",iconText:t.slice(0,2),desc:i+" · Futures · USD"}}const s=function(e){let n=f(e);if(!n)return null;if(n.startsWith("FX:")&&(n=n.slice(3).trim()),n.endsWith("=X")&&(n=n.slice(0,-2).trim()),n=n.replace(/[\/\-_]/g,""),!/^[A-Z]{6}$/.test(n))return null;const i=n.slice(0,3),o=n.slice(3,6);return i===o?null:t.has(i)&&t.has(o)?{base:i,quote:o,pair:i+o}:null}(i);if(s)return function(e,t){const i=e+t,o=c.get(i);if(o)return Object.assign({},o);const a=n[e]||e,s=n[t]||t;return{symbol:i,yahooSymbol:i+"=X",baseAsset:e,quoteAsset:t,category:"forex",feedLabel:"FOREX",displayTitle:e+" / "+t,iconText:e.slice(0,1)+t.slice(0,1),desc:a+" / "+s}}(s.base,s.quote);if(/^[A-Z0-9._-]{1,12}=X$/.test(i)){const e=u.get(i);if(e)return Object.assign({},e);const t=i.slice(0,-2),n=/^[A-Z]{3}$/.test(t),o=n?t:"USD";return{symbol:i,yahooSymbol:i,baseAsset:n?"USD":t,quoteAsset:o,category:"forex",feedLabel:"FOREX",displayTitle:n?"USD / "+t:t,iconText:t.slice(0,2),desc:i+" · Forex · "+o}}return null}async function w(e,t=12e3){const n=window.Capacitor,i=n&&"function"==typeof n.isNativePlatform&&n.isNativePlatform()&&n.Plugins&&n.Plugins.CapacitorHttp;if(i&&"function"==typeof i.get){const n=await i.get({url:e,headers:{"User-Agent":"Mozilla/5.0 (Linux; Android 13) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/124.0.0.0 Mobile Safari/537.36",Accept:"application/json",Connection:"close"},connectTimeout:t,readTimeout:t});if(!n||n.status<200||n.status>=300)throw new Error("Yahoo Finance returned HTTP "+(n?n.status:"error"));return"string"==typeof n.data?JSON.parse(n.data):n.data}const o="undefined"!=typeof window&&window.location&&"elgharbawy85-design.github.io"===window.location.hostname,a=encodeURIComponent(e),s=o?[`https://classiqa-proxy.elgharbawy85.workers.dev/?url=${a}`,`https://corsproxy.io/?url=${a}`,`https://api.allorigins.win/raw?url=${a}`]:[e,`https://classiqa-proxy.elgharbawy85.workers.dev/?url=${a}`,`https://corsproxy.io/?url=${a}`,`https://api.allorigins.win/raw?url=${a}`];let l=null;for(const e of s){const n=new AbortController,i=setTimeout(()=>n.abort(),t);try{const t=await fetch(e,{signal:n.signal});if(!t.ok){l=new Error("Yahoo Finance returned HTTP "+t.status);continue}return await t.json()}catch(e){l=n.signal.aborted?new Error("no answer within "+Math.round(t/1e3)+" s"):e}finally{clearTimeout(i)}}throw l||new Error("Failed to fetch")}async function S(t,n,i,o=2e4){const a=`${t}|${n}|${i}`,s=y.get(a);if(s&&Date.now()-s.ts<3e3)return s.result;if(h.has(a))return h.get(a);const l=(async()=>{const s=`/v8/finance/chart/${encodeURIComponent(t)}?interval=${encodeURIComponent(n)}&range=${encodeURIComponent(i)}`,l=[e[0],e[1],e[0]];let r=null;for(let e=0;e<l.length;e++)try{const n=await w(l[e]+s,o);if(n&&n.chart&&n.chart.error)throw new Error(n.chart.error.description||n.chart.error.code||"Yahoo chart error");const i=n&&n.chart&&n.chart.result&&n.chart.result[0];if(!i)throw new Error("Empty Yahoo Finance response for "+t);return y.set(a,{ts:Date.now(),result:i}),i}catch(t){r=t,e<l.length-1&&await new Promise(e=>setTimeout(e,300))}throw r||new Error("Unable to reach Yahoo Finance")})();h.set(a,l);try{return await l}finally{h.delete(a)}}function E(e){const t=e&&e.meta||{},n=Array.isArray(e&&e.timestamp)?e.timestamp:[],i=e&&e.indicators&&e.indicators.quote&&e.indicators.quote[0]||{},o=i.open||[],a=i.high||[],s=i.low||[],l=i.close||[],r=i.volume||[],d=[];let c=-1;for(let e=0;e<n.length;e++){const t=Number(n[e]),i=o[e],u=a[e],m=s[e],b=l[e];if(!Number.isFinite(t)||null==i||null==u||null==m||null==b)continue;const p=e=>Math.round(1e6*Number(e))/1e6,g=p(i),h=p(u),y=p(m),f=p(b);if(!(Number.isFinite(g)&&Number.isFinite(h)&&Number.isFinite(y)&&Number.isFinite(f)))continue;const v=r[e],w=null!=v&&Number.isFinite(Number(v))?Number(v):0,S=Math.floor(t);S<c||(S===c&&d.length?d[d.length-1]={time:S,open:g,high:h,low:y,close:f,volume:w}:(c=S,d.push({time:S,open:g,high:h,low:y,close:f,volume:w})))}return{meta:t,bars:d}}function C(e,t){if(!t||!e.length)return e;const n=[];for(let i=0;i<e.length;i++){const o=e[i],a=Math.floor(o.time/t)*t,s=n[n.length-1];s&&s.time===a?(o.high>s.high&&(s.high=o.high),o.low<s.low&&(s.low=o.low),s.close=o.close,s.volume+=o.volume):n.push({time:a,open:o.open,high:o.high,low:o.low,close:o.close,volume:o.volume})}return n}function F(e){const t=new Date(1e3*(e+7200));return{y:t.getUTCFullYear(),m:t.getUTCMonth(),d:t.getUTCDate(),dow:t.getUTCDay()}}function k(e,t){if(!e.length)return e;const n=String(t||"1d").match(/^(\d+)([dwM])$/),i=n?Math.max(1,parseInt(n[1],10)):1,o=n?n[2]:"d",a=[];let s=null;for(let t=0;t<e.length;t++){const n=e[t],l=F(n.time);let r;if("M"===o){const e=12*l.y+l.m,t=Math.floor(e/i)*i;r=Date.UTC(Math.floor(t/12),t%12,1)/1e3}else if("w"===o){const e=Date.UTC(l.y,l.m,l.d)/1e3-86400*l.dow;if(1===i)r=e;else{const t=Math.floor((e-259200)/604800);r=259200+Math.floor(t/i)*i*604800}}else{const e=Date.UTC(l.y,l.m,l.d)/1e3;if(1===i)r=e;else{const t=Math.floor(e/86400);r=Math.floor(t/i)*i*86400}}if(s!==r)s=r,a.push({time:r,open:n.open,high:n.high,low:n.low,close:n.close,volume:n.volume});else{const e=a[a.length-1];n.high>e.high&&(e.high=n.high),n.low<e.low&&(e.low=n.low),e.close=n.close,e.volume+=n.volume}}return a}function I(e,t,n,i,o){const a=n.length?n[n.length-1]:null,s=n.length>=2?n[n.length-2]:null,l=Number(t.regularMarketPrice),r=Number(t.regularMarketTime),d=!!(a&&Number.isFinite(l)&&l>0&&Number.isFinite(r)&&r>=a.time-172800);let c=d?l:a?a.close:Number.isFinite(l)?l:NaN,u=NaN;if(Number.isFinite(Number(t.previousClose))?u=Number(t.previousClose):Number.isFinite(Number(t.regularMarketPreviousClose))?u=Number(t.regularMarketPreviousClose):d&&("1d"===i||"5d"===i)&&Number.isFinite(Number(t.chartPreviousClose))&&"egx"===e.category&&(u=Number(t.chartPreviousClose)),!Number.isFinite(u)&&Array.isArray(o)&&o.length>=2&&(u=o[o.length-2].close),!Number.isFinite(u)){const t=p.get(e.symbol);t&&Number.isFinite(t.prevClose)&&Date.now()-t.ts<3e5&&(u=t.prevClose)}!Number.isFinite(u)&&s&&(u=s.close),!Number.isFinite(u)&&a&&(u=a.open);const m=Number.isFinite(c)&&Number.isFinite(u)?c-u:0,b=Number.isFinite(m)&&Number.isFinite(u)&&0!==u?m/u*100:0,g=d&&Number.isFinite(Number(t.regularMarketDayHigh))?Number(t.regularMarketDayHigh):a?a.high:NaN,h=d&&Number.isFinite(Number(t.regularMarketDayLow))?Number(t.regularMarketDayLow):a?a.low:NaN,y=d&&Number.isFinite(Number(t.regularMarketVolume))?Number(t.regularMarketVolume):a?a.volume:0,f={symbol:e.symbol,yahooSymbol:e.yahooSymbol,category:e.category,currency:e.quoteAsset||t.currency||"USD",price:c,change:m,changePct:b,prevClose:u,dayHigh:g,dayLow:h,dayVolume:y,ts:Date.now()};return p.set(e.symbol,f),p.set(e.yahooSymbol,f),f}function M(e){const t=String(e||"1d").trim();if(Object.prototype.hasOwnProperty.call(b,t))return b[t];const n=t.toLowerCase();if("1M"!==t&&!/^\d+M$/.test(t)&&Object.prototype.hasOwnProperty.call(b,n))return b[n];const i=t.match(/^(\d+)([mhdwM])$/);if(!i)return b["1h"];const o=Math.max(1,parseInt(i[1],10)||1),a=i[2];return"m"===a?1===o?b["1m"]:2===o?{yfInterval:"2m",yfRange:"1mo",aggSec:0,aggCal:null}:5===o?b["5m"]:15===o?b["15m"]:30===o?b["30m"]:o%30==0?{yfInterval:"30m",yfRange:"60d",aggSec:60*o,aggCal:null}:o%15==0?{yfInterval:"15m",yfRange:"60d",aggSec:60*o,aggCal:null}:o%5==0?{yfInterval:"5m",yfRange:"60d",aggSec:60*o,aggCal:null}:o%2==0&&o<=120?{yfInterval:"2m",yfRange:"1mo",aggSec:60*o,aggCal:null}:{yfInterval:"1m",yfRange:"7d",aggSec:60*o,aggCal:null}:"h"===a?1===o?b["1h"]:{yfInterval:"1h",yfRange:o>=8?"2y":"1y",aggSec:3600*o,aggCal:null}:"d"===a?1===o?b["1d"]:{yfInterval:"1d",yfRange:o>=5?"10y":"5y",aggSec:0,aggCal:`${o}d`}:"w"===a?1===o?b["1w"]:{yfInterval:"1wk",yfRange:"10y",aggSec:0,aggCal:`${o}w`}:"M"===a?{yfInterval:"1mo",yfRange:"max",aggSec:0,aggCal:`${o}M`}:b["1h"]}async function x(e,{force:t=!1,timeoutMs:n=8e3}={}){const i=v(e);if(!i)return null;const o=p.get(i.symbol);if(!t&&o&&Date.now()-o.ts<4500)return o;if(g.has(i.symbol))return g.get(i.symbol);const a=(async()=>{try{const e=i.yahooSymbol.endsWith(".CA")?"1d":"1h",t=await S(i.yahooSymbol,e,"5d",n),{meta:o,bars:a}=E(t);return I(i,o,a,"5d","1d"===e?a:null)}finally{g.delete(i.symbol)}})();return g.set(i.symbol,a),a}return{PRESETS:s,EGX_PRESETS:s,EGX30_PRESETS:o,EGX70_PRESETS:a,FOREX_PRESETS:r,METALS_PRESETS:l,ALL_PRESETS:d,isEgxSymbol:function(e){return!!v(e)},getSymbolCategory:function(e){const t=v(e);return t?t.category:"crypto"},getPrecision:function(e,t){const n=v(e);if(!n)return 2;if("egx"===n.category){const e=Number(t);return Number.isFinite(e)&&Math.abs(e)<2?3:2}if("metals"===n.category){if("HG=F"===n.yahooSymbol)return 4;if("GC=F"===n.yahooSymbol||"SI=F"===n.yahooSymbol||"PL=F"===n.yahooSymbol||"PA=F"===n.yahooSymbol)return 2;const e=Number(t);return Number.isFinite(e)&&Math.abs(e)>0&&Math.abs(e)<10?4:2}return"JPY"===n.quoteAsset||"JPY"===n.baseAsset?3:"EGP"===n.quoteAsset||"EGP"===n.baseAsset?2:5},normalizeInputSymbol:function(e){const t=f(e);if(!t)return t;const n=v(t);return n?n.symbol:t},resolveSymbol:v,fetchCandles:async function(e,t,n=2e4){const i=v(e);if(!i)throw new Error("Unsupported market symbol: "+e);const o=M(t);if("^CASE30"===i.yahooSymbol&&o.aggCal){const e=/M$/.test(o.aggCal)||parseInt(o.aggCal,10)>=3&&/w$/.test(o.aggCal),t=E(await S("^CASE30",e?"1d":"1h",e?"10y":"2y",n)),a=k(t.bars,o.aggCal);if(!a.length)throw new Error("No valid OHLCV candles returned for ^CASE30");const s=I(i,t.meta,a,"2y",a);return{resolved:i,meta:t.meta,candles:a,quote:s}}const a=await S(i.yahooSymbol,o.yfInterval,o.yfRange,n);let{meta:s,bars:l}=E(a),r=null;if(i.yahooSymbol.endsWith(".CA")&&l.length<25&&"1d"!==o.yfInterval&&"1wk"!==o.yfInterval&&"1mo"!==o.yfInterval)try{const e=E(await S(i.yahooSymbol,"1d","2y",n));e.bars.length>l.length&&(s=e.meta||s,l=e.bars,r=e.bars)}catch(e){}if(o.aggSec&&l.length&&!r?l=C(l,o.aggSec):o.aggCal&&l.length&&!/^1[dw]$/.test(o.aggCal)&&(l=k(l,o.aggCal)),!l.length)throw new Error("No valid OHLCV candles returned for "+i.yahooSymbol);return l.length>1500&&!o.aggCal&&(l=l.slice(-1500)),{resolved:i,meta:s,candles:l,quote:I(i,s,l,o.yfRange,r||("1d"===o.yfInterval?l:null))}},pollLive:async function(e,t,n=8e3){const i=v(e);if(!i)return null;const o=M(t);let a=o.yfInterval,s="1mo"===o.yfInterval?"6mo":"1wk"===o.yfInterval?"1mo":"5d";"^CASE30"===i.yahooSymbol&&o.aggCal?(a="1h",s=/M$/.test(o.aggCal)?"6mo":/w$/.test(o.aggCal)?"1mo":"5d"):i.yahooSymbol.endsWith(".CA")&&(a="1d",s=/M$/.test(o.aggCal||"")?"6mo":"1mo");const l=await S(i.yahooSymbol,a,s,n);let{meta:r,bars:d}=E(l);if("^CASE30"===i.yahooSymbol&&o.aggCal?d=k(d,o.aggCal):o.aggSec&&"1d"!==a?d=C(d,o.aggSec):o.aggCal&&!/^1[dw]$/.test(o.aggCal)&&(d=k(d,o.aggCal)),!d.length)return null;const c=I(i,r,d,s,"1d"===a?d:null),u=d[d.length-1];if(u&&Number.isFinite(c.price)&&c.price>0){const e=Object.assign({},u,{close:c.price,high:Math.max(u.high,c.price),low:Math.min(u.low,c.price)});d[d.length-1]=e}return{resolved:i,quote:c,tailCandles:d.slice(-5)}},fetchQuote:x,fetchPresetQuotes:async function(e=d.map(e=>e.symbol),t={}){let n=e;if("string"==typeof e){const t=e.toLowerCase();n="egx"===t?s.map(e=>e.symbol):"forex"===t?r.map(e=>e.symbol):"metals"===t?l.map(e=>e.symbol):d.map(e=>e.symbol)}const i=[...new Set(Array.isArray(n)?n:[])],o=new Map;let a=0;const c=Math.min(5,Math.max(1,i.length)),u=new Array(c).fill(0).map(async()=>{for(;a<i.length;){const e=i[a++];try{const n=await x(e,t);if(n&&(o.set(e,n),"function"==typeof t.onQuote))try{t.onQuote(e,n)}catch(e){}}catch(e){}}});return await Promise.all(u),o},getCachedQuote:function(e){const t=v(e);return t&&(p.get(t.symbol)||p.get(t.yahooSymbol))||null}}}();const l={BTC:"Bitcoin",ETH:"Ethereum",SOL:"Solana",BNB:"BNB",XRP:"XRP",ADA:"Cardano",DOGE:"Dogecoin",PEPE:"Pepe",ENA:"Ethena",THETA:"Theta Network",AVAX:"Avalanche",LINK:"Chainlink",DOT:"Polkadot",MATIC:"Polygon",POL:"Polygon",TRX:"TRON",TON:"Toncoin",SUI:"Sui",SHIB:"Shiba Inu",LTC:"Litecoin",BCH:"Bitcoin Cash",UNI:"Uniswap",NEAR:"NEAR Protocol",APT:"Aptos",ARB:"Arbitrum",OP:"Optimism",ATOM:"Cosmos",XLM:"Stellar",FIL:"Filecoin",AAVE:"Aave",INJ:"Injective",RENDER:"Render",FET:"Fetch.ai",WIF:"dogwifhat",BONK:"Bonk",FLOKI:"Floki",SEI:"Sei",TIA:"Celestia",JUP:"Jupiter",ICP:"Internet Computer",ETC:"Ethereum Classic",HBAR:"Hedera",ALGO:"Algorand",VET:"VeChain",GRT:"The Graph",RUNE:"THORChain",MKR:"Maker",LDO:"Lido DAO",STX:"Stacks",IMX:"Immutable",GALA:"Gala",SAND:"The Sandbox",MANA:"Decentraland",AXS:"Axie Infinity",ORDI:"ORDI",BOME:"BOOK OF MEME",NOT:"Notcoin",PAXG:"PAX Gold"},r={BTC:["#F7931A","#FFFFFF"],ETH:["#627EEA","#FFFFFF"],SOL:["#0B0E14","#14F195"],BNB:["#F3BA2F","#131722"],XRP:["#181A20","#FFFFFF"],ADA:["#0099FF","#FFFFFF"],DOGE:["#C2A633","#FFFFFF"],PEPE:["#3D9947","#FFFFFF"],ENA:["#1F2937","#FFFFFF"],THETA:["#2AB8E6","#FFFFFF"],AVAX:["#E84142","#FFFFFF"],LINK:["#2A5ADA","#FFFFFF"],DOT:["#E6007A","#FFFFFF"],MATIC:["#8247E5","#FFFFFF"],POL:["#8247E5","#FFFFFF"],TRX:["#EB0029","#FFFFFF"],TON:["#0098EA","#FFFFFF"],SUI:["#4DA2FF","#FFFFFF"],SHIB:["#FFA409","#131722"],LTC:["#345D9D","#FFFFFF"],UNI:["#FF007A","#FFFFFF"],NEAR:["#111827","#00EC97"],APT:["#111827","#FFFFFF"],ARB:["#28A0F0","#FFFFFF"],OP:["#FF0420","#FFFFFF"],ATOM:["#2E3148","#FFFFFF"],AAVE:["#B6509E","#FFFFFF"]},d={EGX30:{bg:"#0E7490",fg:"#FFFFFF",code:"30",name:"EGX 30 Benchmark Index"},COMI:{bg:"#004B87",fg:"#FFFFFF",code:"CIB",name:"Commercial International Bank (CIB)"},TMGH:{bg:"#8B6F47",fg:"#FFFFFF",code:"TMG",name:"Talaat Moustafa Group"},HRHO:{bg:"#C8102E",fg:"#FFFFFF",code:"EFG",name:"EFG Holding"},SWDY:{bg:"#D92D20",fg:"#FFFFFF",code:"SWD",name:"Elsewedy Electric"},EAST:{bg:"#B45309",fg:"#FFFFFF",code:"EST",name:"Eastern Company"},FWRY:{bg:"#F59E0B",fg:"#0F172A",code:"FWR",name:"Fawry for Banking Technology"},EFIH:{bg:"#1D4ED8",fg:"#FFFFFF",code:"EFN",name:"e-finance Investment Group"},ABUK:{bg:"#059669",fg:"#FFFFFF",code:"ABU",name:"Abu Qir Fertilizers"},ETEL:{bg:"#7C3AED",fg:"#FFFFFF",code:"WE",name:"Telecom Egypt"},MTIE:{bg:"#0284C7",fg:"#FFFFFF",code:"MTI",name:"MM Group for Industry"},SVCE:{bg:"#64748B",fg:"#FFFFFF",code:"SVC",name:"South Valley Cement"},EGCH:{bg:"#0D9488",fg:"#FFFFFF",code:"KIM",name:"Egyptian Chemical Industries (KIMA)"},CERA:{bg:"#B91C1C",fg:"#FFFFFF",code:"CER",name:"Arabia Ceramic"}},c=[["#1E40AF","#FFFFFF"],["#0F766E","#FFFFFF"],["#9333EA","#FFFFFF"],["#B45309","#FFFFFF"],["#BE123C","#FFFFFF"],["#0369A1","#FFFFFF"],["#4338CA","#FFFFFF"],["#15803D","#FFFFFF"]];function u(e){let t=0;const n=String(e||"");for(let e=0;e<n.length;e++)t=(t<<5)-t+n.charCodeAt(e)|0;return c[Math.abs(t)%c.length]}let m=0;function b(e){const t=String(e||"USD").toUpperCase(),i="cqf"+ ++m;let o="";if("USD"===t)o='<rect width="24" height="24" fill="#B22234"/><rect y="3.5" width="24" height="2.4" fill="#FFF"/><rect y="8.3" width="24" height="2.4" fill="#FFF"/><rect y="13.1" width="24" height="2.4" fill="#FFF"/><rect y="17.9" width="24" height="2.4" fill="#FFF"/><rect width="11.5" height="12" fill="#3C3B6E"/><circle cx="3.5" cy="3.5" r="0.9" fill="#FFF"/><circle cx="7.5" cy="3.5" r="0.9" fill="#FFF"/><circle cx="5.5" cy="6" r="0.9" fill="#FFF"/><circle cx="3.5" cy="8.5" r="0.9" fill="#FFF"/><circle cx="7.5" cy="8.5" r="0.9" fill="#FFF"/>';else if("EUR"===t)o='<rect width="24" height="24" fill="#003399"/><circle cx="12" cy="5.5" r="1.1" fill="#FFCC00"/><circle cx="16.6" cy="7.4" r="1.1" fill="#FFCC00"/><circle cx="18.5" cy="12" r="1.1" fill="#FFCC00"/><circle cx="16.6" cy="16.6" r="1.1" fill="#FFCC00"/><circle cx="12" cy="18.5" r="1.1" fill="#FFCC00"/><circle cx="7.4" cy="16.6" r="1.1" fill="#FFCC00"/><circle cx="5.5" cy="12" r="1.1" fill="#FFCC00"/><circle cx="7.4" cy="7.4" r="1.1" fill="#FFCC00"/>';else if("GBP"===t)o='<rect width="24" height="24" fill="#012169"/><path d="M0 0L24 24M24 0L0 24" stroke="#FFF" stroke-width="4"/><path d="M0 0L24 24M24 0L0 24" stroke="#C8102E" stroke-width="2"/><path d="M12 0V24M0 12H24" stroke="#FFF" stroke-width="6"/><path d="M12 0V24M0 12H24" stroke="#C8102E" stroke-width="3.5"/>';else if("JPY"===t)o='<rect width="24" height="24" fill="#FFFFFF"/><circle cx="12" cy="12" r="5.6" fill="#BC002D"/>';else if("CHF"===t)o='<rect width="24" height="24" fill="#D52B1E"/><rect x="10" y="5.5" width="4" height="13" fill="#FFF"/><rect x="5.5" y="10" width="13" height="4" fill="#FFF"/>';else if("CAD"===t)o='<rect width="24" height="24" fill="#FFF"/><rect width="6" height="24" fill="#FF0000"/><rect x="18" width="6" height="24" fill="#FF0000"/><path d="M12 6.5L13.4 9.8L16.2 9L14.5 11.8L16.5 13L13.2 13.8L12.8 16.8L12 15.2L11.2 16.8L10.8 13.8L7.5 13L9.5 11.8L7.8 9L10.6 9.8Z" fill="#FF0000"/>';else if("AUD"===t||"NZD"===t){const e="AUD"===t?"#FFFFFF":"#CC142B";o=`<rect width="24" height="24" fill="#012169"/><rect width="12" height="12" fill="#012169"/><path d="M0 0L12 12M12 0L0 12" stroke="#FFF" stroke-width="2"/><path d="M6 0V12M0 6H12" stroke="#FFF" stroke-width="3"/><path d="M6 0V12M0 6H12" stroke="#C8102E" stroke-width="1.6"/><circle cx="18" cy="7" r="1.4" fill="${e}"/><circle cx="16.5" cy="13.5" r="1.4" fill="${e}"/><circle cx="19" cy="17.5" r="1.4" fill="${e}"/>`}else if("EGP"===t)o='<rect width="24" height="8" fill="#CE1126"/><rect y="8" width="24" height="8" fill="#FFFFFF"/><rect y="16" width="24" height="8" fill="#111111"/><circle cx="12" cy="12" r="2.2" fill="#C09300"/>';else if("SAR"===t)o='<rect width="24" height="24" fill="#006C35"/><rect x="6" y="14.5" width="12" height="1.8" rx="0.9" fill="#FFF"/><path d="M7.5 9.5H16.5" stroke="#FFF" stroke-width="2" stroke-linecap="round"/>';else if("AED"===t)o='<rect x="6" width="18" height="8" fill="#00732F"/><rect x="6" y="8" width="18" height="8" fill="#FFFFFF"/><rect x="6" y="16" width="18" height="8" fill="#111111"/><rect width="7" height="24" fill="#FF0000"/>';else if("TRY"===t)o='<rect width="24" height="24" fill="#E30A17"/><circle cx="10.8" cy="12" r="4.8" fill="#FFF"/><circle cx="12.2" cy="12" r="3.8" fill="#E30A17"/><circle cx="15.8" cy="12" r="1.5" fill="#FFF"/>';else if("CNY"===t)o='<rect width="24" height="24" fill="#DE2910"/><circle cx="7.5" cy="7.5" r="2.6" fill="#FFDE00"/><circle cx="12.5" cy="5.5" r="0.9" fill="#FFDE00"/><circle cx="13.8" cy="8.5" r="0.9" fill="#FFDE00"/><circle cx="12" cy="11.2" r="0.9" fill="#FFDE00"/>';else{const[e,i]=u(t);o=`<rect width="24" height="24" fill="${e}"/><text x="12" y="15.2" text-anchor="middle" font-family="Inter,sans-serif" font-size="9" font-weight="800" fill="${i}">${n(t.slice(0,2))}</text>`}return`<svg viewBox="0 0 24 24" aria-hidden="true"><defs><clipPath id="${i}"><circle cx="12" cy="12" r="12"/></clipPath></defs><g clip-path="url(#${i})">${o}</g></svg>`}function p(e,t){const n=String(e||"").toUpperCase().trim();if(t&&t.baseAsset&&t.quoteAsset)return{base:String(t.baseAsset).toUpperCase(),quote:String(t.quoteAsset).toUpperCase()};const i=n.match(/^([A-Z0-9]{2,12}?)(USDT|USDC|FDUSD|BUSD|TUSD|BTC|ETH|BNB|USD)$/);return i?{base:i[1],quote:i[2]}:{base:n,quote:"USDT"}}function g(e,t){const n=String(e||"").toUpperCase().trim(),i=window.cqEgxProvider?.resolveSymbol?.(n);if(i){let e=i.desc||i.displayTitle||i.symbol;if("egx"===i.category){const t=d[i.baseAsset];t&&t.name&&(e=t.name)}else"metals"===i.category&&("GC=F"===i.yahooSymbol?e="Gold Spot / U.S. Dollar":"SI=F"===i.yahooSymbol?e="Silver Spot / U.S. Dollar":"PL=F"===i.yahooSymbol?e="Platinum / U.S. Dollar":"PA=F"===i.yahooSymbol?e="Palladium / U.S. Dollar":"HG=F"===i.yahooSymbol&&(e="Copper / U.S. Dollar"));return{symbol:i.symbol,category:i.category,baseAsset:i.baseAsset,quoteAsset:i.quoteAsset,desc:e,badge:"D"}}const{base:o,quote:a}=p(n,t);return{symbol:n,category:"crypto",baseAsset:o,quoteAsset:a,desc:`${l[o]||o} / ${"USDT"===a?"TetherUS":a}`,badge:""}}function h(e,t){const i=String(e||"").toUpperCase().trim(),o=window.cqEgxProvider?.resolveSymbol?.(i);if(o&&"metals"===o.category){if(["GC=F","SI=F","PL=F","PA=F","HG=F"].includes(o.yahooSymbol)){const e="XAU"===(a=o.baseAsset)||"GOLD"===a||"GC=F"===a?{bg:"linear-gradient(145deg, #E8B931 0%, #D4A017 55%, #A6790A 100%)",fg:"#FFFFFF",code:"AU",svg:'<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 17.5L7 12.5H17L19 17.5H5Z" fill="#FFF7D6" stroke="#8F6500" stroke-width="0.9" stroke-linejoin="round"/><path d="M7.5 11.5L9.3 6.8H14.7L16.5 11.5H7.5Z" fill="#FFFFFF" stroke="#8F6500" stroke-width="0.9" stroke-linejoin="round"/></svg>'}:"XAG"===a||"SILVER"===a||"SI=F"===a?{bg:"linear-gradient(145deg, #B4C0D0 0%, #8E9BAE 55%, #657285 100%)",fg:"#FFFFFF",code:"AG",svg:'<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 17.5L7 12.5H17L19 17.5H5Z" fill="#E9EEF5" stroke="#4B5563" stroke-width="0.9" stroke-linejoin="round"/><path d="M7.5 11.5L9.3 6.8H14.7L16.5 11.5H7.5Z" fill="#FFFFFF" stroke="#4B5563" stroke-width="0.9" stroke-linejoin="round"/></svg>'}:"XPT"===a||"PLATINUM"===a||"PL=F"===a?{bg:"linear-gradient(145deg, #9BB0C4 0%, #6E7F91 55%, #4B5968 100%)",fg:"#FFFFFF",code:"PT",svg:'<svg viewBox="0 0 24 24" aria-hidden="true"><polygon points="12,4.5 18.5,10 12,19.5 5.5,10" fill="none" stroke="#FFFFFF" stroke-width="1.7" stroke-linejoin="round"/><line x1="5.5" y1="10" x2="18.5" y2="10" stroke="#FFFFFF" stroke-width="1.4"/></svg>'}:"XPD"===a||"PALLADIUM"===a||"PA=F"===a?{bg:"linear-gradient(145deg, #8692B0 0%, #636E8A 55%, #465068 100%)",fg:"#FFFFFF",code:"PD",svg:'<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 16.5L8.2 11.5H15.8L18 16.5H6Z" fill="#E5E9F2" stroke="#374151" stroke-width="0.9" stroke-linejoin="round"/><text x="12" y="10" text-anchor="middle" font-family="Inter,sans-serif" font-size="6.5" font-weight="800" fill="#FFFFFF">Pd</text></svg>'}:{bg:"linear-gradient(145deg, #D9824C 0%, #B86B3B 55%, #844520 100%)",fg:"#FFFFFF",code:"CU",svg:'<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5.5 16.5L7.6 11.5H16.4L18.5 16.5H5.5Z" fill="#FFE4D1" stroke="#6B3414" stroke-width="0.9" stroke-linejoin="round"/><path d="M8.2 10.5L9.8 6.8H14.2L15.8 10.5H8.2Z" fill="#FFF3EB" stroke="#6B3414" stroke-width="0.9" stroke-linejoin="round"/></svg>'};return`<span class="cq-sym-avatar cq-sym-avatar--metal" style="--cq-av-bg:${e.bg};--cq-av-fg:${e.fg}"><span class="cq-av-sr">${n(e.code)}</span>${e.svg}</span>`}const[e,t]=u(o.baseAsset),i=o.baseAsset.slice(0,3);return`<span class="cq-sym-avatar cq-sym-avatar--stock" style="--cq-av-bg:${e};--cq-av-fg:${t}"><span class="cq-sym-avatar-fallback${i.length>=3?" is-sm":""}">${n(i)}</span></span>`}var a;if(o&&"forex"===o.category){const e=o.baseAsset||"USD",t=o.quoteAsset||"USD";return`<span class="cq-sym-avatar cq-sym-avatar--forex"><span class="cq-av-sr">${n((e.slice(0,1)+t.slice(0,1)).toUpperCase())}</span><span class="cq-fx-dual"><span class="cq-fx-flag cq-fx-flag--base">${b(e)}</span><span class="cq-fx-flag cq-fx-flag--quote">${b(t)}</span></span></span>`}if(o&&"egx"===o.category){const e=o.baseAsset||i.replace(/^EGX:/,"").replace(/\.CA$/,""),t=d[e],[a,s]=t?[t.bg,t.fg]:u(e),l=t?t.code:e.slice(0,4);if("EGX30"===e){return`<span class="cq-sym-avatar cq-sym-avatar--egx" style="--cq-av-bg:${a};--cq-av-fg:${s}"><span class="cq-av-sr">30</span>${'<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 17V13M9.5 17V10M14 17V7.5M18.5 17V5" stroke="#FFFFFF" stroke-width="2.2" stroke-linecap="round"/></svg>'}</span>`}return`<span class="cq-sym-avatar cq-sym-avatar--egx" style="--cq-av-bg:${a};--cq-av-fg:${s}"><span class="cq-sym-avatar-fallback${l.length>=3?" is-sm":""}${l.length>=4?" is-xs":""}">${n(l)}</span></span>`}const{base:s}=p(i,t),l=s.replace(/[^A-Z0-9]/g,""),c=l.toLowerCase(),[m,g]=r[l]||u(l),h=l.slice(0,l.length<=3?3:2)||"?",y=`https://assets.coincap.io/assets/icons/${c}@2x.png`,f=`if(!this.dataset.fb){this.dataset.fb='1';this.src='${`https://raw.githubusercontent.com/spothq/cryptocurrency-icons/master/128/color/${c}.png`}';}else{this.style.display='none';}`;return`<span class="cq-sym-avatar cq-sym-avatar--crypto" style="--cq-av-bg:${m};--cq-av-fg:${g}"><span class="cq-sym-avatar-fallback${h.length>=3?" is-sm":""}">${n(h)}</span>${c?`<img class="cq-sym-avatar-img" src="${y}" alt="" loading="lazy" decoding="async" referrerpolicy="no-referrer" onerror="${f}" />`:""}</span>`}function y(){const e=document.getElementById("rightDrawer"),t=document.getElementById("panelWatchlist"),n=document.getElementById("mobileDashboardBrandBtn"),i=document.getElementById("mobileDashboardBiasBtn"),o=document.getElementById("mobileDashboardBiasVal"),a=document.getElementById("mobileDashboardFngBtn"),s=document.getElementById("mobileDashboardFngScore"),l=document.getElementById("mobileDashboardFngLabel"),r=document.getElementById("mobileDashboardFngDot");function d(){if(!e)return;const n=t&&!t.hidden;e.setAttribute("data-mobile-drawer",n?"watchlist":"mti"),n&&window.innerWidth<768&&(window.MTIEngine&&window.symbol&&window.MTIEngine.htf?.loadedFor!==String(window.symbol).toUpperCase()&&window.MTIEngine.htf?.loadingFor!==String(window.symbol).toUpperCase()&&window.MTIEngine.loadAll(window.symbol),u(),m())}function c(e,t){return window.cqI18n&&"function"==typeof window.cqI18n.t?window.cqI18n.t(e,t):t}function u(){if(!o)return;const e=function(){const e=window.MTIEngine;if(e&&e.htf&&e.htf.rows){const t=["1w","1d","4h"].map(t=>e.htf.rows[t]?.result?.state).filter(e=>"up"===e||"down"===e||"range"===e);if(t.length>0){const e=t.filter(e=>"up"===e).length,n=t.filter(e=>"down"===e).length;return e>n&&(e>=2||0===n)?{text:"Bullish",cls:"is-bullish"}:n>e&&(n>=2||0===e)?{text:"Bearish",cls:"is-bearish"}:{text:"Neutral",cls:"is-neutral"}}}const t=Array.isArray(window.candles)?window.candles:[];if(t.length>=166&&window.HtfBias&&"function"==typeof window.HtfBias.biasTrend){const e=window.HtfBias.biasTrend(t.slice(0,-1));if(e&&"up"===e.state)return{text:"Bullish",cls:"is-bullish"};if(e&&"down"===e.state)return{text:"Bearish",cls:"is-bearish"};if(e&&"range"===e.state)return{text:"Neutral",cls:"is-neutral"}}else if(t.length>=56&&window.HtfBias&&"function"==typeof window.HtfBias.ema){const e=t.slice(0,-1).map(e=>e.close),n=window.HtfBias.ema(e,21),i=window.HtfBias.ema(e,55),o=e.length-1;if(Number.isFinite(n[o])&&Number.isFinite(i[o]))return e[o]>n[o]&&n[o]>i[o]?{text:"Bullish",cls:"is-bullish"}:e[o]<n[o]&&n[o]<i[o]?{text:"Bearish",cls:"is-bearish"}:{text:"Neutral",cls:"is-neutral"}}return{text:"Loading…",cls:"is-loading"}}(),t={Bullish:"bias.bullish",Bearish:"bias.bearish",Neutral:"bias.neutral"},n=t[e.text]?c(t[e.text],e.text):e.text;o.textContent=n,o.className="mob-dash-bias-val "+e.cls,i&&i.setAttribute("aria-label",`${c("header.market_bias","Market Bias")}: ${n}.`)}function m(e){if(!s||!l)return;let t=e;if(!t&&window.FearAndGreedAPI&&"function"==typeof window.FearAndGreedAPI.getCache&&(t=window.FearAndGreedAPI.getCache()),!t){const e=document.getElementById("fngScoreNum")?.textContent?.trim(),n=document.getElementById("fngScoreLabel")?.textContent?.trim();if(e&&"--"!==e&&"…"!==e)if("N/A"===e)t={value:null,error:"Unavailable"};else{const i=parseInt(e,10);Number.isFinite(i)&&(t={value:i,valueClassification:n||""})}}if(!t)return s.textContent="--",l.textContent="Loading…",l.style.color="#8aa5ba",void(r&&(r.setAttribute("cx","40"),r.setAttribute("cy","10")));if(t.error||null===t.value||!Number.isFinite(Number(t.value)))return s.textContent="N/A",l.textContent="Unavailable",l.style.color="#8aa5ba",void(r&&(r.setAttribute("cx","40"),r.setAttribute("cy","10")));const n=Math.max(0,Math.min(100,Number(t.value))),i=function(e){const t={"Extreme Fear":"sentiment.extreme_fear",Fear:"sentiment.fear",Neutral:"sentiment.neutral",Greed:"sentiment.greed","Extreme Greed":"sentiment.extreme_greed"}[String(e||"").trim()];return t?c(t,e):e}(t.valueClassification||window.FearAndGreedAPI?.classify?.(n)?.label||""),o=function(e,t){return"extreme-greed"===t||"greed"===t||Number.isFinite(e)&&e>=51?"#00c853":"neutral"===t||50===e?"#f59e0b":"fear"===t||"extreme-fear"===t||Number.isFinite(e)&&e<50?"#f23645":"#8aa5ba"}(n,t.key);if(s.textContent=String(n),l.textContent=i,l.style.color=o,r){const e=Math.PI*(1-n/100),t=40+30*Math.cos(e),i=40-30*Math.sin(e);r.setAttribute("cx",t.toFixed(1)),r.setAttribute("cy",i.toFixed(1))}a&&a.setAttribute("aria-label",`Fear and Greed Index: ${n} ${i}`)}if(window.addEventListener("cq:lang-changed",()=>{u(),m()}),n?.addEventListener("click",e=>{e.stopPropagation(),window.FearGreedWidget?.closeCard&&window.FearGreedWidget.closeCard(!1),window.cqMobile?.setTab?window.cqMobile.setTab("chart"):window.cqLayout?.closeDrawer?.()}),i?.addEventListener("click",e=>{e.stopPropagation(),window.FearGreedWidget?.closeCard&&window.FearGreedWidget.closeCard(!1),window.cqLayout?.openDrawer&&window.cqLayout.openDrawer("mti"),window.MTIEngine&&window.symbol&&window.MTIEngine.loadAll(window.symbol)}),a?.addEventListener("click",e=>{e.stopPropagation(),window.FearGreedWidget&&"function"==typeof window.FearGreedWidget.toggleCard&&(window.FearGreedWidget.toggleCard(a),"N/A"===s?.textContent&&"function"==typeof window.FearGreedWidget.refresh&&window.FearGreedWidget.refresh(!0))}),e&&t){const n=new MutationObserver(d);n.observe(e,{attributes:!0,attributeFilter:["hidden"]}),n.observe(t,{attributes:!0,attributeFilter:["hidden"]})}window.addEventListener("classiqa:bias-updated",u),window.addEventListener("classiqa:symbol-changed",()=>{u(),window.cqMobileEgx?.renderWatchlist&&window.innerWidth<768&&window.cqMobileEgx.renderWatchlist()}),window.addEventListener("classiqa:fng-updated",e=>m(e?.detail)),d(),u(),m(),window.cqMobileDashboard={syncBias:u,syncFng:m,syncDrawerMode:d}}function f(){if(document.getElementById("mobileScannerSheet"))return;const e=(e,t,n)=>{let i=window.cqI18n&&"function"==typeof window.cqI18n.t?window.cqI18n.t(e,t):t||e;return n&&"string"==typeof i&&Object.keys(n).forEach(e=>{i=i.replace(new RegExp("\\{"+e+"\\}","g"),String(n[e]))}),i},t="classiqa_scanner_market_v1",i=new Set(["egx","crypto","forex","metals"]);let o="egx";try{const e=localStorage.getItem(t);e&&i.has(e)&&(o=e)}catch(e){}const a="classiqa_scanner_tf_v1",s=new Set(["15m","1h","4h","1d"]);let r="1d";try{const e=localStorage.getItem(a);e&&s.has(e)&&(r=e)}catch(e){}const d={selectedMarket:o,selectedTf:r,enabledStrategies:new Set(["wavy_tunnel","smc_ema_pp","ema_stack"]),useMarketBias:!1,matchMode:"OR",directionFilter:"all",scanning:!1,scanRunId:0,hasScanned:!1,totalScanned:0,marketBiasData:null,rawMatches:[],savedScrollTop:0,openedFromScanner:!1},c=document.querySelector('[data-mobile-panel="explore"]');if(c&&!document.getElementById("mobileExploreScannerCard")){const t=document.createElement("div");t.id="mobileExploreScannerCard",t.className="mob-scanner-explore-card",t.innerHTML=`\n        <div class="mob-scanner-explore-info">\n          <div class="mob-scanner-explore-title" data-i18n="scanner.full_title">${n(e("scanner.full_title","Opportunity Scanner"))}</div>\n          <div class="mob-scanner-explore-sub" data-i18n="scanner.subtitle">${n(e("scanner.subtitle","Scan EGX & Watchlist setups locally"))}</div>\n        </div>\n        <button type="button" class="mob-scanner-open-btn" id="mobileExploreOpenScannerBtn" data-i18n="scanner.open_btn">${n(e("scanner.open_btn","Open Scanner"))}</button>\n      `,c.insertBefore(t,c.firstChild),t.querySelector("#mobileExploreOpenScannerBtn")?.addEventListener("click",()=>T())}const u=document.createElement("div");u.className="tv-mob-sheet-backdrop",u.id="mobileScannerBackdrop",u.hidden=!0;const m=document.createElement("section");m.className="tv-mob-sheet tv-mob-sheet-full mob-scanner-sheet",m.id="mobileScannerSheet",m.setAttribute("role","dialog"),m.setAttribute("aria-modal","true"),m.setAttribute("aria-labelledby","mobileScannerTitle"),m.hidden=!0,m.innerHTML=`\n      <div class="tv-mob-sheet-head mob-scanner-head">\n        <div class="mob-scanner-head-left">\n          <h2 class="tv-mob-sheet-title" id="mobileScannerTitle" data-i18n="scanner.full_title">${n(e("scanner.full_title","Opportunity Scanner"))}</h2>\n          <span class="mob-scanner-bias-pill" id="mobileScannerBiasPill" hidden></span>\n        </div>\n        <button type="button" class="tv-mob-close-btn" id="mobileScannerCloseBtn" aria-label="Close scanner">✕</button>\n      </div>\n\n      <div class="mob-scanner-controls">\n        <div class="mob-scanner-market-row" id="mobileScannerMarketRow" role="tablist" aria-label="Market">\n          <button type="button" class="mob-scanner-market-pill${"egx"===d.selectedMarket?" is-active":""}" data-scanner-market="egx" role="tab" aria-selected="${"egx"===d.selectedMarket?"true":"false"}" data-i18n="scanner.market_egx">${n(e("scanner.market_egx","EGX"))}</button>\n          <button type="button" class="mob-scanner-market-pill${"crypto"===d.selectedMarket?" is-active":""}" data-scanner-market="crypto" role="tab" aria-selected="${"crypto"===d.selectedMarket?"true":"false"}" data-i18n="scanner.market_crypto">${n(e("scanner.market_crypto","Crypto"))}</button>\n          <button type="button" class="mob-scanner-market-pill${"forex"===d.selectedMarket?" is-active":""}" data-scanner-market="forex" role="tab" aria-selected="${"forex"===d.selectedMarket?"true":"false"}" data-i18n="scanner.market_forex">${n(e("scanner.market_forex","Forex"))}</button>\n          <button type="button" class="mob-scanner-market-pill${"metals"===d.selectedMarket?" is-active":""}" data-scanner-market="metals" role="tab" aria-selected="${"metals"===d.selectedMarket?"true":"false"}" data-i18n="scanner.market_metals">${n(e("scanner.market_metals","Metals"))}</button>\n        </div>\n\n        <div class="mob-scanner-tf-row" id="mobileScannerTfRow" role="tablist" aria-label="Timeframe">\n          <button type="button" class="mob-scanner-tf-pill${"15m"===d.selectedTf?" is-active":""}" data-scanner-tf="15m" role="tab" aria-selected="${"15m"===d.selectedTf?"true":"false"}" data-i18n="scanner.tf_15m">${n(e("scanner.tf_15m","15m"))}</button>\n          <button type="button" class="mob-scanner-tf-pill${"1h"===d.selectedTf?" is-active":""}" data-scanner-tf="1h" role="tab" aria-selected="${"1h"===d.selectedTf?"true":"false"}" data-i18n="scanner.tf_1h">${n(e("scanner.tf_1h","1h"))}</button>\n          <button type="button" class="mob-scanner-tf-pill${"4h"===d.selectedTf?" is-active":""}" data-scanner-tf="4h" role="tab" aria-selected="${"4h"===d.selectedTf?"true":"false"}" data-i18n="scanner.tf_4h">${n(e("scanner.tf_4h","4h"))}</button>\n          <button type="button" class="mob-scanner-tf-pill${"1d"===d.selectedTf?" is-active":""}" data-scanner-tf="1d" role="tab" aria-selected="${"1d"===d.selectedTf?"true":"false"}" data-i18n="scanner.tf_1d">${n(e("scanner.tf_1d","1D"))}</button>\n        </div>\n\n        <div class="mob-scanner-chip-row" id="mobileScannerStrategyChips" role="group" aria-label="Strategies">\n          <button type="button" class="mob-scanner-chip is-active" data-scanner-strat="wavy_tunnel" aria-pressed="true" data-i18n="indicators.wavy_tunnel">${n(e("indicators.wavy_tunnel","Wavy Tunnel"))}</button>\n          <button type="button" class="mob-scanner-chip is-active" data-scanner-strat="smc_ema_pp" aria-pressed="true" data-i18n="indicators.smc_ema_pp">${n(e("indicators.smc_ema_pp","SMC+EMA+PP"))}</button>\n          <button type="button" class="mob-scanner-chip is-active" data-scanner-strat="ema_stack" aria-pressed="true" data-i18n="indicators.ema_stack">${n(e("indicators.ema_stack","Ramy85 EMA 10 / 20 / 50 / 100 / 200"))}</button>\n          <button type="button" class="mob-scanner-chip" id="mobileScannerBiasChip" aria-pressed="false" data-i18n="scanner.market_bias">${n(e("scanner.market_bias","Market Bias"))}</button>\n        </div>\n\n        <div class="mob-scanner-toolbar-row">\n          <div class="mob-scanner-seg" role="group" aria-label="Match mode">\n            <button type="button" class="mob-scanner-seg-btn is-active" data-scanner-mode="OR" data-i18n="scanner.match_or">${n(e("scanner.match_or","Any (OR)"))}</button>\n            <button type="button" class="mob-scanner-seg-btn" data-scanner-mode="AND" data-i18n="scanner.match_and">${n(e("scanner.match_and","All (AND)"))}</button>\n          </div>\n          <div class="mob-scanner-seg" role="group" aria-label="Direction filter">\n            <button type="button" class="mob-scanner-seg-btn is-active" data-scanner-dir="all" data-i18n="scanner.dir_all">${n(e("scanner.dir_all","All"))}</button>\n            <button type="button" class="mob-scanner-seg-btn" data-scanner-dir="bullish" data-i18n="scanner.dir_bullish">${n(e("scanner.dir_bullish","Bullish"))}</button>\n            <button type="button" class="mob-scanner-seg-btn" data-scanner-dir="bearish" data-i18n="scanner.dir_bearish">${n(e("scanner.dir_bearish","Bearish"))}</button>\n          </div>\n        </div>\n\n        <div class="mob-scanner-action-row">\n          <button type="button" class="mob-scanner-run-btn" id="mobileScannerRunBtn" data-i18n="scanner.scan_now">${n(e("scanner.scan_now","Scan Now"))}</button>\n          <span class="mob-scanner-status" id="mobileScannerStatus"></span>\n        </div>\n        <div class="mob-scanner-progress" id="mobileScannerProgress" hidden>\n          <div class="mob-scanner-progress-bar" id="mobileScannerProgressBar"></div>\n        </div>\n      </div>\n\n      <div class="mob-scanner-results" id="mobileScannerResults"></div>\n    `,document.body.appendChild(u),document.body.appendChild(m);const b=document.createElement("button");b.type="button",b.id="mobileScannerBackPill",b.className="mob-scanner-back-pill",b.hidden=!0,b.innerHTML=`<span aria-hidden="true">←</span> <span data-i18n="scanner.back_to_opportunities">${n(e("scanner.back_to_opportunities","Opportunities"))}</span>`,document.body.appendChild(b);const g=m.querySelector("#mobileScannerCloseBtn"),h=m.querySelector("#mobileScannerBiasPill"),y=m.querySelector("#mobileScannerBiasChip"),f=m.querySelector("#mobileScannerRunBtn"),v=m.querySelector("#mobileScannerStatus"),w=m.querySelector("#mobileScannerProgress"),S=m.querySelector("#mobileScannerProgressBar"),E=m.querySelector("#mobileScannerResults");function C(){if(!h)return;const t=d.marketBiasData;if(!t||!t.available)return h.textContent=e("scanner.bias_unavailable","Bias: N/A"),h.className="mob-scanner-bias-pill is-neutral",void(h.hidden=!d.useMarketBias);const n=window.OpportunityScanner?.resolveMarketBiasDirection(t)||"neutral",i="bullish"===n?e("bias.bullish","Bullish"):"bearish"===n?e("bias.bearish","Bearish"):e("bias.neutral","Neutral");h.textContent=`${e("scanner.market_bias","Market Bias")}: ${i} (${t.value})`,h.className=`mob-scanner-bias-pill is-${n}`,h.hidden=!1}async function F(e=!1){if(!window.FearAndGreedAPI||"function"!=typeof window.FearAndGreedAPI.getEGXBreadthData)return C(),null;if(d.marketBiasData&&!e)return C(),d.marketBiasData;try{const e=await window.FearAndGreedAPI.getEGXBreadthData({egxProvider:window.cqEgxProvider});d.marketBiasData=e||null}catch(e){d.marketBiasData=null}return C(),d.marketBiasData}async function k(e,t="1d",n=250){const i=["https://api.binance.com","https://data-api.binance.vision"],o=`/api/v3/klines?symbol=${encodeURIComponent(e)}&interval=${encodeURIComponent(t)}&limit=${encodeURIComponent(n)}`;for(let e=0;e<i.length;e++)try{const t="undefined"!=typeof AbortController?new AbortController:null,n=t?setTimeout(()=>t.abort(),12e3):null,a=await fetch(i[e]+o,t?{signal:t.signal}:void 0);if(n&&clearTimeout(n),!a.ok)continue;const s=await a.json();if(!Array.isArray(s)||!s.length)continue;return s.map(e=>({time:Math.floor(Number(e[0])/1e3),open:Number(e[1]),high:Number(e[2]),low:Number(e[3]),close:Number(e[4]),volume:Number(e[5])})).filter(e=>Number.isFinite(e.time)&&Number.isFinite(e.close))}catch(e){}return[]}let I=!1;function M(){d.openedFromScanner=!1,b.hidden=!0}function x(){M(),T()}function A(e,t,n,i){D(),d.openedFromScanner=!0,b.hidden=!1;try{window.history.pushState({cqScannerChart:!0},"")}catch(e){}I=!0;try{if(i&&"function"==typeof window.cqSetTimeframe&&window.cqSetTimeframe(i),"function"==typeof window.selectSymbol)window.selectSymbol(e);else{const t=document.getElementById("symbolSelect");if(t){if(![...t.options].some(t=>t.value===e)){const n=document.createElement("option");n.value=e,n.textContent=e,t.appendChild(n)}t.value=e,t.dispatchEvent(new Event("change",{bubbles:!0}))}}}finally{I=!1}window.cqMobile&&"function"==typeof window.cqMobile.setTab&&window.cqMobile.setTab("chart"),window.cqLayout&&window.innerWidth<768&&"function"==typeof window.cqLayout.closeDrawer&&window.cqLayout.closeDrawer();const o=()=>{Array.isArray(n)&&n.length&&function(e){if(!Array.isArray(e)||!e.length)return;const t=window.builtinIndicatorManager;if(!t||"function"!=typeof t.addInstance)return;const n={smc_ema_pp:"smcEmaPivot",ema_stack:"emaStack",wavy_tunnel:"wavyTunnel"},i="function"==typeof t.getState?t.getState()?.instances||[]:"function"==typeof t.getInstances?t.getInstances():"function"==typeof t.listInstances?t.listInstances():[];let o=!1;if(e.forEach(e=>{const a=n[e];if(!a)return;if("smcEmaPivot"===a){const e=window.smcEmaPivotController?.getConfig?.();return void(e&&e.enabled?window.smcEmaPivotController?.recompute?.():(t.addInstance("smcEmaPivot",void 0,{dedupe:!0}),o=!0))}const s=i.filter(e=>e&&e.type===a);if(s.length>0){const e=s[0];e.config&&!e.config.enabled&&"function"==typeof t.setEnabled&&(t.setEnabled(e.id,!0),o=!0);for(let e=1;e<s.length;e++)"function"==typeof t.removeInstance&&(t.removeInstance(s[e].id),o=!0)}else t.addInstance(a,void 0,{dedupe:!0}),o=!0}),o)try{window.dispatchEvent(new CustomEvent("cq-indicators-changed"))}catch(e){}}(n),t&&"function"==typeof window.cqSetScannerTradeLines&&window.cqSetScannerTradeLines({symbol:e,entry:t.entry,target:t.target,stopLoss:t.stopLoss})};let a=!1;const s=t=>{if(a)return;const n=t&&t.detail&&t.detail.symbol;n&&n!==e||(a=!0,window.removeEventListener("cq-candles-loaded",s),requestAnimationFrame(o))};window.addEventListener("cq-candles-loaded",s),setTimeout(()=>{a||(a=!0,window.removeEventListener("cq-candles-loaded",s),o())},4e3)}function B(){if(!E)return;if(!d.enabledStrategies.size)return void(E.innerHTML=`<div class="mob-scanner-empty">${n(e("scanner.no_strategy","Enable at least one strategy to scan."))}</div>`);if(!d.hasScanned&&!d.scanning)return void(E.innerHTML=`<div class="mob-scanner-empty">${n(e("scanner.empty_idle","Tap Scan Now to scan EGX & Watchlist symbols for active setups."))}</div>`);const t=window.OpportunityScanner,i=t?t.resolveMarketBiasDirection(d.marketBiasData):"neutral",o=d.rawMatches.filter(e=>("all"===d.directionFilter||e.direction===d.directionFilter)&&(!d.useMarketBias||"neutral"===i||e.direction===i)).sort((e,t)=>t.confluenceCount-e.confluenceCount||t.score-e.score);if(!d.scanning&&d.hasScanned&&v&&(v.textContent=e("scanner.scan_done","Scanned {total} symbols · {found} opportunities",{total:d.totalScanned,found:o.length})),!o.length)return void(d.scanning||(E.innerHTML=`<div class="mob-scanner-empty">${n(e("scanner.empty_none","No matching opportunities found with the current filters."))}</div>`));const a=e=>Number.isFinite(e)?Math.abs(e)>=1?e.toFixed(2):e.toFixed(4):"";E.innerHTML=o.map(t=>{const i="bullish"===t.direction,o=String(t.symbol||"").replace(/^EGX:/,""),s=t.name&&t.name!==o?t.name:o,l=i?e("scanner.buy_label","Buy"):e("scanner.sell_label","Sell"),r=i?e("scanner.dir_bullish","Bullish"):e("scanner.dir_bearish","Bearish"),c=i?"is-bullish":"is-bearish",u=Number.isFinite(t.score)?t.score:t.confluencePct,m=(t.matchedStrategies||[]).map(t=>"ema_stack"===t.id&&t.signalType?e(`scanner.ema_signal.${t.signalType}`,t.signalType):e(t.nameKey,t.id)).join(" + "),b=e(t.reasonKey,"",t.reasonParams),p=a(t.lastPrice),g=((e,t)=>{if(!Array.isArray(e)||e.length<2)return"";const n=Math.min(...e),i=Math.max(...e)-n||1;return`<svg class="mob-scanner-sparkline ${t?"is-bullish":"is-bearish"}" viewBox="0 0 96 36" preserveAspectRatio="none" aria-hidden="true"><polyline fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" points="${e.map((t,o)=>{const a=3+o/(e.length-1)*90,s=33-(t-n)/i*30;return`${a.toFixed(1)},${s.toFixed(1)}`}).join(" ")}"/></svg>`})(t.sparkline,i),h=t.levels,y=h?`\n          <div class="mob-scanner-levels">\n            <div class="mob-scanner-level-item">\n              <span class="mob-scanner-level-lbl">${n(e("scanner.entry","Entry"))}</span>\n              <span class="mob-scanner-level-val" dir="ltr">${n(a(h.entry))}</span>\n            </div>\n            <div class="mob-scanner-level-item">\n              <span class="mob-scanner-level-lbl">${n(e("scanner.target","Target"))}</span>\n              <span class="mob-scanner-level-val is-target" dir="ltr">${n(a(h.target))}</span>\n            </div>\n            <div class="mob-scanner-level-item">\n              <span class="mob-scanner-level-lbl">${n(e("scanner.stop_loss","Stop Loss"))}</span>\n              <span class="mob-scanner-level-val is-stop" dir="ltr">${n(a(h.stopLoss))}</span>\n            </div>\n          </div>\n        `:"",f=t.marketBiasAligned?`<span class="mob-scanner-bias-note ${c}">✓ ${n(e("scanner.bias_aligned","Aligned with Market Bias"))}</span>`:"<span></span>";return`\n          <article class="mob-scanner-card">\n            <div class="mob-scanner-card-head">\n              <div class="mob-scanner-card-title-row">\n                <div class="mob-scanner-card-title-wrap">\n                  <span class="mob-scanner-name">${n(s)}</span>\n                  <span class="mob-scanner-dot" aria-hidden="true">•</span>\n                  <span class="mob-scanner-ticker" dir="ltr">${n(o)}</span>\n                  <span class="mob-scanner-dot" aria-hidden="true">·</span>\n                  <span class="mob-scanner-tf-badge" dir="ltr">${n("1d"===(t.tf||d.selectedTf)?"1D":t.tf||d.selectedTf)}</span>\n                </div>\n                ${p?`<span class="mob-scanner-price" dir="ltr">${n(p)}</span>`:""}\n              </div>\n              <div class="mob-scanner-card-sub-row">\n                <span class="mob-scanner-dir-badge ${c}">${n(l)} • ${n(r)} (${u}%)</span>\n              </div>\n            </div>\n            <div class="mob-scanner-card-body">\n              <div class="mob-scanner-body-main">\n                <p class="mob-scanner-reason">${n(b)}</p>\n                ${y}\n              </div>\n              <div class="mob-scanner-body-visual">\n                ${g}\n                ${m?`<span class="mob-scanner-strat-badge">${n(m)}</span>`:""}\n              </div>\n            </div>\n            <div class="mob-scanner-card-foot">\n              ${f}\n              <button type="button" class="mob-scanner-view-btn" data-scanner-open-sym="${n(t.symbol)}" data-scanner-tf="${n(t.tf||d.selectedTf)}" data-scanner-strats="${n((t.matchedStrategies||[]).map(e=>e.id).join(","))}"${h?` data-scanner-entry="${n(String(h.entry))}" data-scanner-target="${n(String(h.target))}" data-scanner-sl="${n(String(h.stopLoss))}"`:""}>${n(e("scanner.view_chart","View Chart"))}</button>\n            </div>\n          </article>\n        `}).join(""),E.querySelectorAll("[data-scanner-open-sym]").forEach(e=>{e.addEventListener("click",()=>{const t=e.getAttribute("data-scanner-open-sym");if(!t)return;const n=Number(e.getAttribute("data-scanner-entry")),i=Number(e.getAttribute("data-scanner-target")),o=Number(e.getAttribute("data-scanner-sl")),a=[n,i,o].some(Number.isFinite),s=e.getAttribute("data-scanner-strats")||"";A(t,a?{entry:n,target:i,stopLoss:o}:null,s?s.split(",").filter(Boolean):[],e.getAttribute("data-scanner-tf")||d.selectedTf)})})}async function L(){const t=window.OpportunityScanner,n=window.cqEgxProvider,i=d.selectedMarket;if(!t)return;if("crypto"!==i&&(!n||"function"!=typeof n.fetchCandles))return;if(!d.enabledStrategies.size)return void B();const o=++d.scanRunId;d.scanning=!0,d.hasScanned=!0,d.rawMatches=[];const a=function(e=d.selectedMarket){const t=window.cqEgxProvider,n=new Map;if("crypto"===e){const e=["BTCUSDT","ETHUSDT","SOLUSDT","BNBUSDT","XRPUSDT","ADAUSDT","DOGEUSDT","AVAXUSDT","LINKUSDT","DOTUSDT"],i=e=>{if("string"!=typeof e)return;const i=e.trim().toUpperCase();if(i&&!(t&&"function"==typeof t.resolveSymbol&&t.resolveSymbol(i)||n.has(i))){const{base:e}=p(i),t=l[e]||i;n.set(i,{symbol:i,name:t,market:"crypto"})}};try{const e=localStorage.getItem("classiqa_watchlist_v1");if(e){const t=JSON.parse(e);Array.isArray(t)&&t.forEach(i)}}catch(e){}return e.forEach(i),Array.from(n.values())}if("forex"===e||"metals"===e){const i="forex"===e?t?.FOREX_PRESETS:t?.METALS_PRESETS;Array.isArray(i)&&i.forEach(t=>{t&&t.symbol&&n.set(t.symbol,{symbol:t.symbol,name:t.displayTitle||t.baseAsset||t.symbol,yahooSymbol:t.yahooSymbol,market:e})});try{const i=localStorage.getItem("classiqa_watchlist_v1");if(i){const o=JSON.parse(i);Array.isArray(o)&&o.forEach(i=>{if("string"!=typeof i)return;const o=t&&"function"==typeof t.resolveSymbol?t.resolveSymbol(i):null;o&&o.category===e&&!n.has(o.symbol)&&n.set(o.symbol,{symbol:o.symbol,name:o.displayTitle||o.baseAsset||o.symbol,yahooSymbol:o.yahooSymbol,market:e})})}}catch(e){}return Array.from(n.values())}t&&Array.isArray(t.EGX_PRESETS)&&t.EGX_PRESETS.forEach(e=>{e&&e.symbol&&e.yahooSymbol&&e.yahooSymbol.endsWith(".CA")&&n.set(e.symbol,{symbol:e.symbol,name:e.displayTitle||e.baseAsset||e.symbol,yahooSymbol:e.yahooSymbol,market:"egx"})});try{const e=localStorage.getItem("classiqa_watchlist_v1");if(e){const i=JSON.parse(e);Array.isArray(i)&&i.forEach(e=>{if("string"!=typeof e)return;const i=t&&"function"==typeof t.resolveSymbol?t.resolveSymbol(e):null;i&&i.yahooSymbol&&i.yahooSymbol.endsWith(".CA")&&!n.has(i.symbol)&&n.set(i.symbol,{symbol:i.symbol,name:i.displayTitle||i.baseAsset||i.symbol,yahooSymbol:i.yahooSymbol,market:"egx"})})}}catch(e){}return Array.from(n.values())}();d.totalScanned=a.length,f&&(f.disabled=!0),w&&(w.hidden=!1),S&&(S.style.width="0%"),v&&(v.textContent=e("scanner.scanning","Scanning {done}/{total}...",{done:0,total:a.length})),E.innerHTML="",d.useMarketBias&&await F(!1);let s=0,r=0;await Promise.all(new Array(Math.min(3,a.length)).fill(0).map(async()=>{for(;r<a.length&&d.scanRunId===o&&!m.hidden;){const l=a[r++];try{let e=[];if("crypto"===i)e=await k(l.symbol,d.selectedTf,250);else{const t=await n.fetchCandles(l.symbol,d.selectedTf,12e3);e=t&&Array.isArray(t.candles)?t.candles:[]}if(d.scanRunId!==o||m.hidden)return;if(e.length>0){const n=t.evaluateSymbol({symbol:l.symbol,name:l.name,yahooSymbol:l.yahooSymbol,candles:e,enabledStrategyIds:Array.from(d.enabledStrategies),matchMode:d.matchMode,directionFilter:"all",useMarketBias:!1});n&&n.matched&&(n.tf=d.selectedTf,d.rawMatches.push(n))}}catch(e){}finally{if(s++,d.scanRunId===o&&!m.hidden){const t=a.length?Math.round(s/a.length*100):100;S&&(S.style.width=t+"%"),v&&(v.textContent=e("scanner.scanning","Scanning {done}/{total}...",{done:s,total:a.length})),s%3!=0&&s!==a.length||B()}}r<a.length&&d.scanRunId===o&&await new Promise(e=>setTimeout(e,120))}})),d.scanRunId===o&&(d.scanning=!1,f&&(f.disabled=!1),w&&(w.hidden=!0),B())}function T(){M(),u.hidden=!1,m.hidden=!1,u.classList.add("is-open"),m.classList.add("is-open"),F(!1),B(),E&&d.savedScrollTop>0&&(E.scrollTop=d.savedScrollTop)}function D(){E&&(d.savedScrollTop=E.scrollTop),d.scanRunId++,d.scanning=!1,f&&(f.disabled=!1),w&&(w.hidden=!0),u.classList.remove("is-open"),m.classList.remove("is-open"),u.hidden=!0,m.hidden=!0}b.addEventListener("click",x),window.addEventListener("popstate",()=>{d.openedFromScanner&&m.hidden&&x()}),window.addEventListener("cq-scanner-manual-symbol",()=>{I||M()}),g?.addEventListener("click",D),u.addEventListener("click",D),f?.addEventListener("click",L),m.querySelectorAll("[data-scanner-market]").forEach(e=>{e.addEventListener("click",()=>{const n=e.getAttribute("data-scanner-market");if(n&&i.has(n)&&n!==d.selectedMarket){d.selectedMarket=n;try{localStorage.setItem(t,n)}catch(e){}m.querySelectorAll("[data-scanner-market]").forEach(e=>{const t=e.getAttribute("data-scanner-market")===n;e.classList.toggle("is-active",t),e.setAttribute("aria-selected",t?"true":"false")}),d.scanRunId++,d.scanning=!1,d.hasScanned=!1,d.rawMatches=[],d.totalScanned=0,f&&(f.disabled=!1),w&&(w.hidden=!0),v&&(v.textContent=""),B()}})}),m.querySelectorAll("[data-scanner-tf]").forEach(e=>{e.addEventListener("click",()=>{const t=e.getAttribute("data-scanner-tf");if(t&&s.has(t)&&t!==d.selectedTf){d.selectedTf=t;try{localStorage.setItem(a,t)}catch(e){}m.querySelectorAll("[data-scanner-tf]").forEach(e=>{const n=e.getAttribute("data-scanner-tf")===t;e.classList.toggle("is-active",n),e.setAttribute("aria-selected",n?"true":"false")}),d.scanRunId++,d.scanning=!1,d.hasScanned=!1,d.rawMatches=[],d.totalScanned=0,f&&(f.disabled=!1),w&&(w.hidden=!0),v&&(v.textContent=""),B()}})}),m.querySelectorAll("[data-scanner-strat]").forEach(e=>{e.addEventListener("click",()=>{const t=e.getAttribute("data-scanner-strat");t&&(d.enabledStrategies.has(t)?(d.enabledStrategies.delete(t),e.classList.remove("is-active"),e.setAttribute("aria-pressed","false")):(d.enabledStrategies.add(t),e.classList.add("is-active"),e.setAttribute("aria-pressed","true")),d.hasScanned&&!d.scanning?L():B())})}),y?.addEventListener("click",async()=>{d.useMarketBias=!d.useMarketBias,y.classList.toggle("is-active",d.useMarketBias),y.setAttribute("aria-pressed",d.useMarketBias?"true":"false"),d.useMarketBias?await F(!1):C(),B()}),m.querySelectorAll("[data-scanner-mode]").forEach(e=>{e.addEventListener("click",()=>{const t="AND"===e.getAttribute("data-scanner-mode")?"AND":"OR";d.matchMode=t,m.querySelectorAll("[data-scanner-mode]").forEach(e=>{e.classList.toggle("is-active",e.getAttribute("data-scanner-mode")===t)}),d.hasScanned&&!d.scanning&&L()})}),m.querySelectorAll("[data-scanner-dir]").forEach(e=>{e.addEventListener("click",()=>{const t=e.getAttribute("data-scanner-dir")||"all";d.directionFilter=t,m.querySelectorAll("[data-scanner-dir]").forEach(e=>{e.classList.toggle("is-active",e.getAttribute("data-scanner-dir")===t)}),B()})}),window.addEventListener("cq:lang-changed",()=>{C(),B()}),window.cqMobileScanner={open:T,close:D,runScan:L}}function v(){(window.matchMedia("(pointer: coarse)").matches||!!window.Capacitor||window.innerWidth<768)&&!document.body.classList.contains("cq-touch")&&document.body.classList.add("cq-touch"),function(){const e=document.getElementById("mobileIndicatorPill"),t=document.getElementById("mobilePillEye"),n=document.getElementById("mobilePillSettings"),i=document.getElementById("mobilePillRemove"),o=document.getElementById("mobilePillMore");if(!(e&&t&&n&&i&&o))return;function a(){if(window.innerWidth>=768)return;const e=t.querySelector("svg"),n=t.classList.contains("is-active")||t.innerHTML.includes("17.94");if(!e||"16"!==e.getAttribute("width")||"16"!==e.getAttribute("height")){r.disconnect();try{t.innerHTML=n?'<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M17.94 17.94A10.94 10.94 0 0 1 12 19c-7 0-11-7-11-7a21.77 21.77 0 0 1 5.06-5.94"/><path d="M9.9 4.24A9.12 9.12 0 0 1 12 4c7 0 11 7 11 7a21.8 21.8 0 0 1-2.16 3.19"/><path d="M14.12 14.12a3 3 0 1 1-4.24-4.24"/><path d="M1 1l22 22"/></svg>':'<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M1 12s4-7 11-7 11 7 11 7-4 7-11 7-11-7-11-7z"/><circle cx="12" cy="12" r="3"/></svg>'}finally{r.observe(t,{childList:!0})}}}function s(){window.innerWidth>=768||(a(),n.querySelector('svg[width="16"]')||(n.innerHTML='<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 2l8.5 5v10L12 22l-8.5-5V7L12 2z"/><circle cx="12" cy="12" r="3"/></svg>'),i.querySelector('svg[width="16"]')||(i.innerHTML='<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 6h18"/><path d="M8 6V4h8v2"/><path d="M6 6l1 14h10l1-14"/><path d="M10 11v5"/><path d="M14 11v5"/></svg>'),o.querySelector('svg[width="16"]')||(o.innerHTML='<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="5" cy="12" r="1.4" fill="currentColor" stroke="none"/><circle cx="12" cy="12" r="1.4" fill="currentColor" stroke="none"/><circle cx="19" cy="12" r="1.4" fill="currentColor" stroke="none"/></svg>'))}function l(){if(window.innerWidth>=768||e.hidden)return;const t=window.innerWidth-74+8,n=e.getBoundingClientRect();if(n.right>t){const i=Math.max(8,t-n.width);e.style.left=Math.round(i)+"px"}}const r=new MutationObserver(()=>{a()});r.observe(t,{childList:!0}),s(),new MutationObserver(()=>{!e.hidden&&window.innerWidth<768&&(s(),requestAnimationFrame(l))}).observe(e,{attributes:!0,attributeFilter:["hidden"]})}(),a(),s(),function(){const e=window.cqEgxProvider;if(!e)return;let t="all",i="all",o="all",a=null,s=null;function l(t,n){const i=Number(n);if(!Number.isFinite(i))return"—";const o=e.getPrecision(t,i);return i.toLocaleString("en-US",{minimumFractionDigits:o,maximumFractionDigits:o})}function r(t,n,i){const o=Number(n);if(!Number.isFinite(o))return"—";const a=e.getPrecision(t,null!=i?i:o);return(o>=0?"+":"")+o.toLocaleString("en-US",{minimumFractionDigits:a,maximumFractionDigits:a})}function d(e){if(!Number.isFinite(Number(e)))return"—";const t=Number(e);return(t>=0?"+":"")+t.toFixed(2)+"%"}function c(e){if("function"==typeof window.selectSymbol)window.selectSymbol(e);else{const t=document.getElementById("symbolSelect");if(t){if(![...t.options].some(t=>t.value===e)){const n=document.createElement("option");n.value=e,n.textContent=e,t.appendChild(n)}t.value=e,t.dispatchEvent(new Event("change",{bubbles:!0}))}}window.cqMobile&&(window.cqMobile.closeSearch?.(),window.cqMobile.setTab?.("chart")),window.cqLayout&&window.innerWidth<768&&window.cqLayout.closeDrawer?.()}function u(e,t){return!t||e.symbol.includes(t)||e.yahooSymbol.includes(t)||e.baseAsset.includes(t)||e.quoteAsset.includes(t)||e.displayTitle.toUpperCase().includes(t)||e.desc.toUpperCase().includes(t)||Array.isArray(e.aliases)&&e.aliases.some(e=>e.includes(t))}const m=document.querySelector("#panelWatchlist .watchlist-section"),b=m?.querySelector(".watchlist-search"),p=m?.querySelector(".watchlist-table"),y=document.getElementById("watchlistBody");let f=document.getElementById("mobileWatchlistFilterBar"),v=document.getElementById("mobileEgxWatchlistSection");function w(){if(!y||window.innerWidth>=768)return p&&(p.style.display=""),void y?.querySelectorAll("tr.wl-row").forEach(e=>{e.style.display=""});const n=[...y.querySelectorAll("tr.wl-row")];let i=0;n.forEach(n=>{const o=n.dataset.symbol||"",a=e.getSymbolCategory(o),s="all"===t||a===t;n.style.display=s?"":"none",s&&i++}),p&&(p.style.display="all"!==t&&"crypto"!==t&&0===i?"none":""),v&&(v.hidden="crypto"===t)}function S(t,i,o,a,s){const c=o.filter(e=>u(e,a)).map(e=>Object.assign({},e));if(s&&!c.some(e=>e.symbol===s.symbol||e.yahooSymbol===s.yahooSymbol)&&c.unshift(s),!c.length&&!a)return"";const m=String(window.symbol||"").toUpperCase();return`\n        <div class="mobile-wl-preset-group">\n          <div class="mobile-egx-sec-head">\n            <span class="mobile-egx-sec-title">${n(t)}</span>\n            <span class="mobile-egx-currency-badge">${n(i)}</span>\n          </div>\n          ${c.length?`<table class="watchlist-table mobile-egx-table" aria-label="${n(t)}">\n            <tbody>\n              ${c.map(t=>{const i=e.getCachedQuote(t.symbol),o=i&&Number.isFinite(i.price),a=o?i.change>=0?"positive":"negative":"",s=!(!window.cqFavorites||!window.cqFavorites.has(t.symbol)),c=m===t.symbol||m===t.yahooSymbol,u=g(t.symbol,t),b=h(t.symbol,t);return`\n                  <tr class="wl-row mobile-egx-wl-row${c?" active":""}" data-egx-sym="${n(t.symbol)}">\n                    <td class="wl-symbol">\n                      <button type="button" class="wl-fav-btn${s?" active":""}" data-egx-fav="${n(t.symbol)}" aria-label="${s?"Remove":"Save"} ${n(t.symbol)}">${s?"★":"☆"}</button>\n                      <i class="wl-symbol-dot"></i>\n                      <span class="cq-wl-mob-avatar">${b}</span>\n                      <div class="cq-wl-mob-title-wrap">\n                        <div class="cq-wl-mob-title-row">\n                          <span>${n(t.symbol)}</span>\n                          ${u.badge?`<span class="cq-wl-badge-d">${n(u.badge)}</span>`:""}\n                        </div>\n                        <small class="cq-wl-mob-desc">${n(u.desc)}</small>\n                      </div>\n                    </td>\n                    <td>${o?l(t.symbol,i.price):"—"}</td>\n                    <td class="${a}">${o?r(t.symbol,i.change,i.price):"—"}</td>\n                    <td class="${a}">${o?d(i.changePct):"—"}</td>\n                  </tr>`}).join("")}\n            </tbody>\n          </table>`:`<div class="mobile-egx-empty">No matching ${n(t.toLowerCase())}.</div>`}\n        </div>\n      `}function E(){if(!v)return;const n=(document.getElementById("wlFilter")?.value||"").trim().toUpperCase();if("crypto"===t)return void w();const i=n?e.resolveSymbol(n):null,o=[];if("all"!==t&&"metals"!==t||o.push(S("Metals & Commodities","USD",e.METALS_PRESETS,n,"metals"===i?.category?i:null)),"all"!==t&&"forex"!==t||o.push(S("Forex Pairs","FX",e.FOREX_PRESETS,n,"forex"===i?.category?i:null)),"all"!==t&&"egx"!==t||(o.push(S("EGX 30","EGP",e.EGX30_PRESETS,n,"egx"===i?.category?i:null)),o.push(S("EGX 70","EGP",e.EGX70_PRESETS,n,null))),v.innerHTML=o.join("")||'<div class="mobile-egx-empty">No matching presets.</div>',w(),i&&!e.getCachedQuote(i.symbol)){clearTimeout(s);const t=i.symbol;s=setTimeout(async()=>{try{await e.fetchQuote(t);const n=(document.getElementById("wlFilter")?.value||"").trim().toUpperCase();n&&(n.includes(i.baseAsset)||n===t)&&E()}catch(e){}},250)}}function C(t){return"egx"===t?e.EGX_PRESETS.map(e=>e.symbol):"forex"===t?e.FOREX_PRESETS.map(e=>e.symbol):"metals"===t?e.METALS_PRESETS.map(e=>e.symbol):e.ALL_PRESETS.map(e=>e.symbol)}m&&b&&!f&&(f=document.createElement("div"),f.id="mobileWatchlistFilterBar",f.className="mobile-wl-filter-bar",f.setAttribute("role","tablist"),f.setAttribute("aria-label","Watchlist market filter"),f.innerHTML='\n        <button type="button" class="mobile-wl-filter-tab active" data-wl-market="all" role="tab" aria-selected="true" data-i18n="watchlist.filter_all">All</button>\n        <button type="button" class="mobile-wl-filter-tab" data-wl-market="crypto" role="tab" aria-selected="false" data-i18n="watchlist.filter_crypto">Crypto</button>\n        <button type="button" class="mobile-wl-filter-tab" data-wl-market="egx" role="tab" aria-selected="false" data-i18n="watchlist.filter_egx">EGX</button>\n        <button type="button" class="mobile-wl-filter-tab" data-wl-market="forex" role="tab" aria-selected="false" data-i18n="watchlist.filter_forex">Forex</button>\n        <button type="button" class="mobile-wl-filter-tab" data-wl-market="metals" role="tab" aria-selected="false" data-i18n="watchlist.filter_metals">Metals</button>\n      ',b.insertAdjacentElement("afterend",f),window.cqI18n&&"function"==typeof window.cqI18n.applyTranslations&&window.cqI18n.applyTranslations(f)),m&&!v&&(v=document.createElement("div"),v.id="mobileEgxWatchlistSection",v.className="mobile-egx-wl-section",m.appendChild(v)),f?.addEventListener("click",e=>{const n=e.target.closest("[data-wl-market]");n&&(t=n.getAttribute("data-wl-market")||"all",f.querySelectorAll(".mobile-wl-filter-tab").forEach(e=>{const t=e===n;e.classList.toggle("active",t),e.setAttribute("aria-selected",t?"true":"false")}),E(),"crypto"!==t&&q(!1,C(t)))}),v?.addEventListener("click",e=>{const t=e.target.closest("[data-egx-fav]");if(t){e.stopPropagation();const n=t.getAttribute("data-egx-fav");return window.cqFavorites?.toggle?.(n),E(),void M()}const n=e.target.closest("[data-egx-sym]");n&&c(n.getAttribute("data-egx-sym"))}),document.getElementById("wlFilter")?.addEventListener("input",()=>{window.innerWidth<768&&E()}),y&&new MutationObserver(()=>{window.innerWidth<768&&w()}).observe(y,{childList:!0});const F=document.querySelector('[data-mobile-panel="explore"]');let k=document.getElementById("mobileExploreEgxSection");if(F&&!k){k=document.createElement("div"),k.id="mobileExploreEgxSection",k.className="mobile-menu-group mobile-explore-egx",k.style.marginTop="12px";const e=F.querySelector(".mobile-placeholder-card");e?F.insertBefore(k,e):F.appendChild(k)}function I(t,i,o){return`\n        <div class="mobile-explore-group">\n          <div class="mobile-explore-egx-head">\n            <span class="mobile-menu-group-label" style="padding:0">${n(t)}</span>\n            <span class="mobile-egx-currency-badge">${n(i)}</span>\n          </div>\n          ${o.map(t=>{const i=e.getCachedQuote(t.symbol),o=i&&Number.isFinite(i.price),a=o?i.change>=0?"positive":"negative":"",s=!(!window.cqFavorites||!window.cqFavorites.has(t.symbol)),c=g(t.symbol,t),u=h(t.symbol,t);return`\n              <div class="mobile-menu-item mobile-explore-egx-row cq-tv-row" data-egx-explore-sym="${n(t.symbol)}" role="button" tabindex="0">\n                <div class="cq-tv-row-left">\n                  ${u}\n                  <div class="cq-tv-row-meta">\n                    <div class="cq-tv-row-title">\n                      <strong>${n(t.symbol)}</strong>\n                      ${c.badge?`<span class="cq-wl-badge-d">${n(c.badge)}</span>`:""}\n                    </div>\n                    <span class="cq-tv-row-desc">${n(c.desc)}</span>\n                  </div>\n                </div>\n                <div class="cq-tv-row-right">\n                  <div class="cq-tv-row-price">\n                    <strong>${o?l(t.symbol,i.price):"—"}</strong>\n                    <span class="${a}">${o?r(t.symbol,i.change,i.price)+" "+d(i.changePct):n(t.yahooSymbol)}</span>\n                  </div>\n                  <button type="button" class="search-fav-btn ${s?"active":""}" data-explore-fav="${n(t.symbol)}" aria-pressed="${s?"true":"false"}" aria-label="${s?"Remove":"Save"} ${n(t.symbol)}">${s?"★":"☆"}</button>\n                </div>\n              </div>`}).join("")}\n        </div>\n      `}function M(){if(!k)return;const t=`\n        <div class="mobile-wl-filter-bar mobile-explore-filter-bar" role="tablist" aria-label="Explore market filter">\n          <button type="button" class="mobile-wl-filter-tab${"all"===o?" active":""}" data-explore-market="all" role="tab" aria-selected="${"all"===o}">All</button>\n          <button type="button" class="mobile-wl-filter-tab${"metals"===o?" active":""}" data-explore-market="metals" role="tab" aria-selected="${"metals"===o}">Metals</button>\n          <button type="button" class="mobile-wl-filter-tab${"forex"===o?" active":""}" data-explore-market="forex" role="tab" aria-selected="${"forex"===o}">Forex</button>\n          <button type="button" class="mobile-wl-filter-tab${"egx"===o?" active":""}" data-explore-market="egx" role="tab" aria-selected="${"egx"===o}">EGX</button>\n        </div>\n      `,n=[];"all"!==o&&"metals"!==o||n.push(I("Precious Metals & Commodities","USD",e.METALS_PRESETS)),"all"!==o&&"forex"!==o||n.push(I("Forex Currency Pairs","FX",e.FOREX_PRESETS)),"all"!==o&&"egx"!==o||(n.push(I("EGX 30 · Egyptian Stock Exchange","EGP",e.EGX30_PRESETS)),n.push(I("EGX 70 · Egyptian Stock Exchange","EGP",e.EGX70_PRESETS))),k.innerHTML=t+n.join("")}k?.addEventListener("click",e=>{const t=e.target.closest("[data-explore-market]");if(t)return o=t.getAttribute("data-explore-market")||"all",M(),void q(!1,C(o));const n=e.target.closest("[data-explore-fav]");if(n){e.stopPropagation();const t=n.getAttribute("data-explore-fav");return window.cqFavorites?.toggle?.(t),M(),void E()}const i=e.target.closest("[data-egx-explore-sym]");i&&c(i.getAttribute("data-egx-explore-sym"))});const x=document.getElementById("mobileSearchSheet"),A=document.getElementById("mobileSearchInput"),B=document.getElementById("mobileSearchResults");A&&(A.placeholder="Search Crypto, Forex (EURUSD), Metals (XAUUSD) or EGX...");const L=document.querySelector("#mobileExploreSearchBtn span:first-child");L&&(L.textContent="Search Crypto, Forex, Metals & EGX");let T=document.getElementById("mobileSearchFilterTabs");function D(t,o,a,s){if(s.length){if("all"===i){const e=document.createElement("div");e.className="mobile-search-egx-header",e.innerHTML=`<span>${n(o)}</span><span class="mobile-egx-currency-badge">${n(a)}</span>`,t.appendChild(e)}s.forEach(i=>{const o=e.getCachedQuote(i.symbol),a=o&&Number.isFinite(o.price),s=a?o.change>=0?"positive":"negative":"",c=!(!window.cqFavorites||!window.cqFavorites.has(i.symbol)),u=g(i.symbol,i),m=h(i.symbol,i),b=document.createElement("div");b.className="mobile-search-item mobile-search-egx-item cq-tv-row",b.setAttribute("data-mobile-egx-sym",i.symbol),b.innerHTML=`\n          <div class="cq-tv-row-left">\n            ${m}\n            <div class="cq-tv-row-meta">\n              <div class="cq-tv-row-title">\n                <strong>${n(i.symbol)}</strong>\n                ${u.badge?`<span class="cq-wl-badge-d">${n(u.badge)}</span>`:""}\n                <span class="mobile-egx-currency-badge">${n(i.quoteAsset)}</span>\n              </div>\n              <span class="cq-tv-row-desc">${n(u.desc)}</span>\n            </div>\n          </div>\n          <div class="cq-tv-row-right">\n            <div class="mobile-search-egx-price cq-tv-row-price">\n              <strong>${a?l(i.symbol,o.price):"— "+n(i.quoteAsset)}</strong>\n              <span class="${s}">${a?r(i.symbol,o.change,o.price)+" "+d(o.changePct):"Tap to load"}</span>\n            </div>\n            <button type="button" class="search-fav-btn ${c?"active":""}" data-fav-egx="${n(i.symbol)}" aria-pressed="${c?"true":"false"}" aria-label="Toggle favorite ${n(i.symbol)}">${c?"★":"☆"}</button>\n          </div>\n        `,t.appendChild(b)})}}function P(t){if(!B||window.innerWidth>=768)return;const n=String(t||"").trim().toUpperCase();if("crypto"===i)return void B.querySelectorAll(".mobile-search-egx-item, .mobile-search-egx-header").forEach(e=>e.remove());const o=n?e.resolveSymbol(n):null,s=e=>"all"===i||i===e,l=s("metals")?e.METALS_PRESETS.filter(e=>u(e,n)||"METALS"===n||"COMMODITIES"===n).map(e=>Object.assign({},e)):[],r=s("forex")?e.FOREX_PRESETS.filter(e=>u(e,n)||"FOREX"===n||"FX"===n).map(e=>Object.assign({},e)):[],d=s("egx")?e.EGX30_PRESETS.filter(e=>u(e,n)||"EGX"===n||"EGX30"===n||"EGX 30"===n).map(e=>Object.assign({},e)):[],c=s("egx")?e.EGX70_PRESETS.filter(e=>u(e,n)||"EGX"===n||"EGX70"===n||"EGX 70"===n).map(e=>Object.assign({},e)):[];o&&("metals"===o.category&&s("metals")&&!l.some(e=>e.symbol===o.symbol||e.yahooSymbol===o.yahooSymbol)?l.unshift(o):"forex"===o.category&&s("forex")&&!r.some(e=>e.symbol===o.symbol||e.yahooSymbol===o.yahooSymbol)?r.unshift(o):"egx"!==o.category||!s("egx")||d.some(e=>e.symbol===o.symbol||e.yahooSymbol===o.yahooSymbol)||c.some(e=>e.symbol===o.symbol||e.yahooSymbol===o.yahooSymbol)||d.unshift(o));const m=l.length+r.length+d.length+c.length;if("all"!==i?B.innerHTML="":B.querySelectorAll(".mobile-search-egx-item, .mobile-search-egx-header").forEach(e=>e.remove()),!m)return void("egx"===i?B.innerHTML='<div class="mobile-placeholder-card"><p>Type any EGX ticker like EGX:COMI or FWRY.CA.</p></div>':"forex"===i?B.innerHTML='<div class="mobile-placeholder-card"><p>Type any 6-letter Forex pair like EURUSD, AUDJPY, EURCHF, or FX:GBPAUD.</p></div>':"metals"===i&&(B.innerHTML='<div class="mobile-placeholder-card"><p>Type XAUUSD, GOLD, SILVER, PLATINUM, COPPER, or any *=F futures ticker.</p></div>'));if(n&&o){const e=B.querySelector(".mobile-placeholder-card");e&&e.remove()}const b=document.createDocumentFragment();if(D(b,"Precious Metals & Commodities","USD",l),D(b,"Forex Currency Pairs","FX",r),D(b,"EGX 30 · Egyptian Stock Exchange","EGP",d),D(b,"EGX 70 · Egyptian Stock Exchange","EGP",c),"all"===i&&n&&o?B.prepend(b):B.appendChild(b),o&&!e.getCachedQuote(o.symbol)){clearTimeout(a);const t=o.symbol;a=setTimeout(async()=>{try{await e.fetchQuote(t);const n=String(A?.value||"").trim().toUpperCase();x&&!x.hidden&&n&&P(A?.value||"")}catch(e){}},250)}}if(x&&B&&!T&&(T=document.createElement("div"),T.id="mobileSearchFilterTabs",T.className="mobile-wl-filter-bar mobile-search-filter-bar",T.setAttribute("role","tablist"),T.innerHTML='\n        <button type="button" class="mobile-wl-filter-tab active" data-search-market="all" role="tab" aria-selected="true">All</button>\n        <button type="button" class="mobile-wl-filter-tab" data-search-market="crypto" role="tab" aria-selected="false">Crypto</button>\n        <button type="button" class="mobile-wl-filter-tab" data-search-market="egx" role="tab" aria-selected="false">EGX</button>\n        <button type="button" class="mobile-wl-filter-tab" data-search-market="forex" role="tab" aria-selected="false">Forex</button>\n        <button type="button" class="mobile-wl-filter-tab" data-search-market="metals" role="tab" aria-selected="false">Metals</button>\n      ',B.insertAdjacentElement("beforebegin",T)),B?.addEventListener("click",e=>{const t=e.target.closest("[data-fav-egx]");if(t){e.stopPropagation();const n=t.getAttribute("data-fav-egx"),i=window.cqFavorites?.toggle?.(n);return t.classList.toggle("active",!!i),t.setAttribute("aria-pressed",i?"true":"false"),t.textContent=i?"★":"☆",E(),void M()}const n=e.target.closest("[data-mobile-egx-sym]");n&&c(n.getAttribute("data-mobile-egx-sym"))}),T?.addEventListener("click",e=>{const t=e.target.closest("[data-search-market]");t&&(i=t.getAttribute("data-search-market")||"all",T.querySelectorAll(".mobile-wl-filter-tab").forEach(e=>{const n=e===t;e.classList.toggle("active",n),e.setAttribute("aria-selected",n?"true":"false")}),window.cqMobile?.refreshSearch&&window.cqMobile.refreshSearch(),P(A?.value||""),"crypto"!==i&&q(!1,C(i)))}),A?.addEventListener("keydown",t=>{if("Enter"===t.key&&window.innerWidth<768){const n=String(A.value||"").trim().toUpperCase();e.isEgxSymbol(n)&&(t.preventDefault(),c(n))}}),window.cqMobile&&"function"==typeof window.cqMobile.refreshSearch){const e=window.cqMobile.refreshSearch;window.cqMobile.refreshSearch=()=>{e(),P(A?A.value:"")}}A?.addEventListener("input",e=>{window.innerWidth<768&&P(e.target.value)}),x&&new MutationObserver(()=>{!x.hidden&&window.innerWidth<768&&(P(A?A.value:""),q(!1,C(i)))}).observe(x,{attributes:!0,attributeFilter:["hidden"]});async function q(t=!1,n=null){try{const i=Array.isArray(n)&&n.length?n:e.ALL_PRESETS.map(e=>e.symbol);await e.fetchPresetQuotes(i,{force:t}),E(),M(),x&&!x.hidden&&P(A?A.value:"")}catch(e){}}const $=document.getElementById("rightDrawer");$&&new MutationObserver(()=>{!$.hidden&&window.innerWidth<768&&(E(),"crypto"!==t&&q(!1,C(t)))}).observe($,{attributes:!0,attributeFilter:["hidden"]});const N=document.getElementById("mobileTabSheet");N&&(new MutationObserver(()=>{!N.hidden&&F&&!F.hidden&&window.innerWidth<768&&(M(),q(!1,C(o)))}).observe(N,{attributes:!0,attributeFilter:["hidden"]}),F&&new MutationObserver(()=>{!F.hidden&&window.innerWidth<768&&(M(),q(!1,C(o)))}).observe(F,{attributes:!0,attributeFilter:["hidden"]}));E(),M(),"function"==typeof window.syncMobileHeaderMeta&&window.syncMobileHeaderMeta(),"function"==typeof window.renderWatchlist&&window.renderWatchlist(),window.cqMobileEgx={refreshPresetQuotes:q,renderWatchlist:E,renderExplore:M,getSymbolAvatarHtml:h,getSymbolDisplayInfo:g}}(),y(),function(){if(document.getElementById("mobileAboutPage"))return;const e=window.CQ_APP_VERSION&&"object"==typeof window.CQ_APP_VERSION?window.CQ_APP_VERSION:{},t=(new Date).getFullYear(),o=e.version?`Version v${e.version}`:"Version",a=e.date||String(t),s=e.commit||"",l=e.displayLabel||(e.version?`${o} • ${a}`:a),r=s?`${l} (${s})`:l,d=document.createElement("section");function c(){if(window.innerWidth>=768)return;d.hidden=!1;const e=document.getElementById("mobileAboutScroll");e&&(e.scrollTop=0),requestAnimationFrame(()=>{d.classList.add("is-open"),document.getElementById("mobileAboutBackBtn")?.focus?.()})}function u(e=!0){d.classList.remove("is-open"),d.hidden=!0,e&&window.cqMobile&&"function"==typeof window.cqMobile.setTab&&("function"==typeof window.cqMobile.activeTab&&"menu"===window.cqMobile.activeTab()||window.cqMobile.setTab("menu"))}function m(){return!d.hidden}d.id="mobileAboutPage",d.className="mobile-about-page",d.setAttribute("role","dialog"),d.setAttribute("aria-modal","true"),d.setAttribute("aria-labelledby","mobileAboutHeaderTitle"),d.hidden=!0,d.innerHTML=`\n      <header class="mob-about-header">\n        <button type="button" class="mob-about-back-btn" id="mobileAboutBackBtn" aria-label="Back to Menu">\n          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 18l-6-6 6-6" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"/></svg>\n        </button>\n        <h1 class="mob-about-title" id="mobileAboutHeaderTitle">About</h1>\n        <button type="button" class="mob-about-info-btn" id="mobileAboutInfoBtn" aria-label="Attribution and Open-Source Notices" title="${n("Attribution & Open-Source Notices — "+r)}">\n          <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9.5" fill="none" stroke="currentColor" stroke-width="1.9"/><line x1="12" y1="10.8" x2="12" y2="16.2" stroke="currentColor" stroke-width="2.1" stroke-linecap="round"/><circle cx="12" cy="7.6" r="1.25" fill="currentColor"/></svg>\n        </button>\n      </header>\n\n      <div class="mob-about-scroll" id="mobileAboutScroll">\n        <div class="mob-about-bg-candles" aria-hidden="true">\n          <svg viewBox="0 0 360 220" preserveAspectRatio="none">\n            <g class="mob-about-bg-c-left" fill="currentColor" stroke="currentColor" stroke-width="1.5">\n              <line x1="14" y1="78" x2="14" y2="152"/><rect x="10" y="96" width="8" height="36" rx="1"/>\n              <line x1="28" y1="62" x2="28" y2="142"/><rect x="24" y="84" width="8" height="38" rx="1"/>\n              <line x1="42" y1="90" x2="42" y2="164"/><rect x="38" y="108" width="8" height="34" rx="1"/>\n              <line x1="56" y1="70" x2="56" y2="148"/><rect x="52" y="92" width="8" height="32" rx="1"/>\n              <line x1="70" y1="98" x2="70" y2="176"/><rect x="66" y="114" width="8" height="40" rx="1"/>\n            </g>\n            <g class="mob-about-bg-c-right" fill="currentColor" stroke="currentColor" stroke-width="1.5">\n              <line x1="292" y1="104" x2="292" y2="178"/><rect x="288" y="122" width="8" height="34" rx="1"/>\n              <line x1="306" y1="84" x2="306" y2="162"/><rect x="302" y="100" width="8" height="40" rx="1"/>\n              <line x1="320" y1="70" x2="320" y2="152"/><rect x="316" y="88" width="8" height="42" rx="1"/>\n              <line x1="334" y1="92" x2="334" y2="168"/><rect x="330" y="106" width="8" height="38" rx="1"/>\n              <line x1="348" y1="60" x2="348" y2="144"/><rect x="344" y="78" width="8" height="44" rx="1"/>\n            </g>\n          </svg>\n        </div>\n\n        <div class="mob-about-hero">\n          <div class="mob-about-brand-row">\n            <div class="mob-about-logo-frame">\n              <img src="mobile/classiqa_logo.png" alt="ClassiQa Chart logo" class="mob-about-logo-img" />\n            </div>\n            <div class="mob-about-brand-divider" aria-hidden="true"></div>\n            <div class="mob-about-brand-text">\n              <div class="mob-about-brand-name" dir="ltr">ClassiQa <span class="mob-about-brand-accent">Chart</span></div>\n              <div class="mob-about-brand-sub" data-i18n="about.subtitle">Professional Multi-Asset Charting Platform</div>\n            </div>\n          </div>\n\n          <div class="mob-about-version-pill" id="mobileAboutVersionPill" title="${n(r)}" data-commit="${n(s)}">\n            ${e.version&&e.date?`<span data-i18n="about.version_prefix">Version</span> <span dir="ltr">${n(e.version)}</span> <span class="mob-about-version-dot" aria-hidden="true">•</span> <span>${n(a)}</span>`:`<span>${n(l)}</span>`}\n          </div>\n\n          <p class="mob-about-intro" data-i18n="about.intro">\n            ClassiQa Chart is a powerful and easy-to-use multi-market charting platform covering financial markets, forex, metals, and crypto — designed for traders who want more insights, better tools.\n          </p>\n        </div>\n\n        <section class="mob-about-card mob-about-features-card" aria-label="Key Features">\n          <div class="mob-about-card-head mob-about-card-head-gold">\n            <svg class="mob-about-head-icon" viewBox="0 0 24 24" aria-hidden="true">\n              <path d="M12 2.4l2.85 5.78 6.38.93-4.62 4.5 1.09 6.36L12 16.96l-5.7 3.01 1.09-6.36-4.62-4.5 6.38-.93L12 2.4z" fill="currentColor"/>\n            </svg>\n            <h2 data-i18n="about.key_features">Key Features</h2>\n          </div>\n\n          <div class="mob-about-features-grid">\n            <div class="mob-about-feat-col">\n              <div class="mob-about-feat-item">\n                <span class="mob-about-feat-icon is-cyan" aria-hidden="true">\n                  <svg viewBox="0 0 24 24"><line x1="6" y1="4" x2="6" y2="20" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/><rect x="4" y="8" width="4" height="8" rx="0.8" fill="currentColor"/><line x1="12" y1="3" x2="12" y2="19" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/><rect x="10" y="6" width="4" height="9" rx="0.8" fill="currentColor"/><line x1="18" y1="6" x2="18" y2="21" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/><rect x="16" y="10" width="4" height="7" rx="0.8" fill="currentColor"/></svg>\n                </span>\n                <span class="mob-about-feat-label" data-i18n="about.feat_charting">Advanced Charting Tools</span>\n              </div>\n              <div class="mob-about-feat-item">\n                <span class="mob-about-feat-icon is-cyan" aria-hidden="true">\n                  <svg viewBox="0 0 24 24"><path d="M18 5H7l6.5 7L7 19h11" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"/></svg>\n                </span>\n                <span class="mob-about-feat-label" data-i18n="about.feat_indicators">Powerful Indicators</span>\n              </div>\n              <div class="mob-about-feat-item">\n                <span class="mob-about-feat-icon is-cyan" aria-hidden="true">\n                  <svg viewBox="0 0 24 24"><path d="M8.5 7.5L3.5 12l5 4.5M15.5 7.5l5 4.5-5 4.5M13.5 5.5l-3 13" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>\n                </span>\n                <span class="mob-about-feat-label" data-i18n="about.feat_pine">Pine Script v5/v6 Support</span>\n              </div>\n              <div class="mob-about-feat-item">\n                <span class="mob-about-feat-icon is-cyan" aria-hidden="true">\n                  <svg viewBox="0 0 24 24"><rect x="3.5" y="3.5" width="7.5" height="7.5" rx="1.6" fill="currentColor"/><rect x="13" y="3.5" width="7.5" height="7.5" rx="1.6" fill="currentColor" opacity="0.82"/><rect x="3.5" y="13" width="7.5" height="7.5" rx="1.6" fill="currentColor" opacity="0.82"/><rect x="13" y="13" width="7.5" height="7.5" rx="1.6" fill="currentColor"/></svg>\n                </span>\n                <span class="mob-about-feat-label" data-i18n="about.feat_mtf">Multi-Timeframe Analysis</span>\n              </div>\n            </div>\n\n            <div class="mob-about-feat-divider" aria-hidden="true"></div>\n\n            <div class="mob-about-feat-col">\n              <div class="mob-about-feat-item">\n                <span class="mob-about-feat-icon is-magenta" aria-hidden="true">\n                  <svg viewBox="0 0 24 24"><path d="M9.5 4.5a3 3 0 0 0-3 2.8A3 3 0 0 0 4 10.2a3.1 3.1 0 0 0 1.4 2.6A3 3 0 0 0 7 18.2a2.8 2.8 0 0 0 4.5 1.3V4.5h-2zm5 0a3 3 0 0 1 3 2.8 3 3 0 0 1 2.5 2.9 3.1 3.1 0 0 1-1.4 2.6 3 3 0 0 1-1.6 5.4 2.8 2.8 0 0 1-4.5 1.3V4.5h2z" fill="currentColor"/><path d="M9 9.5c-.9.3-1.4 1-1.4 1.9M15 9.5c.9.3 1.4 1 1.4 1.9M9.2 14.5c-.7.3-1.1.9-1.1 1.6M14.8 14.5c.7.3 1.1.9 1.1 1.6" fill="none" stroke="#180828" stroke-width="1.3" stroke-linecap="round"/></svg>\n                </span>\n                <span class="mob-about-feat-label" data-i18n="about.feat_bias">Market Bias Intelligence</span>\n              </div>\n              <div class="mob-about-feat-item">\n                <span class="mob-about-feat-icon is-violet" aria-hidden="true">\n                  <svg viewBox="0 0 24 24">\n                    <defs>\n                      <linearGradient id="mobAboutGaugeGrad" x1="0%" y1="100%" x2="100%" y2="0%">\n                        <stop offset="0%" stop-color="#38bdf8"/>\n                        <stop offset="55%" stop-color="#818cf8"/>\n                        <stop offset="100%" stop-color="#c084fc"/>\n                      </linearGradient>\n                    </defs>\n                    <path d="M4.2 17.5a8.5 8.5 0 1 1 15.6 0" fill="none" stroke="url(#mobAboutGaugeGrad)" stroke-width="2.4" stroke-linecap="round"/>\n                    <path d="M12 15.5l4.2-4.8" stroke="#c084fc" stroke-width="2.2" stroke-linecap="round"/>\n                    <circle cx="12" cy="15.5" r="2.1" fill="#38bdf8"/>\n                  </svg>\n                </span>\n                <span class="mob-about-feat-label" data-i18n="about.feat_fng">Fear &amp; Greed Index</span>\n              </div>\n              <div class="mob-about-feat-item">\n                <span class="mob-about-feat-icon is-cyan" aria-hidden="true">\n                  <svg viewBox="0 0 24 24"><path d="M12 3a9 9 0 1 0 0 18h1.2a2.3 2.3 0 0 0 1.6-3.9 1.8 1.8 0 0 1 1.3-3.1H18a3 3 0 0 0 3-3A8 8 0 0 0 12 3z" fill="currentColor"/><circle cx="7.8" cy="10.2" r="1.3" fill="#061529"/><circle cx="11.2" cy="7.5" r="1.3" fill="#061529"/><circle cx="15.4" cy="8.5" r="1.3" fill="#061529"/><circle cx="8.2" cy="14.5" r="1.3" fill="#061529"/></svg>\n                </span>\n                <span class="mob-about-feat-label" data-i18n="about.feat_themes">Light &amp; Dark Themes</span>\n              </div>\n              <div class="mob-about-feat-item">\n                <span class="mob-about-feat-icon is-gold" aria-hidden="true">\n                  <svg viewBox="0 0 24 24"><path d="M13.5 2.5L5.5 13h5.8l-1.1 8.5L18.5 11h-5.8l.8-8.5z" fill="currentColor"/></svg>\n                </span>\n                <span class="mob-about-feat-label" data-i18n="about.feat_perf">High Performance</span>\n              </div>\n            </div>\n          </div>\n        </section>\n\n        <section class="mob-about-card mob-about-dev-card" aria-label="About the Developer">\n          <div class="mob-about-card-head mob-about-card-head-cyan">\n            <svg class="mob-about-head-icon" viewBox="0 0 24 24" aria-hidden="true">\n              <circle cx="12" cy="12" r="10" fill="currentColor"/>\n              <line x1="12" y1="10.6" x2="12" y2="16.4" stroke="#041020" stroke-width="2.2" stroke-linecap="round"/>\n              <circle cx="12" cy="7.4" r="1.3" fill="#041020"/>\n            </svg>\n            <h2 data-i18n="about.dev_title">About the Developer</h2>\n          </div>\n          <p class="mob-about-dev-body" data-i18n="about.dev_body">\n            Developed with passion for the trading community and the love of technology.\n          </p>\n          <div class="mob-about-signature-wrap">\n            <span class="mob-about-signature" dir="ltr">ClassiQa Team</span>\n          </div>\n        </section>\n\n        <nav class="mob-about-links" aria-label="Links and Community">\n          <button type="button" class="mob-about-link-row" id="mobileAboutWebsiteBtn">\n            <span class="mob-about-link-icon" aria-hidden="true">\n              <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="1.8"/><ellipse cx="12" cy="12" rx="4.2" ry="9" fill="none" stroke="currentColor" stroke-width="1.6"/><line x1="3.3" y1="9" x2="20.7" y2="9" stroke="currentColor" stroke-width="1.5"/><line x1="3.3" y1="15" x2="20.7" y2="15" stroke="currentColor" stroke-width="1.5"/></svg>\n            </span>\n            <span class="mob-about-link-text">\n              <span class="mob-about-link-title" data-i18n="about.website">Website</span>\n              <span class="mob-about-link-sub is-accent" dir="ltr">www.ClassiQaChart.com</span>\n            </span>\n            <span class="mob-about-link-chev" aria-hidden="true">\n              <svg viewBox="0 0 24 24"><path d="M9 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>\n            </span>\n          </button>\n\n          <a class="mob-about-link-row" id="mobileAboutSupportBtn" href="mailto:support@ClassiQaChart.com">\n            <span class="mob-about-link-icon" aria-hidden="true">\n              <svg viewBox="0 0 24 24"><rect x="3" y="5.5" width="18" height="13" rx="2" fill="currentColor"/><path d="M4 7l8 5.8L20 7" fill="none" stroke="#061529" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/></svg>\n            </span>\n            <span class="mob-about-link-text">\n              <span class="mob-about-link-title" data-i18n="about.support">Support</span>\n              <span class="mob-about-link-sub is-accent" dir="ltr">support@ClassiQaChart.com</span>\n            </span>\n            <span class="mob-about-link-chev" aria-hidden="true">\n              <svg viewBox="0 0 24 24"><path d="M9 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>\n            </span>\n          </a>\n\n          <button type="button" class="mob-about-link-row" id="mobileAboutCommunityBtn">\n            <span class="mob-about-link-icon" aria-hidden="true">\n              <svg viewBox="0 0 24 24"><circle cx="12" cy="8.2" r="3" fill="currentColor"/><path d="M6.8 18.2c0-2.7 2.3-4.7 5.2-4.7s5.2 2 5.2 4.7" fill="currentColor"/><circle cx="6.2" cy="10" r="2.2" fill="currentColor" opacity="0.82"/><path d="M2.5 18.2c0-2 1.5-3.5 3.6-3.7" fill="currentColor" opacity="0.82"/><circle cx="17.8" cy="10" r="2.2" fill="currentColor" opacity="0.82"/><path d="M21.5 18.2c0-2-1.5-3.5-3.6-3.7" fill="currentColor" opacity="0.82"/></svg>\n            </span>\n            <span class="mob-about-link-text">\n              <span class="mob-about-link-title" data-i18n="about.community_title">Join Our Community</span>\n              <span class="mob-about-link-sub" data-i18n="about.community_sub">Be part of our growing community</span>\n            </span>\n            <span class="mob-about-link-chev" aria-hidden="true">\n              <svg viewBox="0 0 24 24"><path d="M9 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>\n            </span>\n          </button>\n        </nav>\n\n        <footer class="mob-about-footer" style="padding-bottom: calc(28px + env(safe-area-inset-bottom, 0px));">\n          <div class="mob-about-footer-ornament" aria-hidden="true">\n            <span class="mob-about-gold-line is-left"></span>\n            <svg class="mob-about-gold-candles" viewBox="0 0 36 24">\n              <line x1="7" y1="6" x2="7" y2="20" stroke="#f5c842" stroke-width="1.6" stroke-linecap="round"/>\n              <rect x="4.5" y="9" width="5" height="8" rx="0.8" fill="#f5c842"/>\n              <line x1="18" y1="2" x2="18" y2="21" stroke="#f5c842" stroke-width="1.6" stroke-linecap="round"/>\n              <rect x="15.5" y="5" width="5" height="12" rx="0.8" fill="#f5c842"/>\n              <line x1="29" y1="5" x2="29" y2="19" stroke="#f5c842" stroke-width="1.6" stroke-linecap="round"/>\n              <rect x="26.5" y="8" width="5" height="8" rx="0.8" fill="#f5c842"/>\n            </svg>\n            <span class="mob-about-gold-line is-right"></span>\n          </div>\n          <div class="mob-about-tagline" data-i18n="about.footer_tagline">Trade Smarter... with ClassiQa</div>\n          <div class="mob-about-copyright">© <span dir="ltr">${n(String(t))} ClassiQa Chart.</span> <span data-i18n="about.copyright">All rights reserved.</span></div>\n        </footer>\n      </div>\n    `,document.body.appendChild(d),document.getElementById("mobileMenuAboutBtn")?.addEventListener("click",e=>{e.stopPropagation(),c()}),document.getElementById("mobileAboutBackBtn")?.addEventListener("click",e=>{e.stopPropagation(),u(!0)}),document.getElementById("mobileAboutInfoBtn")?.addEventListener("click",e=>{e.stopPropagation();const t=document.getElementById("legalNoticeBtn");t?t.click():i(`ClassiQa Chart — ${r}`)}),document.getElementById("mobileAboutWebsiteBtn")?.addEventListener("click",e=>{e.stopPropagation();const t="https://www.ClassiQaChart.com",n=window.Capacitor?.Plugins?.Browser;n&&"function"==typeof n.open?n.open({url:t}).catch(()=>{window.open(t,"_blank","noopener,noreferrer")}):window.open(t,"_blank","noopener,noreferrer")}),document.getElementById("mobileAboutCommunityBtn")?.addEventListener("click",e=>{if(e.stopPropagation(),u(!1),window.cqMobile&&"function"==typeof window.cqMobile.setTab)return void window.cqMobile.setTab("community");const t=document.querySelector('[data-mobile-tab="community"]');t?t.click():i("Community hub coming soon")}),document.addEventListener("keydown",e=>{if("Escape"===e.key&&m()){const t=document.getElementById("legalModal");if(t&&t.style.display&&"none"!==t.style.display)return;e.preventDefault(),u(!0)}}),window.cqMobileAbout={open:c,close:u,isOpen:m}}(),f();const e=window.Capacitor&&window.Capacitor.Plugins&&window.Capacitor.Plugins.App;e&&"function"==typeof e.addListener&&e.addListener("backButton",({canGoBack:t})=>{const n=document.getElementById("mobileScannerSheet");if(n&&!n.hidden&&window.cqMobileScanner)return void window.cqMobileScanner.close();if(window.cqMobilePineEditor&&window.cqMobilePineEditor.isOpen())return"function"==typeof window.cqMobilePineEditor.hasOpenSheet&&window.cqMobilePineEditor.hasOpenSheet()?void window.cqMobilePineEditor.closeSheet():void window.cqMobilePineEditor.close();if(window.cqMobileParity){const e=document.getElementById("mobileIndMoreSheet");if(e&&!e.hidden)return void window.cqMobileParity.closeIndMoreSheet();const t=document.getElementById("mobileCustomTfModal");if(t&&!t.hidden)return void window.cqMobileParity.closeCustomTfModal();const n=document.getElementById("mobileChartSettingsModal");if(n&&!n.hidden)return void window.cqMobileParity.closeChartSettings();const i=document.getElementById("mobileIndSettingsModal");if(i&&!i.hidden)return void window.cqMobileParity.closeIndicatorSettings();const o=document.getElementById("mobileIndicatorsSheet");if(o&&!o.hidden)return void window.cqMobileParity.closeIndicatorsSheet();const a=document.getElementById("mobileTfSheet");if(a&&!a.hidden)return void window.cqMobileParity.closeTfSheet();const s=document.getElementById("mobileMoreSheet");if(s&&!s.hidden)return void window.cqMobileParity.closeMoreSheet()}const i=document.getElementById("mobileDrawingSettingsModal");if(i&&!i.hidden&&window.cqMobileDrawing)return void window.cqMobileDrawing.closeSettings();const o=document.getElementById("mobileObjectTreeSheet");if(o&&!o.hidden&&window.cqMobileDrawing)return void window.cqMobileDrawing.closeObjectTree();const a=document.getElementById("mobileDrawingContextSheet");if(a&&!a.hidden&&window.cqMobileDrawing)return void window.cqMobileDrawing.closeContextSheet();const s=["indicatorModal","legalModal","drawingPropertiesModal"];for(const e of s){const t=document.getElementById(e);if(t&&t.style.display&&"none"!==t.style.display)return void(t.style.display="none")}if(window.cqMobileAbout&&"function"==typeof window.cqMobileAbout.isOpen&&window.cqMobileAbout.isOpen())window.cqMobileAbout.close(!0);else if(window.cqLayout&&"function"==typeof window.cqLayout.menuOpen&&window.cqLayout.menuOpen())window.cqLayout.closeMenu(!1);else{if(window.cqMobile){const e=document.getElementById("mobileDrawingsSheet");if(e&&!e.hidden&&"function"==typeof window.cqMobile.closeDrawingsSheet)return void window.cqMobile.closeDrawingsSheet();const t=document.getElementById("mobileSearchSheet");if(t&&!t.hidden)return void window.cqMobile.closeSearch()}window.drawingEngine&&("crosshair"!==window.drawingEngine.activeToolId||window.drawingEngine.selectedIds.size>0)?window.drawingEngine.cancel():window.cqLayout&&"function"==typeof window.cqLayout.drawer&&window.cqLayout.drawer()?window.cqLayout.closeDrawer():window.cqMobile&&"function"==typeof window.cqMobile.activeTab&&"chart"!==window.cqMobile.activeTab()?window.cqMobile.setTab("chart"):window.cqLayout&&"function"==typeof window.cqLayout.isFocus&&window.cqLayout.isFocus()?window.cqLayout.setFocus(!1):t||"function"!=typeof e.exitApp||e.exitApp()}})}window.getSymbolAvatarHtml=h,window.cqSymbolAvatar={getSymbolAvatarHtml:h,getSymbolDisplayInfo:g},"loading"===document.readyState?document.addEventListener("DOMContentLoaded",v):v()})();
+/* ClassiQa Chart — Mobile App Runtime Enhancements (Capacitor / Touch / TradingView Drawing UX) */
+(() => {
+  'use strict';
+
+  if (window.__cqMobileInitialized) return;
+  window.__cqMobileInitialized = true;
+
+  const TEMPLATES_STORAGE_KEY = 'classiqa_drawing_templates_v1';
+  const SWATCH_COLORS = [
+    '#2962ff', '#12D6E8', '#089981', '#f23645',
+    '#ff9800', '#f59e0b', '#b66cff', '#ec4899',
+    '#ffffff', '#b2b5be', '#787b86', '#131722'
+  ];
+
+  function escapeHtml(str) {
+    return String(str == null ? '' : str)
+      .replace(/&/g, '&amp;')
+      .replace(/</g, '&lt;')
+      .replace(/>/g, '&gt;')
+      .replace(/"/g, '&quot;');
+  }
+
+  function showMobileToast(msg) {
+    let toast = document.getElementById('mobileDrawingToast');
+    if (!toast) {
+      toast = document.createElement('div');
+      toast.id = 'mobileDrawingToast';
+      toast.style.cssText = [
+        'position:fixed',
+        'left:50%',
+        'bottom:132px',
+        'transform:translateX(-50%)',
+        'z-index:95',
+        'padding:8px 14px',
+        'border-radius:8px',
+        'background:rgba(19,23,34,0.92)',
+        'color:#ffffff',
+        'font-size:12.5px',
+        'font-weight:500',
+        'box-shadow:0 4px 16px rgba(0,0,0,0.35)',
+        'pointer-events:none',
+        'max-width:calc(100vw - 32px)',
+        'text-align:center',
+        'transition:opacity 0.2s ease'
+      ].join(';');
+      document.body.appendChild(toast);
+    }
+    toast.textContent = msg;
+    toast.style.opacity = '1';
+    clearTimeout(toast._timer);
+    toast._timer = setTimeout(() => {
+      toast.style.opacity = '0';
+    }, 2200);
+  }
+
+  function loadTemplates() {
+    try {
+      const raw = localStorage.getItem(TEMPLATES_STORAGE_KEY);
+      const parsed = raw ? JSON.parse(raw) : {};
+      return parsed && typeof parsed === 'object' ? parsed : {};
+    } catch (e) {
+      return {};
+    }
+  }
+
+  function saveTemplates(all) {
+    try {
+      localStorage.setItem(TEMPLATES_STORAGE_KEY, JSON.stringify(all));
+    } catch (e) {}
+  }
+
+  function initMobileDrawingController(retryCount = 0) {
+    const engine = window.drawingEngine;
+    if (!engine) {
+      if (retryCount < 20) setTimeout(() => initMobileDrawingController(retryCount + 1), 50);
+      return;
+    }
+
+    const chartBar = document.getElementById('mobileChartBar');
+    const quickDock = document.getElementById('mobileDrawingQuickDock');
+    const dockToolBtn = document.getElementById('mobileDockToolBtn');
+    const dockToolIcon = document.getElementById('mobileDockToolIcon');
+    const dockMagnetBtn = document.getElementById('mobileDockMagnetBtn');
+    const dockMagnetBadge = document.getElementById('mobileDockMagnetBadge');
+    const dockStayBtn = document.getElementById('mobileDockStayBtn');
+    const dockHideBtn = document.getElementById('mobileDockHideBtn');
+    const dockTreeBtn = document.getElementById('mobileDockTreeBtn');
+    const dockExitBtn = document.getElementById('mobileDockExitBtn');
+
+    const flBar = document.getElementById('mobileDrawingToolbar');
+    const flDrag = document.getElementById('mobileFlDrag');
+    const flTemplateBtn = document.getElementById('mobileFlTemplateBtn');
+    const flColorBtn = document.getElementById('mobileFlColorBtn');
+    const flColorBar = document.getElementById('mobileFlColorBar');
+    const flTextColorBtn = document.getElementById('mobileFlTextColorBtn');
+    const flTextColorBar = document.getElementById('mobileFlTextColorBar');
+    const flWidthBtn = document.getElementById('mobileFlWidthBtn');
+    const flWidthLabel = document.getElementById('mobileFlWidthLabel');
+    const flStyleBtn = document.getElementById('mobileFlStyleBtn');
+    const flStyleIcon = document.getElementById('mobileFlStyleIcon');
+    const flExtendBtn = document.getElementById('mobileFlExtendBtn');
+    const flDeleteBtn = document.getElementById('mobileFlDeleteBtn');
+    const flMoreBtn = document.getElementById('mobileFlMoreBtn');
+    const flPopover = document.getElementById('mobileDrawingPopover');
+
+    const ctxBackdrop = document.getElementById('mobileDrawingContextBackdrop');
+    const ctxSheet = document.getElementById('mobileDrawingContextSheet');
+    const ctxHandle = document.getElementById('mobileDrawingContextHandle');
+    const ctxSubhead = document.getElementById('mobileCtxSubhead');
+    const ctxBackBtn = document.getElementById('mobileCtxBackBtn');
+    const ctxSubheadTitle = document.getElementById('mobileCtxSubheadTitle');
+    const ctxMainList = document.getElementById('mobileCtxMainList');
+    const ctxSubList = document.getElementById('mobileCtxSubList');
+    const ctxAlertLabel = document.getElementById('mobileCtxAlertLabel');
+    const ctxLockLabel = document.getElementById('mobileCtxLockLabel');
+    const ctxHideLabel = document.getElementById('mobileCtxHideLabel');
+
+    const treeBackdrop = document.getElementById('mobileObjectTreeBackdrop');
+    const treeSheet = document.getElementById('mobileObjectTreeSheet');
+    const treeHandle = document.getElementById('mobileObjectTreeHandle');
+    const treeList = document.getElementById('mobileObjectTreeList');
+    const treeCloseBtn = document.getElementById('mobileObjectTreeCloseBtn');
+
+    const setBackdrop = document.getElementById('mobileSettingsBackdrop');
+    const setModal = document.getElementById('mobileDrawingSettingsModal');
+    const setTitle = document.getElementById('mobileSettingsTitle');
+    const setTitleInput = document.getElementById('mobileSettingsTitleInput');
+    const setRenameBtn = document.getElementById('mobileSettingsRenameBtn');
+    const setCloseBtn = document.getElementById('mobileSettingsCloseBtn');
+    const setMoreBtn = document.getElementById('mobileSettingsMoreBtn');
+    const setCancelBtn = document.getElementById('mobileSettingsCancelBtn');
+    const setOkBtn = document.getElementById('mobileSettingsOkBtn');
+
+    const EYE_OPEN_SVG = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 12s3.8-6.5 10-6.5S22 12 22 12s-3.8 6.5-10 6.5S2 12 2 12z" fill="none" stroke="currentColor" stroke-width="1.8"/><circle cx="12" cy="12" r="2.8" fill="none" stroke="currentColor" stroke-width="1.8"/></svg>';
+    const EYE_OFF_SVG = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M17.9 17.9A10.9 10.9 0 0 1 12 19c-7 0-11-7-11-7a21.5 21.5 0 0 1 5.1-5.9M9.9 4.2A9.1 9.1 0 0 1 12 4c7 0 11 7 11 7a21.8 21.8 0 0 1-2.2 3.2M1 1l22 22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>';
+    const LOCK_CLOSED_SVG = '<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="10" width="14" height="10" rx="2" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M8 10V7a4 4 0 0 1 8 0v3" fill="none" stroke="currentColor" stroke-width="1.8"/></svg>';
+    const LOCK_OPEN_SVG = '<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="10" width="14" height="10" rx="2" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M8 10V7a4 4 0 0 1 7.4-2" fill="none" stroke="currentColor" stroke-width="1.8"/></svg>';
+    const TRASH_SVG = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h16M9 6V4h6v2M7 6l1 14h8l1-14M10 10.5v5.5M14 10.5v5.5" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg>';
+    const END_NORMAL_SVG = '<svg viewBox="0 0 28 18" aria-hidden="true"><line x1="4" y1="9" x2="22" y2="9" stroke="currentColor" stroke-width="2"/><circle cx="22" cy="9" r="3" fill="none" stroke="currentColor" stroke-width="1.8"/></svg>';
+    const END_ARROW_LEFT_SVG = '<svg viewBox="0 0 28 18" aria-hidden="true"><line x1="6" y1="9" x2="24" y2="9" stroke="currentColor" stroke-width="2"/><path d="M10 4L4 9l6 5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>';
+    const END_ARROW_RIGHT_SVG = '<svg viewBox="0 0 28 18" aria-hidden="true"><line x1="4" y1="9" x2="22" y2="9" stroke="currentColor" stroke-width="2"/><path d="M18 4l6 5-6 5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>';
+
+    let lastToolId = 'trendline';
+    let customToolbarPos = null; // { left, top }
+    let activePopoverKind = null;
+    let contextTargetId = null;
+    let settingsTargetId = null;
+    let settingsSnapshot = null;
+
+    function isMobile() {
+      return window.innerWidth < 768;
+    }
+
+    function getSelectedDrawing() {
+      const id = engine.getSelectedDrawingId();
+      return id ? engine.drawings.find(d => d.id === id) || null : null;
+    }
+
+    function getDrawingDisplayName(d) {
+      if (!d) return 'Drawing';
+      if (d.props && d.props.title && String(d.props.title).trim()) {
+        return String(d.props.title).trim();
+      }
+      const t = engine.tools.get(d.toolId);
+      return (t && t.label) ? t.label : d.toolId;
+    }
+
+    function closePopover() {
+      activePopoverKind = null;
+      if (flPopover) {
+        flPopover.hidden = true;
+        flPopover.innerHTML = '';
+      }
+      flBar?.querySelectorAll('.mobile-fl-btn').forEach(b => b.classList.remove('is-active'));
+    }
+
+    function clampToolbarPosition(left, top) {
+      const hdr = document.getElementById('mobileHeader')?.getBoundingClientRect();
+      const dock = (quickDock && !quickDock.hidden ? quickDock : chartBar)?.getBoundingClientRect();
+      const minY = (hdr ? hdr.bottom : 54) + 4;
+      const barW = flBar?.offsetWidth || 336;
+      const barH = flBar?.offsetHeight || 42;
+      const maxY = Math.max(minY, (dock ? dock.top : window.innerHeight - 100) - barH - 6);
+      const maxX = Math.max(8, window.innerWidth - barW - 8);
+      return {
+        left: Math.round(Math.max(8, Math.min(maxX, left))),
+        top: Math.round(Math.max(minY, Math.min(maxY, top)))
+      };
+    }
+
+    function positionFloatingToolbar() {
+      if (!flBar || flBar.hidden) return;
+      const hdr = document.getElementById('mobileHeader')?.getBoundingClientRect();
+      const barW = flBar.offsetWidth || 336;
+      const defLeft = Math.max(8, Math.round((window.innerWidth - barW) / 2));
+      const defTop = (hdr ? hdr.bottom : 56) + 8;
+      const pos = clampToolbarPosition(
+        customToolbarPos ? customToolbarPos.left : defLeft,
+        customToolbarPos ? customToolbarPos.top : defTop
+      );
+      flBar.style.left = pos.left + 'px';
+      flBar.style.top = pos.top + 'px';
+    }
+
+    function syncUI() {
+      if (!isMobile()) {
+        if (chartBar) chartBar.hidden = false;
+        if (quickDock) quickDock.hidden = true;
+        if (flBar) flBar.hidden = true;
+        closePopover();
+        return;
+      }
+
+      if (engine.activeToolId && engine.activeToolId !== 'crosshair') {
+        lastToolId = engine.activeToolId;
+      }
+      const selected = getSelectedDrawing();
+      if (selected && selected.toolId) {
+        lastToolId = selected.toolId;
+      }
+
+      const activeMode = engine.activeToolId !== 'crosshair' || engine.selectedIds.size > 0;
+      if (chartBar) chartBar.hidden = activeMode;
+      if (quickDock) quickDock.hidden = !activeMode;
+
+      if (activeMode) {
+        const displayToolId = engine.activeToolId !== 'crosshair'
+          ? engine.activeToolId
+          : (selected?.toolId || lastToolId || 'trendline');
+        const toolDef = engine.tools.get(displayToolId) || engine.tools.get('trendline');
+        if (dockToolIcon && toolDef?.icon) {
+          dockToolIcon.innerHTML = toolDef.icon;
+        }
+        if (dockMagnetBtn) {
+          const mOn = engine.magnetMode && engine.magnetMode !== 'none';
+          dockMagnetBtn.setAttribute('aria-pressed', mOn ? 'true' : 'false');
+          dockMagnetBtn.title = engine.magnetMode === 'strong'
+            ? 'Magnet Mode: Strong'
+            : (engine.magnetMode === 'weak' ? 'Magnet Mode: Weak' : 'Magnet Mode: Off');
+          if (dockMagnetBadge) {
+            dockMagnetBadge.hidden = !mOn;
+            dockMagnetBadge.textContent = engine.magnetMode === 'strong' ? 'S' : 'W';
+          }
+        }
+        if (dockStayBtn) {
+          dockStayBtn.setAttribute('aria-pressed', engine.stayInDrawingMode ? 'true' : 'false');
+        }
+        if (dockHideBtn) {
+          dockHideBtn.setAttribute('aria-pressed', engine.hideAll ? 'true' : 'false');
+          dockHideBtn.innerHTML = engine.hideAll ? EYE_OFF_SVG : EYE_OPEN_SVG;
+        }
+      }
+
+      // Floating Selection Toolbar
+      const showFl = !!(selected && !engine.hideAll);
+      if (flBar) {
+        flBar.hidden = !showFl;
+        if (showFl) {
+          const lineColor = selected.style?.color || '#2962ff';
+          const txtColor = selected.style?.textColor || lineColor;
+          const lw = Number(selected.style?.lineWidth) || 2;
+          const ls = selected.style?.lineStyle || 'solid';
+          if (flColorBar) flColorBar.style.background = lineColor;
+          if (flTextColorBar) flTextColorBar.style.background = txtColor;
+          if (flWidthLabel) flWidthLabel.textContent = lw + 'px';
+          if (flStyleIcon) {
+            const line = flStyleIcon.querySelector('line');
+            if (line) {
+              if (ls === 'dashed') line.setAttribute('stroke-dasharray', '4 3');
+              else if (ls === 'dotted') line.setAttribute('stroke-dasharray', '1.5 3');
+              else line.removeAttribute('stroke-dasharray');
+            }
+          }
+          flExtendBtn?.classList.toggle('is-active', !!(selected.style?.extendLeft || selected.style?.extendRight));
+          requestAnimationFrame(positionFloatingToolbar);
+        } else {
+          closePopover();
+        }
+      }
+    }
+
+    // Subscribe to DrawingEngine changes
+    if (typeof engine.subscribe === 'function') {
+      engine.subscribe(syncUI);
+    }
+    window.addEventListener('classiqa:drawing-autolocked', (e) => {
+      if (!isMobile()) return;
+      const lbl = e?.detail?.label || 'Fibonacci';
+      showMobileToast(`🔒 ${lbl} auto-locked (double-tap to unlock)`);
+    });
+    window.addEventListener('classiqa:drawing-lock-toggled', (e) => {
+      if (!isMobile()) return;
+      const lbl = e?.detail?.label || 'Drawing';
+      const locked = !!e?.detail?.locked;
+      showMobileToast(locked ? `🔒 ${lbl} locked (double-tap to unlock)` : `🔓 ${lbl} unlocked`);
+    });
+
+    /* ---------------- Quick-Dock Bindings ---------------- */
+    dockToolBtn?.addEventListener('click', (e) => {
+      e.stopPropagation();
+      document.getElementById('mobileDrawBtn')?.click();
+    });
+
+    dockMagnetBtn?.addEventListener('click', (e) => {
+      e.stopPropagation();
+      if (typeof engine.cycleMagnetMode === 'function') engine.cycleMagnetMode();
+      else {
+        engine.magnetMode = engine.magnetMode === 'none' ? 'weak' : (engine.magnetMode === 'weak' ? 'strong' : 'none');
+        syncUI();
+      }
+      showMobileToast(
+        engine.magnetMode === 'strong' ? 'Magnet: Strong' :
+        (engine.magnetMode === 'weak' ? 'Magnet: Weak' : 'Magnet: Off')
+      );
+    });
+
+    dockStayBtn?.addEventListener('click', (e) => {
+      e.stopPropagation();
+      if (typeof engine.toggleStayInDrawingMode === 'function') engine.toggleStayInDrawingMode();
+      else {
+        engine.stayInDrawingMode = !engine.stayInDrawingMode;
+        syncUI();
+      }
+      showMobileToast(engine.stayInDrawingMode ? 'Stay in drawing mode: On' : 'Stay in drawing mode: Off');
+    });
+
+    dockHideBtn?.addEventListener('click', (e) => {
+      e.stopPropagation();
+      if (typeof engine.toggleHideAll === 'function') engine.toggleHideAll();
+      else {
+        engine.hideAll = !engine.hideAll;
+        engine.render();
+      }
+    });
+
+    dockTreeBtn?.addEventListener('click', (e) => {
+      e.stopPropagation();
+      openObjectTree();
+    });
+
+    dockExitBtn?.addEventListener('click', (e) => {
+      e.stopPropagation();
+      closePopover();
+      if (engine.activeToolId !== 'crosshair') {
+        engine.tempAnchors = [];
+        engine.hoverPos = null;
+        engine.setTool('crosshair');
+      }
+      if (engine.selectedIds.size > 0) {
+        engine.deselectAll();
+      }
+      syncUI();
+    });
+
+    /* ---------------- Floating Toolbar Drag Grip ---------------- */
+    let gripDrag = null;
+    flDrag?.addEventListener('pointerdown', (e) => {
+      if (!flBar) return;
+      e.preventDefault();
+      e.stopPropagation();
+      const rect = flBar.getBoundingClientRect();
+      gripDrag = {
+        pointerId: e.pointerId,
+        startX: e.clientX,
+        startY: e.clientY,
+        origLeft: rect.left,
+        origTop: rect.top
+      };
+      try { flDrag.setPointerCapture(e.pointerId); } catch (err) {}
+    });
+    window.addEventListener('pointermove', (e) => {
+      if (!gripDrag || e.pointerId !== gripDrag.pointerId || !flBar) return;
+      e.preventDefault();
+      const pos = clampToolbarPosition(
+        gripDrag.origLeft + (e.clientX - gripDrag.startX),
+        gripDrag.origTop + (e.clientY - gripDrag.startY)
+      );
+      customToolbarPos = pos;
+      flBar.style.left = pos.left + 'px';
+      flBar.style.top = pos.top + 'px';
+      closePopover();
+    }, { passive: false });
+    const endGripDrag = (e) => {
+      if (!gripDrag || e.pointerId !== gripDrag.pointerId) return;
+      gripDrag = null;
+    };
+    window.addEventListener('pointerup', endGripDrag);
+    window.addEventListener('pointercancel', endGripDrag);
+
+    /* ---------------- Floating Toolbar Popovers ---------------- */
+    function openPopover(kind, anchorBtn, buildContentFn) {
+      if (!flPopover || !anchorBtn) return;
+      if (activePopoverKind === kind && !flPopover.hidden) {
+        closePopover();
+        return;
+      }
+      closePopover();
+      activePopoverKind = kind;
+      anchorBtn.classList.add('is-active');
+      flPopover.innerHTML = '';
+      buildContentFn(flPopover);
+      flPopover.hidden = false;
+
+      const br = anchorBtn.getBoundingClientRect();
+      const pr = flPopover.getBoundingClientRect();
+      const pw = pr.width || 180;
+      const ph = pr.height || 140;
+      const left = Math.max(8, Math.min(window.innerWidth - pw - 8, br.left + br.width / 2 - pw / 2));
+      let top = (flBar?.getBoundingClientRect().bottom || br.bottom) + 6;
+      if (top + ph > window.innerHeight - 110) {
+        top = Math.max(56, (flBar?.getBoundingClientRect().top || br.top) - ph - 6);
+      }
+      flPopover.style.left = Math.round(left) + 'px';
+      flPopover.style.top = Math.round(top) + 'px';
+    }
+
+    function openColorPopover(kind, anchorBtn, currentColor, onPick) {
+      openPopover(kind, anchorBtn, (pop) => {
+        const grid = document.createElement('div');
+        grid.className = 'mob-pop-swatches';
+        SWATCH_COLORS.forEach(hex => {
+          const sw = document.createElement('button');
+          sw.type = 'button';
+          sw.className = 'mob-pop-swatch' + (String(currentColor).toLowerCase() === hex.toLowerCase() ? ' is-selected' : '');
+          sw.style.background = hex;
+          if (hex.toLowerCase() === '#ffffff') sw.style.borderColor = '#cbd5e1';
+          sw.setAttribute('aria-label', 'Color ' + hex);
+          sw.addEventListener('click', (e) => {
+            e.stopPropagation();
+            onPick(hex);
+            closePopover();
+          });
+          grid.appendChild(sw);
+        });
+        pop.appendChild(grid);
+
+        const row = document.createElement('label');
+        row.className = 'mob-pop-custom-row';
+        row.innerHTML = `<span>Custom color</span><input type="color" value="${escapeHtml(currentColor || '#2962ff')}" aria-label="Custom color picker" />`;
+        row.querySelector('input').addEventListener('input', (e) => {
+          onPick(e.target.value);
+        });
+        pop.appendChild(row);
+      });
+    }
+
+    function applyStyleUpdate(updater) {
+      const d = getSelectedDrawing();
+      if (!d) return;
+      engine.pushUndo();
+      updater(d);
+      engine.saveDrawings();
+      engine.render();
+    }
+
+    flColorBtn?.addEventListener('click', (e) => {
+      e.stopPropagation();
+      const d = getSelectedDrawing();
+      if (!d) return;
+      openColorPopover('color', flColorBtn, d.style?.color || '#2962ff', (hex) => {
+        applyStyleUpdate(drw => { drw.style.color = hex; });
+      });
+    });
+
+    flTextColorBtn?.addEventListener('click', (e) => {
+      e.stopPropagation();
+      const d = getSelectedDrawing();
+      if (!d) return;
+      openColorPopover('textColor', flTextColorBtn, d.style?.textColor || d.style?.color || '#2962ff', (hex) => {
+        applyStyleUpdate(drw => { drw.style.textColor = hex; });
+      });
+    });
+
+    flWidthBtn?.addEventListener('click', (e) => {
+      e.stopPropagation();
+      const d = getSelectedDrawing();
+      if (!d) return;
+      const curW = Number(d.style?.lineWidth) || 2;
+      openPopover('width', flWidthBtn, (pop) => {
+        const list = document.createElement('div');
+        list.className = 'mob-pop-list';
+        [1, 2, 3, 4].forEach(w => {
+          const btn = document.createElement('button');
+          btn.type = 'button';
+          btn.className = 'mob-pop-item' + (curW === w ? ' is-selected' : '');
+          btn.innerHTML = `<span>${w}px</span><span class="mob-pop-line-preview" style="border-top-width:${w}px"></span>`;
+          btn.addEventListener('click', (ev) => {
+            ev.stopPropagation();
+            applyStyleUpdate(drw => { drw.style.lineWidth = w; });
+            closePopover();
+          });
+          list.appendChild(btn);
+        });
+        pop.appendChild(list);
+      });
+    });
+
+    flStyleBtn?.addEventListener('click', (e) => {
+      e.stopPropagation();
+      const d = getSelectedDrawing();
+      if (!d) return;
+      const curS = d.style?.lineStyle || 'solid';
+      openPopover('lineStyle', flStyleBtn, (pop) => {
+        const list = document.createElement('div');
+        list.className = 'mob-pop-list';
+        [
+          { id: 'solid', label: 'Solid', border: 'solid' },
+          { id: 'dashed', label: 'Dashed', border: 'dashed' },
+          { id: 'dotted', label: 'Dotted', border: 'dotted' }
+        ].forEach(opt => {
+          const btn = document.createElement('button');
+          btn.type = 'button';
+          btn.className = 'mob-pop-item' + (curS === opt.id ? ' is-selected' : '');
+          btn.innerHTML = `<span>${opt.label}</span><span class="mob-pop-line-preview" style="border-top-width:2px;border-top-style:${opt.border}"></span>`;
+          btn.addEventListener('click', (ev) => {
+            ev.stopPropagation();
+            applyStyleUpdate(drw => { drw.style.lineStyle = opt.id; });
+            closePopover();
+          });
+          list.appendChild(btn);
+        });
+        pop.appendChild(list);
+      });
+    });
+
+    flExtendBtn?.addEventListener('click', (e) => {
+      e.stopPropagation();
+      const d = getSelectedDrawing();
+      if (!d) return;
+      closePopover();
+      openSettings(d.id, 'style');
+    });
+
+    function saveTemplateForDrawing(d, name) {
+      if (!d) return;
+      const all = loadTemplates();
+      const list = Array.isArray(all[d.toolId]) ? all[d.toolId] : [];
+      const tpl = {
+        name: name || (getDrawingDisplayName(d) + ' preset ' + (list.length + 1)),
+        style: JSON.parse(JSON.stringify(d.style || {})),
+        props: JSON.parse(JSON.stringify(d.props || {}))
+      };
+      list.push(tpl);
+      all[d.toolId] = list;
+      saveTemplates(all);
+      showMobileToast('Saved template "' + tpl.name + '"');
+    }
+
+    function applyDefaultTemplate(d) {
+      if (!d) return;
+      const tool = engine.tools.get(d.toolId);
+      engine.pushUndo();
+      d.style = Object.assign({}, tool?.defaultStyle || { color: '#12D6E8', lineWidth: 2, lineStyle: 'solid' });
+      engine.saveDrawings();
+      engine.render();
+      showMobileToast('Applied default template');
+    }
+
+    flTemplateBtn?.addEventListener('click', (e) => {
+      e.stopPropagation();
+      const d = getSelectedDrawing();
+      if (!d) return;
+      openPopover('template', flTemplateBtn, (pop) => {
+        const list = document.createElement('div');
+        list.className = 'mob-pop-list';
+
+        const saveBtn = document.createElement('button');
+        saveBtn.type = 'button';
+        saveBtn.className = 'mob-pop-item';
+        saveBtn.textContent = 'Save drawing template...';
+        saveBtn.addEventListener('click', (ev) => {
+          ev.stopPropagation();
+          const name = window.prompt('Template name:', getDrawingDisplayName(d) + ' Preset');
+          if (name && name.trim()) {
+            saveTemplateForDrawing(d, name.trim());
+          }
+          closePopover();
+        });
+        list.appendChild(saveBtn);
+
+        const defBtn = document.createElement('button');
+        defBtn.type = 'button';
+        defBtn.className = 'mob-pop-item';
+        defBtn.textContent = 'Apply default';
+        defBtn.addEventListener('click', (ev) => {
+          ev.stopPropagation();
+          applyDefaultTemplate(d);
+          closePopover();
+        });
+        list.appendChild(defBtn);
+
+        const saved = (loadTemplates()[d.toolId] || []);
+        saved.forEach((tpl, idx) => {
+          const item = document.createElement('button');
+          item.type = 'button';
+          item.className = 'mob-pop-item';
+          item.innerHTML = `<span>${escapeHtml(tpl.name)}</span><span style="display:inline-block;width:12px;height:12px;border-radius:3px;background:${escapeHtml(tpl.style?.color || '#2962ff')}"></span>`;
+          item.addEventListener('click', (ev) => {
+            ev.stopPropagation();
+            applyStyleUpdate(drw => {
+              drw.style = Object.assign({}, drw.style, JSON.parse(JSON.stringify(tpl.style || {})));
+              if (tpl.props && typeof tpl.props === 'object') {
+                const nextProps = JSON.parse(JSON.stringify(tpl.props));
+                if (nextProps.text === undefined && drw.props?.text !== undefined) {
+                  delete nextProps.text;
+                }
+                drw.props = Object.assign({}, drw.props, nextProps);
+                if (typeof drw.props.text === 'string' && drw.props.text.trim() !== '') {
+                  drw.style.showText = true;
+                }
+              }
+            });
+            closePopover();
+          });
+          item.dataset.tplIdx = String(idx);
+          list.appendChild(item);
+        });
+
+        pop.appendChild(list);
+      });
+    });
+
+    flDeleteBtn?.addEventListener('click', (e) => {
+      e.stopPropagation();
+      const d = getSelectedDrawing();
+      if (!d) return;
+      if (d.locked || engine.lockAll) {
+        showMobileToast('Drawing is locked — unlock to delete');
+        return;
+      }
+      closePopover();
+      engine.deleteSelected();
+    });
+
+    flMoreBtn?.addEventListener('click', (e) => {
+      e.stopPropagation();
+      const d = getSelectedDrawing();
+      if (!d) return;
+      closePopover();
+      openContextSheet(d.id);
+    });
+
+    /* ---------------- Three-Dots (•••) Drawing Context Bottom Sheet ---------------- */
+    function showContextMain() {
+      if (ctxSubhead) ctxSubhead.hidden = true;
+      if (ctxMainList) ctxMainList.hidden = false;
+      if (ctxSubList) {
+        ctxSubList.hidden = true;
+        ctxSubList.innerHTML = '';
+      }
+    }
+
+    function openContextSub(title, items) {
+      if (!ctxSubhead || !ctxMainList || !ctxSubList) return;
+      ctxMainList.hidden = true;
+      ctxSubhead.hidden = false;
+      if (ctxSubheadTitle) ctxSubheadTitle.textContent = title;
+      ctxSubList.innerHTML = '';
+      items.forEach(item => {
+        const btn = document.createElement('button');
+        btn.type = 'button';
+        btn.className = 'mobile-ctx-item';
+        btn.innerHTML = `<span class="mobile-ctx-label">${escapeHtml(item.label)}</span>` +
+          (item.swatch ? `<span style="width:14px;height:14px;border-radius:4px;background:${escapeHtml(item.swatch)}"></span>` : '');
+        btn.addEventListener('click', (e) => {
+          e.stopPropagation();
+          item.onClick();
+        });
+        ctxSubList.appendChild(btn);
+      });
+      ctxSubList.hidden = false;
+    }
+
+    function openContextSheet(drawingId) {
+      const id = drawingId || engine.getSelectedDrawingId();
+      const d = engine.drawings.find(x => x.id === id);
+      if (!d || !ctxSheet || !ctxBackdrop) return;
+      contextTargetId = d.id;
+      engine.selectedIds.clear();
+      engine.selectedIds.add(d.id);
+
+      const name = getDrawingDisplayName(d);
+      if (ctxAlertLabel) ctxAlertLabel.textContent = `Add alert on ${name.toLowerCase()}...`;
+      if (ctxLockLabel) ctxLockLabel.textContent = d.locked ? 'Unlock' : 'Lock';
+      if (ctxHideLabel) ctxHideLabel.textContent = d.visible === false ? 'Show' : 'Hide';
+
+      showContextMain();
+      ctxBackdrop.hidden = false;
+      ctxSheet.hidden = false;
+      requestAnimationFrame(() => {
+        ctxBackdrop.classList.add('is-open');
+        ctxSheet.classList.add('is-open');
+      });
+    }
+
+    function closeContextSheet() {
+      if (!ctxSheet || !ctxBackdrop) return;
+      ctxBackdrop.classList.remove('is-open');
+      ctxSheet.classList.remove('is-open');
+      ctxBackdrop.hidden = true;
+      ctxSheet.hidden = true;
+      ctxSheet.style.transform = '';
+      showContextMain();
+    }
+
+    ctxBackdrop?.addEventListener('click', closeContextSheet);
+    ctxBackBtn?.addEventListener('click', (e) => {
+      e.stopPropagation();
+      showContextMain();
+    });
+
+    document.getElementById('mobileCtxAlertBtn')?.addEventListener('click', () => {
+      const d = engine.drawings.find(x => x.id === contextTargetId);
+      const name = getDrawingDisplayName(d);
+      closeContextSheet();
+      showMobileToast(`Alerts on ${name} — Coming soon`);
+    });
+
+    document.getElementById('mobileCtxTemplateBtn')?.addEventListener('click', () => {
+      const d = engine.drawings.find(x => x.id === contextTargetId);
+      if (!d) return;
+      const saved = (loadTemplates()[d.toolId] || []);
+      const items = [
+        {
+          label: 'Save drawing template...',
+          onClick: () => {
+            const name = window.prompt('Template name:', getDrawingDisplayName(d) + ' Preset');
+            if (name && name.trim()) saveTemplateForDrawing(d, name.trim());
+            closeContextSheet();
+          }
+        },
+        {
+          label: 'Apply default',
+          onClick: () => {
+            applyDefaultTemplate(d);
+            closeContextSheet();
+          }
+        },
+        ...saved.map(tpl => ({
+          label: tpl.name,
+          swatch: tpl.style?.color || '#2962ff',
+          onClick: () => {
+            engine.pushUndo();
+            d.style = Object.assign({}, d.style, JSON.parse(JSON.stringify(tpl.style || {})));
+            engine.saveDrawings();
+            engine.render();
+            closeContextSheet();
+          }
+        }))
+      ];
+      openContextSub('Template', items);
+    });
+
+    document.getElementById('mobileCtxOrderBtn')?.addEventListener('click', () => {
+      const id = contextTargetId;
+      openContextSub('Visual order', [
+        { label: 'Bring to front', onClick: () => { engine.bringToFront(id); closeContextSheet(); } },
+        { label: 'Send to back', onClick: () => { engine.sendToBack(id); closeContextSheet(); } },
+        { label: 'Bring forward', onClick: () => { engine.bringForward(id); closeContextSheet(); } },
+        { label: 'Send backward', onClick: () => { engine.sendBackward(id); closeContextSheet(); } }
+      ]);
+    });
+
+    document.getElementById('mobileCtxVisibilityBtn')?.addEventListener('click', () => {
+      const id = contextTargetId;
+      closeContextSheet();
+      if (id) openSettings(id, 'visibility');
+    });
+
+    document.getElementById('mobileCtxObjectTreeBtn')?.addEventListener('click', () => {
+      closeContextSheet();
+      openObjectTree();
+    });
+
+    document.getElementById('mobileCtxCloneBtn')?.addEventListener('click', () => {
+      if (contextTargetId) {
+        engine.selectedIds.clear();
+        engine.selectedIds.add(contextTargetId);
+        engine.cloneSelected();
+      }
+      closeContextSheet();
+    });
+
+    document.getElementById('mobileCtxLockBtn')?.addEventListener('click', () => {
+      if (contextTargetId) {
+        engine.selectedIds.clear();
+        engine.selectedIds.add(contextTargetId);
+        engine.lockSelected();
+      }
+      closeContextSheet();
+    });
+
+    document.getElementById('mobileCtxHideBtn')?.addEventListener('click', () => {
+      if (contextTargetId) {
+        engine.selectedIds.clear();
+        engine.selectedIds.add(contextTargetId);
+        engine.toggleVisibilitySelected();
+      }
+      closeContextSheet();
+    });
+
+    document.getElementById('mobileCtxRemoveBtn')?.addEventListener('click', () => {
+      const d = engine.drawings.find(x => x.id === contextTargetId);
+      closeContextSheet();
+      if (!d) return;
+      if (d.locked || engine.lockAll) {
+        showMobileToast('Drawing is locked — unlock to remove');
+        return;
+      }
+      engine.selectedIds.clear();
+      engine.selectedIds.add(d.id);
+      engine.deleteSelected();
+    });
+
+    document.getElementById('mobileCtxSettingsBtn')?.addEventListener('click', () => {
+      const id = contextTargetId;
+      closeContextSheet();
+      if (id) openSettings(id, 'style');
+    });
+
+    // Swipe down handle on context sheet
+    let ctxDragStartY = null;
+    ctxHandle?.addEventListener('touchstart', e => {
+      if (e.touches && e.touches.length) ctxDragStartY = e.touches[0].clientY;
+    }, { passive: true });
+    ctxHandle?.addEventListener('touchmove', e => {
+      if (ctxDragStartY === null || !e.touches || !e.touches.length || !ctxSheet) return;
+      const dy = Math.max(0, e.touches[0].clientY - ctxDragStartY);
+      ctxSheet.style.transform = `translateY(${dy}px)`;
+    }, { passive: true });
+    ctxHandle?.addEventListener('touchend', e => {
+      if (ctxDragStartY === null || !ctxSheet) return;
+      const endY = e.changedTouches && e.changedTouches.length ? e.changedTouches[0].clientY : ctxDragStartY;
+      const dy = endY - ctxDragStartY;
+      ctxDragStartY = null;
+      if (dy > 80) closeContextSheet();
+      else ctxSheet.style.transform = '';
+    });
+
+    /* ---------------- Object Tree Sheet ---------------- */
+    function renderObjectTree() {
+      if (!treeList) return;
+      const curSym = window.symbol || engine.symbol;
+      const symDrawings = engine.drawings.filter(d => d.symbol === curSym);
+      let html = '<div class="mobile-tree-section-label">Drawings</div>';
+
+      if (!symDrawings.length) {
+        html += '<div class="mobile-tree-empty">No drawings on this chart.</div>';
+      } else {
+        symDrawings.slice().reverse().forEach(d => {
+          const tool = engine.tools.get(d.toolId);
+          const name = getDrawingDisplayName(d);
+          const isSel = engine.selectedIds.has(d.id);
+          const isVis = d.visible !== false;
+          const isLocked = !!d.locked;
+          html += `
+            <div class="mobile-tree-row${isSel ? ' is-selected' : ''}" data-tree-draw-id="${escapeHtml(d.id)}">
+              <div class="mobile-tree-row-main" data-tree-select="${escapeHtml(d.id)}">
+                <span class="mobile-tree-row-icon" style="color:${escapeHtml(d.style?.color || '#2962ff')}">${tool?.icon || ''}</span>
+                <span class="mobile-tree-row-name">${escapeHtml(name)}</span>
+              </div>
+              <div class="mobile-tree-row-actions">
+                <button type="button" class="mobile-tree-act-btn${!isVis ? ' is-active' : ''}" data-tree-vis="${escapeHtml(d.id)}" aria-label="${isVis ? 'Hide drawing' : 'Show drawing'}">${isVis ? EYE_OPEN_SVG : EYE_OFF_SVG}</button>
+                <button type="button" class="mobile-tree-act-btn${isLocked ? ' is-active' : ''}" data-tree-lock="${escapeHtml(d.id)}" aria-label="${isLocked ? 'Unlock drawing' : 'Lock drawing'}">${isLocked ? LOCK_CLOSED_SVG : LOCK_OPEN_SVG}</button>
+                <button type="button" class="mobile-tree-act-btn" data-tree-del="${escapeHtml(d.id)}" aria-label="Delete drawing">${TRASH_SVG}</button>
+              </div>
+            </div>`;
+        });
+      }
+
+      // Indicators section
+      html += '<div class="mobile-tree-section-label">Indicators</div>';
+      const indItems = [];
+      const biApi = window.ClassiQaBuiltinIndicators;
+      if (window.builtinIndicatorManager && typeof window.builtinIndicatorManager.getActiveOnChart === 'function') {
+        window.builtinIndicatorManager.getActiveOnChart().forEach(inst => {
+          const lbl = (biApi && biApi.formatInstanceLabel) ? biApi.formatInstanceLabel(inst.type, inst.config) : inst.type.toUpperCase();
+          indItems.push({
+            kind: 'builtin',
+            id: inst.id,
+            canDelete: inst.id !== inst.type,
+            label: lbl,
+            enabled: !!(inst.config && inst.config.enabled)
+          });
+        });
+      } else if (typeof window.indicatorConfig !== 'undefined') {
+        const cfg = window.indicatorConfig;
+        const catalog = (biApi && Array.isArray(biApi.CATALOG))
+          ? biApi.CATALOG
+          : [
+              { id: 'wavyTunnel', short: 'Wavy Tunnel', isCore: true },
+              { id: 'ewo', short: 'EWO', isCore: true },
+              { id: 'rsi', short: 'RSI', isCore: true },
+              { id: 'macd', short: 'MACD', isCore: true },
+              { id: 'volume', short: 'Volume', isCore: true }
+            ];
+        catalog.forEach(m => {
+          if (cfg[m.id] && cfg[m.id].enabled !== undefined && (m.isCore || cfg[m.id].enabled)) {
+            indItems.push({ kind: 'builtin', id: m.id, canDelete: false, label: m.short || m.name, enabled: !!cfg[m.id].enabled });
+          }
+        });
+      }
+      if (window.classiqaScriptManager && typeof window.classiqaScriptManager.getAllActive === 'function') {
+        window.classiqaScriptManager.getAllActive().forEach(inst => {
+          indItems.push({ kind: 'pine', id: inst.id, canDelete: true, label: inst.title || 'Script Indicator', enabled: inst.enabled !== false });
+        });
+      }
+      if (!indItems.length) {
+        html += '<div class="mobile-tree-empty">No indicators loaded.</div>';
+      } else {
+        indItems.forEach(item => {
+          html += `
+            <div class="mobile-tree-row">
+              <div class="mobile-tree-row-main">
+                <span class="mobile-tree-row-name">${escapeHtml(item.label)}</span>
+              </div>
+              <div class="mobile-tree-row-actions">
+                <button type="button" class="mobile-tree-act-btn${!item.enabled ? ' is-active' : ''}" data-tree-ind-kind="${item.kind}" data-tree-ind-id="${escapeHtml(item.id)}" aria-label="Toggle indicator visibility">${item.enabled ? EYE_OPEN_SVG : EYE_OFF_SVG}</button>
+                ${item.canDelete ? `<button type="button" class="mobile-tree-act-btn" data-tree-ind-del-kind="${item.kind}" data-tree-ind-del-id="${escapeHtml(item.id)}" aria-label="Remove indicator">${TRASH_SVG}</button>` : ''}
+              </div>
+            </div>`;
+        });
+      }
+
+      treeList.innerHTML = html;
+    }
+
+    treeList?.addEventListener('click', (e) => {
+      const selEl = e.target.closest('[data-tree-select]');
+      if (selEl) {
+        const id = selEl.getAttribute('data-tree-select');
+        const d = engine.drawings.find(x => x.id === id);
+        if (d) {
+          engine.setTool('crosshair');
+          engine.selectedIds.clear();
+          engine.selectedIds.add(id);
+          engine.render();
+        }
+        closeObjectTree();
+        return;
+      }
+
+      const visBtn = e.target.closest('[data-tree-vis]');
+      if (visBtn) {
+        const id = visBtn.getAttribute('data-tree-vis');
+        const d = engine.drawings.find(x => x.id === id);
+        if (d) {
+          engine.pushUndo();
+          d.visible = d.visible === false;
+          engine.saveDrawings();
+          engine.render();
+          renderObjectTree();
+        }
+        return;
+      }
+
+      const lockBtn = e.target.closest('[data-tree-lock]');
+      if (lockBtn) {
+        const id = lockBtn.getAttribute('data-tree-lock');
+        const d = engine.drawings.find(x => x.id === id);
+        if (d) {
+          engine.pushUndo();
+          d.locked = !d.locked;
+          engine.saveDrawings();
+          engine.render();
+          renderObjectTree();
+        }
+        return;
+      }
+
+      const delBtn = e.target.closest('[data-tree-del]');
+      if (delBtn) {
+        const id = delBtn.getAttribute('data-tree-del');
+        const d = engine.drawings.find(x => x.id === id);
+        if (!d) return;
+        if (d.locked || engine.lockAll) {
+          showMobileToast('Drawing is locked — unlock to delete');
+          return;
+        }
+        engine.pushUndo();
+        engine.drawings = engine.drawings.filter(x => x.id !== id);
+        engine.selectedIds.delete(id);
+        engine.saveDrawings();
+        engine.render();
+        renderObjectTree();
+        return;
+      }
+
+      const indDelBtn = e.target.closest('[data-tree-ind-del-id]');
+      if (indDelBtn) {
+        const kind = indDelBtn.getAttribute('data-tree-ind-del-kind');
+        const id = indDelBtn.getAttribute('data-tree-ind-del-id');
+        if (kind === 'builtin' && window.builtinIndicatorManager) {
+          window.builtinIndicatorManager.removeInstance(id);
+        } else if (kind === 'pine' && window.classiqaScriptManager) {
+          window.classiqaScriptManager.removeInstance(id);
+        }
+        window.cqMobile?.syncMobileLegend?.();
+        renderObjectTree();
+        return;
+      }
+
+      const indBtn = e.target.closest('[data-tree-ind-id]');
+      if (indBtn) {
+        const kind = indBtn.getAttribute('data-tree-ind-kind');
+        const id = indBtn.getAttribute('data-tree-ind-id');
+        if (kind === 'builtin') {
+          if (window.builtinIndicatorManager) {
+            window.builtinIndicatorManager.toggleInstance(id);
+          } else if (window.indicatorConfig && window.indicatorConfig[id]) {
+            window.indicatorConfig[id].enabled = !window.indicatorConfig[id].enabled;
+            window.applySeriesStyles?.();
+            window.recalc?.();
+          }
+        } else if (kind === 'pine' && window.classiqaScriptManager) {
+          window.classiqaScriptManager.toggleInstance(id);
+        }
+        window.cqMobile?.syncMobileLegend?.();
+        renderObjectTree();
+      }
+    });
+
+    function openObjectTree() {
+      if (!treeSheet || !treeBackdrop) return;
+      renderObjectTree();
+      treeBackdrop.hidden = false;
+      treeSheet.hidden = false;
+      requestAnimationFrame(() => {
+        treeBackdrop.classList.add('is-open');
+        treeSheet.classList.add('is-open');
+      });
+    }
+
+    function closeObjectTree() {
+      if (!treeSheet || !treeBackdrop) return;
+      treeBackdrop.classList.remove('is-open');
+      treeSheet.classList.remove('is-open');
+      treeBackdrop.hidden = true;
+      treeSheet.hidden = true;
+      treeSheet.style.transform = '';
+    }
+
+    treeBackdrop?.addEventListener('click', closeObjectTree);
+    treeCloseBtn?.addEventListener('click', closeObjectTree);
+
+    let treeDragStartY = null;
+    treeHandle?.addEventListener('touchstart', e => {
+      if (e.touches && e.touches.length) treeDragStartY = e.touches[0].clientY;
+    }, { passive: true });
+    treeHandle?.addEventListener('touchmove', e => {
+      if (treeDragStartY === null || !e.touches || !e.touches.length || !treeSheet) return;
+      const dy = Math.max(0, e.touches[0].clientY - treeDragStartY);
+      treeSheet.style.transform = `translateY(${dy}px)`;
+    }, { passive: true });
+    treeHandle?.addEventListener('touchend', e => {
+      if (treeDragStartY === null || !treeSheet) return;
+      const endY = e.changedTouches && e.changedTouches.length ? e.changedTouches[0].clientY : treeDragStartY;
+      const dy = endY - treeDragStartY;
+      treeDragStartY = null;
+      if (dy > 80) closeObjectTree();
+      else treeSheet.style.transform = '';
+    });
+
+    /* ---------------- 4-Tab Mobile Drawing Settings Modal ---------------- */
+    const styleColorInput = document.getElementById('mobStyleColorInput');
+    const styleColorSwatch = document.getElementById('mobStyleColorSwatch');
+    const styleWidthSelect = document.getElementById('mobStyleWidthSelect');
+    const styleLineStyleSelect = document.getElementById('mobStyleLineStyleSelect');
+    const styleLeftEndBtn = document.getElementById('mobStyleLeftEndBtn');
+    const styleRightEndBtn = document.getElementById('mobStyleRightEndBtn');
+    const styleExtendSelect = document.getElementById('mobStyleExtendSelect');
+    const styleMiddlePoint = document.getElementById('mobStyleMiddlePoint');
+    const stylePriceLabels = document.getElementById('mobStylePriceLabels');
+    const styleStatsSelect = document.getElementById('mobStyleStatsSelect');
+    const styleStatsPosSelect = document.getElementById('mobStyleStatsPosSelect');
+    const styleAlwaysStats = document.getElementById('mobStyleAlwaysStats');
+    const styleExtraContainer = document.getElementById('mobStyleExtraContainer');
+
+    const textColorInput = document.getElementById('mobTextColorInput');
+    const textColorSwatch = document.getElementById('mobTextColorSwatch');
+    const textFontSize = document.getElementById('mobTextFontSize');
+    const textBoldBtn = document.getElementById('mobTextBoldBtn');
+    const textItalicBtn = document.getElementById('mobTextItalicBtn');
+    const textArea = document.getElementById('mobTextArea');
+    const textVAlign = document.getElementById('mobTextVAlign');
+    const textHAlign = document.getElementById('mobTextHAlign');
+
+    const coordsList = document.getElementById('mobCoordsList');
+    const coordsError = document.getElementById('mobCoordsError');
+    const visError = document.getElementById('mobVisError');
+
+    const VIS_GROUPS = [
+      { key: 'ticks', chk: 'mobVisTicks', hasRange: false },
+      { key: 'seconds', chk: 'mobVisSeconds', min: 'mobVisSecondsMin', max: 'mobVisSecondsMax', lo: 1, hi: 59, hasRange: true },
+      { key: 'minutes', chk: 'mobVisMinutes', min: 'mobVisMinutesMin', max: 'mobVisMinutesMax', lo: 1, hi: 59, hasRange: true },
+      { key: 'hours', chk: 'mobVisHours', min: 'mobVisHoursMin', max: 'mobVisHoursMax', lo: 1, hi: 24, hasRange: true },
+      { key: 'days', chk: 'mobVisDays', min: 'mobVisDaysMin', max: 'mobVisDaysMax', lo: 1, hi: 366, hasRange: true },
+      { key: 'weeks', chk: 'mobVisWeeks', min: 'mobVisWeeksMin', max: 'mobVisWeeksMax', lo: 1, hi: 52, hasRange: true },
+      { key: 'months', chk: 'mobVisMonths', min: 'mobVisMonthsMin', max: 'mobVisMonthsMax', lo: 1, hi: 12, hasRange: true }
+    ];
+
+    function getSettingsTarget() {
+      return settingsTargetId ? engine.drawings.find(x => x.id === settingsTargetId) || null : null;
+    }
+
+    function switchSettingsTab(tabName) {
+      const tabs = ['style', 'text', 'coordinates', 'visibility'];
+      tabs.forEach(t => {
+        const cap = t.charAt(0).toUpperCase() + t.slice(1);
+        const btn = document.getElementById('mobTabBtn' + cap);
+        const pane = document.getElementById('mobTabPane' + cap);
+        const active = t === tabName;
+        if (btn) {
+          btn.classList.toggle('active', active);
+          btn.setAttribute('aria-selected', active ? 'true' : 'false');
+        }
+        if (pane) pane.hidden = !active;
+      });
+    }
+
+    function syncEndpointBtns(d) {
+      const leftArrow = d?.style?.leftEnd === 'arrow';
+      const rightArrow = d?.style?.rightEnd === 'arrow';
+      if (styleLeftEndBtn) {
+        styleLeftEndBtn.classList.toggle('is-arrow', leftArrow);
+        styleLeftEndBtn.innerHTML = leftArrow ? END_ARROW_LEFT_SVG : END_NORMAL_SVG;
+        styleLeftEndBtn.setAttribute('aria-pressed', leftArrow ? 'true' : 'false');
+      }
+      if (styleRightEndBtn) {
+        styleRightEndBtn.classList.toggle('is-arrow', rightArrow);
+        styleRightEndBtn.innerHTML = rightArrow ? END_ARROW_RIGHT_SVG : END_NORMAL_SVG;
+        styleRightEndBtn.setAttribute('aria-pressed', rightArrow ? 'true' : 'false');
+      }
+    }
+
+    function renderCoordinatesPane(d) {
+      if (!coordsList) return;
+      coordsList.innerHTML = '';
+      if (coordsError) coordsError.hidden = true;
+      const singleBarLess = d.toolId === 'horizontal_line';
+
+      d.anchors.forEach((a, idx) => {
+        const bar = engine._timeToBar(a.time);
+        const row = document.createElement('div');
+        row.className = 'mob-coord-row';
+        row.innerHTML = `
+          <span class="mob-coord-label">#${idx + 1} (${singleBarLess ? 'price' : 'price, bar'})</span>
+          <div class="mob-coord-inputs">
+            <input type="number" step="any" class="mob-coord-input mob-coord-price" data-coord-idx="${idx}" value="${Number(a.price).toFixed(2)}" aria-label="Point ${idx + 1} price" />
+            ${singleBarLess ? '' : `<input type="number" step="1" class="mob-coord-input mob-coord-bar" data-coord-idx="${idx}" value="${bar}" aria-label="Point ${idx + 1} bar" />`}
+          </div>`;
+
+        const pInp = row.querySelector('.mob-coord-price');
+        const bInp = row.querySelector('.mob-coord-bar');
+
+        pInp?.addEventListener('input', () => {
+          const val = parseFloat(pInp.value);
+          if (!isNaN(val) && isFinite(val) && val > 0) {
+            pInp.classList.remove('invalid');
+            d.anchors[idx].price = val;
+            engine.render();
+          } else {
+            pInp.classList.add('invalid');
+          }
+        });
+
+        bInp?.addEventListener('input', () => {
+          const val = parseInt(bInp.value, 10);
+          if (!isNaN(val) && isFinite(val)) {
+            bInp.classList.remove('invalid');
+            d.anchors[idx].time = engine._barToTime(val);
+            engine.render();
+          } else {
+            bInp.classList.add('invalid');
+          }
+        });
+
+        coordsList.appendChild(row);
+      });
+    }
+
+    function renderExtraStyleFields(d) {
+      if (!styleExtraContainer) return;
+      styleExtraContainer.innerHTML = '';
+      const tool = engine.tools.get(d.toolId);
+      const handled = new Set(['color', 'lineWidth', 'lineStyle', 'extendLeft', 'extendRight', 'showPriceLabels', 'showMiddlePoint', 'statsMode', 'statsPosition', 'alwaysShowStats']);
+      const extras = (tool?.settingsSchema || []).filter(f => !handled.has(f.key));
+      extras.forEach(field => {
+        const val = d.style?.[field.key] !== undefined ? d.style[field.key] : (tool.defaultStyle?.[field.key] ?? '');
+        if (field.type === 'boolean') {
+          const lbl = document.createElement('label');
+          lbl.className = 'mob-set-check-row';
+          lbl.innerHTML = `<input type="checkbox" ${val ? 'checked' : ''} /><span>${escapeHtml(field.label)}</span>`;
+          lbl.querySelector('input').addEventListener('change', (e) => {
+            d.style[field.key] = e.target.checked;
+            engine.render();
+          });
+          styleExtraContainer.appendChild(lbl);
+        } else if (field.type === 'select') {
+          const row = document.createElement('div');
+          row.className = 'mob-set-row';
+          const opts = (field.options || []).map(o => `<option value="${escapeHtml(o)}"${o === val ? ' selected' : ''}>${escapeHtml(o)}</option>`).join('');
+          row.innerHTML = `<span class="mob-set-label">${escapeHtml(field.label)}</span><select class="mob-set-select">${opts}</select>`;
+          row.querySelector('select').addEventListener('change', (e) => {
+            d.style[field.key] = e.target.value;
+            engine.render();
+          });
+          styleExtraContainer.appendChild(row);
+        }
+      });
+    }
+
+    function openSettings(drawingId, initialTab = 'style') {
+      const id = drawingId || engine.getSelectedDrawingId();
+      const d = engine.drawings.find(x => x.id === id);
+      if (!d || !setModal) return;
+
+      settingsTargetId = d.id;
+      settingsSnapshot = JSON.parse(JSON.stringify({
+        anchors: d.anchors,
+        style: d.style,
+        props: d.props,
+        visibility: d.visibility,
+        locked: d.locked,
+        visible: d.visible,
+        zIndex: d.zIndex
+      }));
+
+      // Header & Rename
+      if (setTitle) {
+        setTitle.textContent = getDrawingDisplayName(d);
+        setTitle.hidden = false;
+      }
+      if (setTitleInput) {
+        setTitleInput.value = getDrawingDisplayName(d);
+        setTitleInput.hidden = true;
+      }
+
+      // Tab 1: Style
+      const col = d.style?.color || '#2962ff';
+      if (styleColorInput) styleColorInput.value = col;
+      if (styleColorSwatch) styleColorSwatch.style.background = col;
+      if (styleWidthSelect) styleWidthSelect.value = String(d.style?.lineWidth || 2);
+      if (styleLineStyleSelect) styleLineStyleSelect.value = d.style?.lineStyle || 'solid';
+      syncEndpointBtns(d);
+      if (styleExtendSelect) {
+        const ext = d.style?.extendLeft && d.style?.extendRight ? 'both'
+          : (d.style?.extendLeft ? 'left' : (d.style?.extendRight ? 'right' : 'none'));
+        styleExtendSelect.value = ext;
+      }
+      if (styleMiddlePoint) styleMiddlePoint.checked = !!d.style?.showMiddlePoint;
+      if (stylePriceLabels) stylePriceLabels.checked = !!d.style?.showPriceLabels;
+      if (styleStatsSelect) styleStatsSelect.value = d.style?.statsMode || 'hidden';
+      if (styleStatsPosSelect) styleStatsPosSelect.value = d.style?.statsPosition || 'right';
+      if (styleAlwaysStats) styleAlwaysStats.checked = !!d.style?.alwaysShowStats;
+      renderExtraStyleFields(d);
+
+      // Tab 2: Text
+      const tCol = d.style?.textColor || col || '#2962ff';
+      if (textColorInput) textColorInput.value = tCol;
+      if (textColorSwatch) textColorSwatch.style.background = tCol;
+      if (textFontSize) textFontSize.value = String(d.style?.fontSize || 14);
+      if (textBoldBtn) textBoldBtn.setAttribute('aria-pressed', d.style?.bold ? 'true' : 'false');
+      if (textItalicBtn) textItalicBtn.setAttribute('aria-pressed', d.style?.italic ? 'true' : 'false');
+      if (textArea) textArea.value = d.props?.text || '';
+      if (textVAlign) textVAlign.value = d.style?.textVAlign || 'top';
+      if (textHAlign) textHAlign.value = d.style?.textHAlign || 'center';
+
+      // Tab 3: Coordinates
+      renderCoordinatesPane(d);
+
+      // Tab 4: Visibility
+      const vis = d.visibility || engine.model.defaultVisibility();
+      if (visError) visError.hidden = true;
+      VIS_GROUPS.forEach(g => {
+        const chk = document.getElementById(g.chk);
+        const bucket = vis[g.key] || {};
+        const enabled = bucket.enabled !== false;
+        if (chk) chk.checked = enabled;
+        if (g.hasRange) {
+          const minEl = document.getElementById(g.min);
+          const maxEl = document.getElementById(g.max);
+          if (minEl) { minEl.value = bucket.min ?? g.lo; minEl.disabled = !enabled; }
+          if (maxEl) { maxEl.value = bucket.max ?? g.hi; maxEl.disabled = !enabled; }
+        }
+      });
+
+      switchSettingsTab(initialTab || 'style');
+      if (setBackdrop) {
+        setBackdrop.hidden = false;
+        requestAnimationFrame(() => setBackdrop.classList.add('is-open'));
+      }
+      setModal.hidden = false;
+    }
+
+    function closeSettingsSheetDOM() {
+      if (setBackdrop) {
+        setBackdrop.classList.remove('is-open');
+        setBackdrop.hidden = true;
+      }
+      if (setModal) setModal.hidden = true;
+    }
+
+    function cancelSettings() {
+      const d = getSettingsTarget();
+      if (d && settingsSnapshot) {
+        d.anchors = JSON.parse(JSON.stringify(settingsSnapshot.anchors));
+        d.style = JSON.parse(JSON.stringify(settingsSnapshot.style));
+        d.props = JSON.parse(JSON.stringify(settingsSnapshot.props));
+        d.visibility = JSON.parse(JSON.stringify(settingsSnapshot.visibility));
+        d.locked = settingsSnapshot.locked;
+        d.visible = settingsSnapshot.visible;
+        d.zIndex = settingsSnapshot.zIndex;
+        engine.render();
+      }
+      settingsTargetId = null;
+      settingsSnapshot = null;
+      closeSettingsSheetDOM();
+    }
+
+    function commitSettings() {
+      const d = getSettingsTarget();
+      if (!d) {
+        closeSettingsSheetDOM();
+        return;
+      }
+
+      // Validate coordinates
+      const invalidCoords = coordsList?.querySelectorAll('.mob-coord-input.invalid');
+      if (invalidCoords && invalidCoords.length > 0) {
+        if (coordsError) {
+          coordsError.textContent = 'Enter valid positive numeric prices and integer bar indices.';
+          coordsError.hidden = false;
+        }
+        switchSettingsTab('coordinates');
+        return;
+      }
+
+      // Validate visibility ranges
+      for (const g of VIS_GROUPS) {
+        if (!g.hasRange) continue;
+        const chk = document.getElementById(g.chk);
+        const minEl = document.getElementById(g.min);
+        const maxEl = document.getElementById(g.max);
+        if (chk?.checked) {
+          const minV = parseInt(minEl?.value, 10);
+          const maxV = parseInt(maxEl?.value, 10);
+          if (isNaN(minV) || isNaN(maxV) || minV < g.lo || maxV > g.hi || minV > maxV) {
+            if (visError) {
+              visError.textContent = `${g.key.charAt(0).toUpperCase() + g.key.slice(1)} must be between ${g.lo} and ${g.hi}, with Min ≤ Max.`;
+              visError.hidden = false;
+            }
+            switchSettingsTab('visibility');
+            return;
+          }
+        }
+      }
+
+      // Commit rename if input was open
+      if (setTitleInput && !setTitleInput.hidden) {
+        const nextName = setTitleInput.value.trim();
+        d.props.title = nextName || undefined;
+        if (!nextName) delete d.props.title;
+        if (setTitle) {
+          setTitle.textContent = getDrawingDisplayName(d);
+          setTitle.hidden = false;
+        }
+        setTitleInput.hidden = true;
+      }
+
+      // Push pre-edit snapshot to undoStack
+      if (settingsSnapshot) {
+        const beforeDrawings = engine.drawings.map(item =>
+          item.id === d.id ? Object.assign({}, item, settingsSnapshot) : item
+        );
+        engine.undoStack.push(JSON.stringify(beforeDrawings));
+        if (engine.undoStack.length > 50) engine.undoStack.shift();
+        engine.redoStack = [];
+      }
+
+      engine.saveDrawings();
+      engine.render();
+      settingsTargetId = null;
+      settingsSnapshot = null;
+      closeSettingsSheetDOM();
+    }
+
+    setBackdrop?.addEventListener('click', cancelSettings);
+
+    // Bind 4-tab Settings controls (all live-preview on canvas)
+    document.querySelectorAll('.mobile-settings-tab[data-mob-tab]').forEach(tab => {
+      tab.addEventListener('click', () => switchSettingsTab(tab.dataset.mobTab));
+    });
+
+    setRenameBtn?.addEventListener('click', () => {
+      const d = getSettingsTarget();
+      if (!d || !setTitle || !setTitleInput) return;
+      if (setTitleInput.hidden) {
+        setTitleInput.value = getDrawingDisplayName(d);
+        setTitle.hidden = true;
+        setTitleInput.hidden = false;
+        setTitleInput.focus();
+        setTitleInput.select();
+      } else {
+        const nextName = setTitleInput.value.trim();
+        if (nextName) d.props.title = nextName;
+        else delete d.props.title;
+        setTitle.textContent = getDrawingDisplayName(d);
+        setTitleInput.hidden = true;
+        setTitle.hidden = false;
+      }
+    });
+
+    setTitleInput?.addEventListener('keydown', (e) => {
+      if (e.key === 'Enter') {
+        e.preventDefault();
+        setRenameBtn?.click();
+      }
+    });
+
+    styleColorInput?.addEventListener('input', (e) => {
+      const d = getSettingsTarget();
+      if (!d) return;
+      d.style.color = e.target.value;
+      if (styleColorSwatch) styleColorSwatch.style.background = e.target.value;
+      engine.render();
+    });
+
+    styleWidthSelect?.addEventListener('change', (e) => {
+      const d = getSettingsTarget();
+      if (!d) return;
+      d.style.lineWidth = parseInt(e.target.value, 10) || 2;
+      engine.render();
+    });
+
+    styleLineStyleSelect?.addEventListener('change', (e) => {
+      const d = getSettingsTarget();
+      if (!d) return;
+      d.style.lineStyle = e.target.value;
+      engine.render();
+    });
+
+    styleLeftEndBtn?.addEventListener('click', () => {
+      const d = getSettingsTarget();
+      if (!d) return;
+      d.style.leftEnd = d.style.leftEnd === 'arrow' ? 'normal' : 'arrow';
+      syncEndpointBtns(d);
+      engine.render();
+    });
+
+    styleRightEndBtn?.addEventListener('click', () => {
+      const d = getSettingsTarget();
+      if (!d) return;
+      d.style.rightEnd = d.style.rightEnd === 'arrow' ? 'normal' : 'arrow';
+      syncEndpointBtns(d);
+      engine.render();
+    });
+
+    styleExtendSelect?.addEventListener('change', (e) => {
+      const d = getSettingsTarget();
+      if (!d) return;
+      const v = e.target.value;
+      d.style.extendLeft = v === 'left' || v === 'both';
+      d.style.extendRight = v === 'right' || v === 'both';
+      engine.render();
+    });
+
+    styleMiddlePoint?.addEventListener('change', (e) => {
+      const d = getSettingsTarget();
+      if (!d) return;
+      d.style.showMiddlePoint = e.target.checked;
+      engine.render();
+    });
+
+    stylePriceLabels?.addEventListener('change', (e) => {
+      const d = getSettingsTarget();
+      if (!d) return;
+      d.style.showPriceLabels = e.target.checked;
+      engine.render();
+    });
+
+    styleStatsSelect?.addEventListener('change', (e) => {
+      const d = getSettingsTarget();
+      if (!d) return;
+      d.style.statsMode = e.target.value;
+      engine.render();
+    });
+
+    styleStatsPosSelect?.addEventListener('change', (e) => {
+      const d = getSettingsTarget();
+      if (!d) return;
+      d.style.statsPosition = e.target.value;
+      engine.render();
+    });
+
+    styleAlwaysStats?.addEventListener('change', (e) => {
+      const d = getSettingsTarget();
+      if (!d) return;
+      d.style.alwaysShowStats = e.target.checked;
+      engine.render();
+    });
+
+    // Tab 2: Text live listeners
+    textColorInput?.addEventListener('input', (e) => {
+      const d = getSettingsTarget();
+      if (!d) return;
+      d.style.textColor = e.target.value;
+      if (textColorSwatch) textColorSwatch.style.background = e.target.value;
+      engine.render();
+    });
+
+    textFontSize?.addEventListener('change', (e) => {
+      const d = getSettingsTarget();
+      if (!d) return;
+      d.style.fontSize = parseInt(e.target.value, 10) || 14;
+      engine.render();
+    });
+
+    textBoldBtn?.addEventListener('click', () => {
+      const d = getSettingsTarget();
+      if (!d) return;
+      d.style.bold = !d.style.bold;
+      textBoldBtn.setAttribute('aria-pressed', d.style.bold ? 'true' : 'false');
+      engine.render();
+    });
+
+    textItalicBtn?.addEventListener('click', () => {
+      const d = getSettingsTarget();
+      if (!d) return;
+      d.style.italic = !d.style.italic;
+      textItalicBtn.setAttribute('aria-pressed', d.style.italic ? 'true' : 'false');
+      engine.render();
+    });
+
+    textArea?.addEventListener('input', (e) => {
+      const d = getSettingsTarget();
+      if (!d) return;
+      d.props.text = e.target.value;
+      engine.render();
+    });
+
+    textVAlign?.addEventListener('change', (e) => {
+      const d = getSettingsTarget();
+      if (!d) return;
+      d.style.textVAlign = e.target.value;
+      engine.render();
+    });
+
+    textHAlign?.addEventListener('change', (e) => {
+      const d = getSettingsTarget();
+      if (!d) return;
+      d.style.textHAlign = e.target.value;
+      engine.render();
+    });
+
+    // Tab 4: Visibility live listeners
+    VIS_GROUPS.forEach(g => {
+      const chk = document.getElementById(g.chk);
+      const minEl = g.hasRange ? document.getElementById(g.min) : null;
+      const maxEl = g.hasRange ? document.getElementById(g.max) : null;
+
+      const updateVis = () => {
+        const d = getSettingsTarget();
+        if (!d) return;
+        if (!d.visibility) d.visibility = engine.model.defaultVisibility();
+        const enabled = chk ? chk.checked : true;
+        if (g.hasRange) {
+          if (minEl) minEl.disabled = !enabled;
+          if (maxEl) maxEl.disabled = !enabled;
+          const minV = parseInt(minEl?.value, 10);
+          const maxV = parseInt(maxEl?.value, 10);
+          d.visibility[g.key] = {
+            enabled,
+            min: isNaN(minV) ? g.lo : minV,
+            max: isNaN(maxV) ? g.hi : maxV
+          };
+        } else {
+          d.visibility[g.key] = { enabled };
+        }
+        if (visError) visError.hidden = true;
+        engine.render();
+      };
+
+      chk?.addEventListener('change', updateVis);
+      minEl?.addEventListener('input', updateVis);
+      maxEl?.addEventListener('input', updateVis);
+    });
+
+    setCloseBtn?.addEventListener('click', cancelSettings);
+    setCancelBtn?.addEventListener('click', cancelSettings);
+    setOkBtn?.addEventListener('click', commitSettings);
+    setMoreBtn?.addEventListener('click', () => {
+      const id = settingsTargetId;
+      if (id) openContextSheet(id);
+    });
+
+    // Global dismissal for floating popover & resize cleanup
+    document.addEventListener('pointerdown', (e) => {
+      if (!flPopover || flPopover.hidden) return;
+      if (e.target.closest('#mobileDrawingPopover') || e.target.closest('#mobileDrawingToolbar')) return;
+      closePopover();
+    });
+
+    window.addEventListener('resize', () => {
+      if (!isMobile()) {
+        closePopover();
+        closeContextSheet();
+        closeObjectTree();
+        if (setModal && !setModal.hidden) cancelSettings();
+      }
+      syncUI();
+    });
+
+    window.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape') {
+        if (setModal && !setModal.hidden) { cancelSettings(); return; }
+        if (treeSheet && !treeSheet.hidden) { closeObjectTree(); return; }
+        if (ctxSheet && !ctxSheet.hidden) { closeContextSheet(); return; }
+        if (flPopover && !flPopover.hidden) { closePopover(); return; }
+      }
+    });
+
+    window.cqMobileDrawing = {
+      openSettings,
+      closeSettings: cancelSettings,
+      openContextSheet,
+      closeContextSheet,
+      openObjectTree,
+      closeObjectTree,
+      syncUI
+    };
+
+    syncUI();
+  }
+
+  function initMobileIndicatorPill() {
+    const pillEl = document.getElementById('mobileIndicatorPill');
+    const eyeBtn = document.getElementById('mobilePillEye');
+    const settingsBtn = document.getElementById('mobilePillSettings');
+    const removeBtn = document.getElementById('mobilePillRemove');
+    const moreBtn = document.getElementById('mobilePillMore');
+    if (!pillEl || !eyeBtn || !settingsBtn || !removeBtn || !moreBtn) return;
+
+    const PILL_EYE_OPEN_SVG = '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M1 12s4-7 11-7 11 7 11 7-4 7-11 7-11-7-11-7z"/><circle cx="12" cy="12" r="3"/></svg>';
+    const PILL_EYE_CLOSED_SVG = '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M17.94 17.94A10.94 10.94 0 0 1 12 19c-7 0-11-7-11-7a21.77 21.77 0 0 1 5.06-5.94"/><path d="M9.9 4.24A9.12 9.12 0 0 1 12 4c7 0 11 7 11 7a21.8 21.8 0 0 1-2.16 3.19"/><path d="M14.12 14.12a3 3 0 1 1-4.24-4.24"/><path d="M1 1l22 22"/></svg>';
+    const PILL_SETTINGS_SVG = '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 2l8.5 5v10L12 22l-8.5-5V7L12 2z"/><circle cx="12" cy="12" r="3"/></svg>';
+    const PILL_TRASH_SVG = '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 6h18"/><path d="M8 6V4h8v2"/><path d="M6 6l1 14h10l1-14"/><path d="M10 11v5"/><path d="M14 11v5"/></svg>';
+    const PILL_MORE_SVG = '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="5" cy="12" r="1.4" fill="currentColor" stroke="none"/><circle cx="12" cy="12" r="1.4" fill="currentColor" stroke="none"/><circle cx="19" cy="12" r="1.4" fill="currentColor" stroke="none"/></svg>';
+
+    function syncEyeIconAttrs() {
+      if (window.innerWidth >= 768) return;
+      const existingSvg = eyeBtn.querySelector('svg');
+      const isClosed = eyeBtn.classList.contains('is-active') || eyeBtn.innerHTML.includes('17.94');
+      if (existingSvg && existingSvg.getAttribute('width') === '16' && existingSvg.getAttribute('height') === '16') {
+        return;
+      }
+      eyeObs.disconnect();
+      try {
+        eyeBtn.innerHTML = isClosed ? PILL_EYE_CLOSED_SVG : PILL_EYE_OPEN_SVG;
+      } finally {
+        eyeObs.observe(eyeBtn, { childList: true });
+      }
+    }
+
+    function syncAllIcons() {
+      if (window.innerWidth >= 768) return;
+      syncEyeIconAttrs();
+      if (!settingsBtn.querySelector('svg[width="16"]')) settingsBtn.innerHTML = PILL_SETTINGS_SVG;
+      if (!removeBtn.querySelector('svg[width="16"]')) removeBtn.innerHTML = PILL_TRASH_SVG;
+      if (!moreBtn.querySelector('svg[width="16"]')) moreBtn.innerHTML = PILL_MORE_SVG;
+    }
+
+    function clampPillRightEdge() {
+      if (window.innerWidth >= 768 || pillEl.hidden) return;
+      const maxRight = window.innerWidth - 74 + 8; // keep at least 66px clear on right for price scale
+      const pr = pillEl.getBoundingClientRect();
+      if (pr.right > maxRight) {
+        const clampedLeft = Math.max(8, maxRight - pr.width);
+        pillEl.style.left = Math.round(clampedLeft) + 'px';
+      }
+    }
+
+    const eyeObs = new MutationObserver(() => {
+      syncEyeIconAttrs();
+    });
+    eyeObs.observe(eyeBtn, { childList: true });
+
+    syncAllIcons();
+
+    const pillObs = new MutationObserver(() => {
+      if (!pillEl.hidden && window.innerWidth < 768) {
+        syncAllIcons();
+        requestAnimationFrame(clampPillRightEdge);
+      }
+    });
+    pillObs.observe(pillEl, { attributes: true, attributeFilter: ['hidden'] });
+  }
+
+  /* =========================================================
+     TRADINGVIEW-PARITY MOBILE SHEETS (< 768px ONLY)
+     1. Indicators Search & Selection Bottom Sheet
+     2. Indicator Settings Full Sheet (Inputs | Style | Visibility + ••• + Cancel / Ok)
+     3. Timeframe & Date Range Bottom Sheet
+     4. Analysis Hub / More Bottom Sheet & Chart Settings Full Sheet
+     ========================================================= */
+  function initMobileTradingViewParity() {
+    const FAV_IND_KEY = 'classiqa_fav_indicators_v1';
+    const CHART_PREFS_KEY = 'classiqa_chart_prefs_v1';
+    const CLOSE_SVG = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M18 6L6 18M6 6l12 12"/></svg>';
+    const SEARCH_SVG = '<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg>';
+    const GEAR_SVG = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2l8.5 5v10L12 22l-8.5-5V7L12 2z"/><circle cx="12" cy="12" r="3"/></svg>';
+    const BACK_CHEV_SVG = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 18l-6-6 6-6"/></svg>';
+
+    const BUILTIN_INDICATORS = (window.ClassiQaBuiltinIndicators && Array.isArray(window.ClassiQaBuiltinIndicators.CATALOG))
+      ? window.ClassiQaBuiltinIndicators.CATALOG
+      : [
+          { id: 'wavyTunnel', name: 'Wavy Tunnel', short: 'Wavy Tunnel', sub: 'EMA 34 · 144 · 169 · Overlay', category: 'classiqa', categories: ['classiqa'] },
+          { id: 'wavyTunnelElite', name: 'Wavy Tunnel Elite', short: 'WT Elite', sub: 'EMA 12 · 34 Wave · 144/169 · MTF · Pivots · CAO · Bungee', category: 'classiqa', categories: ['classiqa'] },
+          { id: 'smcEmaPivot', name: 'SMC + EMA + Pivot Points Ramy85', short: 'SMC+EMA+PP', sub: 'SMC · 5 EMAs · D/W/M Pivots · Overlay', category: 'classiqa', categories: ['classiqa'] },
+          { id: 'emaStack', name: 'Ramy85 EMA 10 / 20 / 50 / 100 / 200', short: 'Ramy85 EMA', sub: 'EMA 10 · 20 · 50 · 100 · 200 · Overlay', category: 'classiqa', categories: ['classiqa'] },
+          { id: 'ewo', name: 'Elliott Wave Oscillator (EWO)', short: 'EWO', sub: 'SMA(5) - SMA(34) · Sub-pane', category: 'momentum', categories: ['momentum'] },
+          { id: 'rsi', name: 'Relative Strength Index (RSI)', short: 'RSI', sub: 'Wilder RSI 14 · Sub-pane', category: 'momentum', categories: ['momentum'] },
+          { id: 'macd', name: 'MACD', short: 'MACD', sub: '12 26 close 9 · Sub-pane', category: 'momentum', categories: ['momentum'] },
+          { id: 'volume', name: 'Volume', short: 'Vol', sub: 'Volume & MA · Overlay', category: 'volume', categories: ['volume'] }
+        ];
+
+    const VIS_GROUPS = [
+      { key: 'ticks', label: 'Ticks', hasRange: false },
+      { key: 'seconds', label: 'Seconds', lo: 1, hi: 59, hasRange: true },
+      { key: 'minutes', label: 'Minutes', lo: 1, hi: 59, hasRange: true },
+      { key: 'hours', label: 'Hours', lo: 1, hi: 24, hasRange: true },
+      { key: 'days', label: 'Days', lo: 1, hi: 366, hasRange: true },
+      { key: 'weeks', label: 'Weeks', lo: 1, hi: 52, hasRange: true },
+      { key: 'months', label: 'Months', lo: 1, hi: 12, hasRange: true }
+    ];
+
+    function defaultVisibility() {
+      return {
+        ticks: { enabled: true },
+        seconds: { enabled: true, min: 1, max: 59 },
+        minutes: { enabled: true, min: 1, max: 59 },
+        hours: { enabled: true, min: 1, max: 24 },
+        days: { enabled: true, min: 1, max: 366 },
+        weeks: { enabled: true, min: 1, max: 52 },
+        months: { enabled: true, min: 1, max: 12 }
+      };
+    }
+
+    function isIntervalVisibleForRules(vis, tfStr) {
+      if (!vis) return true;
+      const raw = String(tfStr || window.interval || '1h').trim();
+      const m = raw.match(/^(\d+)([smhdwM])$/);
+      if (!m) return true;
+      const n = parseInt(m[1], 10);
+      const u = m[2];
+      const key = u === 's' ? 'seconds' : (u === 'm' ? 'minutes' : (u === 'h' ? 'hours' : (u === 'd' ? 'days' : (u === 'w' ? 'weeks' : 'months'))));
+      const b = vis[key];
+      if (!b) return true;
+      if (b.enabled === false) return false;
+      if (b.min !== undefined && n < b.min) return false;
+      if (b.max !== undefined && n > b.max) return false;
+      return true;
+    }
+
+    function isMobViewport() {
+      return window.innerWidth < 768;
+    }
+
+    function loadFavInds() {
+      try {
+        const raw = localStorage.getItem(FAV_IND_KEY);
+        if (raw === null) {
+          const def = ['rsi', 'wavyTunnel'];
+          localStorage.setItem(FAV_IND_KEY, JSON.stringify(def));
+          return new Set(def);
+        }
+        const parsed = JSON.parse(raw);
+        return new Set(Array.isArray(parsed) ? parsed : []);
+      } catch (e) {
+        return new Set(['rsi', 'wavyTunnel']);
+      }
+    }
+    const favIndicators = loadFavInds();
+    function saveFavInds() {
+      try { localStorage.setItem(FAV_IND_KEY, JSON.stringify([...favIndicators])); } catch (e) {}
+    }
+
+    function createSheetController(backdrop, sheet, handle) {
+      function open() {
+        if (!backdrop || !sheet) return;
+        backdrop.hidden = false;
+        sheet.hidden = false;
+        requestAnimationFrame(() => {
+          backdrop.classList.add('is-open');
+          sheet.classList.add('is-open');
+        });
+      }
+      function close() {
+        if (!backdrop || !sheet) return;
+        backdrop.classList.remove('is-open');
+        sheet.classList.remove('is-open');
+        backdrop.hidden = true;
+        sheet.hidden = true;
+        sheet.style.transform = '';
+      }
+      backdrop?.addEventListener('click', close);
+      let startY = null;
+      handle?.addEventListener('touchstart', e => {
+        if (e.touches && e.touches.length) startY = e.touches[0].clientY;
+      }, { passive: true });
+      handle?.addEventListener('touchmove', e => {
+        if (startY === null || !e.touches || !e.touches.length || !sheet) return;
+        const dy = Math.max(0, e.touches[0].clientY - startY);
+        sheet.style.transform = `translateY(${dy}px)`;
+      }, { passive: true });
+      handle?.addEventListener('touchend', e => {
+        if (startY === null || !sheet) return;
+        const endY = e.changedTouches && e.changedTouches.length ? e.changedTouches[0].clientY : startY;
+        const dy = endY - startY;
+        startY = null;
+        if (dy > 80) close();
+        else sheet.style.transform = '';
+      });
+      return { open, close, isOpen: () => !!(sheet && !sheet.hidden) };
+    }
+
+    function appendSheetDom(html) {
+      const wrap = document.createElement('div');
+      wrap.innerHTML = html.trim();
+      while (wrap.firstElementChild) {
+        document.body.appendChild(wrap.firstElementChild);
+      }
+    }
+
+    /* ---------------- Inject DOM for TradingView Mobile Sheets ---------------- */
+    appendSheetDom(`
+      <div class="tv-mob-sheet-backdrop" id="mobileIndicatorsBackdrop" hidden></div>
+      <section class="tv-mob-sheet tv-mob-sheet-indicators" id="mobileIndicatorsSheet" role="dialog" aria-modal="true" aria-label="Indicators" hidden>
+        <div class="tv-mob-handle-wrap" id="mobileIndicatorsHandle"><div class="tv-mob-handle" aria-hidden="true"></div></div>
+        <div class="tv-mob-sheet-head">
+          <h2 class="tv-mob-sheet-title">Indicators</h2>
+          <button type="button" class="tv-mob-close-btn" id="mobileIndicatorsCloseBtn" aria-label="Close indicators">${CLOSE_SVG}</button>
+        </div>
+        <div class="tv-mob-search-wrap">
+          ${SEARCH_SVG}
+          <input type="search" id="mobileIndSearchInput" placeholder="Search" autocomplete="off" aria-label="Search indicators" />
+          <button type="button" class="tv-mob-search-clear" id="mobileIndSearchClear" aria-label="Clear search" hidden>✕</button>
+        </div>
+        <div class="tv-mob-pill-tabs" role="tablist" aria-label="Indicator categories">
+          <button type="button" class="tv-mob-pill-tab" data-ind-cat="favorites" role="tab" aria-selected="false">Favorites</button>
+          <button type="button" class="tv-mob-pill-tab active" data-ind-cat="technicals" role="tab" aria-selected="true">Technicals</button>
+          <button type="button" class="tv-mob-pill-tab" data-ind-cat="scripts" role="tab" aria-selected="false">My scripts</button>
+        </div>
+        <div class="tv-mob-subcat-tabs" id="mobileIndSubcatTabs" role="tablist" aria-label="Technical indicator groups">
+          <button type="button" class="tv-mob-subcat-tab active" data-ind-subcat="all" role="tab" aria-selected="true">All</button>
+          <button type="button" class="tv-mob-subcat-tab" data-ind-subcat="classiqa" role="tab" aria-selected="false" data-i18n="indicators.cat_classiqa">${escapeHtml(window.cqI18n && typeof window.cqI18n.t === 'function' ? window.cqI18n.t('indicators.cat_classiqa', 'ClassiQa Indicators') : 'ClassiQa Indicators')}</button>
+          <button type="button" class="tv-mob-subcat-tab" data-ind-subcat="trend" role="tab" aria-selected="false">Trend / Overlays</button>
+          <button type="button" class="tv-mob-subcat-tab" data-ind-subcat="momentum" role="tab" aria-selected="false">Momentum / Oscillators</button>
+          <button type="button" class="tv-mob-subcat-tab" data-ind-subcat="volume" role="tab" aria-selected="false">Volume</button>
+        </div>
+        <div class="tv-mob-ind-studio-bar" id="mobileIndStudioBar" hidden>
+          <button type="button" class="tv-mob-ind-studio-btn primary" id="mobileIndOpenStudioBtn">⚡ Open ClassiQa Script</button>
+          <button type="button" class="tv-mob-ind-studio-btn" id="mobileIndNewScriptBtn">+ New Script</button>
+        </div>
+        <div class="tv-mob-ind-list" id="mobileIndList"></div>
+      </section>
+
+      <div class="tv-mob-sheet-backdrop" id="mobileIndSettingsBackdrop" hidden></div>
+      <section class="tv-mob-sheet tv-mob-sheet-full" id="mobileIndSettingsModal" role="dialog" aria-modal="true" aria-labelledby="mobileIndSetTitle" hidden>
+        <div class="tv-mob-sheet-head">
+          <h2 class="tv-mob-sheet-title" id="mobileIndSetTitle">Indicator</h2>
+          <button type="button" class="tv-mob-close-btn" id="mobileIndSetCloseBtn" aria-label="Close indicator settings">${CLOSE_SVG}</button>
+        </div>
+        <div class="tv-mob-set-tabs" role="tablist" aria-label="Indicator settings tabs">
+          <button type="button" class="tv-mob-set-tab active" role="tab" id="mobIndTabBtnInputs" data-ind-tab="inputs" aria-selected="true">Inputs</button>
+          <button type="button" class="tv-mob-set-tab" role="tab" id="mobIndTabBtnStyle" data-ind-tab="style" aria-selected="false">Style</button>
+          <button type="button" class="tv-mob-set-tab" role="tab" id="mobIndTabBtnVisibility" data-ind-tab="visibility" aria-selected="false">Visibility</button>
+        </div>
+        <div class="tv-mob-set-body">
+          <div class="mobile-settings-pane" id="mobIndPaneInputs" role="tabpanel" aria-labelledby="mobIndTabBtnInputs"></div>
+          <div class="mobile-settings-pane" id="mobIndPaneStyle" role="tabpanel" aria-labelledby="mobIndTabBtnStyle" hidden></div>
+          <div class="mobile-settings-pane" id="mobIndPaneVisibility" role="tabpanel" aria-labelledby="mobIndTabBtnVisibility" hidden></div>
+        </div>
+        <div class="mobile-settings-footer">
+          <button type="button" class="mobile-settings-more-btn" id="mobileIndSetMoreBtn" aria-label="More options" title="More options">•••</button>
+          <div class="mobile-settings-footer-actions">
+            <button type="button" class="mobile-settings-cancel-btn" id="mobileIndSetCancelBtn">Cancel</button>
+            <button type="button" class="mobile-settings-ok-btn" id="mobileIndSetOkBtn">Ok</button>
+          </div>
+        </div>
+      </section>
+
+      <div class="tv-mob-sheet-backdrop" id="mobileIndMoreBackdrop" hidden></div>
+      <section class="tv-mob-sheet tv-mob-sheet-mini" id="mobileIndMoreSheet" role="dialog" aria-modal="true" aria-label="Settings actions" hidden>
+        <div class="tv-mob-handle-wrap" id="mobileIndMoreHandle"><div class="tv-mob-handle" aria-hidden="true"></div></div>
+        <div class="mobile-ctx-list">
+          <button type="button" class="mobile-ctx-item" id="mobileIndCloneBtn"><span class="mobile-ctx-label">Clone</span></button>
+          <button type="button" class="mobile-ctx-item" id="mobileIndResetBtn"><span class="mobile-ctx-label">Reset settings</span></button>
+          <button type="button" class="mobile-ctx-item" id="mobileIndSaveDefBtn"><span class="mobile-ctx-label">Save as default</span></button>
+        </div>
+      </section>
+
+      <div class="tv-mob-sheet-backdrop" id="mobileTfBackdrop" hidden></div>
+      <section class="tv-mob-sheet tv-mob-sheet-tf" id="mobileTfSheet" role="dialog" aria-modal="true" aria-label="Timeframe and date range" hidden>
+        <div class="tv-mob-handle-wrap" id="mobileTfHandle"><div class="tv-mob-handle" aria-hidden="true"></div></div>
+        <div class="tv-mob-tf-body">
+          <div>
+            <h3 class="tv-mob-tf-h">Date range</h3>
+            <div class="tv-mob-tf-row" id="mobileTfRangeRow">
+              <button type="button" class="tv-mob-tf-tile tv-mob-tf-range-pill" data-mob-range="1d">1D</button>
+              <button type="button" class="tv-mob-tf-tile tv-mob-tf-range-pill" data-mob-range="5d">5D</button>
+              <button type="button" class="tv-mob-tf-tile tv-mob-tf-range-pill" data-mob-range="1m">1M</button>
+              <button type="button" class="tv-mob-tf-tile tv-mob-tf-range-pill" data-mob-range="3m">3M</button>
+              <button type="button" class="tv-mob-tf-tile tv-mob-tf-range-pill" data-mob-range="6m">6M</button>
+              <button type="button" class="tv-mob-tf-tile tv-mob-tf-range-pill" data-mob-range="ytd">YTD</button>
+              <button type="button" class="tv-mob-tf-tile tv-mob-tf-range-pill" data-mob-range="1y">1Y</button>
+              <button type="button" class="tv-mob-tf-tile tv-mob-tf-range-pill" data-mob-range="5y">5Y</button>
+              <button type="button" class="tv-mob-tf-tile tv-mob-tf-range-pill" data-mob-range="all">All</button>
+            </div>
+          </div>
+          <div class="tv-mob-tf-divider"></div>
+          <div class="tv-mob-tf-intervals-sec">
+            <h3 class="tv-mob-tf-h">Interval</h3>
+            <div class="tv-mob-tf-fav-wrap" id="mobileTfFavWrap" hidden>
+              <div class="tv-mob-tf-subh">Favorites</div>
+              <div class="tv-mob-tf-row" id="mobileTfFavRow"></div>
+            </div>
+            <div id="mobileTfGroups"></div>
+          </div>
+        </div>
+        <div class="tv-mob-tf-footer">
+          <button type="button" class="tv-mob-tf-add-btn" id="mobileAddCustomTfBtn">+ Add custom interval</button>
+        </div>
+      </section>
+
+      <div class="tv-mob-sheet-backdrop tv-mob-custom-tf-backdrop" id="mobileCustomTfBackdrop" hidden></div>
+      <section class="tv-mob-custom-tf-modal" id="mobileCustomTfModal" role="dialog" aria-modal="true" aria-labelledby="mobileCustomTfTitle" hidden>
+        <h2 class="tv-mob-custom-tf-title" id="mobileCustomTfTitle">Add custom interval</h2>
+        <div class="tv-mob-custom-tf-fields">
+          <input type="number" id="mobileCustomTfVal" class="tv-mob-custom-tf-input" inputmode="numeric" min="1" max="999" value="10" aria-label="Interval value" />
+          <select id="mobileCustomTfUnit" class="tv-mob-custom-tf-select" aria-label="Interval unit">
+            <option value="m">Minutes</option>
+            <option value="h">Hours</option>
+            <option value="d">Days</option>
+            <option value="w">Weeks</option>
+            <option value="M">Months</option>
+          </select>
+        </div>
+        <div class="tv-mob-custom-tf-err" id="mobileCustomTfErr" hidden>Enter an integer from 1 to 999.</div>
+        <div class="tv-mob-custom-tf-actions">
+          <button type="button" class="tv-mob-custom-tf-btn muted" id="mobileCustomTfResetBtn">Reset</button>
+          <div class="tv-mob-custom-tf-right">
+            <button type="button" class="tv-mob-custom-tf-btn" id="mobileCustomTfCancelBtn">Cancel</button>
+            <button type="button" class="tv-mob-custom-tf-btn primary" id="mobileCustomTfAddBtn">Add</button>
+          </div>
+        </div>
+      </section>
+
+      <div class="tv-mob-sheet-backdrop" id="mobileMoreBackdrop" hidden></div>
+      <section class="tv-mob-sheet tv-mob-sheet-more" id="mobileMoreSheet" role="dialog" aria-modal="true" aria-label="Analysis hub" hidden>
+        <div class="tv-mob-handle-wrap" id="mobileMoreHandle"><div class="tv-mob-handle" aria-hidden="true"></div></div>
+        <div class="tv-mob-sheet-head">
+          <h2 class="tv-mob-sheet-title" data-i18n="hub.title">Analysis hub</h2>
+          <button type="button" class="tv-mob-close-btn" id="mobileMoreCloseBtn" aria-label="Close analysis hub">${CLOSE_SVG}</button>
+        </div>
+        <div class="tv-mob-more-body">
+          <div class="tv-mob-hub-grid">
+            <button type="button" class="tv-mob-hub-card" id="hubChartSettingsBtn">
+              ${GEAR_SVG}
+              <span data-i18n="hub.chart_settings">Chart settings</span>
+            </button>
+            <button type="button" class="tv-mob-hub-card" id="hubResetViewBtn">
+              <svg viewBox="0 0 24 24"><path d="M3 12a9 9 0 1 0 3-6.7L3 8"/><path d="M3 3v5h5"/></svg>
+              <span data-i18n="hub.reset_view">Reset view</span>
+            </button>
+            <button type="button" class="tv-mob-hub-card" id="hubRefreshBtn">
+              <svg viewBox="0 0 24 24"><path d="M21 12a9 9 0 0 1-15 6.7L3 16"/><path d="M3 12a9 9 0 0 1 15-6.7L21 8"/><path d="M21 3v5h-5"/></svg>
+              <span data-i18n="hub.refresh">Refresh</span>
+            </button>
+          </div>
+          <div class="tv-mob-tf-subh" style="margin:2px 0 0" data-i18n="hub.tools">Tools</div>
+          <div class="tv-mob-hub-grid tv-mob-hub-grid-2">
+            <button type="button" class="tv-mob-hub-card filled" id="hubIndicatorsBtn">
+              <svg viewBox="0 0 24 24"><path d="M3 16l4.5-5 3.5 3.5L16.5 8 21 12"/><path d="M3 20l4.5-3.5 3.5 2.5L16.5 14 21 17" opacity="0.65"/></svg>
+              <span data-i18n="hub.indicators">Indicators</span>
+            </button>
+            <button type="button" class="tv-mob-hub-card filled" id="hubPineStudioBtn">
+              <svg viewBox="0 0 24 24"><path d="M8 9l-4 3 4 3M16 9l4 3-4 3M13 6l-2 12"/></svg>
+              <span>ClassiQa Script</span>
+            </button>
+            <button type="button" class="tv-mob-hub-card filled" id="hubScannerBtn">
+              <svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4.35-4.35"/><path d="M8 11h6M11 8v6"/></svg>
+              <span data-i18n="scanner.title">Scanner</span>
+            </button>
+            <button type="button" class="tv-mob-hub-card filled" id="hubThemeBtn">
+              <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>
+              <span id="hubThemeLabel">Day / Night</span>
+            </button>
+            <button type="button" class="tv-mob-hub-card filled" id="hubLegendBtn">
+              <svg viewBox="0 0 24 24"><path d="M1 12s4-7 11-7 11 7 11 7-4 7-11 7-11-7-11-7z"/><circle cx="12" cy="12" r="3"/></svg>
+              <span id="hubLegendLabel">Hide legend</span>
+            </button>
+          </div>
+        </div>
+      </section>
+
+      <div class="tv-mob-sheet-backdrop" id="mobileChartSettingsBackdrop" hidden></div>
+      <section class="tv-mob-sheet tv-mob-sheet-full" id="mobileChartSettingsModal" role="dialog" aria-modal="true" aria-labelledby="mobileChartSetTitle" hidden>
+        <div class="tv-mob-sheet-head">
+          <div style="display:flex;align-items:center;gap:8px;min-width:0">
+            <button type="button" class="tv-mob-back-title-btn" id="mobileChartSetBackBtn" aria-label="Back to settings" hidden>${BACK_CHEV_SVG}</button>
+            <h2 class="tv-mob-sheet-title" id="mobileChartSetTitle">Settings</h2>
+          </div>
+          <button type="button" class="tv-mob-close-btn" id="mobileChartSetCloseBtn" aria-label="Close chart settings">${CLOSE_SVG}</button>
+        </div>
+        <div class="tv-mob-set-body" id="mobileChartSetBody"></div>
+        <div class="mobile-settings-footer">
+          <button type="button" class="mobile-settings-more-btn" id="mobileChartSetResetBtn" title="Reset chart settings">Reset</button>
+          <div class="mobile-settings-footer-actions">
+            <button type="button" class="mobile-settings-cancel-btn" id="mobileChartSetCancelBtn">Cancel</button>
+            <button type="button" class="mobile-settings-ok-btn" id="mobileChartSetOkBtn">Ok</button>
+          </div>
+        </div>
+      </section>
+    `);
+
+    /* ---------------- 1. Indicators Search & Selection Bottom Sheet ---------------- */
+    const indBackdrop = document.getElementById('mobileIndicatorsBackdrop');
+    const indSheet = document.getElementById('mobileIndicatorsSheet');
+    const indHandle = document.getElementById('mobileIndicatorsHandle');
+    const indSearch = document.getElementById('mobileIndSearchInput');
+    const indSearchClear = document.getElementById('mobileIndSearchClear');
+    const indListEl = document.getElementById('mobileIndList');
+    const indStudioBar = document.getElementById('mobileIndStudioBar');
+    const indSubcatTabs = document.getElementById('mobileIndSubcatTabs');
+    const indCtrl = createSheetController(indBackdrop, indSheet, indHandle);
+
+    let activeIndCat = 'technicals';
+    let activeIndSubcat = 'all';
+    let cachedPineScripts = [];
+
+    async function loadPineScriptsCache() {
+      const Storage = window.ClassiQaScript && window.ClassiQaScript.Storage;
+      if (typeof Storage !== 'function') return [];
+      try {
+        const storage = new Storage();
+        cachedPineScripts = storage.getAll();
+      } catch (e) {
+        cachedPineScripts = [];
+      }
+      return cachedPineScripts;
+    }
+
+    function countBuiltinInstances(id) {
+      if (window.builtinIndicatorManager && typeof window.builtinIndicatorManager.countByType === 'function') {
+        return window.builtinIndicatorManager.countByType(id);
+      }
+      return (window.indicatorConfig && window.indicatorConfig[id] && window.indicatorConfig[id].enabled) ? 1 : 0;
+    }
+
+    function addBuiltinIndicatorFromSheet(id) {
+      if (window.builtinIndicatorManager && typeof window.builtinIndicatorManager.addInstance === 'function') {
+        const added = window.builtinIndicatorManager.addInstance(id);
+        if (added) {
+          const lbl = window.ClassiQaBuiltinIndicators?.formatInstanceLabel?.(added.type, added.config) || added.type.toUpperCase();
+          const cnt = window.builtinIndicatorManager.countByType(id);
+          showMobileToast(`Added ${lbl}` + (cnt > 1 ? ` (${cnt})` : ''));
+        }
+        return added;
+      }
+      const cfg = window.indicatorConfig;
+      if (!cfg || !cfg[id]) return null;
+      cfg[id].enabled = true;
+      if (typeof window.applySeriesStyles === 'function') window.applySeriesStyles();
+      if (typeof window.recalc === 'function') window.recalc();
+      window.cqMobile?.syncMobileLegend?.();
+      return null;
+    }
+
+    async function addPineScriptFromSheet(script) {
+      const mgr = window.classiqaScriptManager;
+      if (!mgr || !script) return;
+      indCtrl.close();
+      const res = mgr.applyScript(script.code || script.content, {}, { scriptId: script.id, titleOverride: script.name });
+      window.cqMobile?.syncMobileLegend?.();
+      if (res && res.success) {
+        showMobileToast(`Added "${res.title}"`);
+      } else {
+        showMobileToast('Failed to add script indicator');
+      }
+    }
+
+    function renderIndicatorsSheetList() {
+      if (!indListEl) return;
+      const q = (indSearch?.value || '').trim().toLowerCase();
+      if (indSearchClear) indSearchClear.hidden = !q;
+      if (indStudioBar) indStudioBar.hidden = activeIndCat !== 'scripts';
+      if (indSubcatTabs) indSubcatTabs.hidden = (activeIndCat !== 'technicals' || !!q);
+
+      const builtins = BUILTIN_INDICATORS.map(b => {
+        const count = countBuiltinInstances(b.id);
+        return {
+          kind: 'builtin',
+          id: b.id,
+          favKey: 'b:' + b.id,
+          name: b.name,
+          short: b.short || b.name,
+          sub: b.sub,
+          category: b.category || 'trend',
+          categories: Array.isArray(b.categories) ? b.categories : [b.category || 'trend'],
+          keywords: Array.isArray(b.keywords) ? b.keywords : [],
+          count,
+          active: count > 0
+        };
+      });
+
+      const activePine = (window.classiqaScriptManager && typeof window.classiqaScriptManager.getAllActive === 'function')
+        ? window.classiqaScriptManager.getAllActive()
+        : [];
+
+      const scripts = (cachedPineScripts || []).map(s => {
+        const sName = String(s.name || '').toLowerCase();
+        const count = activePine.filter(p => p.scriptId === s.id || String(p.title || '').toLowerCase() === sName).length;
+        return {
+          kind: 'script',
+          id: s.id,
+          favKey: 's:' + s.id,
+          name: s.name || 'ClassiQa Script',
+          sub: s.badge || 'ClassiQa Script',
+          scriptObj: s,
+          count,
+          active: count > 0
+        };
+      });
+
+      let items = [];
+      if (q) {
+        items = [...builtins, ...scripts].filter(x => {
+          if (x.kind === 'builtin' && window.ClassiQaBuiltinIndicators?.matchesCatalogQuery) {
+            return window.ClassiQaBuiltinIndicators.matchesCatalogQuery(x, q);
+          }
+          return x.name.toLowerCase().includes(q) || x.sub.toLowerCase().includes(q);
+        });
+      } else if (activeIndCat === 'favorites') {
+        items = [...builtins, ...scripts].filter(x => favIndicators.has(x.favKey) || favIndicators.has(x.id));
+      } else if (activeIndCat === 'scripts') {
+        items = scripts;
+      } else if (activeIndSubcat !== 'all') {
+        items = builtins.filter(x => x.categories.includes(activeIndSubcat));
+      } else {
+        items = builtins;
+      }
+
+      if (!items.length) {
+        indListEl.innerHTML = `<div class="mobile-drawings-empty">${q ? 'No matching indicators found.' : (activeIndCat === 'scripts' ? 'No saved Pine scripts yet. Tap + New Script above.' : 'No favorite indicators yet. Tap ☆ to save one.')}</div>`;
+        return;
+      }
+
+      const renderRowHtml = item => {
+        const isFav = favIndicators.has(item.favKey) || favIndicators.has(item.id);
+        return `
+          <div class="tv-mob-ind-row" data-ind-kind="${item.kind}" data-ind-id="${escapeHtml(item.id)}" data-fav-key="${escapeHtml(item.favKey)}" role="button" tabindex="0">
+            <button type="button" class="tv-mob-ind-star${isFav ? ' is-fav' : ''}" data-ind-star="${escapeHtml(item.favKey)}" aria-label="${isFav ? 'Remove from favorites' : 'Add to favorites'}">${isFav ? '★' : '☆'}</button>
+            <div class="tv-mob-ind-main">
+              <div class="tv-mob-ind-title">${escapeHtml(item.name)}</div>
+              <div class="tv-mob-ind-sub">${escapeHtml(item.sub)}</div>
+            </div>
+            ${item.count > 0 ? `<span class="tv-mob-ind-badge" data-count="${item.count}">✓ ${item.count}</span>` : ''}
+            ${item.kind === 'builtin' ? `<button type="button" class="tv-mob-ind-gear" data-ind-gear="${escapeHtml(item.id)}" aria-label="Configure ${escapeHtml(item.name)}">${GEAR_SVG}</button>` : ''}
+          </div>
+        `;
+      };
+
+      if (!q && activeIndCat === 'technicals' && activeIndSubcat === 'all') {
+        const catClassiqaLabel = (window.cqI18n && typeof window.cqI18n.t === 'function')
+          ? window.cqI18n.t('indicators.cat_classiqa', 'ClassiQa Indicators')
+          : 'ClassiQa Indicators';
+        const groups = [
+          { id: 'classiqa', label: catClassiqaLabel },
+          { id: 'trend', label: 'Trend / Overlays' },
+          { id: 'momentum', label: 'Momentum / Oscillators' },
+          { id: 'volume', label: 'Volume' }
+        ];
+        indListEl.innerHTML = groups.map(g => {
+          const groupItems = items.filter(it => it.category === g.id);
+          if (!groupItems.length) return '';
+          return `<div class="tv-mob-ind-sec-label">${escapeHtml(g.label)}</div>` + groupItems.map(renderRowHtml).join('');
+        }).join('');
+      } else {
+        indListEl.innerHTML = items.map(renderRowHtml).join('');
+      }
+    }
+
+    async function openIndicatorsSheet() {
+      indCtrl.open();
+      renderIndicatorsSheetList();
+      await loadPineScriptsCache();
+      if (indCtrl.isOpen()) renderIndicatorsSheetList();
+    }
+
+    document.getElementById('mobileIndicatorsCloseBtn')?.addEventListener('click', indCtrl.close);
+    indSearch?.addEventListener('input', renderIndicatorsSheetList);
+    indSearchClear?.addEventListener('click', () => {
+      if (indSearch) indSearch.value = '';
+      renderIndicatorsSheetList();
+      indSearch?.focus();
+    });
+    document.querySelectorAll('.tv-mob-pill-tab[data-ind-cat]').forEach(tab => {
+      tab.addEventListener('click', () => {
+        activeIndCat = tab.dataset.indCat || 'technicals';
+        document.querySelectorAll('.tv-mob-pill-tab[data-ind-cat]').forEach(t => {
+          const on = t === tab;
+          t.classList.toggle('active', on);
+          t.setAttribute('aria-selected', on ? 'true' : 'false');
+        });
+        renderIndicatorsSheetList();
+      });
+    });
+    document.querySelectorAll('.tv-mob-subcat-tab[data-ind-subcat]').forEach(tab => {
+      tab.addEventListener('click', () => {
+        activeIndSubcat = tab.dataset.indSubcat || 'all';
+        document.querySelectorAll('.tv-mob-subcat-tab[data-ind-subcat]').forEach(t => {
+          const on = t === tab;
+          t.classList.toggle('active', on);
+          t.setAttribute('aria-selected', on ? 'true' : 'false');
+        });
+        renderIndicatorsSheetList();
+      });
+    });
+    indListEl?.addEventListener('click', e => {
+      const star = e.target.closest('[data-ind-star]');
+      if (star) {
+        e.stopPropagation();
+        const k = star.getAttribute('data-ind-star');
+        const bare = k.replace(/^[bs]:/, '');
+        if (favIndicators.has(k) || favIndicators.has(bare)) {
+          favIndicators.delete(k);
+          favIndicators.delete(bare);
+        } else {
+          favIndicators.add(k);
+        }
+        saveFavInds();
+        renderIndicatorsSheetList();
+        return;
+      }
+      const gear = e.target.closest('[data-ind-gear]');
+      if (gear) {
+        e.stopPropagation();
+        const type = gear.getAttribute('data-ind-gear');
+        let targetId = type;
+        if (window.builtinIndicatorManager) {
+          const matches = window.builtinIndicatorManager.getByType(type);
+          let inst = matches.length ? matches[matches.length - 1] : null;
+          if (!inst || (inst.id === inst.type && !inst.config.enabled)) {
+            inst = window.builtinIndicatorManager.addInstance(type);
+          }
+          if (inst) targetId = inst.id;
+        }
+        indCtrl.close();
+        openIndicatorSettings({ kind: 'builtin', id: targetId });
+        return;
+      }
+      const row = e.target.closest('.tv-mob-ind-row');
+      if (!row) return;
+      const kind = row.getAttribute('data-ind-kind');
+      const id = row.getAttribute('data-ind-id');
+      if (kind === 'builtin') {
+        addBuiltinIndicatorFromSheet(id);
+        renderIndicatorsSheetList();
+      } else if (kind === 'script') {
+        const s = cachedPineScripts.find(x => String(x.id) === String(id));
+        if (s) addPineScriptFromSheet(s);
+      }
+    });
+    document.getElementById('mobileIndOpenStudioBtn')?.addEventListener('click', () => {
+      indCtrl.close();
+      if (typeof window.openClassiqaScript === 'function') window.openClassiqaScript('code');
+      else document.getElementById('btnToggleClassiqaScriptBottom')?.click();
+    });
+    document.getElementById('mobileIndNewScriptBtn')?.addEventListener('click', () => {
+      indCtrl.close();
+      if (typeof window.openClassiqaScript === 'function') window.openClassiqaScript('code');
+      window.classiqaScriptPanel?.newScript?.();
+    });
+
+    /* ---------------- 2. Indicator Settings Full Sheet (Inputs | Style | Visibility) ---------------- */
+    const indSetBackdrop = document.getElementById('mobileIndSettingsBackdrop');
+    const indSetModal = document.getElementById('mobileIndSettingsModal');
+    const indSetTitle = document.getElementById('mobileIndSetTitle');
+    const indSetPaneInputs = document.getElementById('mobIndPaneInputs');
+    const indSetPaneStyle = document.getElementById('mobIndPaneStyle');
+    const indSetPaneVis = document.getElementById('mobIndPaneVisibility');
+    const indMoreBackdrop = document.getElementById('mobileIndMoreBackdrop');
+    const indMoreSheet = document.getElementById('mobileIndMoreSheet');
+    const indMoreCtrl = createSheetController(indMoreBackdrop, indMoreSheet, document.getElementById('mobileIndMoreHandle'));
+
+    let currentIndTarget = null; // { kind: 'builtin'|'pine', id: string }
+    let currentIndSnapshot = null;
+
+    function switchIndSetTab(tab) {
+      window.ClassiQaIndicatorSettingsUI?.closePopovers?.();
+      ['inputs', 'style', 'visibility'].forEach(t => {
+        const cap = t.charAt(0).toUpperCase() + t.slice(1);
+        const btn = document.getElementById('mobIndTabBtn' + cap);
+        const pane = document.getElementById('mobIndPane' + cap);
+        const on = t === tab;
+        if (btn) {
+          btn.classList.toggle('active', on);
+          btn.setAttribute('aria-selected', on ? 'true' : 'false');
+        }
+        if (pane) pane.hidden = !on;
+      });
+    }
+
+    document.querySelectorAll('.tv-mob-set-tab[data-ind-tab]').forEach(btn => {
+      btn.addEventListener('click', () => switchIndSetTab(btn.dataset.indTab));
+    });
+
+    function createNumRow(label, val, min, max, step, onChange) {
+      const row = document.createElement('div');
+      row.className = 'mob-set-row';
+      row.innerHTML = `<span class="mob-set-label">${escapeHtml(label)}</span><input type="number" class="tv-mob-set-input" value="${escapeHtml(val)}" ${min != null ? `min="${min}"` : ''} ${max != null ? `max="${max}"` : ''} step="${step || 1}" />`;
+      const inp = row.querySelector('input');
+      inp.addEventListener('input', () => {
+        const v = step && step < 1 ? parseFloat(inp.value) : parseInt(inp.value, 10);
+        if (!isNaN(v) && (min == null || v >= min) && (max == null || v <= max)) {
+          inp.classList.remove('invalid');
+          onChange(v);
+        } else {
+          inp.classList.add('invalid');
+        }
+      });
+      return row;
+    }
+
+    function createSelectRow(label, options, val, onChange) {
+      const row = document.createElement('div');
+      row.className = 'mob-set-row';
+      const opts = options.map(o => `<option value="${escapeHtml(o.value ?? o)}"${String(o.value ?? o) === String(val) ? ' selected' : ''}>${escapeHtml(o.label ?? o)}</option>`).join('');
+      row.innerHTML = `<span class="mob-set-label">${escapeHtml(label)}</span><select class="mob-set-select">${opts}</select>`;
+      row.querySelector('select').addEventListener('change', e => onChange(e.target.value));
+      return row;
+    }
+
+    function createCheckRow(label, checked, onChange) {
+      const lbl = document.createElement('label');
+      lbl.className = 'mob-set-check-row';
+      lbl.innerHTML = `<input type="checkbox" ${checked ? 'checked' : ''} /><span>${escapeHtml(label)}</span>`;
+      lbl.querySelector('input').addEventListener('change', e => onChange(e.target.checked));
+      return lbl;
+    }
+
+    function toHexColor(color, fallback = '#2962ff') {
+      if (typeof color !== 'string') return fallback;
+      const s = color.trim();
+      if (/^#[0-9a-f]{6}$/i.test(s)) return s.toLowerCase();
+      let m = /^#([0-9a-f]{3})$/i.exec(s);
+      if (m) return ('#' + m[1][0] + m[1][0] + m[1][1] + m[1][1] + m[1][2] + m[1][2]).toLowerCase();
+      m = /^#([0-9a-f]{6})[0-9a-f]{2}$/i.exec(s);
+      if (m) return ('#' + m[1]).toLowerCase();
+      m = /^rgba?\(\s*(\d+(?:\.\d+)?)\s*,\s*(\d+(?:\.\d+)?)\s*,\s*(\d+(?:\.\d+)?)/i.exec(s);
+      if (m) {
+        const h = n => Math.max(0, Math.min(255, Math.round(Number(n)))).toString(16).padStart(2, '0');
+        return `#${h(m[1])}${h(m[2])}${h(m[3])}`;
+      }
+      const resolved = window.ClassiQaScript?.TA?.resolveColor?.(s, null);
+      if (resolved && resolved !== s) return toHexColor(resolved, fallback);
+      return fallback;
+    }
+
+    function createColorWidthRow(label, color, width, onColor, onWidth) {
+      const row = document.createElement('div');
+      row.className = 'mob-set-row';
+      const hex = toHexColor(color, '#2962ff');
+      row.innerHTML = `
+        <span class="mob-set-label">${escapeHtml(label)}</span>
+        <div class="mob-set-line-pill">
+          <label class="mob-swatch-box"><input type="color" value="${escapeHtml(hex)}" /><span class="mob-swatch-fill" style="background:${escapeHtml(hex)}"></span></label>
+          ${onWidth ? `<select class="mob-inline-select">${[1, 2, 3, 4].map(w => `<option value="${w}"${Number(width) === w ? ' selected' : ''}>${w} px</option>`).join('')}</select>` : ''}
+        </div>`;
+      const cinp = row.querySelector('input[type="color"]');
+      const fill = row.querySelector('.mob-swatch-fill');
+      const handleColor = e => {
+        const nextHex = toHexColor(e.target.value, hex);
+        fill.style.background = nextHex;
+        onColor(nextHex);
+      };
+      cinp.addEventListener('input', handleColor);
+      cinp.addEventListener('change', handleColor);
+      if (onWidth) {
+        row.querySelector('select').addEventListener('change', e => onWidth(parseInt(e.target.value, 10) || 1));
+      }
+      return row;
+    }
+
+    function renderVisibilityTab(container, visObj, onUpdate) {
+      container.innerHTML = '';
+      VIS_GROUPS.forEach(g => {
+        const b = visObj[g.key] || (g.hasRange ? { enabled: true, min: g.lo, max: g.hi } : { enabled: true });
+        if (!g.hasRange) {
+          const chkRow = createCheckRow(g.label, b.enabled !== false, checked => {
+            visObj[g.key] = { enabled: checked };
+            onUpdate();
+          });
+          container.appendChild(chkRow);
+          return;
+        }
+        const row = document.createElement('div');
+        row.className = 'mob-vis-row';
+        const enabled = b.enabled !== false;
+        row.innerHTML = `
+          <label class="mob-set-check-row"><input type="checkbox" ${enabled ? 'checked' : ''} /><span>${g.label}</span></label>
+          <div class="mob-vis-ranges">
+            <input type="number" class="mob-vis-input" value="${b.min ?? g.lo}" min="${g.lo}" max="${g.hi}" ${enabled ? '' : 'disabled'} aria-label="${g.label} min" />
+            <span class="mob-vis-dash">–</span>
+            <input type="number" class="mob-vis-input" value="${b.max ?? g.hi}" min="${g.lo}" max="${g.hi}" ${enabled ? '' : 'disabled'} aria-label="${g.label} max" />
+          </div>`;
+        const chk = row.querySelector('input[type="checkbox"]');
+        const [minEl, maxEl] = row.querySelectorAll('.mob-vis-input');
+        const sync = () => {
+          const on = chk.checked;
+          minEl.disabled = !on;
+          maxEl.disabled = !on;
+          const lo = Math.max(g.lo, Math.min(g.hi, parseInt(minEl.value, 10) || g.lo));
+          const hi = Math.max(lo, Math.min(g.hi, parseInt(maxEl.value, 10) || g.hi));
+          visObj[g.key] = { enabled: on, min: lo, max: hi };
+          onUpdate();
+        };
+        chk.addEventListener('change', sync);
+        minEl.addEventListener('input', sync);
+        maxEl.addEventListener('input', sync);
+        container.appendChild(row);
+      });
+    }
+
+    function applyBuiltinIntervalVisibility() {
+      const list = window.builtinIndicatorManager && typeof window.builtinIndicatorManager.getAll === 'function'
+        ? window.builtinIndicatorManager.getAll().map(inst => inst.config)
+        : (window.indicatorConfig ? Object.values(window.indicatorConfig) : []);
+      let changed = false;
+      list.forEach(c => {
+        if (c && c.visibility) {
+          const allowed = isIntervalVisibleForRules(c.visibility, window.interval);
+          if (!allowed && c.enabled) {
+            c._hiddenByInterval = true;
+            c.enabled = false;
+            changed = true;
+          } else if (allowed && c._hiddenByInterval) {
+            c._hiddenByInterval = false;
+            c.enabled = true;
+            changed = true;
+          }
+        }
+      });
+      if (changed) {
+        window.applySeriesStyles?.();
+        window.recalc?.();
+      }
+    }
+
+    function renderBuiltinIndicatorSettings(instId) {
+      const mgr = window.builtinIndicatorManager;
+      const inst = mgr ? mgr.resolve(instId) : null;
+      const type = inst ? inst.type : instId;
+      const c = inst ? inst.config : window.indicatorConfig?.[instId];
+      if (!c) return;
+      if (!c.visibility) c.visibility = defaultVisibility();
+      const meta = BUILTIN_INDICATORS.find(x => x.id === type);
+      const bi = window.ClassiQaBuiltinIndicators;
+      const formatTitle = () => (inst && inst.id !== inst.type && bi?.formatInstanceLabel)
+        ? bi.formatInstanceLabel(type, c)
+        : (meta ? meta.short : type.toUpperCase());
+      if (indSetTitle) indSetTitle.textContent = formatTitle();
+
+      const applyLive = () => {
+        if (indSetTitle) indSetTitle.textContent = formatTitle();
+        window.applySeriesStyles?.();
+        window.recalc?.();
+      };
+
+      indSetPaneInputs.innerHTML = '';
+      indSetPaneStyle.innerHTML = '';
+
+      const ui = window.ClassiQaIndicatorSettingsUI;
+      const usesSharedTvUi = Boolean(
+        ui && meta && (
+          meta.hasOutputInputSections ||
+          (Array.isArray(meta.styleSchema) && meta.styleSchema.some(st => st.type === 'tvPlot' || st.type === 'tvFill'))
+        )
+      );
+
+      if (usesSharedTvUi) {
+        const rerenderStyle = () => {
+          ui.renderStyleTab(indSetPaneStyle, meta, c, { onChange: applyLive });
+        };
+        ui.renderInputsTab(indSetPaneInputs, meta, c, {
+          onChange: applyLive,
+          onRerenderStyle: rerenderStyle
+        });
+        rerenderStyle();
+      } else {
+        const secIn = document.createElement('div');
+        secIn.className = 'mob-set-section-label';
+        secIn.textContent = (meta ? meta.short : type) + ' SETTINGS';
+        indSetPaneInputs.appendChild(secIn);
+
+        if (type === 'wavyTunnel') {
+          indSetPaneInputs.appendChild(createNumRow('Wave Period (H/C/L)', c.wavePeriod, 2, 200, 1, v => { c.wavePeriod = v; applyLive(); }));
+          indSetPaneInputs.appendChild(createNumRow('Tunnel Fast EMA', c.tunnelFastPeriod, 5, 500, 1, v => { c.tunnelFastPeriod = v; applyLive(); }));
+          indSetPaneInputs.appendChild(createNumRow('Tunnel Slow EMA', c.tunnelSlowPeriod, 5, 500, 1, v => { c.tunnelSlowPeriod = v; applyLive(); }));
+          indSetPaneStyle.appendChild(createCheckRow('Show Wavy Tunnel', !!c.enabled, v => { c.enabled = v; applyLive(); }));
+          indSetPaneStyle.appendChild(createColorWidthRow('Wave Close', c.waveCloseColor, c.waveCloseWidth, v => { c.waveCloseColor = v; applyLive(); }, w => { c.waveCloseWidth = w; applyLive(); }));
+          indSetPaneStyle.appendChild(createColorWidthRow('Wave High/Low Band', c.waveBandColor, c.waveBandWidth, v => { c.waveBandColor = v; applyLive(); }, w => { c.waveBandWidth = w; applyLive(); }));
+          indSetPaneStyle.appendChild(createColorWidthRow('Tunnel Fast EMA', c.tunnelFastColor, c.tunnelFastWidth, v => { c.tunnelFastColor = v; applyLive(); }, w => { c.tunnelFastWidth = w; applyLive(); }));
+          indSetPaneStyle.appendChild(createColorWidthRow('Tunnel Slow EMA', c.tunnelSlowColor, c.tunnelSlowWidth, v => { c.tunnelSlowColor = v; applyLive(); }, w => { c.tunnelSlowWidth = w; applyLive(); }));
+        } else if (type === 'ewo') {
+          indSetPaneInputs.appendChild(createNumRow('Fast SMA Period', c.fastPeriod, 1, 100, 1, v => { c.fastPeriod = v; applyLive(); }));
+          indSetPaneInputs.appendChild(createNumRow('Slow SMA Period', c.slowPeriod, 2, 300, 1, v => { c.slowPeriod = v; applyLive(); }));
+          indSetPaneInputs.appendChild(createSelectRow('Source', ['hl2', 'close', 'hlc3', 'ohlc4'], c.source || 'hl2', v => { c.source = v; applyLive(); }));
+          indSetPaneStyle.appendChild(createCheckRow('Show EWO', !!c.enabled, v => { c.enabled = v; applyLive(); }));
+          indSetPaneStyle.appendChild(createColorWidthRow('Bullish Bar', c.upColor, null, v => { c.upColor = v; applyLive(); }));
+          indSetPaneStyle.appendChild(createColorWidthRow('Bearish Bar', c.downColor, null, v => { c.downColor = v; applyLive(); }));
+        } else if (type === 'rsi') {
+          indSetPaneInputs.appendChild(createNumRow('RSI Length', c.period, 2, 100, 1, v => { c.period = v; applyLive(); }));
+          indSetPaneInputs.appendChild(createSelectRow('Source', ['Close'], 'Close', () => {}));
+          indSetPaneStyle.appendChild(createCheckRow('RSI', !!c.enabled, v => { c.enabled = v; applyLive(); }));
+          indSetPaneStyle.appendChild(createColorWidthRow('RSI Line', c.lineColor, c.lineWidth, v => { c.lineColor = v; applyLive(); }, w => { c.lineWidth = w; applyLive(); }));
+          indSetPaneStyle.appendChild(createNumRow('RSI Upper Band', c.upperBound, 50, 95, 1, v => { c.upperBound = v; applyLive(); }));
+          indSetPaneStyle.appendChild(createNumRow('RSI Lower Band', c.lowerBound, 5, 50, 1, v => { c.lowerBound = v; applyLive(); }));
+          indSetPaneStyle.appendChild(createColorWidthRow('Band Lines', c.boundColor, null, v => { c.boundColor = v; applyLive(); }));
+        } else if (type === 'macd') {
+          indSetPaneInputs.appendChild(createNumRow('Fast Length', c.fastPeriod, 1, 100, 1, v => { c.fastPeriod = v; applyLive(); }));
+          indSetPaneInputs.appendChild(createNumRow('Slow Length', c.slowPeriod, 2, 200, 1, v => { c.slowPeriod = v; applyLive(); }));
+          indSetPaneInputs.appendChild(createNumRow('Signal Smoothing', c.signalPeriod, 1, 100, 1, v => { c.signalPeriod = v; applyLive(); }));
+          indSetPaneStyle.appendChild(createCheckRow('Show MACD', !!c.enabled, v => { c.enabled = v; applyLive(); }));
+          indSetPaneStyle.appendChild(createColorWidthRow('MACD', c.macdColor, c.macdWidth, v => { c.macdColor = v; applyLive(); }, w => { c.macdWidth = w; applyLive(); }));
+          indSetPaneStyle.appendChild(createColorWidthRow('Signal', c.signalColor, c.signalWidth, v => { c.signalColor = v; applyLive(); }, w => { c.signalWidth = w; applyLive(); }));
+          indSetPaneStyle.appendChild(createColorWidthRow('Histogram Grow', c.histUpColor, null, v => { c.histUpColor = v; applyLive(); }));
+          indSetPaneStyle.appendChild(createColorWidthRow('Histogram Fall', c.histDownColor, null, v => { c.histDownColor = v; applyLive(); }));
+        } else if (type === 'volume') {
+          indSetPaneInputs.appendChild(createNumRow('Volume MA Length', c.maPeriod, 2, 200, 1, v => { c.maPeriod = v; applyLive(); }));
+          indSetPaneStyle.appendChild(createCheckRow('Show Volume', !!c.enabled, v => { c.enabled = v; applyLive(); }));
+          indSetPaneStyle.appendChild(createColorWidthRow('Volume MA', c.maColor, null, v => { c.maColor = v; applyLive(); }));
+        } else if (meta && (meta.inputsSchema || meta.styleSchema)) {
+          const inputsSchema = Array.isArray(meta.inputsSchema) ? meta.inputsSchema : [];
+          if (inputsSchema.length) {
+            inputsSchema.forEach(inp => {
+              if (inp.type === 'select') {
+                indSetPaneInputs.appendChild(createSelectRow(inp.label, inp.options || [], c[inp.key], v => {
+                  c[inp.key] = v;
+                  applyLive();
+                }));
+              } else {
+                indSetPaneInputs.appendChild(createNumRow(inp.label, c[inp.key], inp.min, inp.max, inp.step || (inp.type === 'float' ? 0.1 : 1), v => {
+                  c[inp.key] = v;
+                  applyLive();
+                }));
+              }
+            });
+          } else {
+            const note = document.createElement('div');
+            note.style.cssText = 'color:#787b86;font-size:14px;padding:6px 0';
+            note.textContent = 'This indicator has no configurable inputs.';
+            indSetPaneInputs.appendChild(note);
+          }
+
+          indSetPaneStyle.appendChild(createCheckRow('Show ' + (meta.short || type.toUpperCase()), !!c.enabled, v => {
+            c.enabled = v;
+            applyLive();
+          }));
+          (meta.styleSchema || []).forEach(st => {
+            if (st.type === 'colorWidth') {
+              indSetPaneStyle.appendChild(createColorWidthRow(
+                st.label,
+                c[st.key],
+                c[st.widthKey],
+                v => { c[st.key] = v; applyLive(); },
+                w => { c[st.widthKey] = w; applyLive(); }
+              ));
+            } else if (st.type === 'color') {
+              indSetPaneStyle.appendChild(createColorWidthRow(
+                st.label,
+                c[st.key],
+                null,
+                v => { c[st.key] = v; applyLive(); }
+              ));
+            } else if (st.type === 'checkbox') {
+              indSetPaneStyle.appendChild(createCheckRow(
+                st.label,
+                c[st.key] !== false,
+                v => { c[st.key] = v; applyLive(); }
+              ));
+            } else if (st.type === 'num') {
+              indSetPaneStyle.appendChild(createNumRow(
+                st.label,
+                c[st.key],
+                st.min,
+                st.max,
+                st.step || 1,
+                v => { c[st.key] = v; applyLive(); }
+              ));
+            }
+          });
+        }
+      }
+
+      renderVisibilityTab(indSetPaneVis, c.visibility, applyBuiltinIntervalVisibility);
+    }
+
+    function renderPineIndicatorSettings(instance) {
+      if (!instance) return;
+      if (!instance.visibility) instance.visibility = defaultVisibility();
+      if (indSetTitle) indSetTitle.textContent = instance.title || 'Indicator';
+      indSetPaneInputs.innerHTML = '';
+      indSetPaneStyle.innerHTML = '';
+
+      if (instance.inputDefs && instance.inputDefs.length) {
+        const groups = new Map();
+        instance.inputDefs.forEach(inp => {
+          const grp = inp.group || 'General Settings';
+          if (!groups.has(grp)) groups.set(grp, []);
+          groups.get(grp).push(inp);
+        });
+        groups.forEach((inps, grpName) => {
+          const sec = document.createElement('div');
+          sec.className = 'mob-set-section-label';
+          sec.textContent = grpName;
+          indSetPaneInputs.appendChild(sec);
+          inps.forEach(inp => {
+            const cur = (instance.inputs && instance.inputs[inp.varName] !== undefined) ? instance.inputs[inp.varName] : inp.defval;
+            const label = inp.title || inp.varName;
+            if (inp.options && Array.isArray(inp.options) && inp.options.length) {
+              indSetPaneInputs.appendChild(createSelectRow(label, inp.options, cur, v => {
+                instance.inputs[inp.varName] = v;
+              }));
+            } else if (inp.type === 'bool') {
+              indSetPaneInputs.appendChild(createCheckRow(label, !!cur, v => {
+                instance.inputs[inp.varName] = v;
+              }));
+            } else if (inp.type === 'color') {
+              indSetPaneInputs.appendChild(createColorWidthRow(label, cur, null, v => {
+                instance.inputs[inp.varName] = v;
+              }));
+            } else if (inp.type === 'int' || inp.type === 'float') {
+              indSetPaneInputs.appendChild(createNumRow(label, cur, inp.minval, inp.maxval, inp.step || (inp.type === 'float' ? 0.1 : 1), v => {
+                instance.inputs[inp.varName] = v;
+              }));
+            } else {
+              const row = document.createElement('div');
+              row.className = 'mob-set-row';
+              row.innerHTML = `<span class="mob-set-label">${escapeHtml(label)}</span><input type="text" class="tv-mob-set-input" value="${escapeHtml(cur ?? '')}" />`;
+              row.querySelector('input').addEventListener('input', e => { instance.inputs[inp.varName] = e.target.value; });
+              indSetPaneInputs.appendChild(row);
+            }
+          });
+        });
+      } else {
+        indSetPaneInputs.innerHTML = '<div style="color:#787b86;font-size:14px">This indicator has no configurable inputs.</div>';
+      }
+
+      indSetPaneStyle.appendChild(createCheckRow('Show Indicator', instance.enabled !== false, checked => {
+        const mgr = window.classiqaScriptManager;
+        if (mgr && Boolean(instance.enabled) !== checked) mgr.toggleInstance(instance.id);
+      }));
+      if (Array.isArray(instance.seriesList)) {
+        instance.seriesList.forEach((sObj, idx) => {
+          const plotId = sObj.id || ('plot_' + idx);
+          const title = sObj.title || ('Plot ' + (idx + 1));
+          const ov = (instance.plotStyles && instance.plotStyles[plotId]) || {};
+          const col = ov.color || sObj.baseColor || '#12D6E8';
+          const lw = ov.linewidth || (sObj.def && sObj.def.linewidth) || 2;
+          const isHist = sObj.style === 'histogram';
+          const row = createColorWidthRow(
+            title,
+            col,
+            isHist ? null : lw,
+            newCol => {
+              const mgr = window.classiqaScriptManager;
+              if (mgr && typeof mgr.setPlotStyle === 'function') {
+                mgr.setPlotStyle(instance.id, plotId, { color: newCol });
+              } else {
+                sObj.baseColor = newCol;
+                try { sObj.series?.applyOptions({ color: newCol }); } catch (e) {}
+              }
+            },
+            isHist ? null : (newW => {
+              const mgr = window.classiqaScriptManager;
+              if (mgr && typeof mgr.setPlotStyle === 'function') {
+                mgr.setPlotStyle(instance.id, plotId, { linewidth: newW });
+              } else {
+                if (sObj.def) sObj.def.linewidth = newW;
+                try { sObj.series?.applyOptions({ lineWidth: newW }); } catch (e) {}
+              }
+            })
+          );
+          row.setAttribute('data-plot-id', plotId);
+          indSetPaneStyle.appendChild(row);
+        });
+      }
+
+      renderVisibilityTab(indSetPaneVis, instance.visibility, () => {
+        const allowed = isIntervalVisibleForRules(instance.visibility, window.interval);
+        const mgr = window.classiqaScriptManager;
+        if (mgr) {
+          if (!allowed && instance.enabled !== false) mgr.toggleInstance(instance.id);
+          else if (allowed && instance.enabled === false) mgr.toggleInstance(instance.id);
+        }
+      });
+    }
+
+    function openIndicatorSettings(target) {
+      if (!indSetModal || !target) return;
+      if (target.kind === 'builtin') {
+        const inst = window.builtinIndicatorManager ? window.builtinIndicatorManager.resolve(target.id) : null;
+        const cfgObj = inst ? inst.config : window.indicatorConfig?.[target.id];
+        if (!cfgObj) return;
+        currentIndTarget = { kind: 'builtin', id: inst ? inst.id : target.id };
+        currentIndSnapshot = JSON.parse(JSON.stringify(cfgObj));
+        renderBuiltinIndicatorSettings(currentIndTarget.id);
+      } else if (target.kind === 'pine') {
+        currentIndTarget = target;
+        const mgr = window.classiqaScriptManager;
+        const inst = mgr?.instances?.get(target.id);
+        if (!inst) return;
+        currentIndSnapshot = JSON.parse(JSON.stringify({
+          inputs: inst.inputs || {},
+          enabled: inst.enabled !== false,
+          visibility: inst.visibility || null,
+          plotStyles: inst.plotStyles || {}
+        }));
+        renderPineIndicatorSettings(inst);
+      } else {
+        return;
+      }
+      switchIndSetTab('inputs');
+      if (indSetBackdrop) {
+        indSetBackdrop.hidden = false;
+        requestAnimationFrame(() => indSetBackdrop.classList.add('is-open'));
+      }
+      indSetModal.hidden = false;
+      requestAnimationFrame(() => indSetModal.classList.add('is-open'));
+    }
+
+    function closeIndicatorSettingsDom() {
+      window.ClassiQaIndicatorSettingsUI?.closePopovers?.();
+      indMoreCtrl.close();
+      if (indSetBackdrop) {
+        indSetBackdrop.classList.remove('is-open');
+        indSetBackdrop.hidden = true;
+      }
+      if (indSetModal) {
+        indSetModal.classList.remove('is-open');
+        indSetModal.hidden = true;
+      }
+    }
+
+    function cancelIndicatorSettings() {
+      if (currentIndTarget && currentIndSnapshot) {
+        if (currentIndTarget.kind === 'builtin') {
+          const inst = window.builtinIndicatorManager?.resolve(currentIndTarget.id);
+          const cfgObj = inst ? inst.config : window.indicatorConfig?.[currentIndTarget.id];
+          if (cfgObj) {
+            Object.keys(cfgObj).forEach(k => delete cfgObj[k]);
+            Object.assign(cfgObj, JSON.parse(JSON.stringify(currentIndSnapshot)));
+            window.applySeriesStyles?.();
+            window.recalc?.();
+          }
+        } else if (currentIndTarget.kind === 'pine' && window.classiqaScriptManager) {
+          const mgr = window.classiqaScriptManager;
+          const inst = mgr.instances?.get(currentIndTarget.id);
+          if (inst) {
+            inst.inputs = JSON.parse(JSON.stringify(currentIndSnapshot.inputs || {}));
+            inst.visibility = currentIndSnapshot.visibility;
+            if (typeof mgr.setPlotStyles === 'function') {
+              mgr.setPlotStyles(inst.id, currentIndSnapshot.plotStyles || {}, { save: false });
+            }
+            if (Boolean(inst.enabled) !== Boolean(currentIndSnapshot.enabled)) {
+              mgr.toggleInstance(inst.id);
+            }
+          }
+        }
+      }
+      currentIndTarget = null;
+      currentIndSnapshot = null;
+      closeIndicatorSettingsDom();
+    }
+
+    function commitIndicatorSettings() {
+      if (currentIndTarget) {
+        if (currentIndTarget.kind === 'builtin') {
+          window.applySeriesStyles?.();
+          window.recalc?.();
+          window.saveStoredConfig?.(window.indicatorConfig);
+        } else if (currentIndTarget.kind === 'pine' && window.classiqaScriptManager) {
+          const mgr = window.classiqaScriptManager;
+          const inst = mgr.instances?.get(currentIndTarget.id);
+          if (inst) {
+            const prevInputs = currentIndSnapshot?.inputs || {};
+            const curInputs = inst.inputs || {};
+            const inputsChanged = JSON.stringify(prevInputs) !== JSON.stringify(curInputs);
+            if (inputsChanged) {
+              mgr.updateInputs(inst.id, Object.assign({}, curInputs));
+            } else if (typeof mgr.setPlotStyles === 'function') {
+              mgr.setPlotStyles(inst.id, inst.plotStyles || {}, { save: true });
+            } else {
+              mgr.saveState?.();
+            }
+          }
+        }
+        window.cqMobile?.syncMobileLegend?.();
+      }
+      currentIndTarget = null;
+      currentIndSnapshot = null;
+      closeIndicatorSettingsDom();
+    }
+
+    indSetBackdrop?.addEventListener('click', cancelIndicatorSettings);
+    document.getElementById('mobileIndSetCloseBtn')?.addEventListener('click', cancelIndicatorSettings);
+    document.getElementById('mobileIndSetCancelBtn')?.addEventListener('click', cancelIndicatorSettings);
+    document.getElementById('mobileIndSetOkBtn')?.addEventListener('click', commitIndicatorSettings);
+    document.getElementById('mobileIndSetMoreBtn')?.addEventListener('click', () => {
+      window.ClassiQaIndicatorSettingsUI?.closePopovers?.();
+      indMoreCtrl.open();
+    });
+
+    document.getElementById('mobileIndCloneBtn')?.addEventListener('click', () => {
+      indMoreCtrl.close();
+      if (!currentIndTarget) return;
+      if (currentIndTarget.kind === 'builtin') {
+        window.applySeriesStyles?.();
+        window.recalc?.();
+        const cloned = window.builtinIndicatorManager?.cloneInstance(currentIndTarget.id);
+        if (cloned) {
+          const lbl = window.ClassiQaBuiltinIndicators?.formatInstanceLabel?.(cloned.type, cloned.config) || cloned.type.toUpperCase();
+          showMobileToast(`Cloned ${lbl}`);
+        }
+      } else if (currentIndTarget.kind === 'pine') {
+        const cloned = window.classiqaScriptManager?.cloneInstance?.(currentIndTarget.id);
+        window.cqMobile?.syncMobileLegend?.();
+        if (cloned) {
+          showMobileToast(`Cloned ${cloned.title || 'Indicator'}`);
+        }
+      }
+      currentIndTarget = null;
+      currentIndSnapshot = null;
+      closeIndicatorSettingsDom();
+    });
+
+    document.getElementById('mobileIndResetBtn')?.addEventListener('click', () => {
+      window.ClassiQaIndicatorSettingsUI?.closePopovers?.();
+      indMoreCtrl.close();
+      if (!currentIndTarget) return;
+      if (currentIndTarget.kind === 'builtin') {
+        if (window.builtinIndicatorManager?.resetInstanceToDefault(currentIndTarget.id)) {
+          renderBuiltinIndicatorSettings(currentIndTarget.id);
+          showMobileToast('Indicator settings reset');
+        } else if (window.DEFAULT_CONFIG?.[currentIndTarget.id] && window.indicatorConfig) {
+          const wasEnabled = !!window.indicatorConfig[currentIndTarget.id]?.enabled;
+          window.indicatorConfig[currentIndTarget.id] = JSON.parse(JSON.stringify(window.DEFAULT_CONFIG[currentIndTarget.id]));
+          window.indicatorConfig[currentIndTarget.id].enabled = wasEnabled;
+          renderBuiltinIndicatorSettings(currentIndTarget.id);
+          window.applySeriesStyles?.();
+          window.recalc?.();
+          showMobileToast('Indicator settings reset');
+        }
+      } else if (currentIndTarget.kind === 'pine') {
+        const mgr = window.classiqaScriptManager;
+        const inst = mgr?.instances?.get(currentIndTarget.id);
+        if (inst) {
+          if (Array.isArray(inst.inputDefs)) {
+            inst.inputDefs.forEach(inp => { inst.inputs[inp.varName] = inp.defval; });
+          }
+          inst.visibility = defaultVisibility();
+          mgr?.resetPlotStyles?.(inst.id, { save: false });
+          mgr?.clearIndicatorDefault?.(inst.scriptId, inst.title);
+          renderPineIndicatorSettings(inst);
+          showMobileToast('Indicator settings reset');
+        }
+      }
+    });
+    document.getElementById('mobileIndSaveDefBtn')?.addEventListener('click', () => {
+      indMoreCtrl.close();
+      if (currentIndTarget?.kind === 'builtin') {
+        window.saveStoredConfig?.(window.indicatorConfig);
+      } else if (currentIndTarget?.kind === 'pine') {
+        window.classiqaScriptManager?.saveIndicatorDefault?.(currentIndTarget.id);
+      }
+      showMobileToast('Saved as default');
+    });
+
+    /* ---------------- 3. Timeframe Selector Bottom Sheet, Favorites & Custom Intervals ---------------- */
+    const CUSTOM_TF_KEY = 'cq_custom_intervals';
+    const FAV_TF_KEY = 'cq_favorite_intervals';
+    const DEFAULT_FAV_TFS = ['15m', '1h', '4h', '1d'];
+    const BUILTIN_TF_GROUPS = [
+      { unit: 'm', title: 'MINUTES', items: ['1m', '2m', '3m', '5m', '10m', '15m', '30m', '45m'] },
+      { unit: 'h', title: 'HOURS',   items: ['1h', '2h', '3h', '4h', '6h', '8h', '12h'] },
+      { unit: 'd', title: 'DAYS',    items: ['1d', '2d', '3d'] },
+      { unit: 'w', title: 'WEEKS',   items: ['1w'] },
+      { unit: 'M', title: 'MONTHS',  items: ['1M'] }
+    ];
+    const BUILTIN_TF_SET = new Set(BUILTIN_TF_GROUPS.flatMap(g => g.items));
+
+    function parseTfParts(id) {
+      const m = String(id || '').trim().match(/^(\d+)([mhdwM])$/);
+      if (!m) return null;
+      const num = parseInt(m[1], 10);
+      const unit = m[2];
+      if (!Number.isFinite(num) || num < 1 || num > 999) return null;
+      return { id: `${num}${unit}`, num, unit };
+    }
+
+    function formatTfTileLabel(id) {
+      const p = parseTfParts(id);
+      if (!p) return String(id || '');
+      if (p.unit === 'd' || p.unit === 'w' || p.unit === 'M') return `${p.num}${p.unit.toUpperCase()}`;
+      return p.id;
+    }
+
+    function loadCustomIntervals() {
+      try {
+        const raw = localStorage.getItem(CUSTOM_TF_KEY);
+        const arr = raw ? JSON.parse(raw) : [];
+        if (!Array.isArray(arr)) return [];
+        const out = [];
+        arr.forEach(item => {
+          const p = parseTfParts(item);
+          if (p && !BUILTIN_TF_SET.has(p.id) && !out.includes(p.id)) out.push(p.id);
+        });
+        return out;
+      } catch (e) {
+        return [];
+      }
+    }
+
+    function saveCustomIntervals(list) {
+      try { localStorage.setItem(CUSTOM_TF_KEY, JSON.stringify(list)); } catch (e) {}
+    }
+
+    function loadFavoriteIntervals() {
+      try {
+        const raw = localStorage.getItem(FAV_TF_KEY);
+        if (raw === null) {
+          localStorage.setItem(FAV_TF_KEY, JSON.stringify(DEFAULT_FAV_TFS));
+          return [...DEFAULT_FAV_TFS];
+        }
+        const arr = JSON.parse(raw);
+        if (!Array.isArray(arr)) return [...DEFAULT_FAV_TFS];
+        const out = [];
+        arr.forEach(item => {
+          const p = parseTfParts(item);
+          if (p && !out.includes(p.id)) out.push(p.id);
+        });
+        return out;
+      } catch (e) {
+        return [...DEFAULT_FAV_TFS];
+      }
+    }
+
+    function saveFavoriteIntervals(list) {
+      try { localStorage.setItem(FAV_TF_KEY, JSON.stringify(list)); } catch (e) {}
+    }
+
+    let customIntervals = loadCustomIntervals();
+    let favIntervals = loadFavoriteIntervals();
+
+    const tfBackdrop = document.getElementById('mobileTfBackdrop');
+    const tfSheet = document.getElementById('mobileTfSheet');
+    const tfCtrl = createSheetController(tfBackdrop, tfSheet, document.getElementById('mobileTfHandle'));
+    const tfGroupsEl = document.getElementById('mobileTfGroups');
+    const tfFavWrap = document.getElementById('mobileTfFavWrap');
+    const tfFavRow = document.getElementById('mobileTfFavRow');
+    document.getElementById('mobileFavTfStrip')?.remove();
+
+    const customTfBackdrop = document.getElementById('mobileCustomTfBackdrop');
+    const customTfModal = document.getElementById('mobileCustomTfModal');
+    const customTfVal = document.getElementById('mobileCustomTfVal');
+    const customTfUnit = document.getElementById('mobileCustomTfUnit');
+    const customTfErr = document.getElementById('mobileCustomTfErr');
+    const customTfResetBtn = document.getElementById('mobileCustomTfResetBtn');
+
+    function renderTfSheetContent() {
+      const curTf = window.interval || '1h';
+      const favSet = new Set(favIntervals);
+
+      if (tfFavWrap && tfFavRow) {
+        if (favIntervals.length) {
+          tfFavWrap.hidden = false;
+          tfFavRow.innerHTML = favIntervals.map(id => {
+            const on = id === curTf;
+            return `<button type="button" class="tv-mob-tf-tile tv-mob-tf-fav-chip${on ? ' active' : ''}" data-mob-tf="${escapeHtml(id)}"><span class="tv-mob-tf-star-dot" aria-hidden="true">★</span>${escapeHtml(formatTfTileLabel(id))}</button>`;
+          }).join('');
+        } else {
+          tfFavWrap.hidden = true;
+          tfFavRow.innerHTML = '';
+        }
+      }
+
+      if (tfGroupsEl) {
+        tfGroupsEl.innerHTML = BUILTIN_TF_GROUPS.map(g => {
+          const customForUnit = customIntervals.filter(id => parseTfParts(id)?.unit === g.unit);
+          const merged = [...g.items, ...customForUnit].sort((a, b) => (parseTfParts(a)?.num || 0) - (parseTfParts(b)?.num || 0));
+          return `
+            <div class="tv-mob-tf-group">
+              <div class="tv-mob-tf-subh">${escapeHtml(g.title)}</div>
+              <div class="tv-mob-tf-grid">
+                ${merged.map(id => {
+                  const isCustom = !BUILTIN_TF_SET.has(id);
+                  const isFav = favSet.has(id);
+                  const on = id === curTf;
+                  const lbl = formatTfTileLabel(id);
+                  return `<div class="tv-mob-tf-tile-wrap${isCustom ? ' is-custom' : ''}${on ? ' is-active' : ''}">
+                    <button type="button" class="tv-mob-tf-tile${on ? ' active' : ''}" data-mob-tf="${escapeHtml(id)}">${escapeHtml(lbl)}</button>
+                    <button type="button" class="tv-mob-tf-fav${isFav ? ' is-fav' : ''}" data-mob-tf-fav="${escapeHtml(id)}" aria-label="${isFav ? 'Unpin' : 'Pin'} ${escapeHtml(lbl)} favorite" aria-pressed="${isFav ? 'true' : 'false'}">${isFav ? '★' : '☆'}</button>
+                    ${isCustom ? `<button type="button" class="tv-mob-tf-del" data-mob-tf-del="${escapeHtml(id)}" aria-label="Delete custom interval ${escapeHtml(lbl)}" title="Delete">✕</button>` : ''}
+                  </div>`;
+                }).join('')}
+              </div>
+            </div>
+          `;
+        }).join('');
+      }
+    }
+
+    function syncTfSheetState() {
+      renderTfSheetContent();
+      const activeRange = document.querySelector('.range-btn.active')?.getAttribute('data-range') || 'all';
+      tfSheet?.querySelectorAll('[data-mob-range]').forEach(btn => {
+        btn.classList.toggle('active', btn.getAttribute('data-mob-range') === activeRange);
+      });
+    }
+
+    function openTfSheet() {
+      syncTfSheetState();
+      tfCtrl.open();
+    }
+
+    function switchToTimeframe(tf) {
+      if (typeof window.cqSetTimeframe === 'function') {
+        window.cqSetTimeframe(tf);
+      } else {
+        const target = document.querySelector(`#tfMenu [data-tf="${tf}"]`) || document.querySelector(`.tf-btn[data-tf="${tf}"]`);
+        target?.click();
+      }
+      setTimeout(applyBuiltinIntervalVisibility, 80);
+    }
+
+    function openCustomTfModal() {
+      if (!customTfBackdrop || !customTfModal) return;
+      if (customTfVal) customTfVal.value = '10';
+      if (customTfUnit) customTfUnit.value = 'm';
+      if (customTfErr) customTfErr.hidden = true;
+      customTfBackdrop.hidden = false;
+      customTfModal.hidden = false;
+      requestAnimationFrame(() => {
+        customTfBackdrop.classList.add('is-open');
+        customTfModal.classList.add('is-open');
+        customTfVal?.focus();
+        customTfVal?.select();
+      });
+    }
+
+    function closeCustomTfModal() {
+      if (!customTfBackdrop || !customTfModal) return;
+      customTfBackdrop.classList.remove('is-open');
+      customTfModal.classList.remove('is-open');
+      customTfBackdrop.hidden = true;
+      customTfModal.hidden = true;
+    }
+
+    customTfBackdrop?.addEventListener('click', closeCustomTfModal);
+    document.getElementById('mobileAddCustomTfBtn')?.addEventListener('click', openCustomTfModal);
+    document.getElementById('mobileCustomTfCancelBtn')?.addEventListener('click', closeCustomTfModal);
+    customTfResetBtn?.addEventListener('click', () => {
+      if (customTfVal) customTfVal.value = '1';
+      if (customTfUnit) customTfUnit.value = 'm';
+      if (customTfErr) customTfErr.hidden = true;
+    });
+    customTfVal?.addEventListener('input', () => {
+      if (customTfErr) customTfErr.hidden = true;
+    });
+
+    function commitCustomInterval() {
+      const rawNum = String(customTfVal?.value || '').trim();
+      const n = Number(rawNum);
+      if (!/^\d+$/.test(rawNum) || !Number.isInteger(n) || n < 1 || n > 999) {
+        if (customTfErr) customTfErr.hidden = false;
+        customTfVal?.focus();
+        return;
+      }
+      const unit = customTfUnit?.value || 'm';
+      const id = `${n}${unit}`;
+      if (!BUILTIN_TF_SET.has(id) && !customIntervals.includes(id)) {
+        customIntervals.push(id);
+        saveCustomIntervals(customIntervals);
+      }
+      closeCustomTfModal();
+      tfCtrl.close();
+      switchToTimeframe(id);
+      showMobileToast(`Interval ${formatTfTileLabel(id)} applied`);
+    }
+
+    document.getElementById('mobileCustomTfAddBtn')?.addEventListener('click', commitCustomInterval);
+    customTfVal?.addEventListener('keydown', e => {
+      if (e.key === 'Enter') {
+        e.preventDefault();
+        commitCustomInterval();
+      }
+    });
+
+    window.addEventListener('classiqa:timeframe-changed', () => {
+      if (tfSheet && !tfSheet.hidden) syncTfSheetState();
+    });
+
+    tfSheet?.addEventListener('click', e => {
+      const favBtn = e.target.closest('[data-mob-tf-fav]');
+      if (favBtn) {
+        e.stopPropagation();
+        const id = favBtn.getAttribute('data-mob-tf-fav');
+        const idx = favIntervals.indexOf(id);
+        if (idx >= 0) favIntervals.splice(idx, 1);
+        else favIntervals.push(id);
+        saveFavoriteIntervals(favIntervals);
+        syncTfSheetState();
+        return;
+      }
+      const delBtn = e.target.closest('[data-mob-tf-del]');
+      if (delBtn) {
+        e.stopPropagation();
+        const id = delBtn.getAttribute('data-mob-tf-del');
+        customIntervals = customIntervals.filter(x => x !== id);
+        saveCustomIntervals(customIntervals);
+        favIntervals = favIntervals.filter(x => x !== id);
+        saveFavoriteIntervals(favIntervals);
+        if (window.interval === id) {
+          switchToTimeframe('1h');
+        }
+        syncTfSheetState();
+        showMobileToast(`Removed ${formatTfTileLabel(id)}`);
+        return;
+      }
+      const tfBtn = e.target.closest('[data-mob-tf]');
+      if (tfBtn) {
+        const tf = tfBtn.getAttribute('data-mob-tf');
+        tfCtrl.close();
+        switchToTimeframe(tf);
+        return;
+      }
+      const rBtn = e.target.closest('[data-mob-range]');
+      if (rBtn) {
+        const rng = rBtn.getAttribute('data-mob-range');
+        tfCtrl.close();
+        if (typeof window.cqApplyDateRange === 'function') {
+          window.cqApplyDateRange(rng);
+        } else {
+          document.querySelector(`.range-btn[data-range="${rng}"]`)?.click();
+        }
+      }
+    });
+
+    /* ---------------- 4. More / Analysis Hub Sheet & Chart Settings Full Sheet ---------------- */
+    const moreBackdrop = document.getElementById('mobileMoreBackdrop');
+    const moreSheet = document.getElementById('mobileMoreSheet');
+    const moreCtrl = createSheetController(moreBackdrop, moreSheet, document.getElementById('mobileMoreHandle'));
+
+    function syncMoreHubLabels() {
+      const t = (k, fb) => (window.cqI18n && typeof window.cqI18n.t === 'function') ? window.cqI18n.t(k, fb) : fb;
+      const isLight = document.documentElement.getAttribute('data-theme') === 'light' || document.body.classList.contains('theme-light');
+      const lblTheme = document.getElementById('hubThemeLabel');
+      if (lblTheme) lblTheme.textContent = isLight ? t('hub.night_mode', 'Night mode') : t('hub.day_mode', 'Day mode');
+      const lblLeg = document.getElementById('hubLegendLabel');
+      if (lblLeg && window.cqLayout) lblLeg.textContent = window.cqLayout.isLegendHidden() ? t('hub.show_legend', 'Show legend') : t('hub.hide_legend', 'Hide legend');
+    }
+    window.addEventListener('cq:lang-changed', syncMoreHubLabels);
+
+    document.getElementById('mobileMoreCloseBtn')?.addEventListener('click', moreCtrl.close);
+    document.getElementById('hubChartSettingsBtn')?.addEventListener('click', () => {
+      moreCtrl.close();
+      openChartSettingsModal();
+    });
+    document.getElementById('hubResetViewBtn')?.addEventListener('click', () => {
+      moreCtrl.close();
+      document.getElementById('btnMainChartAutoScale')?.click();
+    });
+    document.getElementById('hubRefreshBtn')?.addEventListener('click', () => {
+      moreCtrl.close();
+      document.getElementById('reloadBtn')?.click();
+    });
+    document.getElementById('hubIndicatorsBtn')?.addEventListener('click', () => {
+      moreCtrl.close();
+      openIndicatorsSheet();
+    });
+    document.getElementById('hubPineStudioBtn')?.addEventListener('click', () => {
+      moreCtrl.close();
+      if (typeof window.openClassiqaScript === 'function') window.openClassiqaScript('code');
+      else document.getElementById('btnToggleClassiqaScriptBottom')?.click();
+    });
+    document.getElementById('hubScannerBtn')?.addEventListener('click', () => {
+      moreCtrl.close();
+      window.cqMobileScanner?.open?.();
+    });
+    document.getElementById('hubThemeBtn')?.addEventListener('click', () => {
+      document.getElementById('themeToggleBtn')?.click();
+      syncMoreHubLabels();
+    });
+    document.getElementById('hubLegendBtn')?.addEventListener('click', () => {
+      if (window.cqLayout) window.cqLayout.setLegendHidden(!window.cqLayout.isLegendHidden());
+      syncMoreHubLabels();
+    });
+
+    // Chart Settings Sheet
+    const chartSetBackdrop = document.getElementById('mobileChartSettingsBackdrop');
+    const chartSetModal = document.getElementById('mobileChartSettingsModal');
+    const chartSetTitle = document.getElementById('mobileChartSetTitle');
+    const chartSetBackBtn = document.getElementById('mobileChartSetBackBtn');
+    const chartSetBody = document.getElementById('mobileChartSetBody');
+
+    const DEFAULT_CHART_PREFS = {
+      upColor: '#089981',
+      downColor: '#f23645',
+      showGrid: true
+    };
+    function loadChartPrefs() {
+      try {
+        const raw = localStorage.getItem(CHART_PREFS_KEY);
+        if (!raw) return Object.assign({}, DEFAULT_CHART_PREFS);
+        return Object.assign({}, DEFAULT_CHART_PREFS, JSON.parse(raw));
+      } catch (e) {
+        return Object.assign({}, DEFAULT_CHART_PREFS);
+      }
+    }
+    let chartPrefs = loadChartPrefs();
+    let chartPrefsSnapshot = null;
+    let chartSetPage = 'root'; // 'root' | 'symbol' | 'scales' | 'canvas'
+
+    function applyChartPrefs(prefs) {
+      if (window.candleSeries && typeof window.candleSeries.applyOptions === 'function') {
+        window.candleSeries.applyOptions({
+          upColor: prefs.upColor,
+          borderUpColor: prefs.upColor,
+          wickUpColor: prefs.upColor,
+          downColor: prefs.downColor,
+          borderDownColor: prefs.downColor,
+          wickDownColor: prefs.downColor
+        });
+      }
+      if (window.priceChart && typeof window.priceChart.applyOptions === 'function') {
+        const isLight = document.documentElement.getAttribute('data-theme') === 'light' || document.body.classList.contains('theme-light');
+        const gridCol = prefs.showGrid ? (isLight ? '#F1F5F9' : '#0d2235') : 'transparent';
+        window.priceChart.applyOptions({
+          grid: { vertLines: { color: gridCol }, horzLines: { color: gridCol } }
+        });
+      }
+    }
+    if (localStorage.getItem(CHART_PREFS_KEY)) applyChartPrefs(chartPrefs);
+
+    function renderChartSettingsPage() {
+      if (!chartSetBody) return;
+      chartSetBody.innerHTML = '';
+      if (chartSetBackBtn) chartSetBackBtn.hidden = chartSetPage === 'root';
+      const titles = { root: 'Settings', symbol: 'Symbol', scales: 'Scales and lines', canvas: 'Canvas' };
+      if (chartSetTitle) chartSetTitle.textContent = titles[chartSetPage] || 'Settings';
+
+      if (chartSetPage === 'root') {
+        const cats = [
+          { id: 'symbol', label: 'Symbol', icon: '<svg viewBox="0 0 24 24"><path d="M7 4v16M7 8h3v8H7zM17 4v16M17 6h3v10h-3z"/></svg>' },
+          { id: 'scales', label: 'Scales and lines', icon: '<svg viewBox="0 0 24 24"><path d="M5 19V5M5 19h14M9 13h6M9 9h4"/></svg>' },
+          { id: 'canvas', label: 'Canvas', icon: '<svg viewBox="0 0 24 24"><rect x="4" y="4" width="16" height="16" rx="2"/><path d="M4 15l5-5 4 4 3-3 4 4"/></svg>' }
+        ];
+        cats.forEach(cat => {
+          const btn = document.createElement('button');
+          btn.type = 'button';
+          btn.className = 'tv-mob-cat-row';
+          btn.innerHTML = `${cat.icon}<span>${cat.label}</span><span class="tv-mob-cat-chev">›</span>`;
+          btn.addEventListener('click', () => { chartSetPage = cat.id; renderChartSettingsPage(); });
+          chartSetBody.appendChild(btn);
+        });
+        return;
+      }
+
+      if (chartSetPage === 'symbol') {
+        const sec = document.createElement('div');
+        sec.className = 'mob-set-section-label';
+        sec.textContent = 'CANDLES';
+        chartSetBody.appendChild(sec);
+        chartSetBody.appendChild(createColorWidthRow('Bullish Body & Wick', chartPrefs.upColor, null, v => {
+          chartPrefs.upColor = v;
+          applyChartPrefs(chartPrefs);
+        }));
+        chartSetBody.appendChild(createColorWidthRow('Bearish Body & Wick', chartPrefs.downColor, null, v => {
+          chartPrefs.downColor = v;
+          applyChartPrefs(chartPrefs);
+        }));
+      } else if (chartSetPage === 'scales') {
+        const curScale = document.getElementById('scaleLog')?.getAttribute('aria-pressed') === 'true'
+          ? 'log'
+          : (document.getElementById('scalePct')?.getAttribute('aria-pressed') === 'true' ? 'pct' : 'auto');
+        chartSetBody.appendChild(createSelectRow('Price Scale Mode', [
+          { value: 'auto', label: 'Regular (Auto)' },
+          { value: 'log', label: 'Logarithmic' },
+          { value: 'pct', label: 'Percentage' }
+        ], curScale, v => {
+          const map = { auto: 'scaleAuto', log: 'scaleLog', pct: 'scalePct' };
+          document.getElementById(map[v])?.click();
+        }));
+        chartSetBody.appendChild(createCheckRow('Hide Indicator Legend', !!window.cqLayout?.isLegendHidden?.(), v => {
+          window.cqLayout?.setLegendHidden(v);
+        }));
+      } else if (chartSetPage === 'canvas') {
+        const isLight = document.documentElement.getAttribute('data-theme') === 'light' || document.body.classList.contains('theme-light');
+        chartSetBody.appendChild(createSelectRow('Color Theme', [
+          { value: 'dark', label: 'Dark (Night)' },
+          { value: 'light', label: 'Light (Day)' }
+        ], isLight ? 'light' : 'dark', v => {
+          window.setAppTheme?.(v);
+          applyChartPrefs(chartPrefs);
+        }));
+        chartSetBody.appendChild(createCheckRow('Show Grid Lines', chartPrefs.showGrid !== false, v => {
+          chartPrefs.showGrid = v;
+          applyChartPrefs(chartPrefs);
+        }));
+      }
+    }
+
+    function openChartSettingsModal() {
+      if (!chartSetModal) return;
+      chartPrefsSnapshot = Object.assign({}, chartPrefs);
+      chartSetPage = 'root';
+      renderChartSettingsPage();
+      if (chartSetBackdrop) {
+        chartSetBackdrop.hidden = false;
+        requestAnimationFrame(() => chartSetBackdrop.classList.add('is-open'));
+      }
+      chartSetModal.hidden = false;
+      requestAnimationFrame(() => chartSetModal.classList.add('is-open'));
+    }
+
+    function closeChartSettingsDom() {
+      if (chartSetBackdrop) {
+        chartSetBackdrop.classList.remove('is-open');
+        chartSetBackdrop.hidden = true;
+      }
+      if (chartSetModal) {
+        chartSetModal.classList.remove('is-open');
+        chartSetModal.hidden = true;
+      }
+    }
+
+    function cancelChartSettings() {
+      if (chartPrefsSnapshot) {
+        chartPrefs = Object.assign({}, chartPrefsSnapshot);
+        applyChartPrefs(chartPrefs);
+      }
+      chartPrefsSnapshot = null;
+      closeChartSettingsDom();
+    }
+
+    function commitChartSettings() {
+      try { localStorage.setItem(CHART_PREFS_KEY, JSON.stringify(chartPrefs)); } catch (e) {}
+      chartPrefsSnapshot = null;
+      closeChartSettingsDom();
+    }
+
+    chartSetBackBtn?.addEventListener('click', () => { chartSetPage = 'root'; renderChartSettingsPage(); });
+    chartSetBackdrop?.addEventListener('click', cancelChartSettings);
+    document.getElementById('mobileChartSetCloseBtn')?.addEventListener('click', cancelChartSettings);
+    document.getElementById('mobileChartSetCancelBtn')?.addEventListener('click', cancelChartSettings);
+    document.getElementById('mobileChartSetOkBtn')?.addEventListener('click', commitChartSettings);
+    document.getElementById('mobileChartSetResetBtn')?.addEventListener('click', () => {
+      chartPrefs = Object.assign({}, DEFAULT_CHART_PREFS);
+      applyChartPrefs(chartPrefs);
+      renderChartSettingsPage();
+      showMobileToast('Chart settings reset');
+    });
+
+    /* ---------------- 5. Volume Legend Row & Capture-Phase Interceptors (< 768px ONLY) ---------------- */
+    const wtRowEl = document.getElementById('mobileWtLegendRow');
+    let volRow = document.getElementById('mobileVolLegendRow');
+    if (wtRowEl && !volRow) {
+      volRow = document.createElement('div');
+      volRow.id = 'mobileVolLegendRow';
+      volRow.className = 'mobile-pine-overlay-row';
+      volRow.setAttribute('data-indicator-kind', 'builtin');
+      volRow.setAttribute('data-indicator-id', 'volume');
+      volRow.setAttribute('role', 'button');
+      volRow.setAttribute('tabindex', '0');
+      wtRowEl.insertAdjacentElement('afterend', volRow);
+    }
+
+    function syncVolumeLegendRow() {
+      if (!volRow || !window.indicatorConfig?.volume) return;
+      const vol = window.indicatorConfig.volume;
+      volRow.classList.toggle('is-muted', !vol.enabled);
+      volRow.innerHTML = `<span class="mobile-ind-name">Vol</span><span class="mobile-ind-params">MA ${vol.maPeriod}</span>`;
+    }
+    syncVolumeLegendRow();
+    if (window.cqMobile && typeof window.cqMobile.syncMobileLegend === 'function') {
+      const origSyncLeg = window.cqMobile.syncMobileLegend;
+      window.cqMobile.syncMobileLegend = () => {
+        origSyncLeg();
+        syncVolumeLegendRow();
+      };
+    }
+
+    // Track last legend/subpane clicked so #mobilePillSettings opens that exact indicator's full sheet
+    let lastPillIndTarget = { kind: 'builtin', id: 'wavyTunnel' };
+    document.addEventListener('click', e => {
+      if (!isMobViewport()) return;
+      if (e.target.closest('#mobileWtLegendRow') || e.target.closest('#legend')) {
+        lastPillIndTarget = { kind: 'builtin', id: 'wavyTunnel' };
+        return;
+      }
+      if (e.target.closest('#mobileVolLegendRow')) {
+        lastPillIndTarget = { kind: 'builtin', id: 'volume' };
+        return;
+      }
+      const builtinRow = e.target.closest('.mobile-pine-overlay-row[data-builtin-overlay-id]');
+      if (builtinRow) {
+        lastPillIndTarget = { kind: 'builtin', id: builtinRow.getAttribute('data-builtin-overlay-id') };
+        return;
+      }
+      const pineRow = e.target.closest('.mobile-pine-overlay-row[data-instance-id]');
+      if (pineRow) {
+        lastPillIndTarget = { kind: 'pine', id: pineRow.getAttribute('data-instance-id') };
+        return;
+      }
+      const hdr = e.target.closest('#nativePaneHeaders .native-pane-header');
+      if (hdr) {
+        const paneId = hdr.dataset ? hdr.dataset.paneId : null;
+        if (hdr.id === 'ewoHead') lastPillIndTarget = { kind: 'builtin', id: 'ewo' };
+        else if (hdr.id === 'rsiHead') lastPillIndTarget = { kind: 'builtin', id: 'rsi' };
+        else if (hdr.id === 'macdHead') lastPillIndTarget = { kind: 'builtin', id: 'macd' };
+        else if (paneId && (window.builtinIndicatorManager?.get(paneId) || window.indicatorConfig?.[paneId])) lastPillIndTarget = { kind: 'builtin', id: paneId };
+        else if (window.classiqaScriptManager?.instances) {
+          for (const inst of window.classiqaScriptManager.instances.values()) {
+            if (inst.subpane && inst.subpane.header === hdr) {
+              lastPillIndTarget = { kind: 'pine', id: inst.id };
+              break;
+            }
+          }
+        }
+      }
+    }, true);
+
+    // Intercept bottom bar triggers & legacy settings modals ONLY on < 768px
+    document.querySelectorAll('[data-tf]').forEach(btn => {
+      btn.addEventListener('click', () => {
+        if (isMobViewport()) setTimeout(applyBuiltinIntervalVisibility, 60);
+      });
+    });
+
+    document.getElementById('mobileIndicatorsBtn')?.addEventListener('click', e => {
+      if (!isMobViewport()) return;
+      e.preventDefault();
+      e.stopImmediatePropagation();
+      if (indCtrl.isOpen()) indCtrl.close();
+      else openIndicatorsSheet();
+    }, true);
+
+    document.getElementById('mobileTfBtn')?.addEventListener('click', e => {
+      if (!isMobViewport()) return;
+      e.preventDefault();
+      e.stopImmediatePropagation();
+      if (tfCtrl.isOpen()) tfCtrl.close();
+      else openTfSheet();
+    }, true);
+
+    document.getElementById('mobileMoreBtn')?.addEventListener('click', e => {
+      if (!isMobViewport()) return;
+      e.preventDefault();
+      e.stopImmediatePropagation();
+      if (moreCtrl.isOpen()) moreCtrl.close();
+      else {
+        syncMoreHubLabels();
+        moreCtrl.open();
+      }
+    }, true);
+
+    document.getElementById('mobilePillSettings')?.addEventListener('click', e => {
+      if (!isMobViewport()) return;
+      e.preventDefault();
+      e.stopImmediatePropagation();
+      window.cqMobile?.closeIndicatorPill?.();
+      openIndicatorSettings(lastPillIndTarget || { kind: 'builtin', id: 'wavyTunnel' });
+    }, true);
+
+    if (typeof window.openSettingsModal === 'function') {
+      const origOpenSettingsModal = window.openSettingsModal;
+      window.openSettingsModal = function() {
+        if (isMobViewport()) {
+          openIndicatorSettings({ kind: 'builtin', id: 'wavyTunnel' });
+          return;
+        }
+        return origOpenSettingsModal.apply(this, arguments);
+      };
+    }
+
+    if (typeof window.openPineIndicatorConfigModal === 'function') {
+      const origOpenPineCfg = window.openPineIndicatorConfigModal;
+      window.openPineIndicatorConfigModal = function(instance) {
+        if (isMobViewport() && instance) {
+          openIndicatorSettings({ kind: 'pine', id: instance.id });
+          return;
+        }
+        return origOpenPineCfg.apply(this, arguments);
+      };
+    }
+
+    window.addEventListener('resize', () => {
+      if (!isMobViewport()) {
+        indCtrl.close();
+        closeCustomTfModal();
+        tfCtrl.close();
+        moreCtrl.close();
+        if (indSetModal && !indSetModal.hidden) cancelIndicatorSettings();
+        if (chartSetModal && !chartSetModal.hidden) cancelChartSettings();
+      }
+    });
+
+    window.addEventListener('keydown', e => {
+      if (e.key === 'Escape' && isMobViewport()) {
+        if (indMoreCtrl.isOpen()) { indMoreCtrl.close(); return; }
+        if (customTfModal && !customTfModal.hidden) { closeCustomTfModal(); return; }
+        if (chartSetModal && !chartSetModal.hidden) { cancelChartSettings(); return; }
+        if (indSetModal && !indSetModal.hidden) { cancelIndicatorSettings(); return; }
+        if (indCtrl.isOpen()) { indCtrl.close(); return; }
+        if (tfCtrl.isOpen()) { tfCtrl.close(); return; }
+        if (moreCtrl.isOpen()) { moreCtrl.close(); return; }
+      }
+    });
+
+    window.cqMobileParity = {
+      openIndicatorsSheet,
+      closeIndicatorsSheet: indCtrl.close,
+      openIndicatorSettings,
+      closeIndicatorSettings: cancelIndicatorSettings,
+      openTfSheet,
+      closeTfSheet: tfCtrl.close,
+      openCustomTfModal,
+      closeCustomTfModal,
+      openMoreSheet: () => { syncMoreHubLabels(); moreCtrl.open(); },
+      closeMoreSheet: moreCtrl.close,
+      openChartSettingsModal,
+      closeChartSettings: cancelChartSettings,
+      closeIndMoreSheet: indMoreCtrl.close
+    };
+  }
+
+  /* =========================================================
+     MULTI-ASSET MARKET DATA PROVIDER (EGX, FOREX, METALS) & MOBILE UI
+     Free standalone Yahoo Finance + CapacitorHttp provider (< 768px mobile)
+     ========================================================= */
+  function initEgxProvider() {
+    const YAHOO_HOSTS = [
+      'https://query1.finance.yahoo.com',
+      'https://query2.finance.yahoo.com'
+    ];
+
+    const FIAT_CURRENCIES = new Set([
+      'USD', 'EUR', 'GBP', 'JPY', 'CHF', 'CAD', 'AUD', 'NZD',
+      'EGP', 'SAR', 'AED', 'KWD', 'TRY', 'CNY', 'SEK', 'NOK',
+      'SGD', 'HKD', 'ZAR', 'MXN', 'INR'
+    ]);
+
+    const CURRENCY_NAMES = {
+      USD: 'US Dollar', EUR: 'Euro', GBP: 'British Pound', JPY: 'Japanese Yen',
+      CHF: 'Swiss Franc', CAD: 'Canadian Dollar', AUD: 'Australian Dollar', NZD: 'New Zealand Dollar',
+      EGP: 'Egyptian Pound', SAR: 'Saudi Riyal', AED: 'UAE Dirham', KWD: 'Kuwaiti Dinar',
+      TRY: 'Turkish Lira', CNY: 'Chinese Yuan', SEK: 'Swedish Krona', NOK: 'Norwegian Krone',
+      SGD: 'Singapore Dollar', HKD: 'Hong Kong Dollar', ZAR: 'South African Rand', MXN: 'Mexican Peso',
+      INR: 'Indian Rupee'
+    };
+
+    const makeEgxPreset = (ticker, desc, iconText) => ({
+      symbol: 'EGX:' + ticker,
+      yahooSymbol: ticker + '.CA',
+      baseAsset: ticker,
+      quoteAsset: 'EGP',
+      category: 'egx',
+      feedLabel: 'EGX',
+      displayTitle: ticker + ' / EGP',
+      iconText: iconText || ticker.slice(0, 2),
+      desc
+    });
+
+    const EGX30_PRESETS = [
+      { symbol: 'EGX:EGX30', yahooSymbol: '^CASE30', baseAsset: 'EGX30', quoteAsset: 'EGP', category: 'egx', feedLabel: 'EGX', displayTitle: 'EGX 30 Index', iconText: '30', desc: 'EGX 30 Benchmark Index · EGP' },
+      makeEgxPreset('COMI', 'Commercial International Bank (CIB)', 'CO'),
+      makeEgxPreset('TMGH', 'Talaat Moustafa Group', 'TM'),
+      makeEgxPreset('HRHO', 'EFG Holding', 'HR'),
+      makeEgxPreset('SWDY', 'Elsewedy Electric', 'SW'),
+      makeEgxPreset('EAST', 'Eastern Company', 'EA'),
+      makeEgxPreset('ETEL', 'Telecom Egypt', 'TE'),
+      makeEgxPreset('ABUK', 'Abou Kir Fertilizers', 'AK'),
+      makeEgxPreset('MFPC', 'Misr Fertilizers Production (MOPCO)', 'MF'),
+      makeEgxPreset('SKPC', 'Sidi Kerir Petrochemicals', 'SK'),
+      makeEgxPreset('AMOC', 'Alexandria Mineral Oils', 'AM'),
+      makeEgxPreset('ESRS', 'Ezz Steel', 'EZ'),
+      makeEgxPreset('FWRY', 'Fawry for Banking Technology', 'FW'),
+      makeEgxPreset('EFIH', 'e-finance for Digital & Financial Investments', 'EF'),
+      makeEgxPreset('ORAS', 'Orascom Construction', 'OC'),
+      makeEgxPreset('ORHD', 'Orascom Development Egypt', 'OD'),
+      makeEgxPreset('PHDC', 'Palm Hills Developments', 'PH'),
+      makeEgxPreset('EMFD', 'Emaar Misr for Development', 'EM'),
+      makeEgxPreset('HELI', 'Heliopolis Housing & Development', 'HE'),
+      makeEgxPreset('MNHD', 'Madinet Masr', 'MM'),
+      makeEgxPreset('ADIB', 'Abu Dhabi Islamic Bank Egypt', 'AD'),
+      makeEgxPreset('CIEB', 'Credit Agricole Egypt', 'CA'),
+      makeEgxPreset('FAITA', 'Faisal Islamic Bank of Egypt', 'FA'),
+      makeEgxPreset('BTFH', 'Beltone Financial Holding', 'BT'),
+      makeEgxPreset('CIRA', 'Cairo for Investment & Real Estate (CIRA)', 'CI'),
+      makeEgxPreset('JUFO', 'Juhayna Food Industries', 'JU'),
+      makeEgxPreset('EFID', 'Edita Food Industries', 'ED'),
+      makeEgxPreset('EKHO', 'Egypt Kuwait Holding', 'EK'),
+      makeEgxPreset('GBCO', 'GB Corp', 'GB'),
+      makeEgxPreset('ALCN', 'Alexandria Container & Cargo Handling', 'AL'),
+      makeEgxPreset('ORWE', 'Oriental Weavers Carpet', 'OW')
+    ];
+
+    const EGX70_PRESETS = [
+      makeEgxPreset('OCDI', 'SODIC (Sixth of October Development)'),
+      makeEgxPreset('CCAP', 'Qalaa Holdings'),
+      makeEgxPreset('EGAL', 'Egypt Aluminum'),
+      makeEgxPreset('ASCM', 'ASEC Company for Mining (ASCOM)'),
+      makeEgxPreset('CSAG', 'Canal Shipping Agencies'),
+      makeEgxPreset('CLHO', 'Cleopatra Hospital'),
+      makeEgxPreset('ISPH', 'Ibnsina Pharma'),
+      makeEgxPreset('RMDA', 'Tenth of Ramadan Pharmaceutical (Rameda)'),
+      makeEgxPreset('PHAR', 'Egyptian International Pharmaceuticals (EIPICO)'),
+      makeEgxPreset('MPCO', 'Mansoura Poultry'),
+      makeEgxPreset('POUL', 'Cairo Poultry'),
+      makeEgxPreset('ISMA', 'Ismailia Misr Poultry'),
+      makeEgxPreset('OBRI', 'El Obour Real Estate Investment'),
+      makeEgxPreset('ARCC', 'Arabian Cement'),
+      makeEgxPreset('MCQE', 'Misr Cement (Qena)'),
+      makeEgxPreset('SCEM', 'Sinai Cement'),
+      makeEgxPreset('SVCE', 'South Valley Cement'),
+      makeEgxPreset('EGCH', 'Egyptian Chemical Industries (KIMA)'),
+      makeEgxPreset('PAIN', 'Pachin (Paints & Chemical Industries)'),
+      makeEgxPreset('EFIC', 'Egyptian Financial & Industrial'),
+      makeEgxPreset('KZPC', 'Kafr El Zayat Pesticides'),
+      makeEgxPreset('ATLC', 'Al Tawfeek Leasing (AT Lease)'),
+      makeEgxPreset('CNFN', 'Contact Financial Holding'),
+      makeEgxPreset('CICH', 'CI Capital Holding'),
+      makeEgxPreset('OFH', 'Orascom Financial Holding'),
+      makeEgxPreset('OIH', 'Orascom Investment Holding'),
+      makeEgxPreset('RAYA', 'Raya Holding for Financial Investments'),
+      makeEgxPreset('RACC', 'Raya Contact Center'),
+      makeEgxPreset('DSCW', 'Dice Sport & Casual Wear'),
+      makeEgxPreset('KABO', 'El Nasr Clothing & Textiles (KABO)'),
+      makeEgxPreset('ACGC', 'Arab Cotton Ginning'),
+      makeEgxPreset('SPMD', 'Speed Medical'),
+      makeEgxPreset('MTIE', 'MM Group for Industry & International Trade'),
+      makeEgxPreset('MPRC', 'Egyptian Media Production City'),
+      makeEgxPreset('NDRL', 'National Drilling'),
+      makeEgxPreset('MOIL', 'Maridive & Oil Services'),
+      makeEgxPreset('ZMID', 'Zahraa Maadi Investment & Development'),
+      makeEgxPreset('ELSH', 'El Shams Housing & Urbanization'),
+      makeEgxPreset('UNIT', 'United Housing & Development'),
+      makeEgxPreset('ELKA', 'El Kahera Housing'),
+      makeEgxPreset('UEGC', 'Elsaeed Contracting & Real Estate'),
+      makeEgxPreset('NCCW', 'Nasr Company for Civil Works'),
+      makeEgxPreset('GSSC', 'General Silos & Storage'),
+      makeEgxPreset('CEFM', 'Middle Egypt Flour Mills'),
+      makeEgxPreset('AFMC', 'Alexandria Flour Mills'),
+      makeEgxPreset('WCDF', 'Middle & West Delta Flour Mills'),
+      makeEgxPreset('SCFM', 'South Cairo & Giza Mills'),
+      makeEgxPreset('UEFM', 'Upper Egypt Flour Mills'),
+      makeEgxPreset('SDTI', 'Sharm Dreams Co. for Tourism Investment'),
+      makeEgxPreset('EGTS', 'Egyptian for Tourism Resorts'),
+      makeEgxPreset('MENA', 'Mena Touristic & Real Estate Investment'),
+      makeEgxPreset('AMER', 'Amer Group Holding'),
+      makeEgxPreset('PRCL', 'General Co. for Ceramic & Porcelain (Sheeni)'),
+      makeEgxPreset('ECAP', 'Al Ezz Ceramics & Porcelain (GEMMA)'),
+      makeEgxPreset('LCSW', 'Lecico Egypt'),
+      makeEgxPreset('BIOC', 'Glaxo SmithKline Egypt'),
+      makeEgxPreset('APSW', 'Alexandria Spinning & Weaving (SPINALEX)'),
+      makeEgxPreset('ATQA', 'Misr National Steel (Ataqa)'),
+      makeEgxPreset('RUBX', 'Rubex International for Plastic & Acrylic'),
+      makeEgxPreset('ARAB', 'Arab Developers Holding'),
+      makeEgxPreset('EHDR', 'Egyptians for Housing & Development'),
+      makeEgxPreset('PRDC', 'Pioneers Properties for Urban Development'),
+      makeEgxPreset('ASPI', 'Aspire Capital Holding'),
+      makeEgxPreset('GGCC', 'Giza General Contracting'),
+      makeEgxPreset('MEPA', 'Medical Packaging'),
+      makeEgxPreset('TAQA', 'TAQA Arabia'),
+      makeEgxPreset('ACTF', 'Act Financial')
+    ];
+
+    const EGX_PRESETS = [...EGX30_PRESETS, ...EGX70_PRESETS];
+
+    const METALS_PRESETS = [
+      { symbol: 'XAUUSD', yahooSymbol: 'GC=F', baseAsset: 'XAU', quoteAsset: 'USD', category: 'metals', feedLabel: 'METALS', displayTitle: 'Gold / US Dollar', iconText: 'AU', desc: 'Gold Spot / COMEX Futures · USD', aliases: ['GOLD', 'XAUUSD', 'XAU/USD', 'XAU-USD'] },
+      { symbol: 'XAGUSD', yahooSymbol: 'SI=F', baseAsset: 'XAG', quoteAsset: 'USD', category: 'metals', feedLabel: 'METALS', displayTitle: 'Silver / US Dollar', iconText: 'AG', desc: 'Silver Spot / COMEX Futures · USD', aliases: ['SILVER', 'XAGUSD', 'XAG/USD', 'XAG-USD'] },
+      { symbol: 'XPTUSD', yahooSymbol: 'PL=F', baseAsset: 'XPT', quoteAsset: 'USD', category: 'metals', feedLabel: 'METALS', displayTitle: 'Platinum / US Dollar', iconText: 'PT', desc: 'Platinum NYMEX Futures · USD', aliases: ['PLATINUM', 'XPTUSD', 'XPT/USD', 'XPT-USD'] },
+      { symbol: 'XPDUSD', yahooSymbol: 'PA=F', baseAsset: 'XPD', quoteAsset: 'USD', category: 'metals', feedLabel: 'METALS', displayTitle: 'Palladium / US Dollar', iconText: 'PD', desc: 'Palladium NYMEX Futures · USD', aliases: ['PALLADIUM', 'XPDUSD', 'XPD/USD', 'XPD-USD'] },
+      { symbol: 'COPPER', yahooSymbol: 'HG=F', baseAsset: 'XCU', quoteAsset: 'USD', category: 'metals', feedLabel: 'METALS', displayTitle: 'Copper / US Dollar', iconText: 'CU', desc: 'Copper COMEX Futures · USD', aliases: ['COPPER', 'XCUUSD', 'XCU/USD', 'XCU-USD'] }
+    ];
+
+    const FOREX_PRESETS = [
+      { symbol: 'EURUSD', yahooSymbol: 'EURUSD=X', baseAsset: 'EUR', quoteAsset: 'USD', category: 'forex', feedLabel: 'FOREX', displayTitle: 'EUR / USD', iconText: 'EU', desc: 'Euro / US Dollar' },
+      { symbol: 'GBPUSD', yahooSymbol: 'GBPUSD=X', baseAsset: 'GBP', quoteAsset: 'USD', category: 'forex', feedLabel: 'FOREX', displayTitle: 'GBP / USD', iconText: 'GB', desc: 'British Pound / US Dollar' },
+      { symbol: 'USDJPY', yahooSymbol: 'USDJPY=X', baseAsset: 'USD', quoteAsset: 'JPY', category: 'forex', feedLabel: 'FOREX', displayTitle: 'USD / JPY', iconText: 'UJ', desc: 'US Dollar / Japanese Yen' },
+      { symbol: 'GBPJPY', yahooSymbol: 'GBPJPY=X', baseAsset: 'GBP', quoteAsset: 'JPY', category: 'forex', feedLabel: 'FOREX', displayTitle: 'GBP / JPY', iconText: 'GJ', desc: 'British Pound / Japanese Yen' },
+      { symbol: 'EURJPY', yahooSymbol: 'EURJPY=X', baseAsset: 'EUR', quoteAsset: 'JPY', category: 'forex', feedLabel: 'FOREX', displayTitle: 'EUR / JPY', iconText: 'EJ', desc: 'Euro / Japanese Yen' },
+      { symbol: 'USDCHF', yahooSymbol: 'USDCHF=X', baseAsset: 'USD', quoteAsset: 'CHF', category: 'forex', feedLabel: 'FOREX', displayTitle: 'USD / CHF', iconText: 'UC', desc: 'US Dollar / Swiss Franc' },
+      { symbol: 'AUDUSD', yahooSymbol: 'AUDUSD=X', baseAsset: 'AUD', quoteAsset: 'USD', category: 'forex', feedLabel: 'FOREX', displayTitle: 'AUD / USD', iconText: 'AU', desc: 'Australian Dollar / US Dollar' },
+      { symbol: 'USDCAD', yahooSymbol: 'USDCAD=X', baseAsset: 'USD', quoteAsset: 'CAD', category: 'forex', feedLabel: 'FOREX', displayTitle: 'USD / CAD', iconText: 'CA', desc: 'US Dollar / Canadian Dollar' },
+      { symbol: 'NZDUSD', yahooSymbol: 'NZDUSD=X', baseAsset: 'NZD', quoteAsset: 'USD', category: 'forex', feedLabel: 'FOREX', displayTitle: 'NZD / USD', iconText: 'NZ', desc: 'New Zealand Dollar / US Dollar' },
+      { symbol: 'USDEGP', yahooSymbol: 'USDEGP=X', baseAsset: 'USD', quoteAsset: 'EGP', category: 'forex', feedLabel: 'FOREX', displayTitle: 'USD / EGP', iconText: 'EG', desc: 'US Dollar / Egyptian Pound' }
+    ];
+
+    const ALL_PRESETS = [...EGX_PRESETS, ...METALS_PRESETS, ...FOREX_PRESETS];
+    const PRESET_BY_SYMBOL = new Map(ALL_PRESETS.map(p => [p.symbol, p]));
+    const PRESET_BY_YAHOO = new Map(ALL_PRESETS.map(p => [p.yahooSymbol, p]));
+    const METAL_BY_ALIAS = new Map();
+    METALS_PRESETS.forEach(p => {
+      (p.aliases || []).forEach(a => METAL_BY_ALIAS.set(a, p));
+    });
+
+    const TIMEFRAME_MAP = {
+      '1m':  { yfInterval: '1m',  yfRange: '5d',  aggSec: 0,     aggCal: null },
+      '3m':  { yfInterval: '1m',  yfRange: '5d',  aggSec: 180,   aggCal: null },
+      '5m':  { yfInterval: '5m',  yfRange: '1mo', aggSec: 0,     aggCal: null },
+      '15m': { yfInterval: '15m', yfRange: '60d', aggSec: 0,     aggCal: null },
+      '30m': { yfInterval: '30m', yfRange: '60d', aggSec: 0,     aggCal: null },
+      '1h':  { yfInterval: '1h',  yfRange: '1y',  aggSec: 0,     aggCal: null },
+      '4h':  { yfInterval: '1h',  yfRange: '1y',  aggSec: 14400, aggCal: null },
+      '1d':  { yfInterval: '1d',  yfRange: '2y',  aggSec: 0,     aggCal: '1d' },
+      '1w':  { yfInterval: '1wk', yfRange: '5y',  aggSec: 0,     aggCal: '1w' }
+    };
+
+    const quoteCache = new Map();
+    const inflightQuotes = new Map();
+    const inflightChartRaw = new Map();
+    const recentChartRaw = new Map();
+
+    function normalizeRaw(sym) {
+      return String(sym || '').trim().toUpperCase();
+    }
+
+    function parseFiatPair(raw) {
+      let s = normalizeRaw(raw);
+      if (!s) return null;
+      if (s.startsWith('FX:')) s = s.slice(3).trim();
+      if (s.endsWith('=X')) s = s.slice(0, -2).trim();
+      s = s.replace(/[\/\-_]/g, '');
+      if (!/^[A-Z]{6}$/.test(s)) return null;
+      const base = s.slice(0, 3);
+      const quote = s.slice(3, 6);
+      if (base === quote) return null;
+      if (FIAT_CURRENCIES.has(base) && FIAT_CURRENCIES.has(quote)) {
+        return { base, quote, pair: base + quote };
+      }
+      return null;
+    }
+
+    function buildForexMeta(base, quote) {
+      const pair = base + quote;
+      const preset = PRESET_BY_SYMBOL.get(pair);
+      if (preset) return Object.assign({}, preset);
+      const baseName = CURRENCY_NAMES[base] || base;
+      const quoteName = CURRENCY_NAMES[quote] || quote;
+      return {
+        symbol: pair,
+        yahooSymbol: pair + '=X',
+        baseAsset: base,
+        quoteAsset: quote,
+        category: 'forex',
+        feedLabel: 'FOREX',
+        displayTitle: base + ' / ' + quote,
+        iconText: base.slice(0, 1) + quote.slice(0, 1),
+        desc: baseName + ' / ' + quoteName
+      };
+    }
+
+    function resolveSymbol(sym) {
+      const s = normalizeRaw(sym);
+      if (!s) return null;
+
+      // 1. EGX symbols
+      if (s === 'EGX30' || s === 'EGX:EGX30' || s === '^CASE30' || s === 'EGX:^CASE30') {
+        return Object.assign({}, PRESET_BY_SYMBOL.get('EGX:EGX30'));
+      }
+      if (s.startsWith('EGX:')) {
+        let ticker = s.slice(4).trim();
+        if (ticker.endsWith('.CA')) ticker = ticker.slice(0, -3).trim();
+        if (!ticker) return null;
+        const canon = 'EGX:' + ticker;
+        const preset = PRESET_BY_SYMBOL.get(canon);
+        if (preset) return Object.assign({}, preset);
+        return {
+          symbol: canon,
+          yahooSymbol: ticker + '.CA',
+          baseAsset: ticker,
+          quoteAsset: 'EGP',
+          category: 'egx',
+          feedLabel: 'EGX',
+          displayTitle: ticker + ' / EGP',
+          iconText: ticker.slice(0, 2),
+          desc: ticker + '.CA · EGX · EGP'
+        };
+      }
+      if (s.endsWith('.CA')) {
+        const ticker = s.slice(0, -3).trim();
+        if (!ticker) return null;
+        const preset = PRESET_BY_YAHOO.get(s);
+        return {
+          symbol: s,
+          yahooSymbol: s,
+          baseAsset: ticker,
+          quoteAsset: 'EGP',
+          category: 'egx',
+          feedLabel: 'EGX',
+          displayTitle: ticker + ' / EGP',
+          iconText: ticker.slice(0, 2),
+          desc: preset ? preset.desc : (s + ' · EGX · EGP')
+        };
+      }
+
+      // 2. Precious Metals & Commodities aliases & *=F futures
+      const noPrefix = s.replace(/^(COMEX|NYMEX|OANDA|FX|TVC|FOREXCOM|CFD):/, '');
+      const metalAlias = METAL_BY_ALIAS.get(noPrefix) || METAL_BY_ALIAS.get(s);
+      if (metalAlias) {
+        const cloned = Object.assign({}, metalAlias);
+        if (noPrefix === 'XCUUSD' || noPrefix === 'XCU/USD' || noPrefix === 'XCU-USD') {
+          cloned.symbol = 'XCUUSD';
+        }
+        return cloned;
+      }
+      if (/^[A-Z0-9._-]{1,12}=F$/.test(s)) {
+        const preset = PRESET_BY_YAHOO.get(s);
+        if (preset) return Object.assign({}, preset);
+        const root = s.slice(0, -2);
+        return {
+          symbol: s,
+          yahooSymbol: s,
+          baseAsset: root,
+          quoteAsset: 'USD',
+          category: 'metals',
+          feedLabel: 'METALS',
+          displayTitle: root + ' / US Dollar',
+          iconText: root.slice(0, 2),
+          desc: s + ' · Futures · USD'
+        };
+      }
+
+      // 3. Forex 6-letter fiat pairs (with/without FX: or =X) and direct *=X tickers
+      const fx = parseFiatPair(s);
+      if (fx) {
+        return buildForexMeta(fx.base, fx.quote);
+      }
+      if (/^[A-Z0-9._-]{1,12}=X$/.test(s)) {
+        const preset = PRESET_BY_YAHOO.get(s);
+        if (preset) return Object.assign({}, preset);
+        const core = s.slice(0, -2);
+        const isShort = /^[A-Z]{3}$/.test(core);
+        const base = isShort ? 'USD' : core;
+        const quote = isShort ? core : 'USD';
+        return {
+          symbol: s,
+          yahooSymbol: s,
+          baseAsset: base,
+          quoteAsset: quote,
+          category: 'forex',
+          feedLabel: 'FOREX',
+          displayTitle: isShort ? ('USD / ' + core) : core,
+          iconText: core.slice(0, 2),
+          desc: s + ' · Forex · ' + quote
+        };
+      }
+
+      return null;
+    }
+
+    function isEgxSymbol(sym) {
+      return !!resolveSymbol(sym);
+    }
+
+    function getSymbolCategory(sym) {
+      const r = resolveSymbol(sym);
+      return r ? r.category : 'crypto';
+    }
+
+    function normalizeInputSymbol(rawSym) {
+      const s = normalizeRaw(rawSym);
+      if (!s) return s;
+      const r = resolveSymbol(s);
+      if (!r) return s;
+      return r.symbol;
+    }
+
+    function getPrecision(sym, price) {
+      const r = resolveSymbol(sym);
+      if (!r) return 2;
+      if (r.category === 'egx') {
+        const num = Number(price);
+        return (Number.isFinite(num) && Math.abs(num) < 2) ? 3 : 2;
+      }
+      if (r.category === 'metals') {
+        if (r.yahooSymbol === 'HG=F') return 4;
+        if (r.yahooSymbol === 'GC=F' || r.yahooSymbol === 'SI=F' || r.yahooSymbol === 'PL=F' || r.yahooSymbol === 'PA=F') {
+          return 2;
+        }
+        const num = Number(price);
+        return (Number.isFinite(num) && Math.abs(num) > 0 && Math.abs(num) < 10) ? 4 : 2;
+      }
+      // Forex pip precision
+      if (r.quoteAsset === 'JPY' || r.baseAsset === 'JPY') return 3;
+      if (r.quoteAsset === 'EGP' || r.baseAsset === 'EGP') return 2;
+      return 5;
+    }
+
+    async function httpGetJson(url, timeoutMs = 12000) {
+      const cap = window.Capacitor;
+      const capHttp = cap && typeof cap.isNativePlatform === 'function' && cap.isNativePlatform() && cap.Plugins && cap.Plugins.CapacitorHttp;
+      if (capHttp && typeof capHttp.get === 'function') {
+        const res = await capHttp.get({
+          url,
+          headers: {
+            'User-Agent': 'Mozilla/5.0 (Linux; Android 13) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/124.0.0.0 Mobile Safari/537.36',
+            'Accept': 'application/json',
+            'Connection': 'close'
+          },
+          connectTimeout: timeoutMs,
+          readTimeout: timeoutMs
+        });
+        if (!res || res.status < 200 || res.status >= 300) {
+          throw new Error('Yahoo Finance returned HTTP ' + (res ? res.status : 'error'));
+        }
+        return typeof res.data === 'string' ? JSON.parse(res.data) : res.data;
+      }
+
+      const isGHPages = typeof window !== 'undefined' && window.location && window.location.hostname === 'elgharbawy85-design.github.io';
+      const encodedUrl = encodeURIComponent(url);
+      const candidates = isGHPages
+        ? [
+            `https://classiqa-proxy.elgharbawy85.workers.dev/?url=${encodedUrl}`,
+            `https://corsproxy.io/?url=${encodedUrl}`,
+            `https://api.allorigins.win/raw?url=${encodedUrl}`
+          ]
+        : [
+            url,
+            `https://classiqa-proxy.elgharbawy85.workers.dev/?url=${encodedUrl}`,
+            `https://corsproxy.io/?url=${encodedUrl}`,
+            `https://api.allorigins.win/raw?url=${encodedUrl}`
+          ];
+
+      let lastErr = null;
+      for (const candidateUrl of candidates) {
+        const ctl = new AbortController();
+        const timer = setTimeout(() => ctl.abort(), timeoutMs);
+        try {
+          const res = await fetch(candidateUrl, { signal: ctl.signal });
+          if (!res.ok) {
+            lastErr = new Error('Yahoo Finance returned HTTP ' + res.status);
+            continue;
+          }
+          return await res.json();
+        } catch (e) {
+          lastErr = ctl.signal.aborted
+            ? new Error('no answer within ' + Math.round(timeoutMs / 1000) + ' s')
+            : e;
+        } finally {
+          clearTimeout(timer);
+        }
+      }
+      throw lastErr || new Error('Failed to fetch');
+    }
+
+    async function fetchYahooChartRaw(yahooSymbol, yfInterval, yfRange, timeoutMs = 20000) {
+      const cacheKey = `${yahooSymbol}|${yfInterval}|${yfRange}`;
+      const recent = recentChartRaw.get(cacheKey);
+      if (recent && (Date.now() - recent.ts) < 3000) {
+        return recent.result;
+      }
+      if (inflightChartRaw.has(cacheKey)) {
+        return inflightChartRaw.get(cacheKey);
+      }
+      const reqPromise = (async () => {
+        const path = `/v8/finance/chart/${encodeURIComponent(yahooSymbol)}?interval=${encodeURIComponent(yfInterval)}&range=${encodeURIComponent(yfRange)}`;
+        const hosts = [YAHOO_HOSTS[0], YAHOO_HOSTS[1], YAHOO_HOSTS[0]];
+        let lastErr = null;
+        for (let i = 0; i < hosts.length; i++) {
+          try {
+            const data = await httpGetJson(hosts[i] + path, timeoutMs);
+            if (data && data.chart && data.chart.error) {
+              throw new Error(data.chart.error.description || data.chart.error.code || 'Yahoo chart error');
+            }
+            const result = data && data.chart && data.chart.result && data.chart.result[0];
+            if (!result) throw new Error('Empty Yahoo Finance response for ' + yahooSymbol);
+            recentChartRaw.set(cacheKey, { ts: Date.now(), result });
+            return result;
+          } catch (err) {
+            lastErr = err;
+            if (i < hosts.length - 1) {
+              await new Promise(r => setTimeout(r, 300));
+            }
+          }
+        }
+        throw lastErr || new Error('Unable to reach Yahoo Finance');
+      })();
+      inflightChartRaw.set(cacheKey, reqPromise);
+      try {
+        return await reqPromise;
+      } finally {
+        inflightChartRaw.delete(cacheKey);
+      }
+    }
+
+    function parseCleanBars(result) {
+      const meta = (result && result.meta) || {};
+      const timestamps = Array.isArray(result && result.timestamp) ? result.timestamp : [];
+      const q = (result && result.indicators && result.indicators.quote && result.indicators.quote[0]) || {};
+      const opens = q.open || [];
+      const highs = q.high || [];
+      const lows = q.low || [];
+      const closes = q.close || [];
+      const volumes = q.volume || [];
+
+      const bars = [];
+      let lastTime = -1;
+      for (let i = 0; i < timestamps.length; i++) {
+        const t = Number(timestamps[i]);
+        const o = opens[i];
+        const h = highs[i];
+        const l = lows[i];
+        const c = closes[i];
+        if (!Number.isFinite(t) || o == null || h == null || l == null || c == null) continue;
+        const roundYf = v => Math.round(Number(v) * 1000000) / 1000000;
+        const open = roundYf(o), high = roundYf(h), low = roundYf(l), close = roundYf(c);
+        if (!Number.isFinite(open) || !Number.isFinite(high) || !Number.isFinite(low) || !Number.isFinite(close)) continue;
+        const rawVol = volumes[i];
+        const volume = (rawVol != null && Number.isFinite(Number(rawVol))) ? Number(rawVol) : 0;
+        const timeSec = Math.floor(t);
+        if (timeSec < lastTime) continue;
+        if (timeSec === lastTime && bars.length) {
+          bars[bars.length - 1] = { time: timeSec, open, high, low, close, volume };
+          continue;
+        }
+        lastTime = timeSec;
+        bars.push({ time: timeSec, open, high, low, close, volume });
+      }
+      return { meta, bars };
+    }
+
+    function aggregateFixedBars(bars, bucketSec) {
+      if (!bucketSec || !bars.length) return bars;
+      const out = [];
+      for (let i = 0; i < bars.length; i++) {
+        const b = bars[i];
+        const bucket = Math.floor(b.time / bucketSec) * bucketSec;
+        const prev = out[out.length - 1];
+        if (!prev || prev.time !== bucket) {
+          out.push({ time: bucket, open: b.open, high: b.high, low: b.low, close: b.close, volume: b.volume });
+        } else {
+          if (b.high > prev.high) prev.high = b.high;
+          if (b.low < prev.low) prev.low = b.low;
+          prev.close = b.close;
+          prev.volume += b.volume;
+        }
+      }
+      return out;
+    }
+
+    function getCairoDateParts(timeSec) {
+      // Shift by +2h so Cairo trading days (10:00-14:30 EET) group cleanly without external TZ tables
+      const d = new Date((timeSec + 7200) * 1000);
+      return { y: d.getUTCFullYear(), m: d.getUTCMonth(), d: d.getUTCDate(), dow: d.getUTCDay() };
+    }
+
+    function aggregateCalendarBars(bars, mode) {
+      if (!bars.length) return bars;
+      const m = String(mode || '1d').match(/^(\d+)([dwM])$/);
+      const num = m ? Math.max(1, parseInt(m[1], 10)) : 1;
+      const unit = m ? m[2] : 'd';
+      const out = [];
+      let curKey = null;
+      for (let i = 0; i < bars.length; i++) {
+        const b = bars[i];
+        const p = getCairoDateParts(b.time);
+        let bucketSec;
+        if (unit === 'M') {
+          const mIdx = p.y * 12 + p.m;
+          const bIdx = Math.floor(mIdx / num) * num;
+          bucketSec = Date.UTC(Math.floor(bIdx / 12), bIdx % 12, 1) / 1000;
+        } else if (unit === 'w') {
+          const dayMidnight = Date.UTC(p.y, p.m, p.d) / 1000;
+          // Anchor to Sunday (start of EGX trading week)
+          const weekStart = dayMidnight - (p.dow * 86400);
+          if (num === 1) {
+            bucketSec = weekStart;
+          } else {
+            const wIdx = Math.floor((weekStart - 259200) / 604800);
+            bucketSec = 259200 + Math.floor(wIdx / num) * num * 604800;
+          }
+        } else {
+          const dayMidnight = Date.UTC(p.y, p.m, p.d) / 1000;
+          if (num === 1) {
+            bucketSec = dayMidnight;
+          } else {
+            const dayIdx = Math.floor(dayMidnight / 86400);
+            bucketSec = Math.floor(dayIdx / num) * num * 86400;
+          }
+        }
+        if (curKey !== bucketSec) {
+          curKey = bucketSec;
+          out.push({ time: bucketSec, open: b.open, high: b.high, low: b.low, close: b.close, volume: b.volume });
+        } else {
+          const prev = out[out.length - 1];
+          if (b.high > prev.high) prev.high = b.high;
+          if (b.low < prev.low) prev.low = b.low;
+          prev.close = b.close;
+          prev.volume += b.volume;
+        }
+      }
+      return out;
+    }
+
+    function computeQuoteSnapshot(resolved, meta, bars, yfRange, dailyFallbackBars) {
+      const lastBar = bars.length ? bars[bars.length - 1] : null;
+      const prevBar = bars.length >= 2 ? bars[bars.length - 2] : null;
+      const metaPrice = Number(meta.regularMarketPrice);
+      const metaTime = Number(meta.regularMarketTime);
+      const metaFresh = !!(
+        lastBar &&
+        Number.isFinite(metaPrice) && metaPrice > 0 &&
+        Number.isFinite(metaTime) && metaTime >= (lastBar.time - 172800)
+      );
+
+      let price = metaFresh ? metaPrice : (lastBar ? lastBar.close : (Number.isFinite(metaPrice) ? metaPrice : NaN));
+      let prevClose = NaN;
+
+      if (Number.isFinite(Number(meta.previousClose))) {
+        prevClose = Number(meta.previousClose);
+      } else if (Number.isFinite(Number(meta.regularMarketPreviousClose))) {
+        prevClose = Number(meta.regularMarketPreviousClose);
+      } else if (metaFresh && (yfRange === '1d' || yfRange === '5d') && Number.isFinite(Number(meta.chartPreviousClose)) && resolved.category === 'egx') {
+        prevClose = Number(meta.chartPreviousClose);
+      }
+
+      if (!Number.isFinite(prevClose) && Array.isArray(dailyFallbackBars) && dailyFallbackBars.length >= 2) {
+        prevClose = dailyFallbackBars[dailyFallbackBars.length - 2].close;
+      }
+      if (!Number.isFinite(prevClose)) {
+        const cachedSnap = quoteCache.get(resolved.symbol);
+        if (cachedSnap && Number.isFinite(cachedSnap.prevClose) && (Date.now() - cachedSnap.ts) < 300000) {
+          prevClose = cachedSnap.prevClose;
+        }
+      }
+      if (!Number.isFinite(prevClose) && prevBar) {
+        prevClose = prevBar.close;
+      }
+      if (!Number.isFinite(prevClose) && lastBar) {
+        prevClose = lastBar.open;
+      }
+
+      const change = (Number.isFinite(price) && Number.isFinite(prevClose)) ? (price - prevClose) : 0;
+      const changePct = (Number.isFinite(change) && Number.isFinite(prevClose) && prevClose !== 0) ? (change / prevClose) * 100 : 0;
+
+      const dayHigh = (metaFresh && Number.isFinite(Number(meta.regularMarketDayHigh))) ? Number(meta.regularMarketDayHigh) : (lastBar ? lastBar.high : NaN);
+      const dayLow = (metaFresh && Number.isFinite(Number(meta.regularMarketDayLow))) ? Number(meta.regularMarketDayLow) : (lastBar ? lastBar.low : NaN);
+      const dayVolume = (metaFresh && Number.isFinite(Number(meta.regularMarketVolume))) ? Number(meta.regularMarketVolume) : (lastBar ? lastBar.volume : 0);
+
+      const snap = {
+        symbol: resolved.symbol,
+        yahooSymbol: resolved.yahooSymbol,
+        category: resolved.category,
+        currency: resolved.quoteAsset || meta.currency || 'USD',
+        price,
+        change,
+        changePct,
+        prevClose,
+        dayHigh,
+        dayLow,
+        dayVolume,
+        ts: Date.now()
+      };
+      quoteCache.set(resolved.symbol, snap);
+      quoteCache.set(resolved.yahooSymbol, snap);
+      return snap;
+    }
+
+    function getMapSpec(tf) {
+      const raw = String(tf || '1d').trim();
+      if (Object.prototype.hasOwnProperty.call(TIMEFRAME_MAP, raw)) return TIMEFRAME_MAP[raw];
+      const lower = raw.toLowerCase();
+      if (raw !== '1M' && !/^\d+M$/.test(raw) && Object.prototype.hasOwnProperty.call(TIMEFRAME_MAP, lower)) {
+        return TIMEFRAME_MAP[lower];
+      }
+      const m = raw.match(/^(\d+)([mhdwM])$/);
+      if (!m) return TIMEFRAME_MAP['1h'];
+      const n = Math.max(1, parseInt(m[1], 10) || 1);
+      const u = m[2];
+      if (u === 'm') {
+        if (n === 1) return TIMEFRAME_MAP['1m'];
+        if (n === 2) return { yfInterval: '2m', yfRange: '1mo', aggSec: 0, aggCal: null };
+        if (n === 5) return TIMEFRAME_MAP['5m'];
+        if (n === 15) return TIMEFRAME_MAP['15m'];
+        if (n === 30) return TIMEFRAME_MAP['30m'];
+        if (n % 30 === 0) return { yfInterval: '30m', yfRange: '60d', aggSec: n * 60, aggCal: null };
+        if (n % 15 === 0) return { yfInterval: '15m', yfRange: '60d', aggSec: n * 60, aggCal: null };
+        if (n % 5 === 0) return { yfInterval: '5m', yfRange: '60d', aggSec: n * 60, aggCal: null };
+        if (n % 2 === 0 && n <= 120) return { yfInterval: '2m', yfRange: '1mo', aggSec: n * 60, aggCal: null };
+        return { yfInterval: '1m', yfRange: '7d', aggSec: n * 60, aggCal: null };
+      }
+      if (u === 'h') {
+        if (n === 1) return TIMEFRAME_MAP['1h'];
+        return { yfInterval: '1h', yfRange: n >= 8 ? '2y' : '1y', aggSec: n * 3600, aggCal: null };
+      }
+      if (u === 'd') {
+        if (n === 1) return TIMEFRAME_MAP['1d'];
+        return { yfInterval: '1d', yfRange: n >= 5 ? '10y' : '5y', aggSec: 0, aggCal: `${n}d` };
+      }
+      if (u === 'w') {
+        if (n === 1) return TIMEFRAME_MAP['1w'];
+        return { yfInterval: '1wk', yfRange: '10y', aggSec: 0, aggCal: `${n}w` };
+      }
+      if (u === 'M') {
+        return { yfInterval: '1mo', yfRange: 'max', aggSec: 0, aggCal: `${n}M` };
+      }
+      return TIMEFRAME_MAP['1h'];
+    }
+
+    async function fetchCandles(sym, tf, timeoutMs = 20000) {
+      const resolved = resolveSymbol(sym);
+      if (!resolved) throw new Error('Unsupported market symbol: ' + sym);
+      const spec = getMapSpec(tf);
+
+      // ^CASE30 quirk: Yahoo returns only 1 bar for interval=1d / 1wk; fetch 1h 2y directly and aggregate cleanly
+      if (resolved.yahooSymbol === '^CASE30' && spec.aggCal) {
+        const isLongCal = /M$/.test(spec.aggCal) || (parseInt(spec.aggCal, 10) >= 3 && /w$/.test(spec.aggCal));
+        const hourlyRaw = await fetchYahooChartRaw('^CASE30', isLongCal ? '1d' : '1h', isLongCal ? '10y' : '2y', timeoutMs);
+        const parsedH = parseCleanBars(hourlyRaw);
+        const bars = aggregateCalendarBars(parsedH.bars, spec.aggCal);
+        if (!bars.length) throw new Error('No valid OHLCV candles returned for ^CASE30');
+        const quote = computeQuoteSnapshot(resolved, parsedH.meta, bars, '2y', bars);
+        return { resolved, meta: parsedH.meta, candles: bars, quote };
+      }
+
+      const raw = await fetchYahooChartRaw(resolved.yahooSymbol, spec.yfInterval, spec.yfRange, timeoutMs);
+      let { meta, bars } = parseCleanBars(raw);
+      let usedDailyFallback = null;
+
+      if (resolved.yahooSymbol.endsWith('.CA') && bars.length < 25 && spec.yfInterval !== '1d' && spec.yfInterval !== '1wk' && spec.yfInterval !== '1mo') {
+        // .CA equities on Yahoo only carry daily history; fall back to 1d 2y so indicators (EMA 169, MACD, RSI, SMC+) have full history
+        try {
+          const dailyRaw = await fetchYahooChartRaw(resolved.yahooSymbol, '1d', '2y', timeoutMs);
+          const parsedD = parseCleanBars(dailyRaw);
+          if (parsedD.bars.length > bars.length) {
+            meta = parsedD.meta || meta;
+            bars = parsedD.bars;
+            usedDailyFallback = parsedD.bars;
+          }
+        } catch (_) {}
+      }
+
+      if (spec.aggSec && bars.length && !usedDailyFallback) {
+        bars = aggregateFixedBars(bars, spec.aggSec);
+      } else if (spec.aggCal && bars.length && !/^1[dw]$/.test(spec.aggCal)) {
+        bars = aggregateCalendarBars(bars, spec.aggCal);
+      }
+
+      if (!bars.length) {
+        throw new Error('No valid OHLCV candles returned for ' + resolved.yahooSymbol);
+      }
+
+      // Cap very dense intraday series (e.g. 5000+ 1m/5m/1h bars) to 1500 bars for snappy mobile Pine & chart rendering
+      if (bars.length > 1500 && !spec.aggCal) {
+        bars = bars.slice(-1500);
+      }
+
+      const quote = computeQuoteSnapshot(resolved, meta, bars, spec.yfRange, usedDailyFallback || (spec.yfInterval === '1d' ? bars : null));
+      return { resolved, meta, candles: bars, quote };
+    }
+
+    async function pollLive(sym, tf, timeoutMs = 8000) {
+      const resolved = resolveSymbol(sym);
+      if (!resolved) return null;
+      const spec = getMapSpec(tf);
+
+      let pollIv = spec.yfInterval;
+      let pollRng = spec.yfInterval === '1mo' ? '6mo' : (spec.yfInterval === '1wk' ? '1mo' : '5d');
+      if (resolved.yahooSymbol === '^CASE30' && spec.aggCal) {
+        pollIv = '1h';
+        pollRng = /M$/.test(spec.aggCal) ? '6mo' : (/w$/.test(spec.aggCal) ? '1mo' : '5d');
+      } else if (resolved.yahooSymbol.endsWith('.CA')) {
+        pollIv = '1d';
+        pollRng = /M$/.test(spec.aggCal || '') ? '6mo' : '1mo';
+      }
+
+      const raw = await fetchYahooChartRaw(resolved.yahooSymbol, pollIv, pollRng, timeoutMs);
+      let { meta, bars } = parseCleanBars(raw);
+
+      if (resolved.yahooSymbol === '^CASE30' && spec.aggCal) {
+        bars = aggregateCalendarBars(bars, spec.aggCal);
+      } else if (spec.aggSec && pollIv !== '1d') {
+        bars = aggregateFixedBars(bars, spec.aggSec);
+      } else if (spec.aggCal && !/^1[dw]$/.test(spec.aggCal)) {
+        bars = aggregateCalendarBars(bars, spec.aggCal);
+      }
+
+      if (!bars.length) return null;
+      const quote = computeQuoteSnapshot(resolved, meta, bars, pollRng, pollIv === '1d' ? bars : null);
+
+      // Keep developing bar synced with fresh regularMarketPrice when available
+      const last = bars[bars.length - 1];
+      if (last && Number.isFinite(quote.price) && quote.price > 0) {
+        const cloned = Object.assign({}, last, {
+          close: quote.price,
+          high: Math.max(last.high, quote.price),
+          low: Math.min(last.low, quote.price)
+        });
+        bars[bars.length - 1] = cloned;
+      }
+
+      return { resolved, quote, tailCandles: bars.slice(-5) };
+    }
+
+    async function fetchQuote(sym, { force = false, timeoutMs = 8000 } = {}) {
+      const resolved = resolveSymbol(sym);
+      if (!resolved) return null;
+      const cached = quoteCache.get(resolved.symbol);
+      if (!force && cached && (Date.now() - cached.ts) < 4500) {
+        return cached;
+      }
+      if (inflightQuotes.has(resolved.symbol)) {
+        return inflightQuotes.get(resolved.symbol);
+      }
+      const p = (async () => {
+        try {
+          // 1h/5d gives reliable meta.previousClose for Forex, Metals, and ^CASE30; 1d/5d works for .CA stocks
+          const iv = (resolved.yahooSymbol.endsWith('.CA')) ? '1d' : '1h';
+          const raw = await fetchYahooChartRaw(resolved.yahooSymbol, iv, '5d', timeoutMs);
+          const { meta, bars } = parseCleanBars(raw);
+          return computeQuoteSnapshot(resolved, meta, bars, '5d', iv === '1d' ? bars : null);
+        } finally {
+          inflightQuotes.delete(resolved.symbol);
+        }
+      })();
+      inflightQuotes.set(resolved.symbol, p);
+      return p;
+    }
+
+    async function fetchPresetQuotes(symbols = ALL_PRESETS.map(p => p.symbol), opts = {}) {
+      let targetList = symbols;
+      if (typeof symbols === 'string') {
+        const cat = symbols.toLowerCase();
+        if (cat === 'egx') targetList = EGX_PRESETS.map(p => p.symbol);
+        else if (cat === 'forex') targetList = FOREX_PRESETS.map(p => p.symbol);
+        else if (cat === 'metals') targetList = METALS_PRESETS.map(p => p.symbol);
+        else targetList = ALL_PRESETS.map(p => p.symbol);
+      }
+      const list = [...new Set(Array.isArray(targetList) ? targetList : [])];
+      const results = new Map();
+      let idx = 0;
+      const concurrency = Math.min(5, Math.max(1, list.length));
+      const workers = new Array(concurrency).fill(0).map(async () => {
+        while (idx < list.length) {
+          const s = list[idx++];
+          try {
+            const q = await fetchQuote(s, opts);
+            if (q) {
+              results.set(s, q);
+              if (typeof opts.onQuote === 'function') {
+                try { opts.onQuote(s, q); } catch (_) {}
+              }
+            }
+          } catch (_) {}
+        }
+      });
+      await Promise.all(workers);
+      return results;
+    }
+
+    function getCachedQuote(sym) {
+      const r = resolveSymbol(sym);
+      if (!r) return null;
+      return quoteCache.get(r.symbol) || quoteCache.get(r.yahooSymbol) || null;
+    }
+
+    return {
+      PRESETS: EGX_PRESETS,
+      EGX_PRESETS,
+      EGX30_PRESETS,
+      EGX70_PRESETS,
+      FOREX_PRESETS,
+      METALS_PRESETS,
+      ALL_PRESETS,
+      isEgxSymbol,
+      getSymbolCategory,
+      getPrecision,
+      normalizeInputSymbol,
+      resolveSymbol,
+      fetchCandles,
+      pollLive,
+      fetchQuote,
+      fetchPresetQuotes,
+      getCachedQuote
+    };
+  }
+
+  window.cqEgxProvider = initEgxProvider();
+
+  /* =========================================================
+     UNIFIED TRADINGVIEW-STYLE CIRCULAR SYMBOL AVATAR RESOLVER
+     ========================================================= */
+  const CRYPTO_ASSET_NAMES = {
+    BTC: 'Bitcoin', ETH: 'Ethereum', SOL: 'Solana', BNB: 'BNB', XRP: 'XRP',
+    ADA: 'Cardano', DOGE: 'Dogecoin', PEPE: 'Pepe', ENA: 'Ethena',
+    THETA: 'Theta Network', AVAX: 'Avalanche', LINK: 'Chainlink', DOT: 'Polkadot',
+    MATIC: 'Polygon', POL: 'Polygon', TRX: 'TRON', TON: 'Toncoin', SUI: 'Sui',
+    SHIB: 'Shiba Inu', LTC: 'Litecoin', BCH: 'Bitcoin Cash', UNI: 'Uniswap',
+    NEAR: 'NEAR Protocol', APT: 'Aptos', ARB: 'Arbitrum', OP: 'Optimism',
+    ATOM: 'Cosmos', XLM: 'Stellar', FIL: 'Filecoin', AAVE: 'Aave',
+    INJ: 'Injective', RENDER: 'Render', FET: 'Fetch.ai', WIF: 'dogwifhat',
+    BONK: 'Bonk', FLOKI: 'Floki', SEI: 'Sei', TIA: 'Celestia', JUP: 'Jupiter',
+    ICP: 'Internet Computer', ETC: 'Ethereum Classic', HBAR: 'Hedera',
+    ALGO: 'Algorand', VET: 'VeChain', GRT: 'The Graph', RUNE: 'THORChain',
+    MKR: 'Maker', LDO: 'Lido DAO', STX: 'Stacks', IMX: 'Immutable',
+    GALA: 'Gala', SAND: 'The Sandbox', MANA: 'Decentraland', AXS: 'Axie Infinity',
+    ORDI: 'ORDI', BOME: 'BOOK OF MEME', NOT: 'Notcoin', PAXG: 'PAX Gold'
+  };
+
+  const CRYPTO_BRAND_COLORS = {
+    BTC: ['#F7931A', '#FFFFFF'], ETH: ['#627EEA', '#FFFFFF'], SOL: ['#0B0E14', '#14F195'],
+    BNB: ['#F3BA2F', '#131722'], XRP: ['#181A20', '#FFFFFF'], ADA: ['#0099FF', '#FFFFFF'],
+    DOGE: ['#C2A633', '#FFFFFF'], PEPE: ['#3D9947', '#FFFFFF'], ENA: ['#1F2937', '#FFFFFF'],
+    THETA: ['#2AB8E6', '#FFFFFF'], AVAX: ['#E84142', '#FFFFFF'], LINK: ['#2A5ADA', '#FFFFFF'],
+    DOT: ['#E6007A', '#FFFFFF'], MATIC: ['#8247E5', '#FFFFFF'], POL: ['#8247E5', '#FFFFFF'],
+    TRX: ['#EB0029', '#FFFFFF'], TON: ['#0098EA', '#FFFFFF'], SUI: ['#4DA2FF', '#FFFFFF'],
+    SHIB: ['#FFA409', '#131722'], LTC: ['#345D9D', '#FFFFFF'], UNI: ['#FF007A', '#FFFFFF'],
+    NEAR: ['#111827', '#00EC97'], APT: ['#111827', '#FFFFFF'], ARB: ['#28A0F0', '#FFFFFF'],
+    OP: ['#FF0420', '#FFFFFF'], ATOM: ['#2E3148', '#FFFFFF'], AAVE: ['#B6509E', '#FFFFFF']
+  };
+
+  const EGX_BRAND_MAP = {
+    EGX30: { bg: '#0E7490', fg: '#FFFFFF', code: '30', name: 'EGX 30 Benchmark Index' },
+    COMI:  { bg: '#004B87', fg: '#FFFFFF', code: 'CIB', name: 'Commercial International Bank (CIB)' },
+    TMGH:  { bg: '#8B6F47', fg: '#FFFFFF', code: 'TMG', name: 'Talaat Moustafa Group' },
+    HRHO:  { bg: '#C8102E', fg: '#FFFFFF', code: 'EFG', name: 'EFG Holding' },
+    SWDY:  { bg: '#D92D20', fg: '#FFFFFF', code: 'SWD', name: 'Elsewedy Electric' },
+    EAST:  { bg: '#B45309', fg: '#FFFFFF', code: 'EST', name: 'Eastern Company' },
+    FWRY:  { bg: '#F59E0B', fg: '#0F172A', code: 'FWR', name: 'Fawry for Banking Technology' },
+    EFIH:  { bg: '#1D4ED8', fg: '#FFFFFF', code: 'EFN', name: 'e-finance Investment Group' },
+    ABUK:  { bg: '#059669', fg: '#FFFFFF', code: 'ABU', name: 'Abu Qir Fertilizers' },
+    ETEL:  { bg: '#7C3AED', fg: '#FFFFFF', code: 'WE',  name: 'Telecom Egypt' },
+    MTIE:  { bg: '#0284C7', fg: '#FFFFFF', code: 'MTI', name: 'MM Group for Industry' },
+    SVCE:  { bg: '#64748B', fg: '#FFFFFF', code: 'SVC', name: 'South Valley Cement' },
+    EGCH:  { bg: '#0D9488', fg: '#FFFFFF', code: 'KIM', name: 'Egyptian Chemical Industries (KIMA)' },
+    CERA:  { bg: '#B91C1C', fg: '#FFFFFF', code: 'CER', name: 'Arabia Ceramic' }
+  };
+
+  const FALLBACK_CORP_PALETTE = [
+    ['#1E40AF', '#FFFFFF'], ['#0F766E', '#FFFFFF'], ['#9333EA', '#FFFFFF'],
+    ['#B45309', '#FFFFFF'], ['#BE123C', '#FFFFFF'], ['#0369A1', '#FFFFFF'],
+    ['#4338CA', '#FFFFFF'], ['#15803D', '#FFFFFF']
+  ];
+
+  function hashBrandPair(str) {
+    let h = 0;
+    const s = String(str || '');
+    for (let i = 0; i < s.length; i++) h = ((h << 5) - h + s.charCodeAt(i)) | 0;
+    return FALLBACK_CORP_PALETTE[Math.abs(h) % FALLBACK_CORP_PALETTE.length];
+  }
+
+  let cqSvgClipUid = 0;
+
+  function renderCurrencyFlagSvg(code) {
+    const c = String(code || 'USD').toUpperCase();
+    const uid = 'cqf' + (++cqSvgClipUid);
+    let inner = '';
+    if (c === 'USD') {
+      inner = `<rect width="24" height="24" fill="#B22234"/>` +
+        `<rect y="3.5" width="24" height="2.4" fill="#FFF"/><rect y="8.3" width="24" height="2.4" fill="#FFF"/>` +
+        `<rect y="13.1" width="24" height="2.4" fill="#FFF"/><rect y="17.9" width="24" height="2.4" fill="#FFF"/>` +
+        `<rect width="11.5" height="12" fill="#3C3B6E"/>` +
+        `<circle cx="3.5" cy="3.5" r="0.9" fill="#FFF"/><circle cx="7.5" cy="3.5" r="0.9" fill="#FFF"/>` +
+        `<circle cx="5.5" cy="6" r="0.9" fill="#FFF"/><circle cx="3.5" cy="8.5" r="0.9" fill="#FFF"/><circle cx="7.5" cy="8.5" r="0.9" fill="#FFF"/>`;
+    } else if (c === 'EUR') {
+      inner = `<rect width="24" height="24" fill="#003399"/>` +
+        `<circle cx="12" cy="5.5" r="1.1" fill="#FFCC00"/><circle cx="16.6" cy="7.4" r="1.1" fill="#FFCC00"/>` +
+        `<circle cx="18.5" cy="12" r="1.1" fill="#FFCC00"/><circle cx="16.6" cy="16.6" r="1.1" fill="#FFCC00"/>` +
+        `<circle cx="12" cy="18.5" r="1.1" fill="#FFCC00"/><circle cx="7.4" cy="16.6" r="1.1" fill="#FFCC00"/>` +
+        `<circle cx="5.5" cy="12" r="1.1" fill="#FFCC00"/><circle cx="7.4" cy="7.4" r="1.1" fill="#FFCC00"/>`;
+    } else if (c === 'GBP') {
+      inner = `<rect width="24" height="24" fill="#012169"/>` +
+        `<path d="M0 0L24 24M24 0L0 24" stroke="#FFF" stroke-width="4"/>` +
+        `<path d="M0 0L24 24M24 0L0 24" stroke="#C8102E" stroke-width="2"/>` +
+        `<path d="M12 0V24M0 12H24" stroke="#FFF" stroke-width="6"/>` +
+        `<path d="M12 0V24M0 12H24" stroke="#C8102E" stroke-width="3.5"/>`;
+    } else if (c === 'JPY') {
+      inner = `<rect width="24" height="24" fill="#FFFFFF"/><circle cx="12" cy="12" r="5.6" fill="#BC002D"/>`;
+    } else if (c === 'CHF') {
+      inner = `<rect width="24" height="24" fill="#D52B1E"/>` +
+        `<rect x="10" y="5.5" width="4" height="13" fill="#FFF"/><rect x="5.5" y="10" width="13" height="4" fill="#FFF"/>`;
+    } else if (c === 'CAD') {
+      inner = `<rect width="24" height="24" fill="#FFF"/>` +
+        `<rect width="6" height="24" fill="#FF0000"/><rect x="18" width="6" height="24" fill="#FF0000"/>` +
+        `<path d="M12 6.5L13.4 9.8L16.2 9L14.5 11.8L16.5 13L13.2 13.8L12.8 16.8L12 15.2L11.2 16.8L10.8 13.8L7.5 13L9.5 11.8L7.8 9L10.6 9.8Z" fill="#FF0000"/>`;
+    } else if (c === 'AUD' || c === 'NZD') {
+      const starCol = c === 'AUD' ? '#FFFFFF' : '#CC142B';
+      inner = `<rect width="24" height="24" fill="#012169"/>` +
+        `<rect width="12" height="12" fill="#012169"/>` +
+        `<path d="M0 0L12 12M12 0L0 12" stroke="#FFF" stroke-width="2"/><path d="M6 0V12M0 6H12" stroke="#FFF" stroke-width="3"/>` +
+        `<path d="M6 0V12M0 6H12" stroke="#C8102E" stroke-width="1.6"/>` +
+        `<circle cx="18" cy="7" r="1.4" fill="${starCol}"/><circle cx="16.5" cy="13.5" r="1.4" fill="${starCol}"/><circle cx="19" cy="17.5" r="1.4" fill="${starCol}"/>`;
+    } else if (c === 'EGP') {
+      inner = `<rect width="24" height="8" fill="#CE1126"/><rect y="8" width="24" height="8" fill="#FFFFFF"/>` +
+        `<rect y="16" width="24" height="8" fill="#111111"/><circle cx="12" cy="12" r="2.2" fill="#C09300"/>`;
+    } else if (c === 'SAR') {
+      inner = `<rect width="24" height="24" fill="#006C35"/>` +
+        `<rect x="6" y="14.5" width="12" height="1.8" rx="0.9" fill="#FFF"/><path d="M7.5 9.5H16.5" stroke="#FFF" stroke-width="2" stroke-linecap="round"/>`;
+    } else if (c === 'AED') {
+      inner = `<rect x="6" width="18" height="8" fill="#00732F"/><rect x="6" y="8" width="18" height="8" fill="#FFFFFF"/>` +
+        `<rect x="6" y="16" width="18" height="8" fill="#111111"/><rect width="7" height="24" fill="#FF0000"/>`;
+    } else if (c === 'TRY') {
+      inner = `<rect width="24" height="24" fill="#E30A17"/><circle cx="10.8" cy="12" r="4.8" fill="#FFF"/>` +
+        `<circle cx="12.2" cy="12" r="3.8" fill="#E30A17"/><circle cx="15.8" cy="12" r="1.5" fill="#FFF"/>`;
+    } else if (c === 'CNY') {
+      inner = `<rect width="24" height="24" fill="#DE2910"/><circle cx="7.5" cy="7.5" r="2.6" fill="#FFDE00"/>` +
+        `<circle cx="12.5" cy="5.5" r="0.9" fill="#FFDE00"/><circle cx="13.8" cy="8.5" r="0.9" fill="#FFDE00"/><circle cx="12" cy="11.2" r="0.9" fill="#FFDE00"/>`;
+    } else {
+      const [bg, fg] = hashBrandPair(c);
+      inner = `<rect width="24" height="24" fill="${bg}"/>` +
+        `<text x="12" y="15.2" text-anchor="middle" font-family="Inter,sans-serif" font-size="9" font-weight="800" fill="${fg}">${escapeHtml(c.slice(0, 2))}</text>`;
+    }
+    return `<svg viewBox="0 0 24 24" aria-hidden="true"><defs><clipPath id="${uid}"><circle cx="12" cy="12" r="12"/></clipPath></defs><g clip-path="url(#${uid})">${inner}</g></svg>`;
+  }
+
+  function renderMetalBullionSvg(kind) {
+    if (kind === 'XAU' || kind === 'GOLD' || kind === 'GC=F') {
+      return {
+        bg: 'linear-gradient(145deg, #E8B931 0%, #D4A017 55%, #A6790A 100%)',
+        fg: '#FFFFFF',
+        code: 'AU',
+        svg: `<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 17.5L7 12.5H17L19 17.5H5Z" fill="#FFF7D6" stroke="#8F6500" stroke-width="0.9" stroke-linejoin="round"/><path d="M7.5 11.5L9.3 6.8H14.7L16.5 11.5H7.5Z" fill="#FFFFFF" stroke="#8F6500" stroke-width="0.9" stroke-linejoin="round"/></svg>`
+      };
+    }
+    if (kind === 'XAG' || kind === 'SILVER' || kind === 'SI=F') {
+      return {
+        bg: 'linear-gradient(145deg, #B4C0D0 0%, #8E9BAE 55%, #657285 100%)',
+        fg: '#FFFFFF',
+        code: 'AG',
+        svg: `<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 17.5L7 12.5H17L19 17.5H5Z" fill="#E9EEF5" stroke="#4B5563" stroke-width="0.9" stroke-linejoin="round"/><path d="M7.5 11.5L9.3 6.8H14.7L16.5 11.5H7.5Z" fill="#FFFFFF" stroke="#4B5563" stroke-width="0.9" stroke-linejoin="round"/></svg>`
+      };
+    }
+    if (kind === 'XPT' || kind === 'PLATINUM' || kind === 'PL=F') {
+      return {
+        bg: 'linear-gradient(145deg, #9BB0C4 0%, #6E7F91 55%, #4B5968 100%)',
+        fg: '#FFFFFF',
+        code: 'PT',
+        svg: `<svg viewBox="0 0 24 24" aria-hidden="true"><polygon points="12,4.5 18.5,10 12,19.5 5.5,10" fill="none" stroke="#FFFFFF" stroke-width="1.7" stroke-linejoin="round"/><line x1="5.5" y1="10" x2="18.5" y2="10" stroke="#FFFFFF" stroke-width="1.4"/></svg>`
+      };
+    }
+    if (kind === 'XPD' || kind === 'PALLADIUM' || kind === 'PA=F') {
+      return {
+        bg: 'linear-gradient(145deg, #8692B0 0%, #636E8A 55%, #465068 100%)',
+        fg: '#FFFFFF',
+        code: 'PD',
+        svg: `<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 16.5L8.2 11.5H15.8L18 16.5H6Z" fill="#E5E9F2" stroke="#374151" stroke-width="0.9" stroke-linejoin="round"/><text x="12" y="10" text-anchor="middle" font-family="Inter,sans-serif" font-size="6.5" font-weight="800" fill="#FFFFFF">Pd</text></svg>`
+      };
+    }
+    return {
+      bg: 'linear-gradient(145deg, #D9824C 0%, #B86B3B 55%, #844520 100%)',
+      fg: '#FFFFFF',
+      code: 'CU',
+      svg: `<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5.5 16.5L7.6 11.5H16.4L18.5 16.5H5.5Z" fill="#FFE4D1" stroke="#6B3414" stroke-width="0.9" stroke-linejoin="round"/><path d="M8.2 10.5L9.8 6.8H14.2L15.8 10.5H8.2Z" fill="#FFF3EB" stroke="#6B3414" stroke-width="0.9" stroke-linejoin="round"/></svg>`
+    };
+  }
+
+  function extractCryptoBaseQuote(rawSym, meta) {
+    const clean = String(rawSym || '').toUpperCase().trim();
+    if (meta && meta.baseAsset && meta.quoteAsset) {
+      return { base: String(meta.baseAsset).toUpperCase(), quote: String(meta.quoteAsset).toUpperCase() };
+    }
+    const m = clean.match(/^([A-Z0-9]{2,12}?)(USDT|USDC|FDUSD|BUSD|TUSD|BTC|ETH|BNB|USD)$/);
+    if (m) return { base: m[1], quote: m[2] };
+    return { base: clean, quote: 'USDT' };
+  }
+
+  function getSymbolDisplayInfo(sym, meta) {
+    const clean = String(sym || '').toUpperCase().trim();
+    const resolved = window.cqEgxProvider?.resolveSymbol?.(clean);
+    if (resolved) {
+      let desc = resolved.desc || resolved.displayTitle || resolved.symbol;
+      if (resolved.category === 'egx') {
+        const brand = EGX_BRAND_MAP[resolved.baseAsset];
+        if (brand && brand.name) desc = brand.name;
+      } else if (resolved.category === 'metals') {
+        if (resolved.yahooSymbol === 'GC=F') desc = 'Gold Spot / U.S. Dollar';
+        else if (resolved.yahooSymbol === 'SI=F') desc = 'Silver Spot / U.S. Dollar';
+        else if (resolved.yahooSymbol === 'PL=F') desc = 'Platinum / U.S. Dollar';
+        else if (resolved.yahooSymbol === 'PA=F') desc = 'Palladium / U.S. Dollar';
+        else if (resolved.yahooSymbol === 'HG=F') desc = 'Copper / U.S. Dollar';
+      }
+      return {
+        symbol: resolved.symbol,
+        category: resolved.category,
+        baseAsset: resolved.baseAsset,
+        quoteAsset: resolved.quoteAsset,
+        desc,
+        badge: 'D'
+      };
+    }
+    const { base, quote } = extractCryptoBaseQuote(clean, meta);
+    const baseName = CRYPTO_ASSET_NAMES[base] || base;
+    const quoteName = quote === 'USDT' ? 'TetherUS' : quote;
+    return {
+      symbol: clean,
+      category: 'crypto',
+      baseAsset: base,
+      quoteAsset: quote,
+      desc: `${baseName} / ${quoteName}`,
+      badge: ''
+    };
+  }
+
+  function getSymbolAvatarHtml(sym, meta) {
+    const clean = String(sym || '').toUpperCase().trim();
+    const resolved = window.cqEgxProvider?.resolveSymbol?.(clean);
+
+    // 1. Precious Metals & Commodities
+    if (resolved && resolved.category === 'metals') {
+      if (['GC=F', 'SI=F', 'PL=F', 'PA=F', 'HG=F'].includes(resolved.yahooSymbol)) {
+        const spec = renderMetalBullionSvg(resolved.baseAsset);
+        return `<span class="cq-sym-avatar cq-sym-avatar--metal" style="--cq-av-bg:${spec.bg};--cq-av-fg:${spec.fg}"><span class="cq-av-sr">${escapeHtml(spec.code)}</span>${spec.svg}</span>`;
+      }
+      const [bg, fg] = hashBrandPair(resolved.baseAsset);
+      const code = resolved.baseAsset.slice(0, 3);
+      return `<span class="cq-sym-avatar cq-sym-avatar--stock" style="--cq-av-bg:${bg};--cq-av-fg:${fg}"><span class="cq-sym-avatar-fallback${code.length >= 3 ? ' is-sm' : ''}">${escapeHtml(code)}</span></span>`;
+    }
+
+    // 2. Forex Currency Pairs (Overlapping Dual-Currency Circular Flags)
+    if (resolved && resolved.category === 'forex') {
+      const base = resolved.baseAsset || 'USD';
+      const quote = resolved.quoteAsset || 'USD';
+      const srCode = (base.slice(0, 1) + quote.slice(0, 1)).toUpperCase();
+      return `<span class="cq-sym-avatar cq-sym-avatar--forex"><span class="cq-av-sr">${escapeHtml(srCode)}</span><span class="cq-fx-dual"><span class="cq-fx-flag cq-fx-flag--base">${renderCurrencyFlagSvg(base)}</span><span class="cq-fx-flag cq-fx-flag--quote">${renderCurrencyFlagSvg(quote)}</span></span></span>`;
+    }
+
+    // 3. Egyptian Stocks (EGX:* / *.CA) & Equities
+    if (resolved && resolved.category === 'egx') {
+      const ticker = resolved.baseAsset || clean.replace(/^EGX:/, '').replace(/\.CA$/, '');
+      const brand = EGX_BRAND_MAP[ticker];
+      const [bg, fg] = brand ? [brand.bg, brand.fg] : hashBrandPair(ticker);
+      const code = brand ? brand.code : ticker.slice(0, 4);
+      if (ticker === 'EGX30') {
+        const svg = `<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 17V13M9.5 17V10M14 17V7.5M18.5 17V5" stroke="#FFFFFF" stroke-width="2.2" stroke-linecap="round"/></svg>`;
+        return `<span class="cq-sym-avatar cq-sym-avatar--egx" style="--cq-av-bg:${bg};--cq-av-fg:${fg}"><span class="cq-av-sr">30</span>${svg}</span>`;
+      }
+      return `<span class="cq-sym-avatar cq-sym-avatar--egx" style="--cq-av-bg:${bg};--cq-av-fg:${fg}"><span class="cq-sym-avatar-fallback${code.length >= 3 ? ' is-sm' : ''}${code.length >= 4 ? ' is-xs' : ''}">${escapeHtml(code)}</span></span>`;
+    }
+
+    // 4. Crypto Assets (CoinCap @2x PNG -> spothq PNG -> styled brand monogram)
+    const { base } = extractCryptoBaseQuote(clean, meta);
+    const safeBase = base.replace(/[^A-Z0-9]/g, '');
+    const baseLower = safeBase.toLowerCase();
+    const [bg, fg] = CRYPTO_BRAND_COLORS[safeBase] || hashBrandPair(safeBase);
+    const mono = safeBase.slice(0, safeBase.length <= 3 ? 3 : 2) || '?';
+    const coinCapUrl = `https://assets.coincap.io/assets/icons/${baseLower}@2x.png`;
+    const spothqUrl = `https://raw.githubusercontent.com/spothq/cryptocurrency-icons/master/128/color/${baseLower}.png`;
+    const onErr = `if(!this.dataset.fb){this.dataset.fb='1';this.src='${spothqUrl}';}else{this.style.display='none';}`;
+    return `<span class="cq-sym-avatar cq-sym-avatar--crypto" style="--cq-av-bg:${bg};--cq-av-fg:${fg}"><span class="cq-sym-avatar-fallback${mono.length >= 3 ? ' is-sm' : ''}">${escapeHtml(mono)}</span>${baseLower ? `<img class="cq-sym-avatar-img" src="${coinCapUrl}" alt="" loading="lazy" decoding="async" referrerpolicy="no-referrer" onerror="${onErr}" />` : ''}</span>`;
+  }
+
+  window.getSymbolAvatarHtml = getSymbolAvatarHtml;
+  window.cqSymbolAvatar = {
+    getSymbolAvatarHtml,
+    getSymbolDisplayInfo
+  };
+
+  function initMobileEgxMarketUi() {
+    const egx = window.cqEgxProvider;
+    if (!egx) return;
+
+    let wlFilterMode = 'all'; // 'all' | 'crypto' | 'egx' | 'forex' | 'metals'
+    let searchFilterMode = 'all'; // 'all' | 'crypto' | 'egx' | 'forex' | 'metals'
+    let exploreFilterMode = 'all'; // 'all' | 'metals' | 'forex' | 'egx'
+    let customSearchTimer = null;
+    let wlCustomSearchTimer = null;
+
+    function fmtMarketPrice(sym, n) {
+      const num = Number(n);
+      if (!Number.isFinite(num)) return '—';
+      const prec = egx.getPrecision(sym, num);
+      return num.toLocaleString('en-US', { minimumFractionDigits: prec, maximumFractionDigits: prec });
+    }
+
+    function fmtMarketChg(sym, n, refPrice) {
+      const num = Number(n);
+      if (!Number.isFinite(num)) return '—';
+      const prec = egx.getPrecision(sym, refPrice != null ? refPrice : num);
+      return (num >= 0 ? '+' : '') + num.toLocaleString('en-US', { minimumFractionDigits: prec, maximumFractionDigits: prec });
+    }
+
+    function fmtPct(n) {
+      if (!Number.isFinite(Number(n))) return '—';
+      const v = Number(n);
+      return (v >= 0 ? '+' : '') + v.toFixed(2) + '%';
+    }
+
+    function openSymbolFromMobile(sym) {
+      if (typeof window.selectSymbol === 'function') {
+        window.selectSymbol(sym);
+      } else {
+        const sel = document.getElementById('symbolSelect');
+        if (sel) {
+          if (![...sel.options].some(o => o.value === sym)) {
+            const opt = document.createElement('option');
+            opt.value = sym;
+            opt.textContent = sym;
+            sel.appendChild(opt);
+          }
+          sel.value = sym;
+          sel.dispatchEvent(new Event('change', { bubbles: true }));
+        }
+      }
+      if (window.cqMobile) {
+        window.cqMobile.closeSearch?.();
+        window.cqMobile.setTab?.('chart');
+      }
+      if (window.cqLayout && window.innerWidth < 768) {
+        window.cqLayout.closeDrawer?.();
+      }
+    }
+
+    function matchesPresetFilter(p, q) {
+      if (!q) return true;
+      return (
+        p.symbol.includes(q) ||
+        p.yahooSymbol.includes(q) ||
+        p.baseAsset.includes(q) ||
+        p.quoteAsset.includes(q) ||
+        p.displayTitle.toUpperCase().includes(q) ||
+        p.desc.toUpperCase().includes(q) ||
+        (Array.isArray(p.aliases) && p.aliases.some(a => a.includes(q)))
+      );
+    }
+
+    /* ---------------- 1. Mobile Watchlist Filter & Multi-Asset Presets (< 768px) ---------------- */
+    const wlSection = document.querySelector('#panelWatchlist .watchlist-section');
+    const wlSearch = wlSection?.querySelector('.watchlist-search');
+    const wlTable = wlSection?.querySelector('.watchlist-table');
+    const wlBody = document.getElementById('watchlistBody');
+
+    let wlFilterBar = document.getElementById('mobileWatchlistFilterBar');
+    let egxWlSection = document.getElementById('mobileEgxWatchlistSection');
+
+    if (wlSection && wlSearch && !wlFilterBar) {
+      wlFilterBar = document.createElement('div');
+      wlFilterBar.id = 'mobileWatchlistFilterBar';
+      wlFilterBar.className = 'mobile-wl-filter-bar';
+      wlFilterBar.setAttribute('role', 'tablist');
+      wlFilterBar.setAttribute('aria-label', 'Watchlist market filter');
+      wlFilterBar.innerHTML = `
+        <button type="button" class="mobile-wl-filter-tab active" data-wl-market="all" role="tab" aria-selected="true" data-i18n="watchlist.filter_all">All</button>
+        <button type="button" class="mobile-wl-filter-tab" data-wl-market="crypto" role="tab" aria-selected="false" data-i18n="watchlist.filter_crypto">Crypto</button>
+        <button type="button" class="mobile-wl-filter-tab" data-wl-market="egx" role="tab" aria-selected="false" data-i18n="watchlist.filter_egx">EGX</button>
+        <button type="button" class="mobile-wl-filter-tab" data-wl-market="forex" role="tab" aria-selected="false" data-i18n="watchlist.filter_forex">Forex</button>
+        <button type="button" class="mobile-wl-filter-tab" data-wl-market="metals" role="tab" aria-selected="false" data-i18n="watchlist.filter_metals">Metals</button>
+      `;
+      wlSearch.insertAdjacentElement('afterend', wlFilterBar);
+      if (window.cqI18n && typeof window.cqI18n.applyTranslations === 'function') {
+        window.cqI18n.applyTranslations(wlFilterBar);
+      }
+    }
+
+    if (wlSection && !egxWlSection) {
+      egxWlSection = document.createElement('div');
+      egxWlSection.id = 'mobileEgxWatchlistSection';
+      egxWlSection.className = 'mobile-egx-wl-section';
+      wlSection.appendChild(egxWlSection);
+    }
+
+    function applyWatchlistRowFilter() {
+      if (!wlBody || window.innerWidth >= 768) {
+        if (wlTable) wlTable.style.display = '';
+        wlBody?.querySelectorAll('tr.wl-row').forEach(tr => { tr.style.display = ''; });
+        return;
+      }
+      const rows = [...wlBody.querySelectorAll('tr.wl-row')];
+      let visibleCount = 0;
+      rows.forEach(tr => {
+        const s = tr.dataset.symbol || '';
+        const cat = egx.getSymbolCategory(s);
+        const show = wlFilterMode === 'all' || cat === wlFilterMode;
+        tr.style.display = show ? '' : 'none';
+        if (show) visibleCount++;
+      });
+      if (wlTable) {
+        wlTable.style.display = (wlFilterMode !== 'all' && wlFilterMode !== 'crypto' && visibleCount === 0) ? 'none' : '';
+      }
+      if (egxWlSection) {
+        egxWlSection.hidden = wlFilterMode === 'crypto';
+      }
+    }
+
+    function renderWatchlistPresetGroup(title, badge, presets, filterText, customMatch) {
+      const items = presets.filter(p => matchesPresetFilter(p, filterText)).map(p => Object.assign({}, p));
+      if (customMatch && !items.some(p => p.symbol === customMatch.symbol || p.yahooSymbol === customMatch.yahooSymbol)) {
+        items.unshift(customMatch);
+      }
+      if (!items.length && !filterText) return '';
+      const curSym = String(window.symbol || '').toUpperCase();
+      return `
+        <div class="mobile-wl-preset-group">
+          <div class="mobile-egx-sec-head">
+            <span class="mobile-egx-sec-title">${escapeHtml(title)}</span>
+            <span class="mobile-egx-currency-badge">${escapeHtml(badge)}</span>
+          </div>
+          ${items.length ? `<table class="watchlist-table mobile-egx-table" aria-label="${escapeHtml(title)}">
+            <tbody>
+              ${items.map(p => {
+                const q = egx.getCachedQuote(p.symbol);
+                const hasQ = q && Number.isFinite(q.price);
+                const cls = hasQ ? (q.change >= 0 ? 'positive' : 'negative') : '';
+                const isFav = !!(window.cqFavorites && window.cqFavorites.has(p.symbol));
+                const isActive = curSym === p.symbol || curSym === p.yahooSymbol;
+                const info = getSymbolDisplayInfo(p.symbol, p);
+                const avatar = getSymbolAvatarHtml(p.symbol, p);
+                return `
+                  <tr class="wl-row mobile-egx-wl-row${isActive ? ' active' : ''}" data-egx-sym="${escapeHtml(p.symbol)}">
+                    <td class="wl-symbol">
+                      <button type="button" class="wl-fav-btn${isFav ? ' active' : ''}" data-egx-fav="${escapeHtml(p.symbol)}" aria-label="${isFav ? 'Remove' : 'Save'} ${escapeHtml(p.symbol)}">${isFav ? '★' : '☆'}</button>
+                      <i class="wl-symbol-dot"></i>
+                      <span class="cq-wl-mob-avatar">${avatar}</span>
+                      <div class="cq-wl-mob-title-wrap">
+                        <div class="cq-wl-mob-title-row">
+                          <span>${escapeHtml(p.symbol)}</span>
+                          ${info.badge ? `<span class="cq-wl-badge-d">${escapeHtml(info.badge)}</span>` : ''}
+                        </div>
+                        <small class="cq-wl-mob-desc">${escapeHtml(info.desc)}</small>
+                      </div>
+                    </td>
+                    <td>${hasQ ? fmtMarketPrice(p.symbol, q.price) : '—'}</td>
+                    <td class="${cls}">${hasQ ? fmtMarketChg(p.symbol, q.change, q.price) : '—'}</td>
+                    <td class="${cls}">${hasQ ? fmtPct(q.changePct) : '—'}</td>
+                  </tr>`;
+              }).join('')}
+            </tbody>
+          </table>` : `<div class="mobile-egx-empty">No matching ${escapeHtml(title.toLowerCase())}.</div>`}
+        </div>
+      `;
+    }
+
+    function renderMobileEgxWatchlist() {
+      if (!egxWlSection) return;
+      const filterText = (document.getElementById('wlFilter')?.value || '').trim().toUpperCase();
+      if (wlFilterMode === 'crypto') {
+        applyWatchlistRowFilter();
+        return;
+      }
+
+      const customResolved = filterText ? egx.resolveSymbol(filterText) : null;
+      const parts = [];
+      if (wlFilterMode === 'all' || wlFilterMode === 'metals') {
+        parts.push(renderWatchlistPresetGroup('Metals & Commodities', 'USD', egx.METALS_PRESETS, filterText, customResolved?.category === 'metals' ? customResolved : null));
+      }
+      if (wlFilterMode === 'all' || wlFilterMode === 'forex') {
+        parts.push(renderWatchlistPresetGroup('Forex Pairs', 'FX', egx.FOREX_PRESETS, filterText, customResolved?.category === 'forex' ? customResolved : null));
+      }
+      if (wlFilterMode === 'all' || wlFilterMode === 'egx') {
+        parts.push(renderWatchlistPresetGroup('EGX 30', 'EGP', egx.EGX30_PRESETS, filterText, customResolved?.category === 'egx' ? customResolved : null));
+        parts.push(renderWatchlistPresetGroup('EGX 70', 'EGP', egx.EGX70_PRESETS, filterText, null));
+      }
+
+      egxWlSection.innerHTML = parts.join('') || '<div class="mobile-egx-empty">No matching presets.</div>';
+      applyWatchlistRowFilter();
+
+      if (customResolved && !egx.getCachedQuote(customResolved.symbol)) {
+        clearTimeout(wlCustomSearchTimer);
+        const targetSym = customResolved.symbol;
+        wlCustomSearchTimer = setTimeout(async () => {
+          try {
+            await egx.fetchQuote(targetSym);
+            const curVal = (document.getElementById('wlFilter')?.value || '').trim().toUpperCase();
+            if (curVal && (curVal.includes(customResolved.baseAsset) || curVal === targetSym)) {
+              renderMobileEgxWatchlist();
+            }
+          } catch (_) {}
+        }, 250);
+      }
+    }
+
+    function getActivePresetSymbols(mode) {
+      if (mode === 'egx') return egx.EGX_PRESETS.map(p => p.symbol);
+      if (mode === 'forex') return egx.FOREX_PRESETS.map(p => p.symbol);
+      if (mode === 'metals') return egx.METALS_PRESETS.map(p => p.symbol);
+      return egx.ALL_PRESETS.map(p => p.symbol);
+    }
+
+    wlFilterBar?.addEventListener('click', e => {
+      const btn = e.target.closest('[data-wl-market]');
+      if (!btn) return;
+      wlFilterMode = btn.getAttribute('data-wl-market') || 'all';
+      wlFilterBar.querySelectorAll('.mobile-wl-filter-tab').forEach(t => {
+        const on = t === btn;
+        t.classList.toggle('active', on);
+        t.setAttribute('aria-selected', on ? 'true' : 'false');
+      });
+      renderMobileEgxWatchlist();
+      if (wlFilterMode !== 'crypto') refreshEgxPresetQuotes(false, getActivePresetSymbols(wlFilterMode));
+    });
+
+    egxWlSection?.addEventListener('click', e => {
+      const favBtn = e.target.closest('[data-egx-fav]');
+      if (favBtn) {
+        e.stopPropagation();
+        const s = favBtn.getAttribute('data-egx-fav');
+        window.cqFavorites?.toggle?.(s);
+        renderMobileEgxWatchlist();
+        renderMobileExploreEgx();
+        return;
+      }
+      const row = e.target.closest('[data-egx-sym]');
+      if (row) {
+        openSymbolFromMobile(row.getAttribute('data-egx-sym'));
+      }
+    });
+
+    document.getElementById('wlFilter')?.addEventListener('input', () => {
+      if (window.innerWidth < 768) renderMobileEgxWatchlist();
+    });
+
+    if (wlBody) {
+      const wlObs = new MutationObserver(() => {
+        if (window.innerWidth < 768) applyWatchlistRowFilter();
+      });
+      wlObs.observe(wlBody, { childList: true });
+    }
+
+    /* ---------------- 2. Mobile Explore Presets (Metals, Forex, EGX) (< 768px) ---------------- */
+    const explorePanel = document.querySelector('[data-mobile-panel="explore"]');
+    let exploreEgxSection = document.getElementById('mobileExploreEgxSection');
+    if (explorePanel && !exploreEgxSection) {
+      exploreEgxSection = document.createElement('div');
+      exploreEgxSection.id = 'mobileExploreEgxSection';
+      exploreEgxSection.className = 'mobile-menu-group mobile-explore-egx';
+      exploreEgxSection.style.marginTop = '12px';
+      const placeholderCard = explorePanel.querySelector('.mobile-placeholder-card');
+      if (placeholderCard) explorePanel.insertBefore(exploreEgxSection, placeholderCard);
+      else explorePanel.appendChild(exploreEgxSection);
+    }
+
+    function renderExploreGroup(title, badge, presets) {
+      return `
+        <div class="mobile-explore-group">
+          <div class="mobile-explore-egx-head">
+            <span class="mobile-menu-group-label" style="padding:0">${escapeHtml(title)}</span>
+            <span class="mobile-egx-currency-badge">${escapeHtml(badge)}</span>
+          </div>
+          ${presets.map(p => {
+            const q = egx.getCachedQuote(p.symbol);
+            const hasQ = q && Number.isFinite(q.price);
+            const cls = hasQ ? (q.change >= 0 ? 'positive' : 'negative') : '';
+            const isFav = !!(window.cqFavorites && window.cqFavorites.has(p.symbol));
+            const info = getSymbolDisplayInfo(p.symbol, p);
+            const avatar = getSymbolAvatarHtml(p.symbol, p);
+            return `
+              <div class="mobile-menu-item mobile-explore-egx-row cq-tv-row" data-egx-explore-sym="${escapeHtml(p.symbol)}" role="button" tabindex="0">
+                <div class="cq-tv-row-left">
+                  ${avatar}
+                  <div class="cq-tv-row-meta">
+                    <div class="cq-tv-row-title">
+                      <strong>${escapeHtml(p.symbol)}</strong>
+                      ${info.badge ? `<span class="cq-wl-badge-d">${escapeHtml(info.badge)}</span>` : ''}
+                    </div>
+                    <span class="cq-tv-row-desc">${escapeHtml(info.desc)}</span>
+                  </div>
+                </div>
+                <div class="cq-tv-row-right">
+                  <div class="cq-tv-row-price">
+                    <strong>${hasQ ? fmtMarketPrice(p.symbol, q.price) : '—'}</strong>
+                    <span class="${cls}">${hasQ ? fmtMarketChg(p.symbol, q.change, q.price) + ' ' + fmtPct(q.changePct) : escapeHtml(p.yahooSymbol)}</span>
+                  </div>
+                  <button type="button" class="search-fav-btn ${isFav ? 'active' : ''}" data-explore-fav="${escapeHtml(p.symbol)}" aria-pressed="${isFav ? 'true' : 'false'}" aria-label="${isFav ? 'Remove' : 'Save'} ${escapeHtml(p.symbol)}">${isFav ? '★' : '☆'}</button>
+                </div>
+              </div>`;
+          }).join('')}
+        </div>
+      `;
+    }
+
+    function renderMobileExploreEgx() {
+      if (!exploreEgxSection) return;
+      const tabsHtml = `
+        <div class="mobile-wl-filter-bar mobile-explore-filter-bar" role="tablist" aria-label="Explore market filter">
+          <button type="button" class="mobile-wl-filter-tab${exploreFilterMode === 'all' ? ' active' : ''}" data-explore-market="all" role="tab" aria-selected="${exploreFilterMode === 'all'}">All</button>
+          <button type="button" class="mobile-wl-filter-tab${exploreFilterMode === 'metals' ? ' active' : ''}" data-explore-market="metals" role="tab" aria-selected="${exploreFilterMode === 'metals'}">Metals</button>
+          <button type="button" class="mobile-wl-filter-tab${exploreFilterMode === 'forex' ? ' active' : ''}" data-explore-market="forex" role="tab" aria-selected="${exploreFilterMode === 'forex'}">Forex</button>
+          <button type="button" class="mobile-wl-filter-tab${exploreFilterMode === 'egx' ? ' active' : ''}" data-explore-market="egx" role="tab" aria-selected="${exploreFilterMode === 'egx'}">EGX</button>
+        </div>
+      `;
+      const groups = [];
+      if (exploreFilterMode === 'all' || exploreFilterMode === 'metals') {
+        groups.push(renderExploreGroup('Precious Metals & Commodities', 'USD', egx.METALS_PRESETS));
+      }
+      if (exploreFilterMode === 'all' || exploreFilterMode === 'forex') {
+        groups.push(renderExploreGroup('Forex Currency Pairs', 'FX', egx.FOREX_PRESETS));
+      }
+      if (exploreFilterMode === 'all' || exploreFilterMode === 'egx') {
+        groups.push(renderExploreGroup('EGX 30 · Egyptian Stock Exchange', 'EGP', egx.EGX30_PRESETS));
+        groups.push(renderExploreGroup('EGX 70 · Egyptian Stock Exchange', 'EGP', egx.EGX70_PRESETS));
+      }
+      exploreEgxSection.innerHTML = tabsHtml + groups.join('');
+    }
+
+    exploreEgxSection?.addEventListener('click', e => {
+      const tab = e.target.closest('[data-explore-market]');
+      if (tab) {
+        exploreFilterMode = tab.getAttribute('data-explore-market') || 'all';
+        renderMobileExploreEgx();
+        refreshEgxPresetQuotes(false, getActivePresetSymbols(exploreFilterMode));
+        return;
+      }
+      const favBtn = e.target.closest('[data-explore-fav]');
+      if (favBtn) {
+        e.stopPropagation();
+        const s = favBtn.getAttribute('data-explore-fav');
+        window.cqFavorites?.toggle?.(s);
+        renderMobileExploreEgx();
+        renderMobileEgxWatchlist();
+        return;
+      }
+      const btn = e.target.closest('[data-egx-explore-sym]');
+      if (!btn) return;
+      openSymbolFromMobile(btn.getAttribute('data-egx-explore-sym'));
+    });
+
+    /* ---------------- 3. Mobile Symbol Search Multi-Market Filter & Live Lookup ---------------- */
+    const searchSheet = document.getElementById('mobileSearchSheet');
+    const searchInput = document.getElementById('mobileSearchInput');
+    const searchResults = document.getElementById('mobileSearchResults');
+    if (searchInput) {
+      searchInput.placeholder = 'Search Crypto, Forex (EURUSD), Metals (XAUUSD) or EGX...';
+    }
+    const exploreSearchBtnLabel = document.querySelector('#mobileExploreSearchBtn span:first-child');
+    if (exploreSearchBtnLabel) {
+      exploreSearchBtnLabel.textContent = 'Search Crypto, Forex, Metals & EGX';
+    }
+
+    let searchTabsEl = document.getElementById('mobileSearchFilterTabs');
+    if (searchSheet && searchResults && !searchTabsEl) {
+      searchTabsEl = document.createElement('div');
+      searchTabsEl.id = 'mobileSearchFilterTabs';
+      searchTabsEl.className = 'mobile-wl-filter-bar mobile-search-filter-bar';
+      searchTabsEl.setAttribute('role', 'tablist');
+      searchTabsEl.innerHTML = `
+        <button type="button" class="mobile-wl-filter-tab active" data-search-market="all" role="tab" aria-selected="true">All</button>
+        <button type="button" class="mobile-wl-filter-tab" data-search-market="crypto" role="tab" aria-selected="false">Crypto</button>
+        <button type="button" class="mobile-wl-filter-tab" data-search-market="egx" role="tab" aria-selected="false">EGX</button>
+        <button type="button" class="mobile-wl-filter-tab" data-search-market="forex" role="tab" aria-selected="false">Forex</button>
+        <button type="button" class="mobile-wl-filter-tab" data-search-market="metals" role="tab" aria-selected="false">Metals</button>
+      `;
+      searchResults.insertAdjacentElement('beforebegin', searchTabsEl);
+    }
+
+    function appendSearchMarketGroup(frag, title, badge, items) {
+      if (!items.length) return;
+      if (searchFilterMode === 'all') {
+        const hdr = document.createElement('div');
+        hdr.className = 'mobile-search-egx-header';
+        hdr.innerHTML = `<span>${escapeHtml(title)}</span><span class="mobile-egx-currency-badge">${escapeHtml(badge)}</span>`;
+        frag.appendChild(hdr);
+      }
+      items.forEach(item => {
+        const cachedQ = egx.getCachedQuote(item.symbol);
+        const hasQ = cachedQ && Number.isFinite(cachedQ.price);
+        const cls = hasQ ? (cachedQ.change >= 0 ? 'positive' : 'negative') : '';
+        const isFav = !!(window.cqFavorites && window.cqFavorites.has(item.symbol));
+        const info = getSymbolDisplayInfo(item.symbol, item);
+        const avatar = getSymbolAvatarHtml(item.symbol, item);
+
+        const row = document.createElement('div');
+        row.className = 'mobile-search-item mobile-search-egx-item cq-tv-row';
+        row.setAttribute('data-mobile-egx-sym', item.symbol);
+        row.innerHTML = `
+          <div class="cq-tv-row-left">
+            ${avatar}
+            <div class="cq-tv-row-meta">
+              <div class="cq-tv-row-title">
+                <strong>${escapeHtml(item.symbol)}</strong>
+                ${info.badge ? `<span class="cq-wl-badge-d">${escapeHtml(info.badge)}</span>` : ''}
+                <span class="mobile-egx-currency-badge">${escapeHtml(item.quoteAsset)}</span>
+              </div>
+              <span class="cq-tv-row-desc">${escapeHtml(info.desc)}</span>
+            </div>
+          </div>
+          <div class="cq-tv-row-right">
+            <div class="mobile-search-egx-price cq-tv-row-price">
+              <strong>${hasQ ? fmtMarketPrice(item.symbol, cachedQ.price) : '— ' + escapeHtml(item.quoteAsset)}</strong>
+              <span class="${cls}">${hasQ ? fmtMarketChg(item.symbol, cachedQ.change, cachedQ.price) + ' ' + fmtPct(cachedQ.changePct) : 'Tap to load'}</span>
+            </div>
+            <button type="button" class="search-fav-btn ${isFav ? 'active' : ''}" data-fav-egx="${escapeHtml(item.symbol)}" aria-pressed="${isFav ? 'true' : 'false'}" aria-label="Toggle favorite ${escapeHtml(item.symbol)}">${isFav ? '★' : '☆'}</button>
+          </div>
+        `;
+        frag.appendChild(row);
+      });
+    }
+
+    function renderSearchEgxEntries(query) {
+      if (!searchResults || window.innerWidth >= 768) return;
+      const q = String(query || '').trim().toUpperCase();
+      if (searchFilterMode === 'crypto') {
+        searchResults.querySelectorAll('.mobile-search-egx-item, .mobile-search-egx-header').forEach(el => el.remove());
+        return;
+      }
+
+      const customResolved = q ? egx.resolveSymbol(q) : null;
+      const includeCat = cat => searchFilterMode === 'all' || searchFilterMode === cat;
+
+      const metalsMatches = includeCat('metals')
+        ? egx.METALS_PRESETS.filter(p => matchesPresetFilter(p, q) || q === 'METALS' || q === 'COMMODITIES').map(p => Object.assign({}, p))
+        : [];
+      const forexMatches = includeCat('forex')
+        ? egx.FOREX_PRESETS.filter(p => matchesPresetFilter(p, q) || q === 'FOREX' || q === 'FX').map(p => Object.assign({}, p))
+        : [];
+      const egx30Matches = includeCat('egx')
+        ? egx.EGX30_PRESETS.filter(p => matchesPresetFilter(p, q) || q === 'EGX' || q === 'EGX30' || q === 'EGX 30').map(p => Object.assign({}, p))
+        : [];
+      const egx70Matches = includeCat('egx')
+        ? egx.EGX70_PRESETS.filter(p => matchesPresetFilter(p, q) || q === 'EGX' || q === 'EGX70' || q === 'EGX 70').map(p => Object.assign({}, p))
+        : [];
+
+      if (customResolved) {
+        if (customResolved.category === 'metals' && includeCat('metals') && !metalsMatches.some(m => m.symbol === customResolved.symbol || m.yahooSymbol === customResolved.yahooSymbol)) {
+          metalsMatches.unshift(customResolved);
+        } else if (customResolved.category === 'forex' && includeCat('forex') && !forexMatches.some(m => m.symbol === customResolved.symbol || m.yahooSymbol === customResolved.yahooSymbol)) {
+          forexMatches.unshift(customResolved);
+        } else if (customResolved.category === 'egx' && includeCat('egx')
+          && !egx30Matches.some(m => m.symbol === customResolved.symbol || m.yahooSymbol === customResolved.yahooSymbol)
+          && !egx70Matches.some(m => m.symbol === customResolved.symbol || m.yahooSymbol === customResolved.yahooSymbol)) {
+          egx30Matches.unshift(customResolved);
+        }
+      }
+
+      const totalCount = metalsMatches.length + forexMatches.length + egx30Matches.length + egx70Matches.length;
+
+      if (searchFilterMode !== 'all') {
+        searchResults.innerHTML = '';
+      } else {
+        searchResults.querySelectorAll('.mobile-search-egx-item, .mobile-search-egx-header').forEach(el => el.remove());
+      }
+
+      if (!totalCount) {
+        if (searchFilterMode === 'egx') {
+          searchResults.innerHTML = '<div class="mobile-placeholder-card"><p>Type any EGX ticker like EGX:COMI or FWRY.CA.</p></div>';
+        } else if (searchFilterMode === 'forex') {
+          searchResults.innerHTML = '<div class="mobile-placeholder-card"><p>Type any 6-letter Forex pair like EURUSD, AUDJPY, EURCHF, or FX:GBPAUD.</p></div>';
+        } else if (searchFilterMode === 'metals') {
+          searchResults.innerHTML = '<div class="mobile-placeholder-card"><p>Type XAUUSD, GOLD, SILVER, PLATINUM, COPPER, or any *=F futures ticker.</p></div>';
+        }
+        return;
+      }
+
+      if (q && customResolved) {
+        const emptyCard = searchResults.querySelector('.mobile-placeholder-card');
+        if (emptyCard) emptyCard.remove();
+      }
+
+      const frag = document.createDocumentFragment();
+      appendSearchMarketGroup(frag, 'Precious Metals & Commodities', 'USD', metalsMatches);
+      appendSearchMarketGroup(frag, 'Forex Currency Pairs', 'FX', forexMatches);
+      appendSearchMarketGroup(frag, 'EGX 30 · Egyptian Stock Exchange', 'EGP', egx30Matches);
+      appendSearchMarketGroup(frag, 'EGX 70 · Egyptian Stock Exchange', 'EGP', egx70Matches);
+
+      if (searchFilterMode === 'all' && q && customResolved) {
+        searchResults.prepend(frag);
+      } else {
+        searchResults.appendChild(frag);
+      }
+
+      // Fetch live price for custom typed Forex / Metals / EGX ticker (debounced)
+      if (customResolved && !egx.getCachedQuote(customResolved.symbol)) {
+        clearTimeout(customSearchTimer);
+        const targetSym = customResolved.symbol;
+        customSearchTimer = setTimeout(async () => {
+          try {
+            await egx.fetchQuote(targetSym);
+            const curQ = String(searchInput?.value || '').trim().toUpperCase();
+            if (searchSheet && !searchSheet.hidden && curQ) {
+              renderSearchEgxEntries(searchInput?.value || '');
+            }
+          } catch (_) {}
+        }, 250);
+      }
+    }
+
+    searchResults?.addEventListener('click', e => {
+      const favBtn = e.target.closest('[data-fav-egx]');
+      if (favBtn) {
+        e.stopPropagation();
+        const s = favBtn.getAttribute('data-fav-egx');
+        const on = window.cqFavorites?.toggle?.(s);
+        favBtn.classList.toggle('active', !!on);
+        favBtn.setAttribute('aria-pressed', on ? 'true' : 'false');
+        favBtn.textContent = on ? '★' : '☆';
+        renderMobileEgxWatchlist();
+        renderMobileExploreEgx();
+        return;
+      }
+      const row = e.target.closest('[data-mobile-egx-sym]');
+      if (row) {
+        openSymbolFromMobile(row.getAttribute('data-mobile-egx-sym'));
+      }
+    });
+
+    searchTabsEl?.addEventListener('click', e => {
+      const btn = e.target.closest('[data-search-market]');
+      if (!btn) return;
+      searchFilterMode = btn.getAttribute('data-search-market') || 'all';
+      searchTabsEl.querySelectorAll('.mobile-wl-filter-tab').forEach(t => {
+        const on = t === btn;
+        t.classList.toggle('active', on);
+        t.setAttribute('aria-selected', on ? 'true' : 'false');
+      });
+      if (window.cqMobile?.refreshSearch) window.cqMobile.refreshSearch();
+      renderSearchEgxEntries(searchInput?.value || '');
+      if (searchFilterMode !== 'crypto') refreshEgxPresetQuotes(false, getActivePresetSymbols(searchFilterMode));
+    });
+
+    searchInput?.addEventListener('keydown', e => {
+      if (e.key === 'Enter' && window.innerWidth < 768) {
+        const val = String(searchInput.value || '').trim().toUpperCase();
+        if (egx.isEgxSymbol(val)) {
+          e.preventDefault();
+          openSymbolFromMobile(val);
+        }
+      }
+    });
+
+    // Hook cqMobile.openSearch & refreshSearch without breaking desktop
+    if (window.cqMobile && typeof window.cqMobile.refreshSearch === 'function') {
+      const origRefreshSearch = window.cqMobile.refreshSearch;
+      window.cqMobile.refreshSearch = () => {
+        origRefreshSearch();
+        renderSearchEgxEntries(searchInput ? searchInput.value : '');
+      };
+    }
+    searchInput?.addEventListener('input', e => {
+      if (window.innerWidth < 768) renderSearchEgxEntries(e.target.value);
+    });
+    if (searchSheet) {
+      const searchObs = new MutationObserver(() => {
+        if (!searchSheet.hidden && window.innerWidth < 768) {
+          renderSearchEgxEntries(searchInput ? searchInput.value : '');
+          refreshEgxPresetQuotes(false, getActivePresetSymbols(searchFilterMode));
+        }
+      });
+      searchObs.observe(searchSheet, { attributes: true, attributeFilter: ['hidden'] });
+    }
+
+    async function refreshEgxPresetQuotes(force = false, targetSymbols = null) {
+      try {
+        const list = Array.isArray(targetSymbols) && targetSymbols.length
+          ? targetSymbols
+          : egx.ALL_PRESETS.map(p => p.symbol);
+        await egx.fetchPresetQuotes(list, { force });
+        renderMobileEgxWatchlist();
+        renderMobileExploreEgx();
+        if (searchSheet && !searchSheet.hidden) {
+          renderSearchEgxEntries(searchInput ? searchInput.value : '');
+        }
+      } catch (_) {}
+    }
+
+    // Trigger preset quote fetch only when user opens Watchlist or Explore on mobile
+    const rightDrawerEl = document.getElementById('rightDrawer');
+    if (rightDrawerEl) {
+      const drawerObs = new MutationObserver(() => {
+        if (!rightDrawerEl.hidden && window.innerWidth < 768) {
+          renderMobileEgxWatchlist();
+          if (wlFilterMode !== 'crypto') refreshEgxPresetQuotes(false, getActivePresetSymbols(wlFilterMode));
+        }
+      });
+      drawerObs.observe(rightDrawerEl, { attributes: true, attributeFilter: ['hidden'] });
+    }
+
+    const tabSheetEl = document.getElementById('mobileTabSheet');
+    if (tabSheetEl) {
+      const tabObs = new MutationObserver(() => {
+        if (!tabSheetEl.hidden && explorePanel && !explorePanel.hidden && window.innerWidth < 768) {
+          renderMobileExploreEgx();
+          refreshEgxPresetQuotes(false, getActivePresetSymbols(exploreFilterMode));
+        }
+      });
+      tabObs.observe(tabSheetEl, { attributes: true, attributeFilter: ['hidden'] });
+      if (explorePanel) {
+        const expObs = new MutationObserver(() => {
+          if (!explorePanel.hidden && window.innerWidth < 768) {
+            renderMobileExploreEgx();
+            refreshEgxPresetQuotes(false, getActivePresetSymbols(exploreFilterMode));
+          }
+        });
+        expObs.observe(explorePanel, { attributes: true, attributeFilter: ['hidden'] });
+      }
+    }
+
+    renderMobileEgxWatchlist();
+    renderMobileExploreEgx();
+    if (typeof window.syncMobileHeaderMeta === 'function') window.syncMobileHeaderMeta();
+    if (typeof window.renderWatchlist === 'function') window.renderWatchlist();
+
+    window.cqMobileEgx = {
+      refreshPresetQuotes: refreshEgxPresetQuotes,
+      renderWatchlist: renderMobileEgxWatchlist,
+      renderExplore: renderMobileExploreEgx,
+      getSymbolAvatarHtml,
+      getSymbolDisplayInfo
+    };
+  }
+
+  function initMobileDashboardController() {
+    const rightDrawer = document.getElementById('rightDrawer');
+    const panelWatchlist = document.getElementById('panelWatchlist');
+    const brandBtn = document.getElementById('mobileDashboardBrandBtn');
+    const biasBtn = document.getElementById('mobileDashboardBiasBtn');
+    const biasValEl = document.getElementById('mobileDashboardBiasVal');
+    const fngBtn = document.getElementById('mobileDashboardFngBtn');
+    const fngScoreEl = document.getElementById('mobileDashboardFngScore');
+    const fngLabelEl = document.getElementById('mobileDashboardFngLabel');
+    const fngDotEl = document.getElementById('mobileDashboardFngDot');
+
+    function syncDrawerModeAttr() {
+      if (!rightDrawer) return;
+      const isWl = panelWatchlist && !panelWatchlist.hidden;
+      rightDrawer.setAttribute('data-mobile-drawer', isWl ? 'watchlist' : 'mti');
+      if (isWl && window.innerWidth < 768) {
+        if (window.MTIEngine && window.symbol && window.MTIEngine.htf?.loadedFor !== String(window.symbol).toUpperCase() && window.MTIEngine.htf?.loadingFor !== String(window.symbol).toUpperCase()) {
+          window.MTIEngine.loadAll(window.symbol);
+        }
+        syncDashboardBias();
+        syncDashboardFng();
+      }
+    }
+
+    function computeLiveMarketBias() {
+      const mti = window.MTIEngine;
+      if (mti && mti.htf && mti.htf.rows) {
+        const states = ['1w', '1d', '4h']
+          .map(tf => mti.htf.rows[tf]?.result?.state)
+          .filter(s => s === 'up' || s === 'down' || s === 'range');
+        if (states.length > 0) {
+          const up = states.filter(s => s === 'up').length;
+          const down = states.filter(s => s === 'down').length;
+          if (up > down && (up >= 2 || down === 0)) return { text: 'Bullish', cls: 'is-bullish' };
+          if (down > up && (down >= 2 || up === 0)) return { text: 'Bearish', cls: 'is-bearish' };
+          return { text: 'Neutral', cls: 'is-neutral' };
+        }
+      }
+
+      // Live fallback from active chart candles (EMA 21/55 trend) while HTF candles load
+      const c = Array.isArray(window.candles) ? window.candles : [];
+      if (c.length >= 166 && window.HtfBias && typeof window.HtfBias.biasTrend === 'function') {
+        const tr = window.HtfBias.biasTrend(c.slice(0, -1));
+        if (tr && tr.state === 'up') return { text: 'Bullish', cls: 'is-bullish' };
+        if (tr && tr.state === 'down') return { text: 'Bearish', cls: 'is-bearish' };
+        if (tr && tr.state === 'range') return { text: 'Neutral', cls: 'is-neutral' };
+      } else if (c.length >= 56 && window.HtfBias && typeof window.HtfBias.ema === 'function') {
+        const closes = c.slice(0, -1).map(b => b.close);
+        const f = window.HtfBias.ema(closes, 21);
+        const s = window.HtfBias.ema(closes, 55);
+        const last = closes.length - 1;
+        if (Number.isFinite(f[last]) && Number.isFinite(s[last])) {
+          if (closes[last] > f[last] && f[last] > s[last]) return { text: 'Bullish', cls: 'is-bullish' };
+          if (closes[last] < f[last] && f[last] < s[last]) return { text: 'Bearish', cls: 'is-bearish' };
+          return { text: 'Neutral', cls: 'is-neutral' };
+        }
+      }
+
+      return { text: 'Loading…', cls: 'is-loading' };
+    }
+
+    function tr(key, fallback) {
+      return (window.cqI18n && typeof window.cqI18n.t === 'function') ? window.cqI18n.t(key, fallback) : fallback;
+    }
+
+    function translateZoneLabel(label) {
+      const map = {
+        'Extreme Fear': 'sentiment.extreme_fear',
+        'Fear': 'sentiment.fear',
+        'Neutral': 'sentiment.neutral',
+        'Greed': 'sentiment.greed',
+        'Extreme Greed': 'sentiment.extreme_greed'
+      };
+      const k = map[String(label || '').trim()];
+      return k ? tr(k, label) : label;
+    }
+
+    function syncDashboardBias() {
+      if (!biasValEl) return;
+      const b = computeLiveMarketBias();
+      const biasKeyMap = {
+        'Bullish': 'bias.bullish',
+        'Bearish': 'bias.bearish',
+        'Neutral': 'bias.neutral'
+      };
+      const localizedText = biasKeyMap[b.text] ? tr(biasKeyMap[b.text], b.text) : b.text;
+      biasValEl.textContent = localizedText;
+      biasValEl.className = 'mob-dash-bias-val ' + b.cls;
+      if (biasBtn) {
+        biasBtn.setAttribute('aria-label', `${tr('header.market_bias', 'Market Bias')}: ${localizedText}.`);
+      }
+    }
+
+    function fngSentimentColor(score, key) {
+      if (key === 'extreme-greed' || key === 'greed' || (Number.isFinite(score) && score >= 51)) return '#00c853';
+      if (key === 'neutral' || score === 50) return '#f59e0b';
+      if (key === 'fear' || key === 'extreme-fear' || (Number.isFinite(score) && score < 50)) return '#f23645';
+      return '#8aa5ba';
+    }
+
+    function syncDashboardFng(detail) {
+      if (!fngScoreEl || !fngLabelEl) return;
+      let data = detail;
+      if (!data && window.FearAndGreedAPI && typeof window.FearAndGreedAPI.getCache === 'function') {
+        data = window.FearAndGreedAPI.getCache();
+      }
+      if (!data) {
+        const domNum = document.getElementById('fngScoreNum')?.textContent?.trim();
+        const domLbl = document.getElementById('fngScoreLabel')?.textContent?.trim();
+        if (domNum && domNum !== '--' && domNum !== '…') {
+          if (domNum === 'N/A') {
+            data = { value: null, error: 'Unavailable' };
+          } else {
+            const parsed = parseInt(domNum, 10);
+            if (Number.isFinite(parsed)) {
+              data = { value: parsed, valueClassification: domLbl || '' };
+            }
+          }
+        }
+      }
+
+      if (!data) {
+        fngScoreEl.textContent = '--';
+        fngLabelEl.textContent = 'Loading…';
+        fngLabelEl.style.color = '#8aa5ba';
+        if (fngDotEl) { fngDotEl.setAttribute('cx', '40'); fngDotEl.setAttribute('cy', '10'); }
+        return;
+      }
+
+      if (data.error || data.value === null || !Number.isFinite(Number(data.value))) {
+        fngScoreEl.textContent = 'N/A';
+        fngLabelEl.textContent = 'Unavailable';
+        fngLabelEl.style.color = '#8aa5ba';
+        if (fngDotEl) { fngDotEl.setAttribute('cx', '40'); fngDotEl.setAttribute('cy', '10'); }
+        return;
+      }
+
+      const score = Math.max(0, Math.min(100, Number(data.value)));
+      const rawLabel = data.valueClassification || (window.FearAndGreedAPI?.classify?.(score)?.label) || '';
+      const label = translateZoneLabel(rawLabel);
+      const color = fngSentimentColor(score, data.key);
+
+      fngScoreEl.textContent = String(score);
+      fngLabelEl.textContent = label;
+      fngLabelEl.style.color = color;
+
+      if (fngDotEl) {
+        const theta = Math.PI * (1 - score / 100);
+        const cx = 40 + 30 * Math.cos(theta);
+        const cy = 40 - 30 * Math.sin(theta);
+        fngDotEl.setAttribute('cx', cx.toFixed(1));
+        fngDotEl.setAttribute('cy', cy.toFixed(1));
+      }
+      if (fngBtn) {
+        fngBtn.setAttribute('aria-label', `Fear and Greed Index: ${score} ${label}`);
+      }
+    }
+
+    window.addEventListener('cq:lang-changed', () => {
+      syncDashboardBias();
+      syncDashboardFng();
+    });
+
+    brandBtn?.addEventListener('click', (e) => {
+      e.stopPropagation();
+      if (window.FearGreedWidget?.closeCard) window.FearGreedWidget.closeCard(false);
+      if (window.cqMobile?.setTab) window.cqMobile.setTab('chart');
+      else window.cqLayout?.closeDrawer?.();
+    });
+
+    biasBtn?.addEventListener('click', (e) => {
+      e.stopPropagation();
+      if (window.FearGreedWidget?.closeCard) window.FearGreedWidget.closeCard(false);
+      if (window.cqLayout?.openDrawer) window.cqLayout.openDrawer('mti');
+      if (window.MTIEngine && window.symbol) window.MTIEngine.loadAll(window.symbol);
+    });
+
+    fngBtn?.addEventListener('click', (e) => {
+      e.stopPropagation();
+      if (window.FearGreedWidget && typeof window.FearGreedWidget.toggleCard === 'function') {
+        window.FearGreedWidget.toggleCard(fngBtn);
+        if (fngScoreEl?.textContent === 'N/A' && typeof window.FearGreedWidget.refresh === 'function') {
+          window.FearGreedWidget.refresh(true);
+        }
+      }
+    });
+
+    if (rightDrawer && panelWatchlist) {
+      const obs = new MutationObserver(syncDrawerModeAttr);
+      obs.observe(rightDrawer, { attributes: true, attributeFilter: ['hidden'] });
+      obs.observe(panelWatchlist, { attributes: true, attributeFilter: ['hidden'] });
+    }
+
+    window.addEventListener('classiqa:bias-updated', syncDashboardBias);
+    window.addEventListener('classiqa:symbol-changed', () => {
+      syncDashboardBias();
+      if (window.cqMobileEgx?.renderWatchlist && window.innerWidth < 768) {
+        window.cqMobileEgx.renderWatchlist();
+      }
+    });
+    window.addEventListener('classiqa:fng-updated', (e) => syncDashboardFng(e?.detail));
+
+    syncDrawerModeAttr();
+    syncDashboardBias();
+    syncDashboardFng();
+
+    window.cqMobileDashboard = {
+      syncBias: syncDashboardBias,
+      syncFng: syncDashboardFng,
+      syncDrawerMode: syncDrawerModeAttr
+    };
+  }
+
+  function initMobileAboutPage() {
+    if (document.getElementById('mobileAboutPage')) return;
+
+    const verInfo = (window.CQ_APP_VERSION && typeof window.CQ_APP_VERSION === 'object')
+      ? window.CQ_APP_VERSION
+      : {};
+    const currentYear = new Date().getFullYear();
+    const versionStr = verInfo.version ? `Version v${verInfo.version}` : 'Version';
+    const dateStr = verInfo.date || String(currentYear);
+    const commitStr = verInfo.commit || '';
+    const displayLabel = verInfo.displayLabel || (verInfo.version ? `${versionStr} \u2022 ${dateStr}` : dateStr);
+    const buildTooltip = commitStr ? `${displayLabel} (${commitStr})` : displayLabel;
+
+    const aboutEl = document.createElement('section');
+    aboutEl.id = 'mobileAboutPage';
+    aboutEl.className = 'mobile-about-page';
+    aboutEl.setAttribute('role', 'dialog');
+    aboutEl.setAttribute('aria-modal', 'true');
+    aboutEl.setAttribute('aria-labelledby', 'mobileAboutHeaderTitle');
+    aboutEl.hidden = true;
+
+    aboutEl.innerHTML = `
+      <header class="mob-about-header">
+        <button type="button" class="mob-about-back-btn" id="mobileAboutBackBtn" aria-label="Back to Menu">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 18l-6-6 6-6" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </button>
+        <h1 class="mob-about-title" id="mobileAboutHeaderTitle">About</h1>
+        <button type="button" class="mob-about-info-btn" id="mobileAboutInfoBtn" aria-label="Attribution and Open-Source Notices" title="${escapeHtml('Attribution & Open-Source Notices — ' + buildTooltip)}">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9.5" fill="none" stroke="currentColor" stroke-width="1.9"/><line x1="12" y1="10.8" x2="12" y2="16.2" stroke="currentColor" stroke-width="2.1" stroke-linecap="round"/><circle cx="12" cy="7.6" r="1.25" fill="currentColor"/></svg>
+        </button>
+      </header>
+
+      <div class="mob-about-scroll" id="mobileAboutScroll">
+        <div class="mob-about-bg-candles" aria-hidden="true">
+          <svg viewBox="0 0 360 220" preserveAspectRatio="none">
+            <g class="mob-about-bg-c-left" fill="currentColor" stroke="currentColor" stroke-width="1.5">
+              <line x1="14" y1="78" x2="14" y2="152"/><rect x="10" y="96" width="8" height="36" rx="1"/>
+              <line x1="28" y1="62" x2="28" y2="142"/><rect x="24" y="84" width="8" height="38" rx="1"/>
+              <line x1="42" y1="90" x2="42" y2="164"/><rect x="38" y="108" width="8" height="34" rx="1"/>
+              <line x1="56" y1="70" x2="56" y2="148"/><rect x="52" y="92" width="8" height="32" rx="1"/>
+              <line x1="70" y1="98" x2="70" y2="176"/><rect x="66" y="114" width="8" height="40" rx="1"/>
+            </g>
+            <g class="mob-about-bg-c-right" fill="currentColor" stroke="currentColor" stroke-width="1.5">
+              <line x1="292" y1="104" x2="292" y2="178"/><rect x="288" y="122" width="8" height="34" rx="1"/>
+              <line x1="306" y1="84" x2="306" y2="162"/><rect x="302" y="100" width="8" height="40" rx="1"/>
+              <line x1="320" y1="70" x2="320" y2="152"/><rect x="316" y="88" width="8" height="42" rx="1"/>
+              <line x1="334" y1="92" x2="334" y2="168"/><rect x="330" y="106" width="8" height="38" rx="1"/>
+              <line x1="348" y1="60" x2="348" y2="144"/><rect x="344" y="78" width="8" height="44" rx="1"/>
+            </g>
+          </svg>
+        </div>
+
+        <div class="mob-about-hero">
+          <div class="mob-about-brand-row">
+            <div class="mob-about-logo-frame">
+              <img src="mobile/classiqa_logo.png" alt="ClassiQa Chart logo" class="mob-about-logo-img" />
+            </div>
+            <div class="mob-about-brand-divider" aria-hidden="true"></div>
+            <div class="mob-about-brand-text">
+              <div class="mob-about-brand-name" dir="ltr">ClassiQa <span class="mob-about-brand-accent">Chart</span></div>
+              <div class="mob-about-brand-sub" data-i18n="about.subtitle">Professional Multi-Asset Charting Platform</div>
+            </div>
+          </div>
+
+          <div class="mob-about-version-pill" id="mobileAboutVersionPill" title="${escapeHtml(buildTooltip)}" data-commit="${escapeHtml(commitStr)}">
+            ${verInfo.version && verInfo.date
+              ? `<span data-i18n="about.version_prefix">Version</span> <span dir="ltr">${escapeHtml(verInfo.version)}</span> <span class="mob-about-version-dot" aria-hidden="true">\u2022</span> <span>${escapeHtml(dateStr)}</span>`
+              : `<span>${escapeHtml(displayLabel)}</span>`}
+          </div>
+
+          <p class="mob-about-intro" data-i18n="about.intro">
+            ClassiQa Chart is a powerful and easy-to-use multi-market charting platform covering financial markets, forex, metals, and crypto — designed for traders who want more insights, better tools.
+          </p>
+        </div>
+
+        <section class="mob-about-card mob-about-features-card" aria-label="Key Features">
+          <div class="mob-about-card-head mob-about-card-head-gold">
+            <svg class="mob-about-head-icon" viewBox="0 0 24 24" aria-hidden="true">
+              <path d="M12 2.4l2.85 5.78 6.38.93-4.62 4.5 1.09 6.36L12 16.96l-5.7 3.01 1.09-6.36-4.62-4.5 6.38-.93L12 2.4z" fill="currentColor"/>
+            </svg>
+            <h2 data-i18n="about.key_features">Key Features</h2>
+          </div>
+
+          <div class="mob-about-features-grid">
+            <div class="mob-about-feat-col">
+              <div class="mob-about-feat-item">
+                <span class="mob-about-feat-icon is-cyan" aria-hidden="true">
+                  <svg viewBox="0 0 24 24"><line x1="6" y1="4" x2="6" y2="20" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/><rect x="4" y="8" width="4" height="8" rx="0.8" fill="currentColor"/><line x1="12" y1="3" x2="12" y2="19" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/><rect x="10" y="6" width="4" height="9" rx="0.8" fill="currentColor"/><line x1="18" y1="6" x2="18" y2="21" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/><rect x="16" y="10" width="4" height="7" rx="0.8" fill="currentColor"/></svg>
+                </span>
+                <span class="mob-about-feat-label" data-i18n="about.feat_charting">Advanced Charting Tools</span>
+              </div>
+              <div class="mob-about-feat-item">
+                <span class="mob-about-feat-icon is-cyan" aria-hidden="true">
+                  <svg viewBox="0 0 24 24"><path d="M18 5H7l6.5 7L7 19h11" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                </span>
+                <span class="mob-about-feat-label" data-i18n="about.feat_indicators">Powerful Indicators</span>
+              </div>
+              <div class="mob-about-feat-item">
+                <span class="mob-about-feat-icon is-cyan" aria-hidden="true">
+                  <svg viewBox="0 0 24 24"><path d="M8.5 7.5L3.5 12l5 4.5M15.5 7.5l5 4.5-5 4.5M13.5 5.5l-3 13" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                </span>
+                <span class="mob-about-feat-label" data-i18n="about.feat_pine">Pine Script v5/v6 Support</span>
+              </div>
+              <div class="mob-about-feat-item">
+                <span class="mob-about-feat-icon is-cyan" aria-hidden="true">
+                  <svg viewBox="0 0 24 24"><rect x="3.5" y="3.5" width="7.5" height="7.5" rx="1.6" fill="currentColor"/><rect x="13" y="3.5" width="7.5" height="7.5" rx="1.6" fill="currentColor" opacity="0.82"/><rect x="3.5" y="13" width="7.5" height="7.5" rx="1.6" fill="currentColor" opacity="0.82"/><rect x="13" y="13" width="7.5" height="7.5" rx="1.6" fill="currentColor"/></svg>
+                </span>
+                <span class="mob-about-feat-label" data-i18n="about.feat_mtf">Multi-Timeframe Analysis</span>
+              </div>
+            </div>
+
+            <div class="mob-about-feat-divider" aria-hidden="true"></div>
+
+            <div class="mob-about-feat-col">
+              <div class="mob-about-feat-item">
+                <span class="mob-about-feat-icon is-magenta" aria-hidden="true">
+                  <svg viewBox="0 0 24 24"><path d="M9.5 4.5a3 3 0 0 0-3 2.8A3 3 0 0 0 4 10.2a3.1 3.1 0 0 0 1.4 2.6A3 3 0 0 0 7 18.2a2.8 2.8 0 0 0 4.5 1.3V4.5h-2zm5 0a3 3 0 0 1 3 2.8 3 3 0 0 1 2.5 2.9 3.1 3.1 0 0 1-1.4 2.6 3 3 0 0 1-1.6 5.4 2.8 2.8 0 0 1-4.5 1.3V4.5h2z" fill="currentColor"/><path d="M9 9.5c-.9.3-1.4 1-1.4 1.9M15 9.5c.9.3 1.4 1 1.4 1.9M9.2 14.5c-.7.3-1.1.9-1.1 1.6M14.8 14.5c.7.3 1.1.9 1.1 1.6" fill="none" stroke="#180828" stroke-width="1.3" stroke-linecap="round"/></svg>
+                </span>
+                <span class="mob-about-feat-label" data-i18n="about.feat_bias">Market Bias Intelligence</span>
+              </div>
+              <div class="mob-about-feat-item">
+                <span class="mob-about-feat-icon is-violet" aria-hidden="true">
+                  <svg viewBox="0 0 24 24">
+                    <defs>
+                      <linearGradient id="mobAboutGaugeGrad" x1="0%" y1="100%" x2="100%" y2="0%">
+                        <stop offset="0%" stop-color="#38bdf8"/>
+                        <stop offset="55%" stop-color="#818cf8"/>
+                        <stop offset="100%" stop-color="#c084fc"/>
+                      </linearGradient>
+                    </defs>
+                    <path d="M4.2 17.5a8.5 8.5 0 1 1 15.6 0" fill="none" stroke="url(#mobAboutGaugeGrad)" stroke-width="2.4" stroke-linecap="round"/>
+                    <path d="M12 15.5l4.2-4.8" stroke="#c084fc" stroke-width="2.2" stroke-linecap="round"/>
+                    <circle cx="12" cy="15.5" r="2.1" fill="#38bdf8"/>
+                  </svg>
+                </span>
+                <span class="mob-about-feat-label" data-i18n="about.feat_fng">Fear &amp; Greed Index</span>
+              </div>
+              <div class="mob-about-feat-item">
+                <span class="mob-about-feat-icon is-cyan" aria-hidden="true">
+                  <svg viewBox="0 0 24 24"><path d="M12 3a9 9 0 1 0 0 18h1.2a2.3 2.3 0 0 0 1.6-3.9 1.8 1.8 0 0 1 1.3-3.1H18a3 3 0 0 0 3-3A8 8 0 0 0 12 3z" fill="currentColor"/><circle cx="7.8" cy="10.2" r="1.3" fill="#061529"/><circle cx="11.2" cy="7.5" r="1.3" fill="#061529"/><circle cx="15.4" cy="8.5" r="1.3" fill="#061529"/><circle cx="8.2" cy="14.5" r="1.3" fill="#061529"/></svg>
+                </span>
+                <span class="mob-about-feat-label" data-i18n="about.feat_themes">Light &amp; Dark Themes</span>
+              </div>
+              <div class="mob-about-feat-item">
+                <span class="mob-about-feat-icon is-gold" aria-hidden="true">
+                  <svg viewBox="0 0 24 24"><path d="M13.5 2.5L5.5 13h5.8l-1.1 8.5L18.5 11h-5.8l.8-8.5z" fill="currentColor"/></svg>
+                </span>
+                <span class="mob-about-feat-label" data-i18n="about.feat_perf">High Performance</span>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <section class="mob-about-card mob-about-dev-card" aria-label="About the Developer">
+          <div class="mob-about-card-head mob-about-card-head-cyan">
+            <svg class="mob-about-head-icon" viewBox="0 0 24 24" aria-hidden="true">
+              <circle cx="12" cy="12" r="10" fill="currentColor"/>
+              <line x1="12" y1="10.6" x2="12" y2="16.4" stroke="#041020" stroke-width="2.2" stroke-linecap="round"/>
+              <circle cx="12" cy="7.4" r="1.3" fill="#041020"/>
+            </svg>
+            <h2 data-i18n="about.dev_title">About the Developer</h2>
+          </div>
+          <p class="mob-about-dev-body" data-i18n="about.dev_body">
+            Developed with passion for the trading community and the love of technology.
+          </p>
+          <div class="mob-about-signature-wrap">
+            <span class="mob-about-signature" dir="ltr">ClassiQa Team</span>
+          </div>
+        </section>
+
+        <nav class="mob-about-links" aria-label="Links and Community">
+          <button type="button" class="mob-about-link-row" id="mobileAboutWebsiteBtn">
+            <span class="mob-about-link-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="1.8"/><ellipse cx="12" cy="12" rx="4.2" ry="9" fill="none" stroke="currentColor" stroke-width="1.6"/><line x1="3.3" y1="9" x2="20.7" y2="9" stroke="currentColor" stroke-width="1.5"/><line x1="3.3" y1="15" x2="20.7" y2="15" stroke="currentColor" stroke-width="1.5"/></svg>
+            </span>
+            <span class="mob-about-link-text">
+              <span class="mob-about-link-title" data-i18n="about.website">Website</span>
+              <span class="mob-about-link-sub is-accent" dir="ltr">www.ClassiQaChart.com</span>
+            </span>
+            <span class="mob-about-link-chev" aria-hidden="true">
+              <svg viewBox="0 0 24 24"><path d="M9 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            </span>
+          </button>
+
+          <a class="mob-about-link-row" id="mobileAboutSupportBtn" href="mailto:support@ClassiQaChart.com">
+            <span class="mob-about-link-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24"><rect x="3" y="5.5" width="18" height="13" rx="2" fill="currentColor"/><path d="M4 7l8 5.8L20 7" fill="none" stroke="#061529" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            </span>
+            <span class="mob-about-link-text">
+              <span class="mob-about-link-title" data-i18n="about.support">Support</span>
+              <span class="mob-about-link-sub is-accent" dir="ltr">support@ClassiQaChart.com</span>
+            </span>
+            <span class="mob-about-link-chev" aria-hidden="true">
+              <svg viewBox="0 0 24 24"><path d="M9 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            </span>
+          </a>
+
+          <button type="button" class="mob-about-link-row" id="mobileAboutCommunityBtn">
+            <span class="mob-about-link-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24"><circle cx="12" cy="8.2" r="3" fill="currentColor"/><path d="M6.8 18.2c0-2.7 2.3-4.7 5.2-4.7s5.2 2 5.2 4.7" fill="currentColor"/><circle cx="6.2" cy="10" r="2.2" fill="currentColor" opacity="0.82"/><path d="M2.5 18.2c0-2 1.5-3.5 3.6-3.7" fill="currentColor" opacity="0.82"/><circle cx="17.8" cy="10" r="2.2" fill="currentColor" opacity="0.82"/><path d="M21.5 18.2c0-2-1.5-3.5-3.6-3.7" fill="currentColor" opacity="0.82"/></svg>
+            </span>
+            <span class="mob-about-link-text">
+              <span class="mob-about-link-title" data-i18n="about.community_title">Join Our Community</span>
+              <span class="mob-about-link-sub" data-i18n="about.community_sub">Be part of our growing community</span>
+            </span>
+            <span class="mob-about-link-chev" aria-hidden="true">
+              <svg viewBox="0 0 24 24"><path d="M9 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            </span>
+          </button>
+        </nav>
+
+        <footer class="mob-about-footer" style="padding-bottom: calc(28px + env(safe-area-inset-bottom, 0px));">
+          <div class="mob-about-footer-ornament" aria-hidden="true">
+            <span class="mob-about-gold-line is-left"></span>
+            <svg class="mob-about-gold-candles" viewBox="0 0 36 24">
+              <line x1="7" y1="6" x2="7" y2="20" stroke="#f5c842" stroke-width="1.6" stroke-linecap="round"/>
+              <rect x="4.5" y="9" width="5" height="8" rx="0.8" fill="#f5c842"/>
+              <line x1="18" y1="2" x2="18" y2="21" stroke="#f5c842" stroke-width="1.6" stroke-linecap="round"/>
+              <rect x="15.5" y="5" width="5" height="12" rx="0.8" fill="#f5c842"/>
+              <line x1="29" y1="5" x2="29" y2="19" stroke="#f5c842" stroke-width="1.6" stroke-linecap="round"/>
+              <rect x="26.5" y="8" width="5" height="8" rx="0.8" fill="#f5c842"/>
+            </svg>
+            <span class="mob-about-gold-line is-right"></span>
+          </div>
+          <div class="mob-about-tagline" data-i18n="about.footer_tagline">Trade Smarter... with ClassiQa</div>
+          <div class="mob-about-copyright">© <span dir="ltr">${escapeHtml(String(currentYear))} ClassiQa Chart.</span> <span data-i18n="about.copyright">All rights reserved.</span></div>
+        </footer>
+      </div>
+    `;
+
+    document.body.appendChild(aboutEl);
+
+    function openAboutPage() {
+      if (window.innerWidth >= 768) return;
+      aboutEl.hidden = false;
+      const scroller = document.getElementById('mobileAboutScroll');
+      if (scroller) scroller.scrollTop = 0;
+      requestAnimationFrame(() => {
+        aboutEl.classList.add('is-open');
+        document.getElementById('mobileAboutBackBtn')?.focus?.();
+      });
+    }
+
+    function closeAboutPage(returnToMenu = true) {
+      aboutEl.classList.remove('is-open');
+      aboutEl.hidden = true;
+      if (returnToMenu && window.cqMobile && typeof window.cqMobile.setTab === 'function') {
+        if (typeof window.cqMobile.activeTab !== 'function' || window.cqMobile.activeTab() !== 'menu') {
+          window.cqMobile.setTab('menu');
+        }
+      }
+    }
+
+    function isAboutOpen() {
+      return !aboutEl.hidden;
+    }
+
+    document.getElementById('mobileMenuAboutBtn')?.addEventListener('click', (e) => {
+      e.stopPropagation();
+      openAboutPage();
+    });
+
+    document.getElementById('mobileAboutBackBtn')?.addEventListener('click', (e) => {
+      e.stopPropagation();
+      closeAboutPage(true);
+    });
+
+    document.getElementById('mobileAboutInfoBtn')?.addEventListener('click', (e) => {
+      e.stopPropagation();
+      const legalBtn = document.getElementById('legalNoticeBtn');
+      if (legalBtn) {
+        legalBtn.click();
+      } else {
+        showMobileToast(`ClassiQa Chart — ${buildTooltip}`);
+      }
+    });
+
+    document.getElementById('mobileAboutWebsiteBtn')?.addEventListener('click', (e) => {
+      e.stopPropagation();
+      const url = 'https://www.ClassiQaChart.com';
+      const capBrowser = window.Capacitor?.Plugins?.Browser;
+      if (capBrowser && typeof capBrowser.open === 'function') {
+        capBrowser.open({ url }).catch(() => {
+          window.open(url, '_blank', 'noopener,noreferrer');
+        });
+      } else {
+        window.open(url, '_blank', 'noopener,noreferrer');
+      }
+    });
+
+    document.getElementById('mobileAboutCommunityBtn')?.addEventListener('click', (e) => {
+      e.stopPropagation();
+      closeAboutPage(false);
+      if (window.cqMobile && typeof window.cqMobile.setTab === 'function') {
+        window.cqMobile.setTab('community');
+        return;
+      }
+      const commTab = document.querySelector('[data-mobile-tab="community"]');
+      if (commTab) {
+        commTab.click();
+      } else {
+        showMobileToast('Community hub coming soon');
+      }
+    });
+
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape' && isAboutOpen()) {
+        const legalModal = document.getElementById('legalModal');
+        if (legalModal && legalModal.style.display && legalModal.style.display !== 'none') return;
+        e.preventDefault();
+        closeAboutPage(true);
+      }
+    });
+
+    window.cqMobileAbout = {
+      open: openAboutPage,
+      close: closeAboutPage,
+      isOpen: isAboutOpen
+    };
+  }
+
+  /* =========================================================
+     MOBILE OPPORTUNITY SCANNER (ماسح الفرص)
+     ========================================================= */
+  function initMobileOpportunityScanner() {
+    if (document.getElementById('mobileScannerSheet')) return;
+
+    const t = (key, fallback, params) => {
+      let str = (window.cqI18n && typeof window.cqI18n.t === 'function')
+        ? window.cqI18n.t(key, fallback)
+        : (fallback || key);
+      if (params && typeof str === 'string') {
+        Object.keys(params).forEach(k => {
+          str = str.replace(new RegExp('\\{' + k + '\\}', 'g'), String(params[k]));
+        });
+      }
+      return str;
+    };
+
+    const SCANNER_MARKET_KEY = 'classiqa_scanner_market_v1';
+    const VALID_MARKETS = new Set(['egx', 'crypto', 'forex', 'metals']);
+    let savedMarket = 'egx';
+    try {
+      const m = localStorage.getItem(SCANNER_MARKET_KEY);
+      if (m && VALID_MARKETS.has(m)) savedMarket = m;
+    } catch (_) {}
+
+    const SCANNER_TF_KEY = 'classiqa_scanner_tf_v1';
+    const VALID_TFS = new Set(['15m', '1h', '4h', '1d']);
+    let savedTf = '1d';
+    try {
+      const tfVal = localStorage.getItem(SCANNER_TF_KEY);
+      if (tfVal && VALID_TFS.has(tfVal)) savedTf = tfVal;
+    } catch (_) {}
+
+    const state = {
+      selectedMarket: savedMarket,
+      selectedTf: savedTf,
+      enabledStrategies: new Set(['wavy_tunnel', 'wavy_tunnel_elite', 'smc_ema_pp', 'ema_stack']),
+      wteFilter: 'all', // 'all' | 'BO' | 'PW' | 'FG'
+      useMarketBias: false,
+      matchMode: 'OR', // 'OR' | 'AND'
+      directionFilter: 'all', // 'all' | 'bullish' | 'bearish'
+      scanning: false,
+      scanRunId: 0,
+      hasScanned: false,
+      totalScanned: 0,
+      marketBiasData: null,
+      rawMatches: [], // unfiltered by direction/bias so filter toggles re-render instantly
+      savedScrollTop: 0,
+      openedFromScanner: false
+    };
+
+    // 1. Add entry card at top of Explore panel (alongside Analysis Hub entry)
+    const explorePanel = document.querySelector('[data-mobile-panel="explore"]');
+    if (explorePanel && !document.getElementById('mobileExploreScannerCard')) {
+      const card = document.createElement('div');
+      card.id = 'mobileExploreScannerCard';
+      card.className = 'mob-scanner-explore-card';
+      card.innerHTML = `
+        <div class="mob-scanner-explore-info">
+          <div class="mob-scanner-explore-title" data-i18n="scanner.full_title">${escapeHtml(t('scanner.full_title', 'Opportunity Scanner'))}</div>
+          <div class="mob-scanner-explore-sub" data-i18n="scanner.subtitle">${escapeHtml(t('scanner.subtitle', 'Scan EGX & Watchlist setups locally'))}</div>
+        </div>
+        <button type="button" class="mob-scanner-open-btn" id="mobileExploreOpenScannerBtn" data-i18n="scanner.open_btn">${escapeHtml(t('scanner.open_btn', 'Open Scanner'))}</button>
+      `;
+      explorePanel.insertBefore(card, explorePanel.firstChild);
+      card.querySelector('#mobileExploreOpenScannerBtn')?.addEventListener('click', () => openScannerSheet());
+    }
+
+    // 2. Build full-screen Scanner Sheet
+    const backdrop = document.createElement('div');
+    backdrop.className = 'tv-mob-sheet-backdrop';
+    backdrop.id = 'mobileScannerBackdrop';
+    backdrop.hidden = true;
+
+    const sheet = document.createElement('section');
+    sheet.className = 'tv-mob-sheet tv-mob-sheet-full mob-scanner-sheet';
+    sheet.id = 'mobileScannerSheet';
+    sheet.setAttribute('role', 'dialog');
+    sheet.setAttribute('aria-modal', 'true');
+    sheet.setAttribute('aria-labelledby', 'mobileScannerTitle');
+    sheet.hidden = true;
+
+    sheet.innerHTML = `
+      <div class="tv-mob-sheet-head mob-scanner-head">
+        <div class="mob-scanner-head-left">
+          <h2 class="tv-mob-sheet-title" id="mobileScannerTitle" data-i18n="scanner.full_title">${escapeHtml(t('scanner.full_title', 'Opportunity Scanner'))}</h2>
+          <span class="mob-scanner-bias-pill" id="mobileScannerBiasPill" hidden></span>
+        </div>
+        <button type="button" class="tv-mob-close-btn" id="mobileScannerCloseBtn" aria-label="Close scanner">✕</button>
+      </div>
+
+      <div class="mob-scanner-controls">
+        <div class="mob-scanner-market-row" id="mobileScannerMarketRow" role="tablist" aria-label="Market">
+          <button type="button" class="mob-scanner-market-pill${state.selectedMarket === 'egx' ? ' is-active' : ''}" data-scanner-market="egx" role="tab" aria-selected="${state.selectedMarket === 'egx' ? 'true' : 'false'}" data-i18n="scanner.market_egx">${escapeHtml(t('scanner.market_egx', 'EGX'))}</button>
+          <button type="button" class="mob-scanner-market-pill${state.selectedMarket === 'crypto' ? ' is-active' : ''}" data-scanner-market="crypto" role="tab" aria-selected="${state.selectedMarket === 'crypto' ? 'true' : 'false'}" data-i18n="scanner.market_crypto">${escapeHtml(t('scanner.market_crypto', 'Crypto'))}</button>
+          <button type="button" class="mob-scanner-market-pill${state.selectedMarket === 'forex' ? ' is-active' : ''}" data-scanner-market="forex" role="tab" aria-selected="${state.selectedMarket === 'forex' ? 'true' : 'false'}" data-i18n="scanner.market_forex">${escapeHtml(t('scanner.market_forex', 'Forex'))}</button>
+          <button type="button" class="mob-scanner-market-pill${state.selectedMarket === 'metals' ? ' is-active' : ''}" data-scanner-market="metals" role="tab" aria-selected="${state.selectedMarket === 'metals' ? 'true' : 'false'}" data-i18n="scanner.market_metals">${escapeHtml(t('scanner.market_metals', 'Metals'))}</button>
+        </div>
+
+        <div class="mob-scanner-tf-row" id="mobileScannerTfRow" role="tablist" aria-label="Timeframe">
+          <button type="button" class="mob-scanner-tf-pill${state.selectedTf === '15m' ? ' is-active' : ''}" data-scanner-tf="15m" role="tab" aria-selected="${state.selectedTf === '15m' ? 'true' : 'false'}" data-i18n="scanner.tf_15m">${escapeHtml(t('scanner.tf_15m', '15m'))}</button>
+          <button type="button" class="mob-scanner-tf-pill${state.selectedTf === '1h' ? ' is-active' : ''}" data-scanner-tf="1h" role="tab" aria-selected="${state.selectedTf === '1h' ? 'true' : 'false'}" data-i18n="scanner.tf_1h">${escapeHtml(t('scanner.tf_1h', '1h'))}</button>
+          <button type="button" class="mob-scanner-tf-pill${state.selectedTf === '4h' ? ' is-active' : ''}" data-scanner-tf="4h" role="tab" aria-selected="${state.selectedTf === '4h' ? 'true' : 'false'}" data-i18n="scanner.tf_4h">${escapeHtml(t('scanner.tf_4h', '4h'))}</button>
+          <button type="button" class="mob-scanner-tf-pill${state.selectedTf === '1d' ? ' is-active' : ''}" data-scanner-tf="1d" role="tab" aria-selected="${state.selectedTf === '1d' ? 'true' : 'false'}" data-i18n="scanner.tf_1d">${escapeHtml(t('scanner.tf_1d', '1D'))}</button>
+        </div>
+
+        <div class="mob-scanner-chip-row" id="mobileScannerStrategyChips" role="group" aria-label="Strategies">
+          <button type="button" class="mob-scanner-chip is-active" data-scanner-strat="wavy_tunnel" aria-pressed="true" data-i18n="indicators.wavy_tunnel">${escapeHtml(t('indicators.wavy_tunnel', 'Wavy Tunnel'))}</button>
+          <button type="button" class="mob-scanner-chip is-active" data-scanner-strat="wavy_tunnel_elite" aria-pressed="true" data-i18n="indicators.wavy_tunnel_elite">${escapeHtml(t('indicators.wavy_tunnel_elite', 'Wavy Tunnel Elite'))}</button>
+          <button type="button" class="mob-scanner-chip is-active" data-scanner-strat="smc_ema_pp" aria-pressed="true" data-i18n="indicators.smc_ema_pp">${escapeHtml(t('indicators.smc_ema_pp', 'SMC+EMA+PP'))}</button>
+          <button type="button" class="mob-scanner-chip is-active" data-scanner-strat="ema_stack" aria-pressed="true" data-i18n="indicators.ema_stack">${escapeHtml(t('indicators.ema_stack', 'Ramy85 EMA 10 / 20 / 50 / 100 / 200'))}</button>
+          <button type="button" class="mob-scanner-chip" id="mobileScannerBiasChip" aria-pressed="false" data-i18n="scanner.market_bias">${escapeHtml(t('scanner.market_bias', 'Market Bias'))}</button>
+        </div>
+
+        <div class="mob-scanner-chip-row mob-scanner-wte-filter-row" id="mobileScannerWteFilterRow" role="group" aria-label="Wavy Tunnel Elite setup filter"${state.enabledStrategies.has('wavy_tunnel_elite') ? '' : ' hidden'}>
+          <button type="button" class="mob-scanner-chip mob-scanner-wte-chip is-active" data-scanner-wte-filter="all" aria-pressed="true" data-i18n="scanner.wte_filter_all">${escapeHtml(t('scanner.wte_filter_all', 'All'))}</button>
+          <button type="button" class="mob-scanner-chip mob-scanner-wte-chip" data-scanner-wte-filter="BO" aria-pressed="false" data-i18n="scanner.wte_filter_bo">${escapeHtml(t('scanner.wte_filter_bo', 'BO'))}</button>
+          <button type="button" class="mob-scanner-chip mob-scanner-wte-chip" data-scanner-wte-filter="PW" aria-pressed="false" data-i18n="scanner.wte_filter_pw">${escapeHtml(t('scanner.wte_filter_pw', 'PW'))}</button>
+          <button type="button" class="mob-scanner-chip mob-scanner-wte-chip" data-scanner-wte-filter="FG" aria-pressed="false" data-i18n="scanner.wte_filter_fg">${escapeHtml(t('scanner.wte_filter_fg', 'FG'))}</button>
+        </div>
+
+        <div class="mob-scanner-toolbar-row">
+          <div class="mob-scanner-seg" role="group" aria-label="Match mode">
+            <button type="button" class="mob-scanner-seg-btn is-active" data-scanner-mode="OR" data-i18n="scanner.match_or">${escapeHtml(t('scanner.match_or', 'Any (OR)'))}</button>
+            <button type="button" class="mob-scanner-seg-btn" data-scanner-mode="AND" data-i18n="scanner.match_and">${escapeHtml(t('scanner.match_and', 'All (AND)'))}</button>
+          </div>
+          <div class="mob-scanner-seg" role="group" aria-label="Direction filter">
+            <button type="button" class="mob-scanner-seg-btn is-active" data-scanner-dir="all" data-i18n="scanner.dir_all">${escapeHtml(t('scanner.dir_all', 'All'))}</button>
+            <button type="button" class="mob-scanner-seg-btn" data-scanner-dir="bullish" data-i18n="scanner.dir_bullish">${escapeHtml(t('scanner.dir_bullish', 'Bullish'))}</button>
+            <button type="button" class="mob-scanner-seg-btn" data-scanner-dir="bearish" data-i18n="scanner.dir_bearish">${escapeHtml(t('scanner.dir_bearish', 'Bearish'))}</button>
+          </div>
+        </div>
+
+        <div class="mob-scanner-action-row">
+          <button type="button" class="mob-scanner-run-btn" id="mobileScannerRunBtn" data-i18n="scanner.scan_now">${escapeHtml(t('scanner.scan_now', 'Scan Now'))}</button>
+          <span class="mob-scanner-status" id="mobileScannerStatus"></span>
+        </div>
+        <div class="mob-scanner-progress" id="mobileScannerProgress" hidden>
+          <div class="mob-scanner-progress-bar" id="mobileScannerProgressBar"></div>
+        </div>
+      </div>
+
+      <div class="mob-scanner-results" id="mobileScannerResults"></div>
+    `;
+
+    document.body.appendChild(backdrop);
+    document.body.appendChild(sheet);
+
+    const backPill = document.createElement('button');
+    backPill.type = 'button';
+    backPill.id = 'mobileScannerBackPill';
+    backPill.className = 'mob-scanner-back-pill';
+    backPill.hidden = true;
+    backPill.innerHTML = `<span aria-hidden="true">←</span> <span data-i18n="scanner.back_to_opportunities">${escapeHtml(t('scanner.back_to_opportunities', 'Opportunities'))}</span>`;
+    document.body.appendChild(backPill);
+
+    const closeBtn = sheet.querySelector('#mobileScannerCloseBtn');
+    const biasPill = sheet.querySelector('#mobileScannerBiasPill');
+    const biasChip = sheet.querySelector('#mobileScannerBiasChip');
+    const runBtn = sheet.querySelector('#mobileScannerRunBtn');
+    const statusEl = sheet.querySelector('#mobileScannerStatus');
+    const progressWrap = sheet.querySelector('#mobileScannerProgress');
+    const progressBar = sheet.querySelector('#mobileScannerProgressBar');
+    const resultsEl = sheet.querySelector('#mobileScannerResults');
+
+    function updateBiasPill() {
+      if (!biasPill) return;
+      const bd = state.marketBiasData;
+      if (!bd || !bd.available) {
+        biasPill.textContent = t('scanner.bias_unavailable', 'Bias: N/A');
+        biasPill.className = 'mob-scanner-bias-pill is-neutral';
+        biasPill.hidden = !state.useMarketBias;
+        return;
+      }
+      const dir = window.OpportunityScanner?.resolveMarketBiasDirection(bd) || 'neutral';
+      const dirLabel = dir === 'bullish'
+        ? t('bias.bullish', 'Bullish')
+        : (dir === 'bearish' ? t('bias.bearish', 'Bearish') : t('bias.neutral', 'Neutral'));
+      biasPill.textContent = `${t('scanner.market_bias', 'Market Bias')}: ${dirLabel} (${bd.value})`;
+      biasPill.className = `mob-scanner-bias-pill is-${dir}`;
+      biasPill.hidden = false;
+    }
+
+    async function loadMarketBiasIfNeeded(force = false) {
+      if (!window.FearAndGreedAPI || typeof window.FearAndGreedAPI.getEGXBreadthData !== 'function') {
+        updateBiasPill();
+        return null;
+      }
+      if (state.marketBiasData && !force) {
+        updateBiasPill();
+        return state.marketBiasData;
+      }
+      try {
+        const res = await window.FearAndGreedAPI.getEGXBreadthData({ egxProvider: window.cqEgxProvider });
+        state.marketBiasData = res || null;
+      } catch (_) {
+        state.marketBiasData = null;
+      }
+      updateBiasPill();
+      return state.marketBiasData;
+    }
+
+    function getScanTargets(market = state.selectedMarket) {
+      const egx = window.cqEgxProvider;
+      const bySymbol = new Map();
+
+      if (market === 'crypto') {
+        const defaultCrypto = ['BTCUSDT', 'ETHUSDT', 'SOLUSDT', 'BNBUSDT', 'XRPUSDT', 'ADAUSDT', 'DOGEUSDT', 'AVAXUSDT', 'LINKUSDT', 'DOTUSDT'];
+        const addCrypto = (sym) => {
+          if (typeof sym !== 'string') return;
+          const clean = sym.trim().toUpperCase();
+          if (!clean) return;
+          if (egx && typeof egx.resolveSymbol === 'function' && egx.resolveSymbol(clean)) return;
+          if (!bySymbol.has(clean)) {
+            const { base } = extractCryptoBaseQuote(clean);
+            const name = CRYPTO_ASSET_NAMES[base] || clean;
+            bySymbol.set(clean, { symbol: clean, name, market: 'crypto' });
+          }
+        };
+        try {
+          const wlRaw = localStorage.getItem('classiqa_watchlist_v1');
+          if (wlRaw) {
+            const parsed = JSON.parse(wlRaw);
+            if (Array.isArray(parsed)) parsed.forEach(addCrypto);
+          }
+        } catch (_) {}
+        defaultCrypto.forEach(addCrypto);
+        return Array.from(bySymbol.values());
+      }
+
+      if (market === 'forex' || market === 'metals') {
+        const presets = market === 'forex' ? egx?.FOREX_PRESETS : egx?.METALS_PRESETS;
+        if (Array.isArray(presets)) {
+          presets.forEach(p => {
+            if (p && p.symbol) {
+              bySymbol.set(p.symbol, {
+                symbol: p.symbol,
+                name: p.displayTitle || p.baseAsset || p.symbol,
+                yahooSymbol: p.yahooSymbol,
+                market
+              });
+            }
+          });
+        }
+        try {
+          const wlRaw = localStorage.getItem('classiqa_watchlist_v1');
+          if (wlRaw) {
+            const parsed = JSON.parse(wlRaw);
+            if (Array.isArray(parsed)) {
+              parsed.forEach(sym => {
+                if (typeof sym !== 'string') return;
+                const r = egx && typeof egx.resolveSymbol === 'function' ? egx.resolveSymbol(sym) : null;
+                if (r && r.category === market && !bySymbol.has(r.symbol)) {
+                  bySymbol.set(r.symbol, {
+                    symbol: r.symbol,
+                    name: r.displayTitle || r.baseAsset || r.symbol,
+                    yahooSymbol: r.yahooSymbol,
+                    market
+                  });
+                }
+              });
+            }
+          }
+        } catch (_) {}
+        return Array.from(bySymbol.values());
+      }
+
+      // Default: 'egx'
+      if (egx && Array.isArray(egx.EGX_PRESETS)) {
+        egx.EGX_PRESETS.forEach(p => {
+          if (p && p.symbol && p.yahooSymbol && p.yahooSymbol.endsWith('.CA')) {
+            bySymbol.set(p.symbol, {
+              symbol: p.symbol,
+              name: p.displayTitle || p.baseAsset || p.symbol,
+              yahooSymbol: p.yahooSymbol,
+              market: 'egx'
+            });
+          }
+        });
+      }
+
+      // Include any user watchlist EGX/.CA symbols
+      try {
+        const wlRaw = localStorage.getItem('classiqa_watchlist_v1');
+        if (wlRaw) {
+          const parsed = JSON.parse(wlRaw);
+          if (Array.isArray(parsed)) {
+            parsed.forEach(sym => {
+              if (typeof sym !== 'string') return;
+              const r = egx && typeof egx.resolveSymbol === 'function' ? egx.resolveSymbol(sym) : null;
+              if (r && r.yahooSymbol && r.yahooSymbol.endsWith('.CA') && !bySymbol.has(r.symbol)) {
+                bySymbol.set(r.symbol, {
+                  symbol: r.symbol,
+                  name: r.displayTitle || r.baseAsset || r.symbol,
+                  yahooSymbol: r.yahooSymbol,
+                  market: 'egx'
+                });
+              }
+            });
+          }
+        }
+      } catch (_) {}
+
+      return Array.from(bySymbol.values());
+    }
+
+    async function fetchCryptoCandles(sym, interval = '1d', limit = 250) {
+      const bases = ['https://api.binance.com', 'https://data-api.binance.vision'];
+      const query = `/api/v3/klines?symbol=${encodeURIComponent(sym)}&interval=${encodeURIComponent(interval)}&limit=${encodeURIComponent(limit)}`;
+      for (let i = 0; i < bases.length; i++) {
+        try {
+          const ctrl = typeof AbortController !== 'undefined' ? new AbortController() : null;
+          const timer = ctrl ? setTimeout(() => ctrl.abort(), 12000) : null;
+          const res = await fetch(bases[i] + query, ctrl ? { signal: ctrl.signal } : undefined);
+          if (timer) clearTimeout(timer);
+          if (!res.ok) continue;
+          const rows = await res.json();
+          if (!Array.isArray(rows) || !rows.length) continue;
+          return rows.map(r => ({
+            time: Math.floor(Number(r[0]) / 1000),
+            open: Number(r[1]),
+            high: Number(r[2]),
+            low: Number(r[3]),
+            close: Number(r[4]),
+            volume: Number(r[5])
+          })).filter(c => Number.isFinite(c.time) && Number.isFinite(c.close));
+        } catch (_) {}
+      }
+      return [];
+    }
+
+    function activateMatchedIndicators(strategies) {
+      if (!Array.isArray(strategies) || !strategies.length) return;
+      const mgr = window.builtinIndicatorManager;
+      if (!mgr || typeof mgr.addInstance !== 'function') return;
+
+      const STRATEGY_TO_IND = {
+        smc_ema_pp: 'smcEmaPivot',
+        ema_stack: 'emaStack',
+        wavy_tunnel: 'wavyTunnel',
+        wavy_tunnel_elite: 'wavyTunnelElite'
+      };
+
+      const existing = typeof mgr.getState === 'function'
+        ? (mgr.getState()?.instances || [])
+        : (typeof mgr.getInstances === 'function'
+          ? mgr.getInstances()
+          : (typeof mgr.listInstances === 'function' ? mgr.listInstances() : []));
+      let changed = false;
+
+      strategies.forEach(stratId => {
+        const indType = STRATEGY_TO_IND[stratId];
+        if (!indType) return;
+        if (indType === 'smcEmaPivot') {
+          const cfg = window.smcEmaPivotController?.getConfig?.();
+          if (!cfg || !cfg.enabled) {
+            mgr.addInstance('smcEmaPivot', undefined, { dedupe: true });
+            changed = true;
+          } else {
+            window.smcEmaPivotController?.recompute?.();
+          }
+          return;
+        }
+        if (indType === 'wavyTunnelElite') {
+          const cfg = window.wavyTunnelEliteController?.getConfig?.();
+          if (!cfg || !cfg.enabled) {
+            if (window.wavyTunnelEliteController && typeof window.wavyTunnelEliteController.enable === 'function') {
+              window.wavyTunnelEliteController.enable();
+            } else {
+              mgr.addInstance('wavyTunnelElite', undefined, { dedupe: true });
+            }
+            changed = true;
+          } else {
+            window.wavyTunnelEliteController?.recompute?.();
+          }
+          return;
+        }
+        const matches = existing.filter(inst => inst && inst.type === indType);
+        if (matches.length > 0) {
+          const primary = matches[0];
+          if (primary.config && !primary.config.enabled && typeof mgr.setEnabled === 'function') {
+            mgr.setEnabled(primary.id, true);
+            changed = true;
+          }
+          // Remove any stray duplicate instances of the same type
+          for (let i = 1; i < matches.length; i++) {
+            if (typeof mgr.removeInstance === 'function') {
+              mgr.removeInstance(matches[i].id);
+              changed = true;
+            }
+          }
+        } else {
+          mgr.addInstance(indType, undefined, { dedupe: true });
+          changed = true;
+        }
+      });
+
+      if (changed) {
+        try {
+          window.dispatchEvent(new CustomEvent('cq-indicators-changed'));
+        } catch (_) {}
+      }
+    }
+
+    let isOpeningFromScanner = false;
+
+    function hideBackPill() {
+      state.openedFromScanner = false;
+      backPill.hidden = true;
+    }
+
+    function returnToScannerFromChart() {
+      hideBackPill();
+      openScannerSheet();
+    }
+
+    backPill.addEventListener('click', returnToScannerFromChart);
+
+    window.addEventListener('popstate', () => {
+      if (state.openedFromScanner && sheet.hidden) {
+        returnToScannerFromChart();
+      }
+    });
+
+    window.addEventListener('cq-scanner-manual-symbol', () => {
+      if (!isOpeningFromScanner) hideBackPill();
+    });
+
+    function openChartForSymbol(sym, levels, strategies, tf) {
+      closeScannerSheet();
+      state.openedFromScanner = true;
+      backPill.hidden = false;
+      try { window.history.pushState({ cqScannerChart: true }, ''); } catch (_) {}
+
+      isOpeningFromScanner = true;
+      try {
+        if (tf && typeof window.cqSetTimeframe === 'function') {
+          window.cqSetTimeframe(tf);
+        }
+        if (typeof window.selectSymbol === 'function') {
+          window.selectSymbol(sym);
+        } else {
+          const sel = document.getElementById('symbolSelect');
+          if (sel) {
+            if (![...sel.options].some(o => o.value === sym)) {
+              const opt = document.createElement('option');
+              opt.value = sym;
+              opt.textContent = sym;
+              sel.appendChild(opt);
+            }
+            sel.value = sym;
+            sel.dispatchEvent(new Event('change', { bubbles: true }));
+          }
+        }
+      } finally {
+        isOpeningFromScanner = false;
+      }
+      if (window.cqMobile && typeof window.cqMobile.setTab === 'function') {
+        window.cqMobile.setTab('chart');
+      }
+      if (window.cqLayout && window.innerWidth < 768 && typeof window.cqLayout.closeDrawer === 'function') {
+        window.cqLayout.closeDrawer();
+      }
+      const applyAfterLoad = () => {
+        if (Array.isArray(strategies) && strategies.length) {
+          activateMatchedIndicators(strategies);
+        }
+        if (levels && typeof window.cqSetScannerTradeLines === 'function') {
+          window.cqSetScannerTradeLines(Object.assign({}, levels, {
+            symbol: sym,
+            entry: levels.entry,
+            target: levels.target,
+            stopLoss: levels.stopLoss
+          }));
+        }
+      };
+
+      let applied = false;
+      const onLoaded = (ev) => {
+        if (applied) return;
+        const loadedSym = ev && ev.detail && ev.detail.symbol;
+        if (loadedSym && loadedSym !== sym) return;
+        applied = true;
+        window.removeEventListener('cq-candles-loaded', onLoaded);
+        requestAnimationFrame(applyAfterLoad);
+      };
+      window.addEventListener('cq-candles-loaded', onLoaded);
+      setTimeout(() => {
+        if (!applied) {
+          applied = true;
+          window.removeEventListener('cq-candles-loaded', onLoaded);
+          applyAfterLoad();
+        }
+      }, 4000);
+    }
+
+    function renderResults() {
+      if (!resultsEl) return;
+      if (!state.enabledStrategies.size) {
+        resultsEl.innerHTML = `<div class="mob-scanner-empty">${escapeHtml(t('scanner.no_strategy', 'Enable at least one strategy to scan.'))}</div>`;
+        return;
+      }
+      if (!state.hasScanned && !state.scanning) {
+        resultsEl.innerHTML = `<div class="mob-scanner-empty">${escapeHtml(t('scanner.empty_idle', 'Tap Scan Now to scan EGX & Watchlist symbols for active setups.'))}</div>`;
+        return;
+      }
+
+      const scanner = window.OpportunityScanner;
+      const biasDir = scanner ? scanner.resolveMarketBiasDirection(state.marketBiasData) : 'neutral';
+
+      const visible = state.rawMatches
+        .filter(item => {
+          if (state.directionFilter !== 'all' && item.direction !== state.directionFilter) return false;
+          if (state.useMarketBias && biasDir !== 'neutral' && item.direction !== biasDir) return false;
+          if (state.enabledStrategies.has('wavy_tunnel_elite') && state.wteFilter && state.wteFilter !== 'all') {
+            const wteMatch = (item.matchedStrategies || []).find(s => s.id === 'wavy_tunnel_elite');
+            if (wteMatch && wteMatch.setupType) {
+              const st = String(wteMatch.setupType).toUpperCase();
+              if (state.wteFilter === 'BO' && !st.startsWith('BO')) return false;
+              if (state.wteFilter === 'PW' && st !== 'PW') return false;
+              if (state.wteFilter === 'FG' && st !== 'FG') return false;
+            }
+          }
+          return true;
+        })
+        .sort((a, b) => (b.confluenceCount - a.confluenceCount) || (b.score - a.score));
+
+      if (!state.scanning && state.hasScanned && statusEl) {
+        statusEl.textContent = t('scanner.scan_done', 'Scanned {total} symbols · {found} opportunities', {
+          total: state.totalScanned,
+          found: visible.length
+        });
+      }
+
+      if (!visible.length) {
+        if (!state.scanning) {
+          resultsEl.innerHTML = `<div class="mob-scanner-empty">${escapeHtml(t('scanner.empty_none', 'No matching opportunities found with the current filters.'))}</div>`;
+        }
+        return;
+      }
+
+      const formatLevel = (val, sym) => {
+        if (!Number.isFinite(val)) return '';
+        const s = String(sym || '').toUpperCase();
+        if (s.includes('JPY')) return val.toFixed(3);
+        if (Math.abs(val) >= 1) return val.toFixed(2);
+        if (Math.abs(val) >= 0.01) return val.toFixed(4);
+        return val.toFixed(6);
+      };
+
+      const isAr = () => {
+        try {
+          if (window.cqI18n && typeof window.cqI18n.getLang === 'function') return window.cqI18n.getLang() === 'ar';
+        } catch (_) {}
+        return document.documentElement.lang === 'ar' || document.documentElement.dir === 'rtl';
+      };
+
+      const WTE_BADGE_MAP = {
+        'BO-1': { key: 'scanner.wte_badge_bo1', fb: 'BO-1 • Tunnel Breakout', cls: 'is-wte-bo' },
+        'BO-2': { key: 'scanner.wte_badge_bo2', fb: 'BO-2 • Tunnel Bounce', cls: 'is-wte-bo' },
+        'BO-3': { key: 'scanner.wte_badge_bo3', fb: 'BO-3 • Wave Pullback', cls: 'is-wte-bo' },
+        'BO-4': { key: 'scanner.wte_badge_bo4', fb: 'BO-4 • Wave 4 Bounce', cls: 'is-wte-bo' },
+        'PW': { key: 'scanner.wte_badge_pw', fb: 'PW • Price to Wave', cls: 'is-wte-pw' },
+        'FG': { key: 'scanner.wte_badge_fg', fb: 'FG • Fill the Gap', cls: 'is-wte-fg' }
+      };
+
+      const buildSparklineSvg = (closes, isBull) => {
+        if (!Array.isArray(closes) || closes.length < 2) return '';
+        const w = 96;
+        const h = 36;
+        const pad = 3;
+        const min = Math.min(...closes);
+        const max = Math.max(...closes);
+        const span = max - min || 1;
+        const pts = closes.map((v, idx) => {
+          const x = pad + (idx / (closes.length - 1)) * (w - pad * 2);
+          const y = h - pad - ((v - min) / span) * (h - pad * 2);
+          return `${x.toFixed(1)},${y.toFixed(1)}`;
+        }).join(' ');
+        const cls = isBull ? 'is-bullish' : 'is-bearish';
+        return `<svg class="mob-scanner-sparkline ${cls}" viewBox="0 0 ${w} ${h}" preserveAspectRatio="none" aria-hidden="true"><polyline fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" points="${pts}"/></svg>`;
+      };
+
+      const wtePayloadByIdx = [];
+      resultsEl.innerHTML = visible.map((item, idx) => {
+        const isBull = item.direction === 'bullish';
+        const ticker = String(item.symbol || '').replace(/^EGX:/, '');
+        const stockName = item.name && item.name !== ticker ? item.name : ticker;
+        const actionText = isBull
+          ? t('scanner.buy_label', 'Buy')
+          : t('scanner.sell_label', 'Sell');
+        const dirText = isBull
+          ? t('scanner.dir_bullish', 'Bullish')
+          : t('scanner.dir_bearish', 'Bearish');
+        const dirCls = isBull ? 'is-bullish' : 'is-bearish';
+        const wteMatch = (item.matchedStrategies || []).find(s => s.id === 'wavy_tunnel_elite');
+        const scoreVal = (wteMatch && Number.isFinite(wteMatch.confidence)) ? wteMatch.confidence : (Number.isFinite(item.score) ? item.score : item.confluencePct);
+        const stratTags = (item.matchedStrategies || []).map(s => {
+          if (s.id === 'ema_stack' && s.signalType) {
+            return t(`scanner.ema_signal.${s.signalType}`, s.signalType);
+          }
+          return t(s.nameKey, s.id);
+        }).join(' + ');
+        const wteRationale = wteMatch ? (isAr() ? (wteMatch.rationaleAr || wteMatch.rationaleEn) : (wteMatch.rationaleEn || wteMatch.rationaleAr)) : '';
+        const reasonText = wteRationale || t(item.reasonKey, '', item.reasonParams);
+        const priceTxt = formatLevel(item.lastPrice, item.symbol);
+        const sparkSvg = buildSparklineSvg(item.sparkline, isBull);
+        const lv = (wteMatch && wteMatch.levels) || item.levels;
+        let wteBadgeHtml = '';
+        let wteCatHtml = '';
+        let wteMetaHtml = '';
+        if (wteMatch && wteMatch.setupType) {
+          const stKey = String(wteMatch.setupType).toUpperCase();
+          const bInfo = WTE_BADGE_MAP[stKey] || { key: '', fb: stKey, cls: 'is-wte-bo' };
+          const bTxt = bInfo.key ? t(bInfo.key, bInfo.fb) : bInfo.fb;
+          wteBadgeHtml = `<span class="mob-scanner-wte-badge ${bInfo.cls}">${escapeHtml(bTxt)}</span>`;
+          const isEot = stKey === 'PW' || stKey === 'FG' || /end/i.test(String(wteMatch.setupCategory || ''));
+          const catTxt = isEot ? t('scanner.wte_cat_eot', 'End of Trend') : t('scanner.wte_cat_trend', 'Trend Following');
+          wteCatHtml = `<span class="mob-scanner-wte-cat ${isEot ? 'is-eot' : 'is-trend'}">${escapeHtml(catTxt)}</span>`;
+          const rrVal = Number.isFinite(wteMatch.rr) ? wteMatch.rr.toFixed(2) : (lv && Number.isFinite(lv.rr) ? lv.rr.toFixed(2) : '');
+          if (rrVal) {
+            wteMetaHtml = `<span class="mob-scanner-wte-meta">${escapeHtml(t('scanner.wte_rr', 'R:R'))}: <strong dir="ltr">1:${escapeHtml(rrVal)}</strong></span>`;
+          }
+        }
+        const isWteLevels = Boolean(wteMatch && lv && (Number.isFinite(Number(lv.tp1)) || Number.isFinite(Number(lv.tp2)) || Number.isFinite(Number(lv.tp3))));
+        const levelsHtml = isWteLevels ? `
+          <div class="mob-scanner-levels mob-scanner-levels-wte">
+            <div class="mob-scanner-level-item">
+              <span class="mob-scanner-level-lbl">${escapeHtml(t('scanner.entry', 'Entry'))}</span>
+              <span class="mob-scanner-level-val" dir="ltr">${escapeHtml(formatLevel(Number(lv.entry), item.symbol))}</span>
+            </div>
+            <div class="mob-scanner-level-item">
+              <span class="mob-scanner-level-lbl">${escapeHtml(t('scanner.wte_sl', 'SL'))}</span>
+              <span class="mob-scanner-level-val is-stop" dir="ltr">${escapeHtml(formatLevel(Number(lv.sl !== undefined ? lv.sl : lv.stopLoss), item.symbol))}</span>
+            </div>
+            <div class="mob-scanner-level-item">
+              <span class="mob-scanner-level-lbl">${escapeHtml(t('scanner.wte_tp1', 'TP1 (BE)'))}</span>
+              <span class="mob-scanner-level-val is-target" dir="ltr">${escapeHtml(formatLevel(Number(lv.tp1), item.symbol))}</span>
+            </div>
+            <div class="mob-scanner-level-item">
+              <span class="mob-scanner-level-lbl">${escapeHtml(t('scanner.wte_tp2', 'TP2'))}</span>
+              <span class="mob-scanner-level-val is-target" dir="ltr">${escapeHtml(formatLevel(Number(lv.tp2), item.symbol))}</span>
+            </div>
+            <div class="mob-scanner-level-item">
+              <span class="mob-scanner-level-lbl">${escapeHtml(t('scanner.wte_tp3', 'TP3 (PPA)'))}</span>
+              <span class="mob-scanner-level-val is-target" dir="ltr">${escapeHtml(formatLevel(Number(lv.tp3 !== undefined ? lv.tp3 : lv.ppa), item.symbol))}</span>
+            </div>
+          </div>
+        ` : (lv ? `
+          <div class="mob-scanner-levels">
+            <div class="mob-scanner-level-item">
+              <span class="mob-scanner-level-lbl">${escapeHtml(t('scanner.entry', 'Entry'))}</span>
+              <span class="mob-scanner-level-val" dir="ltr">${escapeHtml(formatLevel(lv.entry, item.symbol))}</span>
+            </div>
+            <div class="mob-scanner-level-item">
+              <span class="mob-scanner-level-lbl">${escapeHtml(t('scanner.target', 'Target'))}</span>
+              <span class="mob-scanner-level-val is-target" dir="ltr">${escapeHtml(formatLevel(lv.target, item.symbol))}</span>
+            </div>
+            <div class="mob-scanner-level-item">
+              <span class="mob-scanner-level-lbl">${escapeHtml(t('scanner.stop_loss', 'Stop Loss'))}</span>
+              <span class="mob-scanner-level-val is-stop" dir="ltr">${escapeHtml(formatLevel(lv.stopLoss, item.symbol))}</span>
+            </div>
+          </div>
+        ` : '');
+        const biasNoteHtml = item.marketBiasAligned
+          ? `<span class="mob-scanner-bias-note ${dirCls}">✓ ${escapeHtml(t('scanner.bias_aligned', 'Aligned with Market Bias'))}</span>`
+          : '<span></span>';
+
+        wtePayloadByIdx[idx] = isWteLevels ? {
+          strategy: 'wavy_tunnel_elite',
+          setupType: wteMatch.setupType,
+          entry: Number(lv.entry),
+          sl: Number(lv.sl !== undefined ? lv.sl : lv.stopLoss),
+          stopLoss: Number(lv.sl !== undefined ? lv.sl : lv.stopLoss),
+          tp1: Number(lv.tp1),
+          tp2: Number(lv.tp2),
+          tp3: Number(lv.tp3 !== undefined ? lv.tp3 : lv.ppa),
+          target: Number(lv.tp3 !== undefined ? lv.tp3 : lv.ppa)
+        } : (lv ? {
+          entry: Number(lv.entry),
+          target: Number(lv.target),
+          stopLoss: Number(lv.stopLoss)
+        } : null);
+
+        return `
+          <article class="mob-scanner-card${wteMatch ? ' is-wte-card' : ''}" data-scanner-card-idx="${idx}">
+            <div class="mob-scanner-card-head">
+              <div class="mob-scanner-card-title-row">
+                <div class="mob-scanner-card-title-wrap">
+                  <span class="mob-scanner-name">${escapeHtml(stockName)}</span>
+                  <span class="mob-scanner-dot" aria-hidden="true">•</span>
+                  <span class="mob-scanner-ticker" dir="ltr">${escapeHtml(ticker)}</span>
+                  <span class="mob-scanner-dot" aria-hidden="true">·</span>
+                  <span class="mob-scanner-tf-badge" dir="ltr">${escapeHtml((item.tf || state.selectedTf) === '1d' ? '1D' : (item.tf || state.selectedTf))}</span>
+                </div>
+                ${priceTxt ? `<span class="mob-scanner-price" dir="ltr">${escapeHtml(priceTxt)}</span>` : ''}
+              </div>
+              <div class="mob-scanner-card-sub-row">
+                <span class="mob-scanner-dir-badge ${dirCls}">${escapeHtml(actionText)} • ${escapeHtml(dirText)} (${scoreVal}%)</span>
+                ${wteBadgeHtml}
+                ${wteCatHtml}
+                ${wteMetaHtml}
+              </div>
+            </div>
+            <div class="mob-scanner-card-body">
+              <div class="mob-scanner-body-main">
+                <p class="mob-scanner-reason">${escapeHtml(reasonText)}</p>
+                ${levelsHtml}
+              </div>
+              <div class="mob-scanner-body-visual">
+                ${sparkSvg}
+                ${stratTags ? `<span class="mob-scanner-strat-badge">${escapeHtml(stratTags)}</span>` : ''}
+              </div>
+            </div>
+            <div class="mob-scanner-card-foot">
+              ${biasNoteHtml}
+              <button type="button" class="mob-scanner-view-btn" data-scanner-open-sym="${escapeHtml(item.symbol)}" data-scanner-card-idx="${idx}" data-scanner-tf="${escapeHtml(item.tf || state.selectedTf)}" data-scanner-strats="${escapeHtml((item.matchedStrategies || []).map(s => s.id).join(','))}"${lv ? ` data-scanner-entry="${escapeHtml(String(lv.entry))}" data-scanner-target="${escapeHtml(String(lv.target !== undefined ? lv.target : lv.tp3))}" data-scanner-sl="${escapeHtml(String(lv.stopLoss !== undefined ? lv.stopLoss : lv.sl))}"` : ''}>${escapeHtml(t('scanner.view_chart', 'View Chart'))}</button>
+            </div>
+          </article>
+        `;
+      }).join('');
+
+      resultsEl.querySelectorAll('[data-scanner-open-sym]').forEach(btn => {
+        btn.addEventListener('click', (e) => {
+          e.stopPropagation();
+          const sym = btn.getAttribute('data-scanner-open-sym');
+          if (!sym) return;
+          const idx = Number(btn.getAttribute('data-scanner-card-idx'));
+          const payload = Number.isInteger(idx) && wtePayloadByIdx[idx] ? wtePayloadByIdx[idx] : null;
+          const stratsRaw = btn.getAttribute('data-scanner-strats') || '';
+          const strategies = stratsRaw ? stratsRaw.split(',').filter(Boolean) : [];
+          const tf = btn.getAttribute('data-scanner-tf') || state.selectedTf;
+          openChartForSymbol(sym, payload, strategies, tf);
+        });
+      });
+
+      resultsEl.querySelectorAll('.mob-scanner-card.is-wte-card').forEach(card => {
+        card.style.cursor = 'pointer';
+        card.addEventListener('click', () => {
+          const btn = card.querySelector('[data-scanner-open-sym]');
+          if (btn) btn.click();
+        });
+      });
+    }
+
+    async function runScan() {
+      const scanner = window.OpportunityScanner;
+      const egx = window.cqEgxProvider;
+      const market = state.selectedMarket;
+      if (!scanner) return;
+      if (market !== 'crypto' && (!egx || typeof egx.fetchCandles !== 'function')) return;
+      if (!state.enabledStrategies.size) {
+        renderResults();
+        return;
+      }
+
+      const runId = ++state.scanRunId;
+      state.scanning = true;
+      state.hasScanned = true;
+      state.rawMatches = [];
+      const targets = getScanTargets();
+      state.totalScanned = targets.length;
+
+      if (runBtn) runBtn.disabled = true;
+      if (progressWrap) progressWrap.hidden = false;
+      if (progressBar) progressBar.style.width = '0%';
+      if (statusEl) {
+        statusEl.textContent = t('scanner.scanning', 'Scanning {done}/{total}...', { done: 0, total: targets.length });
+      }
+      resultsEl.innerHTML = '';
+
+      if (state.useMarketBias) {
+        await loadMarketBiasIfNeeded(false);
+      }
+
+      let done = 0;
+      let cursor = 0;
+      const CONCURRENCY = 3;
+      const PACING_MS = 120;
+
+      const worker = async () => {
+        while (cursor < targets.length && state.scanRunId === runId && !sheet.hidden) {
+          const target = targets[cursor++];
+          try {
+            let candles = [];
+            if (market === 'crypto') {
+              candles = await fetchCryptoCandles(target.symbol, state.selectedTf, 250);
+            } else {
+              const fetched = await egx.fetchCandles(target.symbol, state.selectedTf, 12000);
+              candles = fetched && Array.isArray(fetched.candles) ? fetched.candles : [];
+            }
+            if (state.scanRunId !== runId || sheet.hidden) return;
+            if (candles.length > 0) {
+              const evalRes = scanner.evaluateSymbol({
+                symbol: target.symbol,
+                name: target.name,
+                yahooSymbol: target.yahooSymbol,
+                candles,
+                enabledStrategyIds: Array.from(state.enabledStrategies),
+                matchMode: state.matchMode,
+                directionFilter: 'all',
+                useMarketBias: false
+              });
+              if (evalRes && evalRes.matched) {
+                evalRes.tf = state.selectedTf;
+                state.rawMatches.push(evalRes);
+              }
+            }
+          } catch (_) {
+            // Skip individual symbol network failures gracefully
+          } finally {
+            done++;
+            if (state.scanRunId === runId && !sheet.hidden) {
+              const pct = targets.length ? Math.round((done / targets.length) * 100) : 100;
+              if (progressBar) progressBar.style.width = pct + '%';
+              if (statusEl) {
+                statusEl.textContent = t('scanner.scanning', 'Scanning {done}/{total}...', { done, total: targets.length });
+              }
+              if (done % 3 === 0 || done === targets.length) {
+                renderResults();
+              }
+            }
+          }
+          if (cursor < targets.length && state.scanRunId === runId) {
+            await new Promise(r => setTimeout(r, PACING_MS));
+          }
+        }
+      };
+
+      await Promise.all(new Array(Math.min(CONCURRENCY, targets.length)).fill(0).map(worker));
+
+      if (state.scanRunId === runId) {
+        state.scanning = false;
+        if (runBtn) runBtn.disabled = false;
+        if (progressWrap) progressWrap.hidden = true;
+        renderResults();
+      }
+    }
+
+    function openScannerSheet() {
+      hideBackPill();
+      backdrop.hidden = false;
+      sheet.hidden = false;
+      backdrop.classList.add('is-open');
+      sheet.classList.add('is-open');
+      loadMarketBiasIfNeeded(false);
+      renderResults();
+      if (resultsEl && state.savedScrollTop > 0) {
+        resultsEl.scrollTop = state.savedScrollTop;
+      }
+    }
+
+    function closeScannerSheet() {
+      if (resultsEl) state.savedScrollTop = resultsEl.scrollTop;
+      state.scanRunId++;
+      state.scanning = false;
+      if (runBtn) runBtn.disabled = false;
+      if (progressWrap) progressWrap.hidden = true;
+      backdrop.classList.remove('is-open');
+      sheet.classList.remove('is-open');
+      backdrop.hidden = true;
+      sheet.hidden = true;
+    }
+
+    closeBtn?.addEventListener('click', closeScannerSheet);
+    backdrop.addEventListener('click', closeScannerSheet);
+    runBtn?.addEventListener('click', runScan);
+
+    // Market selector pills
+    sheet.querySelectorAll('[data-scanner-market]').forEach(btn => {
+      btn.addEventListener('click', () => {
+        const m = btn.getAttribute('data-scanner-market');
+        if (!m || !VALID_MARKETS.has(m) || m === state.selectedMarket) return;
+        state.selectedMarket = m;
+        try { localStorage.setItem(SCANNER_MARKET_KEY, m); } catch (_) {}
+        sheet.querySelectorAll('[data-scanner-market]').forEach(b => {
+          const on = b.getAttribute('data-scanner-market') === m;
+          b.classList.toggle('is-active', on);
+          b.setAttribute('aria-selected', on ? 'true' : 'false');
+        });
+        state.scanRunId++;
+        state.scanning = false;
+        state.hasScanned = false;
+        state.rawMatches = [];
+        state.totalScanned = 0;
+        if (runBtn) runBtn.disabled = false;
+        if (progressWrap) progressWrap.hidden = true;
+        if (statusEl) statusEl.textContent = '';
+        renderResults();
+      });
+    });
+
+    // Timeframe selector pills
+    sheet.querySelectorAll('[data-scanner-tf]').forEach(btn => {
+      btn.addEventListener('click', () => {
+        const tfVal = btn.getAttribute('data-scanner-tf');
+        if (!tfVal || !VALID_TFS.has(tfVal) || tfVal === state.selectedTf) return;
+        state.selectedTf = tfVal;
+        try { localStorage.setItem(SCANNER_TF_KEY, tfVal); } catch (_) {}
+        sheet.querySelectorAll('[data-scanner-tf]').forEach(b => {
+          const on = b.getAttribute('data-scanner-tf') === tfVal;
+          b.classList.toggle('is-active', on);
+          b.setAttribute('aria-selected', on ? 'true' : 'false');
+        });
+        state.scanRunId++;
+        state.scanning = false;
+        state.hasScanned = false;
+        state.rawMatches = [];
+        state.totalScanned = 0;
+        if (runBtn) runBtn.disabled = false;
+        if (progressWrap) progressWrap.hidden = true;
+        if (statusEl) statusEl.textContent = '';
+        renderResults();
+      });
+    });
+
+    // Strategy chips
+    const wteFilterRow = sheet.querySelector('#mobileScannerWteFilterRow');
+    sheet.querySelectorAll('[data-scanner-strat]').forEach(btn => {
+      btn.addEventListener('click', () => {
+        const id = btn.getAttribute('data-scanner-strat');
+        if (!id) return;
+        if (state.enabledStrategies.has(id)) {
+          state.enabledStrategies.delete(id);
+          btn.classList.remove('is-active');
+          btn.setAttribute('aria-pressed', 'false');
+        } else {
+          state.enabledStrategies.add(id);
+          btn.classList.add('is-active');
+          btn.setAttribute('aria-pressed', 'true');
+        }
+        if (wteFilterRow) {
+          wteFilterRow.hidden = !state.enabledStrategies.has('wavy_tunnel_elite');
+        }
+        if (state.hasScanned && !state.scanning) {
+          runScan();
+        } else {
+          renderResults();
+        }
+      });
+    });
+
+    // Wavy Tunnel Elite setup filter chips (All | BO | PW | FG)
+    sheet.querySelectorAll('[data-scanner-wte-filter]').forEach(btn => {
+      btn.addEventListener('click', () => {
+        const f = btn.getAttribute('data-scanner-wte-filter') || 'all';
+        state.wteFilter = f;
+        sheet.querySelectorAll('[data-scanner-wte-filter]').forEach(b => {
+          const on = b.getAttribute('data-scanner-wte-filter') === f;
+          b.classList.toggle('is-active', on);
+          b.setAttribute('aria-pressed', on ? 'true' : 'false');
+        });
+        renderResults();
+      });
+    });
+
+    biasChip?.addEventListener('click', async () => {
+      state.useMarketBias = !state.useMarketBias;
+      biasChip.classList.toggle('is-active', state.useMarketBias);
+      biasChip.setAttribute('aria-pressed', state.useMarketBias ? 'true' : 'false');
+      if (state.useMarketBias) await loadMarketBiasIfNeeded(false);
+      else updateBiasPill();
+      renderResults();
+    });
+
+    // Match mode (OR / AND)
+    sheet.querySelectorAll('[data-scanner-mode]').forEach(btn => {
+      btn.addEventListener('click', () => {
+        const mode = btn.getAttribute('data-scanner-mode') === 'AND' ? 'AND' : 'OR';
+        state.matchMode = mode;
+        sheet.querySelectorAll('[data-scanner-mode]').forEach(b => {
+          b.classList.toggle('is-active', b.getAttribute('data-scanner-mode') === mode);
+        });
+        if (state.hasScanned && !state.scanning) {
+          runScan();
+        }
+      });
+    });
+
+    // Direction filter (all / bullish / bearish)
+    sheet.querySelectorAll('[data-scanner-dir]').forEach(btn => {
+      btn.addEventListener('click', () => {
+        const dir = btn.getAttribute('data-scanner-dir') || 'all';
+        state.directionFilter = dir;
+        sheet.querySelectorAll('[data-scanner-dir]').forEach(b => {
+          b.classList.toggle('is-active', b.getAttribute('data-scanner-dir') === dir);
+        });
+        renderResults();
+      });
+    });
+
+    window.addEventListener('cq:lang-changed', () => {
+      updateBiasPill();
+      renderResults();
+    });
+
+    window.cqMobileScanner = {
+      open: openScannerSheet,
+      close: closeScannerSheet,
+      runScan
+    };
+  }
+
+  function initDesktopPanelDocking() {
+    const panelScanner = document.getElementById('panelScanner');
+    const scannerSheet = document.getElementById('mobileScannerSheet');
+    if (panelScanner && scannerSheet) {
+      const syncScannerDock = () => {
+        const isDesktop = window.innerWidth >= 1024;
+        if (isDesktop && !panelScanner.hidden) {
+          if (scannerSheet.parentElement !== panelScanner) {
+            panelScanner.appendChild(scannerSheet);
+          }
+          scannerSheet.hidden = false;
+          scannerSheet.classList.add('cq-docked-scanner');
+        } else if (scannerSheet.parentElement === panelScanner) {
+          scannerSheet.classList.remove('cq-docked-scanner');
+          scannerSheet.hidden = true;
+          document.body.appendChild(scannerSheet);
+        }
+      };
+      new MutationObserver(syncScannerDock).observe(panelScanner, { attributes: true, attributeFilter: ['hidden'] });
+      window.addEventListener('resize', syncScannerDock);
+      syncScannerDock();
+    }
+
+    const panelSentiment = document.getElementById('panelSentiment');
+    if (panelSentiment) {
+      const renderSentiment = () => {
+        if (panelSentiment.hidden) return;
+        const t = (k, fb) => (window.cqI18n && typeof window.cqI18n.t === 'function') ? window.cqI18n.t(k, fb) : fb;
+        const data = window.FearAndGreedAPI?.getCache?.() || null;
+        const score = data && Number.isFinite(Number(data.value)) ? Number(data.value) : null;
+        const cls = data?.value_classification || (score !== null ? '' : 'Loading…');
+        const color = score === null ? '#8aa5ba' : score < 45 ? '#f23645' : score > 55 ? '#089981' : '#f59e0b';
+        panelSentiment.innerHTML = `
+          <div class="cq-desk-sentiment-card">
+            <div class="cq-desk-sentiment-title">${escapeHtml(t('sentiment.title', 'Crypto Fear & Greed Index'))}</div>
+            <div class="cq-desk-sentiment-score" style="color:${color}">${score !== null ? score : '--'}</div>
+            <div class="cq-desk-sentiment-label" style="color:${color}">${escapeHtml(cls || 'N/A')}</div>
+            <div class="cq-desk-sentiment-note">${escapeHtml(t('sentiment.note', 'Market-wide crypto sentiment, informational only. Not trading advice.'))}</div>
+            <div class="cq-desk-sentiment-src">Source: Alternative.me</div>
+          </div>
+        `;
+      };
+      new MutationObserver(renderSentiment).observe(panelSentiment, { attributes: true, attributeFilter: ['hidden'] });
+      window.addEventListener('cq:fng-updated', renderSentiment);
+      window.addEventListener('cq:lang-changed', renderSentiment);
+    }
+  }
+
+  function initMobileEnhancements() {
+    // Only enable cq-touch automatically when primary pointer is coarse, Capacitor is active, or viewport < 768px
+    const isMobileEnv =
+      window.matchMedia('(pointer: coarse)').matches ||
+      !!window.Capacitor ||
+      window.innerWidth < 768;
+
+    if (isMobileEnv && !document.body.classList.contains('cq-touch')) {
+      document.body.classList.add('cq-touch');
+    }
+
+    initMobileIndicatorPill();
+    initMobileDrawingController();
+    initMobileTradingViewParity();
+    initMobileEgxMarketUi();
+    initMobileDashboardController();
+    initMobileAboutPage();
+    initMobileOpportunityScanner();
+    initDesktopPanelDocking();
+
+    // Android hardware Back button handling via Capacitor App plugin (if present)
+    const capApp = window.Capacitor && window.Capacitor.Plugins && window.Capacitor.Plugins.App;
+    if (capApp && typeof capApp.addListener === 'function') {
+      capApp.addListener('backButton', ({ canGoBack }) => {
+        const scannerEl = document.getElementById('mobileScannerSheet');
+        if (scannerEl && !scannerEl.hidden && window.cqMobileScanner) {
+          window.cqMobileScanner.close();
+          return;
+        }
+        if (window.cqMobilePineEditor && window.cqMobilePineEditor.isOpen()) {
+          if (typeof window.cqMobilePineEditor.hasOpenSheet === 'function' && window.cqMobilePineEditor.hasOpenSheet()) {
+            window.cqMobilePineEditor.closeSheet();
+            return;
+          }
+          window.cqMobilePineEditor.close();
+          return;
+        }
+        if (window.cqMobileParity) {
+          const indMore = document.getElementById('mobileIndMoreSheet');
+          if (indMore && !indMore.hidden) { window.cqMobileParity.closeIndMoreSheet(); return; }
+          const custTf = document.getElementById('mobileCustomTfModal');
+          if (custTf && !custTf.hidden) { window.cqMobileParity.closeCustomTfModal(); return; }
+          const chSet = document.getElementById('mobileChartSettingsModal');
+          if (chSet && !chSet.hidden) { window.cqMobileParity.closeChartSettings(); return; }
+          const indSet = document.getElementById('mobileIndSettingsModal');
+          if (indSet && !indSet.hidden) { window.cqMobileParity.closeIndicatorSettings(); return; }
+          const indSh = document.getElementById('mobileIndicatorsSheet');
+          if (indSh && !indSh.hidden) { window.cqMobileParity.closeIndicatorsSheet(); return; }
+          const tfSh = document.getElementById('mobileTfSheet');
+          if (tfSh && !tfSh.hidden) { window.cqMobileParity.closeTfSheet(); return; }
+          const moreSh = document.getElementById('mobileMoreSheet');
+          if (moreSh && !moreSh.hidden) { window.cqMobileParity.closeMoreSheet(); return; }
+        }
+        // 1. Close mobile 4-tab drawing settings modal (reverting draft)
+        const mobSet = document.getElementById('mobileDrawingSettingsModal');
+        if (mobSet && !mobSet.hidden && window.cqMobileDrawing) {
+          window.cqMobileDrawing.closeSettings();
+          return;
+        }
+        // 2. Close drawing context / object tree sheets
+        const treeEl = document.getElementById('mobileObjectTreeSheet');
+        if (treeEl && !treeEl.hidden && window.cqMobileDrawing) {
+          window.cqMobileDrawing.closeObjectTree();
+          return;
+        }
+        const ctxEl = document.getElementById('mobileDrawingContextSheet');
+        if (ctxEl && !ctxEl.hidden && window.cqMobileDrawing) {
+          window.cqMobileDrawing.closeContextSheet();
+          return;
+        }
+        // 3. Close open desktop modals
+        const modalIds = ['indicatorModal', 'legalModal', 'drawingPropertiesModal'];
+        for (const id of modalIds) {
+          const m = document.getElementById(id);
+          if (m && m.style.display && m.style.display !== 'none') {
+            m.style.display = 'none';
+            return;
+          }
+        }
+        // 3b. Close full-screen Mobile About page (returns to Menu)
+        if (window.cqMobileAbout && typeof window.cqMobileAbout.isOpen === 'function' && window.cqMobileAbout.isOpen()) {
+          window.cqMobileAbout.close(true);
+          return;
+        }
+        // 4. Close popup menus
+        if (window.cqLayout && typeof window.cqLayout.menuOpen === 'function' && window.cqLayout.menuOpen()) {
+          window.cqLayout.closeMenu(false);
+          return;
+        }
+        // 5. Close mobile symbol search or drawings bottom sheet
+        if (window.cqMobile) {
+          const drawSheetEl = document.getElementById('mobileDrawingsSheet');
+          if (drawSheetEl && !drawSheetEl.hidden && typeof window.cqMobile.closeDrawingsSheet === 'function') {
+            window.cqMobile.closeDrawingsSheet();
+            return;
+          }
+          const searchEl = document.getElementById('mobileSearchSheet');
+          if (searchEl && !searchEl.hidden) {
+            window.cqMobile.closeSearch();
+            return;
+          }
+        }
+        // 6. Exit drawing/selection mode
+        if (window.drawingEngine && (window.drawingEngine.activeToolId !== 'crosshair' || window.drawingEngine.selectedIds.size > 0)) {
+          window.drawingEngine.cancel();
+          return;
+        }
+        // 7. Close right drawer (Watchlist / MTI)
+        if (window.cqLayout && typeof window.cqLayout.drawer === 'function' && window.cqLayout.drawer()) {
+          window.cqLayout.closeDrawer();
+          return;
+        }
+        // 8. Return to Chart tab if Explore / Community / Menu sheet is open
+        if (window.cqMobile && typeof window.cqMobile.activeTab === 'function' && window.cqMobile.activeTab() !== 'chart') {
+          window.cqMobile.setTab('chart');
+          return;
+        }
+        // 9. Exit focus mode
+        if (window.cqLayout && typeof window.cqLayout.isFocus === 'function' && window.cqLayout.isFocus()) {
+          window.cqLayout.setFocus(false);
+          return;
+        }
+        // 10. Otherwise exit/minimize app
+        if (!canGoBack && typeof capApp.exitApp === 'function') {
+          capApp.exitApp();
+        }
+      });
+    }
+  }
+
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', initMobileEnhancements);
+  } else {
+    initMobileEnhancements();
+  }
+})();
