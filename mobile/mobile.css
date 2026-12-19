@@ -97,6 +97,11 @@ html, body {
 
 /* Larger, comfortable touch targets in mobile/touch mode (< 768px) */
 @media (max-width: 767px) {
+  #desktopWlMarketTabs,
+  .wl-market-tabs {
+    display: none !important;
+  }
+
   body.cq-touch .topbar .icon-btn,
   body.cq-touch .topbar .btn-theme-toggle,
   body.cq-touch .topbar .nav-tab {

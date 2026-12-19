@@ -354,16 +354,109 @@ body {
   color: var(--cyan);
 }
 .brand-subtitle {
-  font-size: 8.5px;
-  font-weight: 600;
+  font-size: 9px;
   color: var(--muted);
-  letter-spacing: 0.12em;
-  margin-top: 2px;
+  letter-spacing: 0.08em;
+}
+.brand-version-badge {
+  display: inline-flex;
+  align-items: center;
+  padding: 2px 6px;
+  border-radius: 999px;
+  font-size: 10px;
+  font-weight: 700;
+  color: #12d6e8;
+  background: rgba(18, 214, 232, 0.12);
+  border: 1px solid rgba(18, 214, 232, 0.3);
+  margin-inline-start: 6px;
+  letter-spacing: 0.02em;
+  line-height: 1.2;
+}
+/* Desktop News Modal */
+.desk-news-modal[hidden] { display: none !important; }
+.desk-news-modal {
+  position: fixed;
+  inset: 0;
+  z-index: 9500;
+  background: rgba(4, 13, 24, 0.72);
+  backdrop-filter: blur(4px);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+}
+.desk-news-dialog {
+  width: min(680px, 94vw);
+  max-height: 85vh;
+  background: #071827;
+  border: 1px solid #15334a;
+  border-radius: 12px;
+  box-shadow: 0 20px 60px rgba(0, 0, 0, 0.6);
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+}
+.desk-news-dialog-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 12px 16px;
+  border-bottom: 1px solid #15334a;
+  color: #eaf6ff;
+  font-size: 14px;
+  font-weight: 700;
+}
+.desk-news-close-btn {
+  background: none;
+  border: 0;
+  color: #8aa5ba;
+  cursor: pointer;
+  font-size: 16px;
+  padding: 4px 8px;
+  border-radius: 6px;
+}
+.desk-news-close-btn:hover { color: #eaf6ff; background: rgba(255,255,255,0.06); }
+.desk-news-mount {
+  flex: 1;
+  min-height: 0;
+  overflow-y: auto;
+  padding: 12px 16px;
+}
+@media (min-width: 768px) {
+  .mob-scanner-sheet[hidden] { display: none !important; }
+  .mob-scanner-sheet:not([hidden]) {
+    position: fixed !important;
+    inset: 40px auto auto 50% !important;
+    transform: translateX(-50%);
+    width: min(600px, 92vw) !important;
+    max-height: 84vh !important;
+    z-index: 9600 !important;
+    display: flex !important;
+    flex-direction: column !important;
+    gap: 10px;
+    padding: 14px 16px;
+    background: #071827 !important;
+    color: #eaf6ff;
+    border-radius: 12px !important;
+    border: 1px solid #15334a !important;
+    box-shadow: 0 24px 64px rgba(0, 0, 0, 0.65) !important;
+    overflow-y: auto !important;
+  }
+  .mob-scanner-back-pill:not([hidden]) {
+    position: fixed !important;
+    top: 72px !important;
+    bottom: auto !important;
+    left: 50% !important;
+    transform: translateX(-50%);
+    z-index: 4200 !important;
+  }
 }
 
 /* Top Nav Tabs */
 .top-nav {
   display: flex;
+  flex-direction: row;
+  flex-wrap: nowrap;
   align-items: center;
   gap: 4px;
   overflow-x: auto;
@@ -2627,14 +2720,111 @@ button, select { font-family: inherit; }
 .chart-canvas-column { min-width: 0; }
 
 /* ---- row 1 ---- */
-.topbar { height: var(--row-h); min-height: var(--row-h); padding: 0 10px; gap: 10px; justify-content: flex-start; overflow: hidden; }
+.topbar { height: var(--row-h); min-height: var(--row-h); padding: 0 10px; gap: 10px; justify-content: flex-start; overflow: visible; flex-wrap: nowrap; }
 .brand-group { gap: 8px; }
 .brand-logo { width: 26px; height: 26px; border-radius: 7px; padding-bottom: 5px; gap: 2px; }
 .brand-bar { width: 3.5px; }
 .brand-bar:nth-child(1) { height: 8px; } .brand-bar:nth-child(2) { height: 13px; } .brand-bar:nth-child(3) { height: 10px; } .brand-bar:nth-child(4) { height: 16px; }
 .brand-title { font-size: 14px; white-space: nowrap; }
-.brand-subtitle { font-size: 7.5px; margin-top: 1px; white-space: nowrap; }
-.top-nav { flex: 0 1 auto; min-width: 0; gap: 2px; overflow: hidden; }
+.brand-subtitle {
+  font-size: 9px;
+  color: var(--muted);
+  letter-spacing: 0.08em;
+}
+.brand-version-badge {
+  display: inline-flex;
+  align-items: center;
+  padding: 2px 6px;
+  border-radius: 999px;
+  font-size: 10px;
+  font-weight: 700;
+  color: #12d6e8;
+  background: rgba(18, 214, 232, 0.12);
+  border: 1px solid rgba(18, 214, 232, 0.3);
+  margin-inline-start: 6px;
+  letter-spacing: 0.02em;
+  line-height: 1.2;
+}
+/* Desktop News Modal */
+.desk-news-modal[hidden] { display: none !important; }
+.desk-news-modal {
+  position: fixed;
+  inset: 0;
+  z-index: 9500;
+  background: rgba(4, 13, 24, 0.72);
+  backdrop-filter: blur(4px);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+}
+.desk-news-dialog {
+  width: min(680px, 94vw);
+  max-height: 85vh;
+  background: #071827;
+  border: 1px solid #15334a;
+  border-radius: 12px;
+  box-shadow: 0 20px 60px rgba(0, 0, 0, 0.6);
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+}
+.desk-news-dialog-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 12px 16px;
+  border-bottom: 1px solid #15334a;
+  color: #eaf6ff;
+  font-size: 14px;
+  font-weight: 700;
+}
+.desk-news-close-btn {
+  background: none;
+  border: 0;
+  color: #8aa5ba;
+  cursor: pointer;
+  font-size: 16px;
+  padding: 4px 8px;
+  border-radius: 6px;
+}
+.desk-news-close-btn:hover { color: #eaf6ff; background: rgba(255,255,255,0.06); }
+.desk-news-mount {
+  flex: 1;
+  min-height: 0;
+  overflow-y: auto;
+  padding: 12px 16px;
+}
+@media (min-width: 768px) {
+  .mob-scanner-sheet[hidden] { display: none !important; }
+  .mob-scanner-sheet:not([hidden]) {
+    position: fixed !important;
+    inset: 40px auto auto 50% !important;
+    transform: translateX(-50%);
+    width: min(600px, 92vw) !important;
+    max-height: 84vh !important;
+    z-index: 9600 !important;
+    display: flex !important;
+    flex-direction: column !important;
+    gap: 10px;
+    padding: 14px 16px;
+    background: #071827 !important;
+    color: #eaf6ff;
+    border-radius: 12px !important;
+    border: 1px solid #15334a !important;
+    box-shadow: 0 24px 64px rgba(0, 0, 0, 0.65) !important;
+    overflow-y: auto !important;
+  }
+  .mob-scanner-back-pill:not([hidden]) {
+    position: fixed !important;
+    top: 72px !important;
+    bottom: auto !important;
+    left: 50% !important;
+    transform: translateX(-50%);
+    z-index: 4200 !important;
+  }
+}
+.top-nav { flex: 0 0 auto; flex-direction: row; flex-wrap: nowrap; min-width: 0; gap: 2px; overflow: visible; }
 .nav-tab { padding: 0 9px; height: 28px; font-family: inherit; font-size: 12px; font-weight: 600; gap: 5px; flex: 0 0 auto; }
 .nav-tab .caret { font-size: 10px; margin-left: -1px; opacity: .8; }
 .nav-tab[aria-expanded="true"] { color: var(--text); background: var(--cyan-dim); border-color: rgba(18, 214, 232, 0.35); }
@@ -4508,7 +4698,7 @@ body.cq-touch #priceChart div[style*="row-resize"][style*="z-index: 50"] { top: 
         <div class="brand-bar"></div>
       </div>
       <div class="brand-text">
-        <div class="brand-title">ClassiQa <span>Chart</span></div>
+        <div class="brand-title">ClassiQa <span>Chart</span><span class="brand-version-badge" id="desktopVersionBadge" title="ClassiQa Chart Version">v1.1.1</span></div>
         <div class="brand-subtitle">ANALYZE · PLAN · TRADE · BEYOND</div>
       </div>
     </div>
@@ -4539,12 +4729,12 @@ body.cq-touch #priceChart div[style*="row-resize"][style*="z-index: 50"] { top: 
           <input
             type="text"
             id="globalSearch"
-            placeholder="Search Binance symbol..."
+            placeholder="Search symbol (EGX, Crypto, Forex, Metals)..."
             autocomplete="off"
             aria-autocomplete="list"
             aria-controls="symbolSuggestions"
             aria-expanded="false"
-            aria-label="Search Binance Spot symbol"
+            aria-label="Search symbol (EGX, Crypto, Forex, Metals)"
           />
           <button id="searchClearBtn" class="search-clear-btn" aria-label="Clear search" style="display:none">✕</button>
         </div>
@@ -5062,8 +5252,14 @@ body.cq-touch #priceChart div[style*="row-resize"][style*="z-index: 50"] { top: 
       </div>
 
       <div class="drawer-panel" id="panelWatchlist" data-drawer-panel="watchlist" role="region" aria-label="Watchlist and asset details">
-        <!-- Watchlist Section with Real Binance Ticker Data -->
+        <!-- Watchlist Section with Multi-Market Tabs -->
         <div class="watchlist-section">
+        <div class="wl-market-tabs" id="desktopWlMarketTabs" role="tablist" aria-label="Watchlist markets" style="display:flex;gap:4px;padding:6px 8px 2px;border-bottom:1px solid var(--border);">
+          <button type="button" class="desk-ind-cat-btn active" data-wl-market="crypto" role="tab" aria-selected="true" style="flex:1;padding:4px 6px;font-size:11px;">Crypto</button>
+          <button type="button" class="desk-ind-cat-btn" data-wl-market="egx" role="tab" aria-selected="false" style="flex:1;padding:4px 6px;font-size:11px;">EGX</button>
+          <button type="button" class="desk-ind-cat-btn" data-wl-market="forex" role="tab" aria-selected="false" style="flex:1;padding:4px 6px;font-size:11px;">Forex</button>
+          <button type="button" class="desk-ind-cat-btn" data-wl-market="metals" role="tab" aria-selected="false" style="flex:1;padding:4px 6px;font-size:11px;">Metals</button>
+        </div>
         <div class="watchlist-search">
           <span class="wl-search-emoji" style="color:var(--muted-dark);margin-right:6px">🔍</span>
           <span class="wl-search-svg" aria-hidden="true"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4.35-4.35"/></svg></span>
@@ -5212,6 +5408,7 @@ body.cq-touch #priceChart div[style*="row-resize"][style*="z-index: 50"] { top: 
         </details>
       </section>
       </div>
+      <div class="drawer-panel" id="panelNews" data-drawer-panel="news" role="region" aria-label="Market News" hidden style="padding:12px;overflow-y:auto;"></div>
     </aside>
 
     <!-- Right icon rail: opens / closes the drawer -->
@@ -5223,7 +5420,8 @@ body.cq-touch #priceChart div[style*="row-resize"][style*="z-index: 50"] { top: 
         <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 20h2V10H7v10zm6 0h2V4h-2v16zm6 0h2v-7h-2v7z"/></svg><span class="rail-label">MTI</span>
       </button>
       <button type="button" class="rail-btn" disabled aria-disabled="true" data-coming-soon="1" title="Alerts — Coming soon" aria-label="Alerts (coming soon)"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 22c1.1 0 2-.9 2-2h-4c0 1.1.89 2 2 2zm6-6v-5c0-3.07-1.64-5.64-4.5-6.32V4c0-.83-.67-1.5-1.5-1.5s-1.5.67-1.5 1.5v.68C7.63 5.36 6 7.92 6 11v5l-2 2v1h16v-1l-2-2z"/></svg><span class="rail-label">Alerts</span></button>
-      <button type="button" class="rail-btn" disabled aria-disabled="true" data-coming-soon="1" title="News — Coming soon" aria-label="News (coming soon)"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 4H4c-1.1 0-1.99.9-1.99 2L2 18c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V6c0-1.1-.9-2-2-2zm-5 14H4v-4h11v4zm0-5H4V9h11v4zm5 5h-4V9h4v9z"/></svg><span class="rail-label">News</span></button>
+      <button type="button" class="rail-btn" id="railNews" data-drawer="news" aria-pressed="false" aria-controls="rightDrawer" title="Market News (الأخبار)" aria-label="Market News"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 4H4c-1.1 0-1.99.9-1.99 2L2 18c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V6c0-1.1-.9-2-2-2zm-5 14H4v-4h11v4zm0-5H4V9h11v4zm5 5h-4V9h4v9z"/></svg><span class="rail-label" data-i18n="nav.news">News</span></button>
+      <button type="button" class="rail-btn" id="railScanner" aria-pressed="false" title="Opportunity Scanner (ماسح الفرص)" aria-label="Opportunity Scanner"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15.5 14h-.79l-.28-.27A6.47 6.47 0 0 0 16 9.5 6.5 6.5 0 1 0 9.5 16c1.61 0 3.09-.59 4.23-1.57l.27.28v.79l5 4.99L20.49 19l-4.99-5zm-6 0C7.01 14 5 11.99 5 9.5S7.01 5 9.5 5 14 7.01 14 9.5 11.99 14 9.5 14z"/></svg><span class="rail-label" data-i18n="scanner.title">Scanner</span></button>
     </nav>
 
     <button type="button" class="focus-exit-btn" id="focusExitBtn" hidden title="Exit focus mode (Esc or Shift+F)">Exit focus mode</button>
@@ -8248,11 +8446,13 @@ This software incorporates several parts of tslib (https://github.com/Microsoft/
       const bi = getBuiltinApi();
       if (!def) return null;
       const coreSet = new Set((bi && bi.CORE_IDS) || ['wavyTunnel', 'volume', 'ewo', 'rsi', 'macd']);
-      if (coreSet.has(type) && !opts.forceNew) {
-        const primary = builtinState.instances.find(i => i.id === type);
-        if (primary && !primary.config.enabled) {
-          primary.config.enabled = true;
-          refreshBuiltinUi();
+      if ((coreSet.has(type) || opts.dedupe) && !opts.forceNew) {
+        const primary = builtinState.instances.find(i => i.id === type || i.type === type);
+        if (primary) {
+          if (!primary.config.enabled) {
+            primary.config.enabled = true;
+            refreshBuiltinUi();
+          }
           return primary;
         }
       }
@@ -9364,10 +9564,16 @@ This software incorporates several parts of tslib (https://github.com/Microsoft/
       return;
     }
 
-    // Filter matching symbols (prioritize USDT quote, exact prefix matches)
-    const matches = spotSymbols.filter(s => {
+    // Filter matching symbols (include EGX/Forex/Metals + Binance Spot)
+    const extMatches = (window.cqEgxProvider && Array.isArray(window.cqEgxProvider.ALL_PRESETS))
+      ? window.cqEgxProvider.ALL_PRESETS.filter(x =>
+          x.symbol.toUpperCase().includes(q) || (x.name && x.name.toUpperCase().includes(q))
+        ).map(x => ({ symbol: x.symbol, baseAsset: x.symbol, quoteAsset: x.market || 'EGX', isExternal: true }))
+      : [];
+    const spotMatches = spotSymbols.filter(s => {
       return s.symbol.includes(q) || s.baseAsset.includes(q);
     });
+    const matches = [...extMatches, ...spotMatches];
 
     matches.sort((a, b) => {
       // Prioritize USDT quote
@@ -11229,20 +11435,57 @@ This software incorporates several parts of tslib (https://github.com/Microsoft/
     }
   }
 
+  let desktopWlMarket = 'crypto';
+  function getDesktopMarketPresets(market) {
+    const p = window.cqEgxProvider;
+    if (!p) return [];
+    if (market === 'egx') return p.EGX_PRESETS || p.PRESETS || [];
+    if (market === 'forex') return p.FOREX_PRESETS || [];
+    if (market === 'metals') return p.METALS_PRESETS || [];
+    return [];
+  }
+  document.querySelectorAll('#desktopWlMarketTabs [data-wl-market]').forEach(btn => {
+    btn.addEventListener('click', () => {
+      desktopWlMarket = btn.getAttribute('data-wl-market') || 'crypto';
+      document.querySelectorAll('#desktopWlMarketTabs [data-wl-market]').forEach(b => {
+        const on = b === btn;
+        b.classList.toggle('active', on);
+        b.setAttribute('aria-selected', on ? 'true' : 'false');
+      });
+      if (desktopWlMarket !== 'crypto' && window.cqEgxProvider && typeof window.cqEgxProvider.fetchPresetQuotes === 'function') {
+        window.cqEgxProvider.fetchPresetQuotes(desktopWlMarket).then(quotes => {
+          if (quotes && typeof quotes === 'object') {
+            Object.entries(quotes).forEach(([sym, q]) => {
+              if (q && Number.isFinite(q.lastPrice)) watchlistData[sym] = q;
+            });
+          }
+          renderWatchlist();
+        }).catch(() => {});
+      }
+      renderWatchlist();
+    });
+  });
+
   function renderWatchlist() {
     const filter = ($('wlFilter')?.value || '').toUpperCase();
     const tbody = $('watchlistBody');
     tbody.innerHTML = '';
 
-    if (!WATCHLIST_SYMBOLS.length) {
+    const activeList = desktopWlMarket === 'crypto'
+      ? WATCHLIST_SYMBOLS
+      : getDesktopMarketPresets(desktopWlMarket).map(x => x.symbol);
+
+    if (!activeList.length) {
       const tr = document.createElement('tr');
-      tr.innerHTML = `<td colspan="4" style="text-align:center;color:var(--muted);padding:14px">No saved favorites yet. Tap ☆ to save a coin or <button type="button" id="wlRestoreDefaultsBtn" style="background:none;border:0;color:var(--cyan);cursor:pointer;font:inherit;text-decoration:underline">restore defaults</button>.</td>`;
+      tr.innerHTML = desktopWlMarket === 'crypto'
+        ? `<td colspan="4" style="text-align:center;color:var(--muted);padding:14px">No saved favorites yet. Tap ☆ to save a coin or <button type="button" id="wlRestoreDefaultsBtn" style="background:none;border:0;color:var(--cyan);cursor:pointer;font:inherit;text-decoration:underline">restore defaults</button>.</td>`
+        : `<td colspan="4" style="text-align:center;color:var(--muted);padding:14px">No symbols available for ${desktopWlMarket.toUpperCase()}.</td>`;
       tbody.appendChild(tr);
       $('wlRestoreDefaultsBtn')?.addEventListener('click', () => window.cqFavorites.restoreDefaults());
       return;
     }
 
-    WATCHLIST_SYMBOLS.forEach(s => {
+    activeList.forEach(s => {
       if (filter && !s.includes(filter)) return;
       const d = watchlistData[s] || { lastPrice: NaN, priceChange: NaN, priceChangePercent: NaN };
       const tr = document.createElement('tr');
@@ -13229,7 +13472,8 @@ This software incorporates several parts of tslib (https://github.com/Microsoft/
     window.addEventListener('blur', () => closeMenu(false));
 
     /* ---------------- right drawer ---------------- */
-    const TITLES = { watchlist: 'Watchlist', mti: 'Multi-timeframe' };
+    const TITLES = { watchlist: 'Watchlist', mti: 'Multi-timeframe', news: 'Market News' };
+    let newsOriginalParent = null;
     function paintDrawer() {
       const drawer = $('rightDrawer');
       drawer.hidden = !state.drawer;
@@ -13239,9 +13483,25 @@ This software incorporates several parts of tslib (https://github.com/Microsoft/
       $('drawerTitle').textContent = TITLES[state.drawer] || '';
     }
     function setDrawer(panel, opts) {
-      const next = (panel === 'watchlist' || panel === 'mti') ? panel : null;
+      const next = (panel === 'watchlist' || panel === 'mti' || panel === 'news') ? panel : null;
       if (next === state.drawer) return state.drawer;
       state.drawer = next;
+      if (next === 'news') {
+        const root = document.getElementById('mobileNewsRoot');
+        const mount = document.getElementById('panelNews');
+        if (root && mount) {
+          if (!newsOriginalParent) newsOriginalParent = root.parentElement;
+          mount.appendChild(root);
+        }
+        if (window.cqNewsPanel && typeof window.cqNewsPanel.init === 'function') {
+          window.cqNewsPanel.init();
+        }
+      } else {
+        const root = document.getElementById('mobileNewsRoot');
+        if (root && newsOriginalParent && root.parentElement !== newsOriginalParent) {
+          newsOriginalParent.appendChild(root);
+        }
+      }
       paintDrawer();
       save();
       announce(next ? TITLES[next] + ' panel opened' : 'Side panel closed');
@@ -14754,12 +15014,29 @@ This software incorporates several parts of tslib (https://github.com/Microsoft/
   window.smcEmaPivotController = { recompute, clear: clearSmcEmaPivot, openSettingsModal, getConfig: () => cfg };
 })();
 </script>
+<script src="mobile/pwa-cors-proxy.js"></script>
 <script src="mobile/app-version.js"></script>
 <script src="mobile/mobile.js"></script>
 <script src="mobile/pine-editor.js"></script>
 <script src="news/NewsFeedAPI.js"></script>
 <script src="news/NewsPanel.js"></script>
-<script src="mobile/pwa-cors-proxy.js"></script>
+<script>
+(function () {
+  const badge = document.getElementById('desktopVersionBadge');
+  if (badge && window.CQ_APP_VERSION && window.CQ_APP_VERSION.version) {
+    badge.textContent = 'v' + window.CQ_APP_VERSION.version;
+    badge.title = window.CQ_APP_VERSION.displayLabel || ('v' + window.CQ_APP_VERSION.version);
+  }
+  const railScanner = document.getElementById('railScanner');
+  if (railScanner) {
+    railScanner.addEventListener('click', () => {
+      if (window.cqOpportunityScanner && typeof window.cqOpportunityScanner.open === 'function') {
+        window.cqOpportunityScanner.open();
+      }
+    });
+  }
+})();
+</script>
 <script>
 if ('serviceWorker' in navigator && !window.Capacitor && (location.protocol === 'https:' || location.hostname === '127.0.0.1' || location.hostname === 'localhost')) {
   window.addEventListener('load', function () {
