@@ -1,6 +1,6 @@
 // Lightweight network-first Service Worker for ClassiQa Chart PWA
 // Does not interfere with external API fetches (Binance/EGX/Forex) or Capacitor WebView.
-const CACHE_NAME = 'classiqa-chart-shell-v1';
+const CACHE_NAME = 'classiqa-chart-shell-v1.1.1';
 const APP_SHELL = [
   './',
   './index.html',
