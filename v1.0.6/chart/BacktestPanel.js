@@ -639,7 +639,7 @@
       '.cq-bt-side{display:inline-block;padding:1px 6px;border-radius:4px;font-size:10px;font-weight:700;}',
       '.cq-bt-side.long{background:rgba(8,215,176,.14);color:#08D7B0;border:1px solid rgba(8,215,176,.35);}',
       '.cq-bt-side.short{background:rgba(255,82,104,.14);color:#FF5268;border:1px solid rgba(255,82,104,.35);}',
-      '@media(max-width:820px){.cq-bt-kpis{grid-template-columns:repeat(2,minmax(0,1fr));}.cq-bt-drawer{max-height:72vh;}.cq-bt-meta{display:none;}}'
+      '@media(max-width:820px){.cq-bt-kpis{grid-template-columns:repeat(2,minmax(0,1fr));}.cq-bt-drawer{max-height:72vh;padding-bottom:env(safe-area-inset-bottom,0px);}.cq-bt-meta{display:none;}}'
     ].join('\n');
     document.head.appendChild(style);
   }
@@ -922,14 +922,45 @@
     return true;
   }
 
+  function ensureMobileMenuItem() {
+    if (document.getElementById('moreBacktestBtn')) return true;
+    var menu = document.getElementById('moreMenu');
+    if (!menu) return false;
+    var btn = document.createElement('button');
+    btn.type = 'button';
+    btn.className = 'menu-item mobile-only-menu-item';
+    btn.setAttribute('role', 'menuitem');
+    btn.id = 'moreBacktestBtn';
+    btn.innerHTML = '<span class="menu-check" aria-hidden="true"></span>Backtest (Strategy Tester)';
+    btn.addEventListener('click', function () {
+      try { menu.hidden = true; } catch (e) {}
+      ['moreMenuBtn', 'mobileMoreBtn'].forEach(function (tid) {
+        var tr = document.getElementById(tid);
+        if (tr) tr.setAttribute('aria-expanded', 'false');
+      });
+      openDrawer(null, true);
+    });
+    var publishBtn = document.getElementById('publishBtn');
+    if (publishBtn && publishBtn.parentNode === menu) {
+      menu.insertBefore(btn, publishBtn);
+    } else {
+      menu.appendChild(btn);
+    }
+    return true;
+  }
+
   function init() {
     injectStyles();
     enableTopNavButton();
+    ensureMobileMenuItem();
     // Auto-refresh results if the drawer is open and the user switches symbol/timeframe
     var lastLen = 0, lastTime = null;
     setInterval(function () {
       if (!navBtn || navBtn.dataset.cqBtWired !== '1') {
         enableTopNavButton();
+      }
+      if (!document.getElementById('moreBacktestBtn')) {
+        ensureMobileMenuItem();
       }
       var c = getCandles();
       var lt = c.length ? c[c.length - 1].time : null;
