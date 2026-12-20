@@ -51,6 +51,19 @@
     }
   ];
 
+  var WTE_STRATEGY = {
+    id: 'wavy_tunnel_elite',
+    name: 'Wavy Tunnel Elite',
+    subtitle: 'Filter 12 · Wave 34 · Tunnel 144/169',
+    type: 'builtin',
+    params: { filterPeriod: 12, wavePeriod: 34, tunnelFastPeriod: 144, tunnelSlowPeriod: 169 }
+  };
+
+  function hasWavyTunnelElite() {
+    return VER_TAG !== 'v106' &&
+      !!(root.WavyTunnelEliteIndicator && typeof root.WavyTunnelEliteIndicator.computeAll === 'function');
+  }
+
   // --- Indicator math helpers (self-contained so BacktestPanel works standalone) ---
   function calcEMA(closes, period) {
     var out = new Array(closes.length).fill(null);
@@ -151,7 +164,9 @@
   function getAllStrategies() {
     var custom = loadJSON(CUSTOM_KEY, []);
     if (!Array.isArray(custom)) custom = [];
-    return BUILTIN_STRATEGIES.concat(custom);
+    var base = BUILTIN_STRATEGIES.slice();
+    if (hasWavyTunnelElite()) base.push(WTE_STRATEGY);
+    return base.concat(custom);
   }
 
   function getStrategyParams(stratId) {
@@ -224,6 +239,47 @@
           signals.push({ index: b, time: candles[b].time, side: 'BUY', price: closes[b] });
         } else if (closes[b] < minL && volOk) {
           signals.push({ index: b, time: candles[b].time, side: 'SELL', price: closes[b] });
+        }
+      }
+    } else if (strat.id === 'wavy_tunnel_elite' && hasWavyTunnelElite()) {
+      var wteData = null;
+      try {
+        wteData = root.WavyTunnelEliteIndicator.computeAll(candles, {
+          filterPeriod: p.filterPeriod || 12,
+          wavePeriod: p.wavePeriod || 34,
+          tunnelFastPeriod: p.tunnelFastPeriod || 144,
+          tunnelSlowPeriod: p.tunnelSlowPeriod || 169,
+          showMtfTunnel: false,
+          showPivots: false,
+          showCAO: false,
+          showBungee: false,
+          showSemaphores: false
+        });
+      } catch (e) { wteData = null; }
+      if (wteData && Array.isArray(wteData.filter) && Array.isArray(wteData.waveHigh)) {
+        var prevWteBull = false, prevWteBear = false;
+        for (var wi = 1; wi < candles.length; wi++) {
+          var f12 = wteData.filter[wi];
+          var fPrev = wteData.filter[wi - 1];
+          var wH = wteData.waveHigh[wi];
+          var wC = wteData.waveClose[wi];
+          var wL = wteData.waveLow[wi];
+          var tF = wteData.tunnelFast[wi];
+          var tS = wteData.tunnelSlow[wi];
+          if (f12 == null || fPrev == null || wH == null || wC == null || wL == null || tF == null || tS == null) continue;
+          var tTop = Math.max(tF, tS);
+          var tBot = Math.min(tF, tS);
+          var cl = closes[wi];
+          var boBuy = cl > wH && f12 > wH && f12 > fPrev && cl >= tBot;
+          var boSell = cl < wL && f12 < wL && f12 < fPrev && cl <= tTop;
+          var fgBuy = fPrev <= tTop && f12 > tTop && cl > wC;
+          var fgSell = fPrev >= tBot && f12 < tBot && cl < wC;
+          var wteBull = boBuy || fgBuy;
+          var wteBear = boSell || fgSell;
+          if (wteBull && !prevWteBull) signals.push({ index: wi, time: candles[wi].time, side: 'BUY', price: cl });
+          if (wteBear && !prevWteBear) signals.push({ index: wi, time: candles[wi].time, side: 'SELL', price: cl });
+          prevWteBull = wteBull;
+          prevWteBear = wteBear;
         }
       }
     } else if (strat.type === 'custom' && Array.isArray(strat.rules) && strat.rules.length > 0) {
@@ -415,6 +471,7 @@
       wins: wins,
       losses: losses,
       mode: mode,
+      signals: signals,
       trades: trades,
       equityCurve: equityCurve
     };
@@ -625,6 +682,14 @@
       '@keyframes cqBtPulse{0%{box-shadow:0 0 0 0 rgba(8,215,176,.55);border-color:rgba(8,215,176,.85);}100%{box-shadow:0 0 0 6px rgba(8,215,176,0);border-color:#15334A;}}',
       '.cq-bt-kpis.pulse .cq-bt-kpi{animation:cqBtPulse .55s ease-out;}',
       '.cq-bt-close{margin-left:auto;background:transparent;border:none;color:#8AA5BA;font-size:22px;line-height:1;cursor:pointer;padding:2px 6px;}',
+      '.cq-bt-replay{display:flex;align-items:center;gap:7px;flex-wrap:wrap;padding:6px 14px;border-bottom:1px solid rgba(255,255,255,.07);background:rgba(4,13,24,.72);font-size:11px;color:#8AA5BA;}',
+      '.cq-bt-rp-lbl{font-weight:700;color:#12D6E8;letter-spacing:.2px;white-space:nowrap;}',
+      '.cq-bt-rp-btn{background:rgba(11,32,50,.9);border:1px solid #15334A;color:#EAF6FF;border-radius:5px;padding:3px 9px;font-size:11px;font-weight:600;cursor:pointer;white-space:nowrap;}',
+      '.cq-bt-rp-btn:hover{border-color:#08D7B0;color:#08D7B0;}',
+      '.cq-bt-rp-btn.playing{background:rgba(8,215,176,.16);border-color:#08D7B0;color:#08D7B0;}',
+      '.cq-bt-rp-speed{background:#0B2032;border:1px solid #15334A;color:#EAF6FF;border-radius:5px;padding:2px 6px;font-size:11px;outline:none;}',
+      '.cq-bt-rp-slider{flex:1;min-width:110px;max-width:340px;accent-color:#08D7B0;cursor:pointer;}',
+      '.cq-bt-rp-count{font-variant-numeric:tabular-nums;color:#CFE2F0;white-space:nowrap;margin-left:2px;}',
       '.cq-bt-close:hover{color:#fff;}',
       '.cq-bt-kpis{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:8px;padding:10px 14px 8px;}',
       '.cq-bt-kpi{background:rgba(11,32,50,.82);border:1px solid #15334A;border-radius:8px;padding:8px 10px;min-width:0;}',
@@ -652,6 +717,150 @@
       '@media(max-width:820px){.cq-bt-kpis{grid-template-columns:repeat(2,minmax(0,1fr));}.cq-bt-drawer{max-height:72vh;padding-bottom:env(safe-area-inset-bottom,0px);}.cq-bt-meta{display:none;}}'
     ].join('\n');
     document.head.appendChild(style);
+  }
+
+  // --- Replay State ---
+  var REPLAY_SPEEDS = { 1: 800, 2: 400, 5: 160, 10: 80 };
+  var replayActive = false;
+  var replayPlaying = false;
+  var replayTimer = null;
+  var replaySpeed = 2;
+  var replayIndex = 0;
+  var replayStartIndex = 0;
+  var replayFullCandles = [];
+  var replayMarkersApi = null;
+  var replaySourceKey = '';
+
+  function getCandlesSourceKey(candles) {
+    if (!candles || !candles.length) return '';
+    return candles.length + '|' + candles[0].time;
+  }
+
+  function applyReplayMarkers(signals) {
+    var series = root.candleSeries;
+    if (!series) return;
+    var markers = (signals || []).slice().sort(function (a, b) {
+      return a.time < b.time ? -1 : a.time > b.time ? 1 : 0;
+    }).map(function (sig) {
+      var isBuy = sig.side === 'BUY';
+      return {
+        time: sig.time,
+        position: isBuy ? 'belowBar' : 'aboveBar',
+        color: isBuy ? '#08D7B0' : '#FF5268',
+        shape: isBuy ? 'arrowUp' : 'arrowDown',
+        text: isBuy ? 'BUY' : 'SELL'
+      };
+    });
+    try {
+      if (root.LightweightCharts && typeof root.LightweightCharts.createSeriesMarkers === 'function') {
+        if (!replayMarkersApi) {
+          replayMarkersApi = root.LightweightCharts.createSeriesMarkers(series, markers);
+        } else {
+          replayMarkersApi.setMarkers(markers);
+        }
+      } else if (typeof series.setMarkers === 'function') {
+        series.setMarkers(markers);
+      }
+    } catch (e) {}
+  }
+
+  function clearReplayMarkers() {
+    try {
+      if (replayMarkersApi) replayMarkersApi.setMarkers([]);
+      else if (root.candleSeries && typeof root.candleSeries.setMarkers === 'function') {
+        root.candleSeries.setMarkers([]);
+      }
+    } catch (e) {}
+  }
+
+  function stopReplayTimer() {
+    if (replayTimer) {
+      clearInterval(replayTimer);
+      replayTimer = null;
+    }
+    replayPlaying = false;
+  }
+
+  function restoreFromReplay(silent) {
+    stopReplayTimer();
+    var wasActive = replayActive;
+    var full = replayFullCandles;
+    replayActive = false;
+    replayFullCandles = [];
+    replaySourceKey = '';
+    if (wasActive && full && full.length && root.candleSeries && typeof root.candleSeries.setData === 'function') {
+      try { root.candleSeries.setData(full); } catch (e) {}
+    }
+    clearReplayMarkers();
+    if (wasActive && root.StrategiesPanel && typeof root.StrategiesPanel.refresh === 'function') {
+      try { root.StrategiesPanel.refresh(); } catch (e) {}
+    }
+    if (!silent && drawerEl && drawerEl.classList.contains('open')) {
+      runBacktest(prefs.lastStrategy, { silent: true });
+    }
+  }
+
+  function enterReplayIfNeeded() {
+    if (replayActive && replayFullCandles.length) return true;
+    var full = getCandles();
+    if (!full || full.length < 35) return false;
+    replayFullCandles = full.slice();
+    replaySourceKey = getCandlesSourceKey(replayFullCandles);
+    replayStartIndex = Math.min(replayFullCandles.length - 1, Math.max(30, Math.floor(replayFullCandles.length * 0.6)));
+    replayIndex = replayStartIndex;
+    replayActive = true;
+    return true;
+  }
+
+  function renderReplayTick() {
+    if (!replayActive || !replayFullCandles.length) return;
+    var maxIdx = replayFullCandles.length - 1;
+    if (replayIndex < 30) replayIndex = Math.min(30, maxIdx);
+    if (replayIndex > maxIdx) replayIndex = maxIdx;
+    var slice = replayFullCandles.slice(0, replayIndex + 1);
+    if (root.candleSeries && typeof root.candleSeries.setData === 'function') {
+      try { root.candleSeries.setData(slice); } catch (e) {}
+    }
+    var strat = findStrategyById(prefs.lastStrategy);
+    lastResult = runSimulation(strat, slice, prefs);
+    lastUpdatedStr = fmtNowClock();
+    lastStatusNote = 'Replay';
+    applyReplayMarkers(lastResult.signals || []);
+    renderDrawer();
+    if (replayIndex >= maxIdx) {
+      stopReplayTimer();
+      renderDrawer();
+    }
+  }
+
+  function startReplayPlay() {
+    if (!enterReplayIfNeeded()) return;
+    if (replayIndex >= replayFullCandles.length - 1) {
+      replayIndex = replayStartIndex;
+    }
+    stopReplayTimer();
+    replayPlaying = true;
+    var ms = REPLAY_SPEEDS[replaySpeed] || 400;
+    renderReplayTick();
+    replayTimer = setInterval(function () {
+      if (!replayActive || !replayPlaying) { stopReplayTimer(); return; }
+      if (replayIndex < replayFullCandles.length - 1) {
+        replayIndex++;
+        renderReplayTick();
+      } else {
+        stopReplayTimer();
+        renderDrawer();
+      }
+    }, ms);
+  }
+
+  function stepReplayOne() {
+    if (!enterReplayIfNeeded()) return;
+    stopReplayTimer();
+    if (replayIndex < replayFullCandles.length - 1) {
+      replayIndex++;
+    }
+    renderReplayTick();
   }
 
   // --- UI State ---
@@ -762,6 +971,13 @@
       }
     }
 
+    var totalBars = replayActive ? replayFullCandles.length : (hasData ? res.candleCount : 0);
+    var curBar = replayActive ? (replayIndex + 1) : totalBars;
+    var minBar = Math.min(30, Math.max(1, totalBars));
+    var speedOpts = [1, 2, 5, 10].map(function (sp) {
+      return '<option value="' + sp + '"' + (replaySpeed === sp ? ' selected' : '') + '>' + sp + 'x</option>';
+    }).join('');
+
     drawerEl.innerHTML = [
       '<div class="cq-bt-controls">',
       '  <div class="cq-bt-brand"><span class="cq-bt-brand-dot"></span>Strategy Tester</div>',
@@ -773,6 +989,15 @@
       '  <button type="button" class="cq-bt-live ' + (prefs.live ? 'on' : '') + '" id="cqBtLiveBtn" aria-pressed="' + (prefs.live ? 'true' : 'false') + '" title="Auto re-run on live candle, symbol, timeframe, or parameter changes"><span class="dot"></span>Live</button>',
       '  <button type="button" class="cq-bt-run" id="cqBtRunBtn">Run Backtest</button>',
       '  <button type="button" class="cq-bt-close" id="cqBtCloseBtn" aria-label="Close Backtest">×</button>',
+      '</div>',
+      '<div class="cq-bt-replay">',
+      '  <span class="cq-bt-rp-lbl">Replay</span>',
+      '  <button type="button" class="cq-bt-rp-btn' + (replayPlaying ? ' playing' : '') + '" id="cqBtRpPlayBtn">' + (replayPlaying ? '⏸ Pause' : '▶ Play') + '</button>',
+      '  <button type="button" class="cq-bt-rp-btn" id="cqBtRpStepBtn" title="Advance one candle">Step +1</button>',
+      '  <button type="button" class="cq-bt-rp-btn" id="cqBtRpResetBtn" title="Reset replay & restore full candles">↺ Reset</button>',
+      '  <select class="cq-bt-rp-speed" id="cqBtRpSpeed" aria-label="Replay speed">' + speedOpts + '</select>',
+      '  <input type="range" class="cq-bt-rp-slider" id="cqBtRpSlider" min="' + minBar + '" max="' + Math.max(minBar, totalBars) + '" value="' + Math.max(minBar, curBar) + '" aria-label="Replay bar position">',
+      '  <span class="cq-bt-rp-count">Bar ' + curBar + ' / ' + totalBars + '</span>',
       '</div>',
       '<div class="cq-bt-kpis">',
       '  <div class="cq-bt-kpi"><div class="cq-bt-kpi-lbl">Net Profit</div><div class="cq-bt-kpi-val ' + netCls + '">' + netText + '<span class="cq-bt-kpi-sub ' + netCls + '">' + netPctText + '</span></div></div>',
@@ -854,6 +1079,44 @@
       }
     };
 
+    var rpPlay = drawerEl.querySelector('#cqBtRpPlayBtn');
+    if (rpPlay) rpPlay.onclick = function () {
+      if (replayPlaying) {
+        stopReplayTimer();
+        renderDrawer();
+      } else {
+        startReplayPlay();
+      }
+    };
+
+    var rpStep = drawerEl.querySelector('#cqBtRpStepBtn');
+    if (rpStep) rpStep.onclick = stepReplayOne;
+
+    var rpReset = drawerEl.querySelector('#cqBtRpResetBtn');
+    if (rpReset) rpReset.onclick = function () {
+      restoreFromReplay(false);
+    };
+
+    var rpSpeed = drawerEl.querySelector('#cqBtRpSpeed');
+    if (rpSpeed) rpSpeed.onchange = function () {
+      var sp = parseInt(rpSpeed.value, 10);
+      if (REPLAY_SPEEDS[sp]) {
+        replaySpeed = sp;
+        if (replayPlaying) startReplayPlay();
+      }
+    };
+
+    var rpSlider = drawerEl.querySelector('#cqBtRpSlider');
+    if (rpSlider) rpSlider.oninput = function () {
+      if (!enterReplayIfNeeded()) return;
+      stopReplayTimer();
+      var barNum = parseInt(rpSlider.value, 10);
+      if (isFinite(barNum)) {
+        replayIndex = Math.max(0, Math.min(replayFullCandles.length - 1, barNum - 1));
+        renderReplayTick();
+      }
+    };
+
     var stratSel = drawerEl.querySelector('#cqBtStrategy');
     if (stratSel) stratSel.onchange = function () {
       syncInputsToPrefs();
@@ -919,6 +1182,10 @@
       persistPrefs();
     }
     var strat = findStrategyById(prefs.lastStrategy);
+    if (replayActive && replayFullCandles.length && !opts.ignoreReplay) {
+      renderReplayTick();
+      return lastResult;
+    }
     var candles = getCandles();
     var sig = buildRunSig(candles);
     if (opts.userTriggered) {
@@ -958,6 +1225,7 @@
   }
 
   function closeDrawer() {
+    if (replayActive) restoreFromReplay(true);
     if (drawerEl) drawerEl.classList.remove('open');
     if (navBtn) navBtn.classList.remove('cq-bt-active');
   }
@@ -1033,6 +1301,18 @@
       }
       if (!document.getElementById('moreBacktestBtn')) {
         ensureMobileMenuItem();
+      }
+      if (replayActive) {
+        // Exit replay if symbol/timeframe changed underneath us
+        var liveC = getCandles();
+        if (liveC.length && liveC[0].time !== (replayFullCandles[0] && replayFullCandles[0].time)) {
+          stopReplayTimer();
+          replayActive = false;
+          replayFullCandles = [];
+          clearReplayMarkers();
+        } else {
+          return;
+        }
       }
       if (!prefs.live || !drawerEl || !drawerEl.classList.contains('open')) return;
       var c = getCandles();
