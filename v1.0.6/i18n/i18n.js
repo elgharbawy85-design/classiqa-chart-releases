@@ -817,7 +817,9 @@
 
     applyDirection();
     if (typeof document !== 'undefined') {
+      injectRtlStyles();
       applyTranslations(document);
+      applyTextMap(document.body || document.documentElement, next);
     }
 
     if (typeof root !== 'undefined' && root.cqNewsPanel && typeof root.cqNewsPanel.refreshUI === 'function') {
@@ -827,6 +829,114 @@
       window.dispatchEvent(new CustomEvent('cq:lang-changed', { detail: { lang: next } }));
     }
     return next;
+  }
+
+  const TEXT_MAP_EN_TO_AR = {
+    'Charts': 'الرسوم البيانية',
+    'Indicators': 'المؤشرات',
+    'Strategies': 'الاستراتيجيات',
+    'Backtest': 'اختبار الاستراتيجية',
+    'Paper': 'تداول ورقي',
+    'Day Mode': 'الوضع النهاري',
+    'Night Mode': 'الوضع الليلي',
+    'Watchlist': 'قائمة المتابعة',
+    'Crypto': 'العملات الرقمية',
+    'EGX': 'البورصة المصرية',
+    'Forex': 'الفوركس',
+    'Metals': 'المعادن',
+    'Symbol': 'الرمز',
+    'Last': 'آخر سعر',
+    'Chg': 'التغير',
+    'Chg%': 'التغير %',
+    '24h High': 'أعلى 24س',
+    '24h Low': 'أدنى 24س',
+    '24H PRICE RANGE': 'نطاق السعر 24س',
+    'Notices': 'الإشعارات',
+    'Market News': 'أخبار السوق',
+    'Opportunity Scanner': 'ماسح الفرص',
+    'Market Sentiment': 'معنويات السوق',
+    'Paper Trading': 'التداول الورقي',
+    'Strategy Tester': 'مختبر الاستراتيجيات',
+    'Open Positions': 'الصفقات المفتوحة',
+    'Trade History': 'سجل الصفقات',
+    'Equity Curve': 'منحنى الرصيد',
+    'Open Paper Trade': 'فتح صفقة ورقية',
+    'Reset Account': 'إعادة ضبط الحساب',
+    'Balance (Cash)': 'الرصيد (نقدي)',
+    'Equity': 'إجمالي المحفظة',
+    'Open P&L': 'الربح/الخسارة المفتوحة',
+    'Realized P&L': 'الربح/الخسارة المحققة',
+    'Win Rate': 'نسبة الفوز',
+    'Open / Closed': 'مفتوحة / مغلقة',
+    'Live feed connected': 'البث المباشر متصل',
+    'Connecting...': 'جاري الاتصال...',
+    'Disconnected': 'غير متصل',
+    'Search symbol (EGX, Crypto, Forex, Metals)...': 'ابحث عن رمز (البورصة، كريبتو، فوركس، معادن)...',
+    'Search Binance symbol...': 'ابحث عن رمز بينانس...',
+    'Search Binance symbol': 'ابحث عن رمز بينانس',
+    'Filter watchlist...': 'ابحث في قائمة المتابعة...'
+  };
+
+  function injectRtlStyles() {
+    if (typeof document === 'undefined' || document.getElementById('cqI18nRtlStyle')) return;
+    const style = document.createElement('style');
+    style.id = 'cqI18nRtlStyle';
+    style.textContent = [
+      'html[dir="rtl"] .ohlc-readout, html[dir="rtl"] .price-readout, html[dir="rtl"] .chg-readout,',
+      'html[dir="rtl"] #fngChip, html[dir="rtl"] #fngChipValue, html[dir="rtl"] .fng-chip,',
+      'html[dir="rtl"] #liveStatusPill, html[dir="rtl"] .status-pill, html[dir="rtl"] [data-ltr="1"] {',
+      '  direction: ltr !important;',
+      '  unicode-bidi: isolate !important;',
+      '}',
+      'html[dir="rtl"] #liveStatusPill, html[dir="rtl"] .status-pill {',
+      '  flex-shrink: 0;',
+      '  white-space: nowrap;',
+      '}'
+    ].join('\n');
+    document.head.appendChild(style);
+  }
+
+  let _applyingTextMap = false;
+  function applyTextMap(rootEl, lang) {
+    if (_applyingTextMap || !rootEl || typeof document === 'undefined') return;
+    _applyingTextMap = true;
+    try {
+      const walker = document.createTreeWalker(rootEl, NodeFilter.SHOW_TEXT, null);
+      let node;
+      while ((node = walker.nextNode())) {
+        const parent = node.parentElement;
+        if (!parent) continue;
+        const tag = parent.tagName;
+        if (tag === 'SCRIPT' || tag === 'STYLE' || tag === 'CODE' || tag === 'PRE' || tag === 'TEXTAREA') continue;
+        if (parent.id === 'desktopLangToggleBtn' || parent.closest('.cq-lang-btn')) continue;
+        const raw = node.nodeValue;
+        if (!raw || !raw.trim()) continue;
+        const trimmed = raw.trim();
+        if (lang === 'ar') {
+          if (TEXT_MAP_EN_TO_AR[trimmed]) {
+            if (node.__cqOrigText === undefined) node.__cqOrigText = raw;
+            node.nodeValue = raw.replace(trimmed, TEXT_MAP_EN_TO_AR[trimmed]);
+          }
+        } else if (node.__cqOrigText !== undefined) {
+          node.nodeValue = node.__cqOrigText;
+        }
+      }
+      const inputs = rootEl.querySelectorAll ? rootEl.querySelectorAll('input[placeholder], textarea[placeholder]') : [];
+      for (let i = 0; i < inputs.length; i++) {
+        const inp = inputs[i];
+        const ph = inp.getAttribute('placeholder') || '';
+        if (lang === 'ar') {
+          if (TEXT_MAP_EN_TO_AR[ph]) {
+            if (!inp.dataset.cqOrigPh) inp.dataset.cqOrigPh = ph;
+            inp.setAttribute('placeholder', TEXT_MAP_EN_TO_AR[ph]);
+          }
+        } else if (inp.dataset.cqOrigPh) {
+          inp.setAttribute('placeholder', inp.dataset.cqOrigPh);
+        }
+      }
+    } finally {
+      _applyingTextMap = false;
+    }
   }
 
   function toggleLang() {
@@ -870,9 +980,22 @@
 
   if (typeof document !== 'undefined') {
     const onReady = () => {
+      injectRtlStyles();
       applyDirection();
       applyTranslations(document);
+      applyTextMap(document.body || document.documentElement, getLang());
       wireDesktopLangButton();
+      if (typeof MutationObserver !== 'undefined' && document.body) {
+        let moTimer = null;
+        const mo = new MutationObserver(() => {
+          if (getLang() !== 'ar' || _applyingTextMap) return;
+          if (moTimer) clearTimeout(moTimer);
+          moTimer = setTimeout(() => {
+            if (getLang() === 'ar') applyTextMap(document.body, 'ar');
+          }, 180);
+        });
+        mo.observe(document.body, { childList: true, subtree: true });
+      }
     };
     if (document.readyState === 'loading') {
       document.addEventListener('DOMContentLoaded', onReady);
