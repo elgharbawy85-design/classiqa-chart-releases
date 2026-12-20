@@ -11103,6 +11103,7 @@ This software incorporates several parts of tslib (https://github.com/Microsoft/
   }
 
   function renderWatchlist() {
+    if (window.__cqActiveWlMarket && window.__cqActiveWlMarket !== 'crypto') return;
     const filter = ($('wlFilter')?.value || '').toUpperCase();
     const tbody = $('watchlistBody');
     tbody.innerHTML = '';
@@ -14625,39 +14626,65 @@ This software incorporates several parts of tslib (https://github.com/Microsoft/
   const bodyEl = document.getElementById('watchlistBody');
   if (!tabsEl || !bodyEl) return;
   let activeMarket = 'crypto';
+  window.__cqActiveWlMarket = 'crypto';
   let cryptoSnapshot = '';
+  let refreshTimer = null;
+  const CACHE_PREFIX = 'cq_wl_quotes_v106_';
   const FALLBACK_PRESETS = {
     egx: ['EGX:EGX30','EGX:COMI','EGX:TMGH','EGX:SWDY','EGX:FWRY','EGX:ABUK','EGX:HRHO','EGX:ESRS'],
     forex: ['EURUSD','GBPUSD','USDJPY','USDCAD','AUDUSD','USDCHF','USDEGP'],
     metals: ['XAUUSD','XAGUSD','XPTUSD','XPDUSD']
   };
-  function getPresets(market) {
+  function getPresetSymbols(market) {
     const p = window.cqEgxProvider;
+    let raw = null;
     if (p) {
-      if (market === 'egx' && (p.EGX_PRESETS || p.PRESETS)) return p.EGX_PRESETS || p.PRESETS;
-      if (market === 'forex' && p.FOREX_PRESETS) return p.FOREX_PRESETS;
-      if (market === 'metals' && p.METALS_PRESETS) return p.METALS_PRESETS;
+      if (market === 'egx') raw = p.EGX_PRESETS || p.EGX30_PRESETS || p.PRESETS;
+      else if (market === 'forex') raw = p.FOREX_PRESETS;
+      else if (market === 'metals') raw = p.METALS_PRESETS;
     }
-    return FALLBACK_PRESETS[market] || [];
+    const list = (Array.isArray(raw) && raw.length) ? raw : (FALLBACK_PRESETS[market] || []);
+    return list.map(item => typeof item === 'string' ? item : (item.symbol || item.id || '')).filter(Boolean);
+  }
+  function loadCache(market) {
+    try {
+      const s = localStorage.getItem(CACHE_PREFIX + market);
+      return s ? JSON.parse(s) : null;
+    } catch (_) { return null; }
+  }
+  function saveCache(market, obj) {
+    try { localStorage.setItem(CACHE_PREFIX + market, JSON.stringify(obj)); } catch (_) {}
+  }
+  function normalizeQuotes(res) {
+    const out = {};
+    if (!res) return out;
+    if (res instanceof Map) {
+      res.forEach((q, k) => { if (q) out[k] = q; });
+    } else if (typeof res === 'object') {
+      Object.entries(res).forEach(([k, q]) => { if (q) out[k] = q; });
+    }
+    return out;
   }
   function fmtPrice(v) {
     if (!Number.isFinite(v)) return '—';
     return v >= 100 ? v.toFixed(2) : v >= 1 ? v.toFixed(4) : v.toFixed(5);
   }
   function renderMarketRows(market, quotes) {
-    const items = getPresets(market);
-    if (!items.length) {
+    const syms = getPresetSymbols(market);
+    if (!syms.length) {
       bodyEl.innerHTML = '<tr><td colspan="4" style="text-align:center;color:var(--muted);padding:14px">No symbols available</td></tr>';
       return;
     }
-    bodyEl.innerHTML = items.map(item => {
-      const sym = typeof item === 'string' ? item : (item.symbol || item.id || '');
-      const label = typeof item === 'string' ? sym.replace(/^EGX:/,'') : (item.short || item.label || sym.replace(/^EGX:/,''));
-      const q = quotes && (quotes[sym] || quotes[sym.replace(/^EGX:/,'')]);
-      const last = q && Number.isFinite(q.lastPrice) ? fmtPrice(q.lastPrice) : '—';
-      const chg = q && Number.isFinite(q.priceChange) ? (q.priceChange >= 0 ? '+' : '') + fmtPrice(q.priceChange) : '—';
-      const pct = q && Number.isFinite(q.priceChangePercent) ? (q.priceChangePercent >= 0 ? '+' : '') + q.priceChangePercent.toFixed(2) + '%' : '—';
-      const cls = q && Number.isFinite(q.priceChangePercent) ? (q.priceChangePercent >= 0 ? 'pos' : 'neg') : '';
+    bodyEl.innerHTML = syms.map(sym => {
+      const label = sym.replace(/^EGX:/,'');
+      const q = quotes && (quotes[sym] || quotes[label]);
+      const lp = q ? (Number.isFinite(q.price) ? q.price : Number.isFinite(q.lastPrice) ? q.lastPrice : NaN) : NaN;
+      const ch = q ? (Number.isFinite(q.change) ? q.change : Number.isFinite(q.priceChange) ? q.priceChange : NaN) : NaN;
+      const pc = q ? (Number.isFinite(q.changePct) ? q.changePct : Number.isFinite(q.priceChangePercent) ? q.priceChangePercent : NaN) : NaN;
+      const last = Number.isFinite(lp) ? fmtPrice(lp) : '—';
+      const chg = Number.isFinite(ch) ? (ch >= 0 ? '+' : '') + fmtPrice(ch) : '—';
+      const pct = Number.isFinite(pc) ? (pc >= 0 ? '+' : '') + pc.toFixed(2) + '%' : '—';
+      const cls = Number.isFinite(pc) ? (pc >= 0 ? 'pos' : 'neg') : '';
       return '<tr class="wl-market-row" data-symbol="' + sym + '" style="cursor:pointer">' +
         '<td><strong>' + label + '</strong></td>' +
         '<td>' + last + '</td>' +
@@ -14678,28 +14705,54 @@ This software incorporates several parts of tslib (https://github.com/Microsoft/
       });
     });
   }
+  function fetchMarketQuotes(market) {
+    const syms = getPresetSymbols(market);
+    if (!syms.length) return;
+    if (!window.cqEgxProvider || typeof window.cqEgxProvider.fetchPresetQuotes !== 'function') {
+      console.warn('[v1.0.6 WL] cqEgxProvider.fetchPresetQuotes unavailable for market:', market);
+      return;
+    }
+    window.cqEgxProvider.fetchPresetQuotes(syms).then(res => {
+      const obj = normalizeQuotes(res);
+      if (Object.keys(obj).length) {
+        saveCache(market, obj);
+        if (activeMarket === market) renderMarketRows(market, obj);
+      } else {
+        console.warn('[v1.0.6 WL] Empty quotes returned for market:', market, syms);
+      }
+    }).catch(err => {
+      console.warn('[v1.0.6 WL] Quote fetch failed for', market, err);
+    });
+  }
+  function startRefresh(market) {
+    if (refreshTimer) { clearInterval(refreshTimer); refreshTimer = null; }
+    if (market !== 'crypto') {
+      refreshTimer = setInterval(() => {
+        if (activeMarket === market) fetchMarketQuotes(market);
+      }, 45000);
+    }
+  }
   tabsEl.querySelectorAll('[data-wl-market]').forEach(btn => {
     btn.addEventListener('click', () => {
       const market = btn.getAttribute('data-wl-market') || 'crypto';
       if (market === activeMarket) return;
       if (activeMarket === 'crypto') cryptoSnapshot = bodyEl.innerHTML;
       activeMarket = market;
+      window.__cqActiveWlMarket = market;
       tabsEl.querySelectorAll('[data-wl-market]').forEach(b => {
         const on = b === btn;
         b.classList.toggle('active', on);
         b.setAttribute('aria-selected', on ? 'true' : 'false');
       });
       if (market === 'crypto') {
+        startRefresh('crypto');
         if (cryptoSnapshot) bodyEl.innerHTML = cryptoSnapshot;
         if (typeof renderWatchlist === 'function') renderWatchlist();
         return;
       }
-      renderMarketRows(market, null);
-      if (window.cqEgxProvider && typeof window.cqEgxProvider.fetchPresetQuotes === 'function') {
-        window.cqEgxProvider.fetchPresetQuotes(market).then(quotes => {
-          if (activeMarket === market) renderMarketRows(market, quotes || {});
-        }).catch(() => {});
-      }
+      renderMarketRows(market, loadCache(market));
+      fetchMarketQuotes(market);
+      startRefresh(market);
     });
   });
 })();
