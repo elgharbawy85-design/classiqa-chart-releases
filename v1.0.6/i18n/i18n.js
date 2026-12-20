@@ -877,6 +877,11 @@
     'Filter watchlist...': 'ابحث في قائمة المتابعة...'
   };
 
+  const TEXT_MAP_AR_TO_EN = Object.keys(TEXT_MAP_EN_TO_AR).reduce((acc, en) => {
+    acc[TEXT_MAP_EN_TO_AR[en]] = en;
+    return acc;
+  }, {});
+
   function injectRtlStyles() {
     if (typeof document === 'undefined' || document.getElementById('cqI18nRtlStyle')) return;
     const style = document.createElement('style');
@@ -917,8 +922,12 @@
             if (node.__cqOrigText === undefined) node.__cqOrigText = raw;
             node.nodeValue = raw.replace(trimmed, TEXT_MAP_EN_TO_AR[trimmed]);
           }
-        } else if (node.__cqOrigText !== undefined) {
-          node.nodeValue = node.__cqOrigText;
+        } else {
+          if (node.__cqOrigText !== undefined) {
+            node.nodeValue = node.__cqOrigText;
+          } else if (TEXT_MAP_AR_TO_EN[trimmed]) {
+            node.nodeValue = raw.replace(trimmed, TEXT_MAP_AR_TO_EN[trimmed]);
+          }
         }
       }
       const inputs = rootEl.querySelectorAll ? rootEl.querySelectorAll('input[placeholder], textarea[placeholder]') : [];
@@ -932,6 +941,8 @@
           }
         } else if (inp.dataset.cqOrigPh) {
           inp.setAttribute('placeholder', inp.dataset.cqOrigPh);
+        } else if (TEXT_MAP_AR_TO_EN[ph]) {
+          inp.setAttribute('placeholder', TEXT_MAP_AR_TO_EN[ph]);
         }
       }
     } finally {
