@@ -132,10 +132,13 @@
       const utils = [
         {
           id: 'toolMeasure',
-          title: 'Measure (Soon)',
-          disabled: true, // no 'measure' tool is registered yet: shown as "Soon", no click action
+          title: 'Measure (Ruler)',
           icon: '<svg viewBox="0 0 24 24"><path d="M21 6H3c-1.1 0-2 .9-2 2v8c0 1.1.9 2 2 2h18c1.1 0 2-.9 2-2V8c0-1.1-.9-2-2-2zm0 10H3V8h2v4h2V8h2v4h2V8h2v4h2V8h2v4h2V8h3v8z" fill="currentColor"/></svg>',
-          onClick: null
+          onClick: () => {
+            const next = this.engine.activeToolId === 'measure_ruler' ? 'crosshair' : 'measure_ruler';
+            this.engine.setTool(next);
+            document.getElementById('toolMeasure')?.classList.toggle('active', this.engine.activeToolId === 'measure_ruler');
+          }
         },
         {
           id: 'toolZoom',
@@ -283,7 +286,7 @@
           secTools.forEach(t => {
             const item = document.createElement('div');
             const isDesktopSurface = typeof window === 'undefined' || window.innerWidth >= 768;
-            const isImplemented = t.implemented !== false && !(isDesktopSurface && t.desktopSoon);
+            const isImplemented = t.implemented !== false;
             item.className = 'flyout-tool-item' +
               (this.engine.activeToolId === t.id ? ' active' : '') +
               (!isImplemented ? ' disabled' : '');
