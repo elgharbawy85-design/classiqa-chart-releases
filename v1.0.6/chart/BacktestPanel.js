@@ -781,51 +781,131 @@
     replayPlaying = false;
   }
 
+  function sanitizeReplayCandle(c) {
+    if (!c || c.time == null) return null;
+    var o = Number(c.open), h = Number(c.high), l = Number(c.low), cl = Number(c.close);
+    if (!isFinite(o) || !isFinite(h) || !isFinite(l) || !isFinite(cl)) return null;
+    var bar = { time: c.time, open: o, high: h, low: l, close: cl };
+    if (c.volume != null && isFinite(Number(c.volume))) bar.volume = Number(c.volume);
+    return bar;
+  }
+
+  function focusReplayViewport(idx, forceWindow) {
+    var chart = root.priceChart || root.chart || null;
+    if (!chart) return;
+    try {
+      if (typeof chart.priceScale === 'function') {
+        var ps = chart.priceScale('right');
+        if (ps && typeof ps.applyOptions === 'function') ps.applyOptions({ autoScale: true });
+      }
+    } catch (e) {}
+    if (typeof chart.timeScale !== 'function') return;
+    var ts = chart.timeScale();
+    if (!ts || typeof ts.setVisibleLogicalRange !== 'function') return;
+    try {
+      if (forceWindow) {
+        ts.setVisibleLogicalRange({ from: Math.max(0, idx - 80), to: idx + 15 });
+        return;
+      }
+      var cur = typeof ts.getVisibleLogicalRange === 'function' ? ts.getVisibleLogicalRange() : null;
+      if (!cur || !isFinite(cur.from) || !isFinite(cur.to)) {
+        ts.setVisibleLogicalRange({ from: Math.max(0, idx - 80), to: idx + 15 });
+        return;
+      }
+      var span = Math.max(40, cur.to - cur.from);
+      if (idx > cur.to - 8 || idx < cur.from + 5) {
+        ts.setVisibleLogicalRange({ from: Math.max(0, idx - span + 15), to: idx + 15 });
+      }
+    } catch (e) {}
+  }
+
   function restoreFromReplay(silent) {
     stopReplayTimer();
     var wasActive = replayActive;
     var full = replayFullCandles;
     replayActive = false;
     replayFullCandles = [];
+    replayLastRenderedIdx = -1;
     replaySourceKey = '';
     if (wasActive && full && full.length && root.candleSeries && typeof root.candleSeries.setData === 'function') {
       try { root.candleSeries.setData(full); } catch (e) {}
+      var chart = root.priceChart || root.chart || null;
+      if (chart && typeof chart.timeScale === 'function') {
+        try { chart.timeScale().fitContent(); } catch (e) {}
+      }
     }
     clearReplayMarkers();
     if (wasActive && root.StrategiesPanel && typeof root.StrategiesPanel.refresh === 'function') {
       try { root.StrategiesPanel.refresh(); } catch (e) {}
     }
     if (!silent && drawerEl && drawerEl.classList.contains('open')) {
-      runBacktest(prefs.lastStrategy, { silent: true });
+      runBacktest(prefs.lastStrategy, { silent: true, ignoreReplay: true });
     }
   }
+
+  var replayLastRenderedIdx = -1;
 
   function enterReplayIfNeeded() {
     if (replayActive && replayFullCandles.length) return true;
     var full = getCandles();
     if (!full || full.length < 35) return false;
-    replayFullCandles = full.slice();
+    var cleaned = [];
+    for (var i = 0; i < full.length; i++) {
+      var bar = sanitizeReplayCandle(full[i]);
+      if (bar) cleaned.push(bar);
+    }
+    cleaned.sort(function (a, b) {
+      return a.time < b.time ? -1 : a.time > b.time ? 1 : 0;
+    });
+    if (cleaned.length < 35) return false;
+    replayFullCandles = cleaned;
     replaySourceKey = getCandlesSourceKey(replayFullCandles);
     replayStartIndex = Math.min(replayFullCandles.length - 1, Math.max(30, Math.floor(replayFullCandles.length * 0.6)));
     replayIndex = replayStartIndex;
+    replayLastRenderedIdx = -1;
     replayActive = true;
     return true;
   }
 
-  function renderReplayTick() {
+  function renderReplayTick(forceFocus) {
     if (!replayActive || !replayFullCandles.length) return;
     var maxIdx = replayFullCandles.length - 1;
     if (replayIndex < 30) replayIndex = Math.min(30, maxIdx);
     if (replayIndex > maxIdx) replayIndex = maxIdx;
     var slice = replayFullCandles.slice(0, replayIndex + 1);
-    if (root.candleSeries && typeof root.candleSeries.setData === 'function') {
-      try { root.candleSeries.setData(slice); } catch (e) {}
+    var curBar = slice[slice.length - 1];
+    var series = root.candleSeries;
+    if (series) {
+      try {
+        if (replayLastRenderedIdx === replayIndex - 1 && typeof series.update === 'function') {
+          series.update(curBar);
+        } else if (typeof series.setData === 'function') {
+          series.setData(slice);
+        }
+      } catch (e) {
+        try { if (typeof series.setData === 'function') series.setData(slice); } catch (e2) {}
+      }
     }
+    var jumped = replayLastRenderedIdx < 0 || Math.abs(replayIndex - replayLastRenderedIdx) > 2;
+    replayLastRenderedIdx = replayIndex;
+    var targetIdx = replayIndex;
+    var wantForce = !!(forceFocus || jumped);
+    focusReplayViewport(targetIdx, wantForce);
+    if (typeof requestAnimationFrame === 'function') {
+      requestAnimationFrame(function () {
+        if (replayActive && replayIndex === targetIdx) focusReplayViewport(targetIdx, wantForce);
+      });
+    }
+
     var strat = findStrategyById(prefs.lastStrategy);
     lastResult = runSimulation(strat, slice, prefs);
     lastUpdatedStr = fmtNowClock();
     lastStatusNote = 'Replay';
-    applyReplayMarkers(lastResult.signals || []);
+    var maxTime = curBar ? curBar.time : null;
+    var filteredSigs = (lastResult.signals || []).filter(function (sig) {
+      return maxTime == null || sig.time <= maxTime;
+    });
+    applyReplayMarkers(filteredSigs);
     renderDrawer();
     if (replayIndex >= maxIdx) {
       stopReplayTimer();
