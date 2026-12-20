@@ -16,7 +16,8 @@
     capital: 10000,
     riskPct: 2,
     feePct: 0.1,
-    lastStrategy: 'ema_stack'
+    lastStrategy: 'ema_stack',
+    live: true
   };
 
   var BUILTIN_STRATEGIES = [
@@ -142,7 +143,8 @@
       capital: (isFinite(cap) && cap > 0) ? cap : DEFAULT_PREFS.capital,
       riskPct: (isFinite(risk) && risk > 0 && risk <= 100) ? risk : DEFAULT_PREFS.riskPct,
       feePct: (isFinite(fee) && fee >= 0 && fee <= 10) ? fee : DEFAULT_PREFS.feePct,
-      lastStrategy: typeof stored.lastStrategy === 'string' && stored.lastStrategy ? stored.lastStrategy : DEFAULT_PREFS.lastStrategy
+      lastStrategy: typeof stored.lastStrategy === 'string' && stored.lastStrategy ? stored.lastStrategy : DEFAULT_PREFS.lastStrategy,
+      live: typeof stored.live === 'boolean' ? stored.live : DEFAULT_PREFS.live
     };
   }
 
@@ -612,8 +614,16 @@
       '.cq-bt-presets{display:flex;gap:3px;}',
       '.cq-bt-preset{background:rgba(21,51,74,.55);border:1px solid #15334A;color:#A8C2D6;border-radius:4px;padding:3px 6px;font-size:10.5px;cursor:pointer;font-variant-numeric:tabular-nums;}',
       '.cq-bt-preset:hover,.cq-bt-preset.active{border-color:#08D7B0;color:#08D7B0;background:rgba(8,215,176,.1);}',
-      '.cq-bt-run{background:linear-gradient(135deg,#08D7B0,#12D6E8);color:#04141d;border:none;border-radius:6px;padding:6px 14px;font-size:12px;font-weight:700;cursor:pointer;white-space:nowrap;box-shadow:0 0 12px rgba(8,215,176,.22);}',
+      '.cq-bt-run{background:linear-gradient(135deg,#08D7B0,#12D6E8);color:#04141d;border:none;border-radius:6px;padding:6px 14px;font-size:12px;font-weight:700;cursor:pointer;white-space:nowrap;box-shadow:0 0 12px rgba(8,215,176,.22);transition:transform .12s,filter .12s;}',
       '.cq-bt-run:hover{filter:brightness(1.08);}',
+      '.cq-bt-run.running{opacity:.78;transform:scale(.97);}',
+      '.cq-bt-live{display:inline-flex;align-items:center;gap:5px;padding:4px 9px;border-radius:999px;border:1px solid #15334A;background:rgba(11,32,50,.85);color:#8AA5BA;font-size:11px;font-weight:600;cursor:pointer;white-space:nowrap;transition:all .15s;}',
+      '.cq-bt-live .dot{width:7px;height:7px;border-radius:50%;background:#4E697E;}',
+      '.cq-bt-live.on{border-color:rgba(8,215,176,.55);background:rgba(8,215,176,.12);color:#08D7B0;box-shadow:0 0 10px rgba(8,215,176,.16);}',
+      '.cq-bt-live.on .dot{background:#08D7B0;box-shadow:0 0 7px #08D7B0;animation:cqBtLiveDot 1.6s ease-in-out infinite;}',
+      '@keyframes cqBtLiveDot{0%,100%{opacity:1}50%{opacity:.35}}',
+      '@keyframes cqBtPulse{0%{box-shadow:0 0 0 0 rgba(8,215,176,.55);border-color:rgba(8,215,176,.85);}100%{box-shadow:0 0 0 6px rgba(8,215,176,0);border-color:#15334A;}}',
+      '.cq-bt-kpis.pulse .cq-bt-kpi{animation:cqBtPulse .55s ease-out;}',
       '.cq-bt-close{margin-left:auto;background:transparent;border:none;color:#8AA5BA;font-size:22px;line-height:1;cursor:pointer;padding:2px 6px;}',
       '.cq-bt-close:hover{color:#fff;}',
       '.cq-bt-kpis{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:8px;padding:10px 14px 8px;}',
@@ -648,8 +658,28 @@
   var prefs = loadPrefs();
   var activeTab = 'equity';
   var lastResult = null;
+  var lastUpdatedStr = '';
+  var lastStatusNote = '';
+  var lastRunSig = '';
   var drawerEl = null;
   var navBtn = null;
+  var runFeedbackTimer = null;
+  var liveDebounceTimer = null;
+
+  function fmtNowClock() {
+    var d = new Date();
+    return String(d.getHours()).padStart(2, '0') + ':' +
+      String(d.getMinutes()).padStart(2, '0') + ':' +
+      String(d.getSeconds()).padStart(2, '0');
+  }
+
+  function buildRunSig(candles) {
+    var len = candles ? candles.length : 0;
+    var last = len ? candles[len - 1] : null;
+    var lt = last ? last.time : '';
+    var lc = last ? last.close : '';
+    return [prefs.lastStrategy, prefs.capital, prefs.riskPct, prefs.feePct, len, lt, lc].join('|');
+  }
 
   function findStrategyById(id) {
     var all = getAllStrategies();
@@ -695,7 +725,9 @@
 
     var modeNote = !hasData
       ? 'Waiting for chart candles…'
-      : res.candleCount + ' bars · ' + (res.mode === 'forward5' ? '5-bar forward exit' : 'Opposite-signal exit') + ' · Fee ' + prefs.feePct + '%/side';
+      : res.candleCount + ' bars · ' + (res.mode === 'forward5' ? '5-bar forward exit' : 'Opposite-signal exit') + ' · Fee ' + prefs.feePct + '%/side' +
+        (lastUpdatedStr ? ' · Updated ' + lastUpdatedStr : '') +
+        (lastStatusNote ? ' · ' + lastStatusNote : '');
 
     var bodyHtml = '';
     if (activeTab === 'equity') {
@@ -738,6 +770,7 @@
       '  <div class="cq-bt-presets">' + presetsHtml + '</div>',
       '  <label class="cq-bt-field">Risk % <input type="number" class="cq-bt-input sm" id="cqBtRisk" min="0.1" max="100" step="0.5" value="' + prefs.riskPct + '"></label>',
       '  <label class="cq-bt-field">Fee % <input type="number" class="cq-bt-input sm" id="cqBtFee" min="0" max="10" step="0.05" value="' + prefs.feePct + '"></label>',
+      '  <button type="button" class="cq-bt-live ' + (prefs.live ? 'on' : '') + '" id="cqBtLiveBtn" aria-pressed="' + (prefs.live ? 'true' : 'false') + '" title="Auto re-run on live candle, symbol, timeframe, or parameter changes"><span class="dot"></span>Live</button>',
       '  <button type="button" class="cq-bt-run" id="cqBtRunBtn">Run Backtest</button>',
       '  <button type="button" class="cq-bt-close" id="cqBtCloseBtn" aria-label="Close Backtest">×</button>',
       '</div>',
@@ -788,7 +821,37 @@
     var runBtn = drawerEl.querySelector('#cqBtRunBtn');
     if (runBtn) runBtn.onclick = function () {
       syncInputsToPrefs();
-      runBacktest(prefs.lastStrategy);
+      runBtn.textContent = 'Running...';
+      runBtn.classList.add('running');
+      if (runFeedbackTimer) clearTimeout(runFeedbackTimer);
+      setTimeout(function () {
+        runBacktest(prefs.lastStrategy, { userTriggered: true });
+        var nb = drawerEl && drawerEl.querySelector('#cqBtRunBtn');
+        var kpis = drawerEl && drawerEl.querySelector('.cq-bt-kpis');
+        if (kpis) {
+          kpis.classList.remove('pulse');
+          void kpis.offsetWidth;
+          kpis.classList.add('pulse');
+        }
+        if (nb) {
+          nb.textContent = '✓ Run Backtest';
+          nb.classList.remove('running');
+          runFeedbackTimer = setTimeout(function () {
+            var b2 = drawerEl && drawerEl.querySelector('#cqBtRunBtn');
+            if (b2) b2.textContent = 'Run Backtest';
+          }, 900);
+        }
+      }, 60);
+    };
+
+    var liveBtn = drawerEl.querySelector('#cqBtLiveBtn');
+    if (liveBtn) liveBtn.onclick = function () {
+      prefs.live = !prefs.live;
+      persistPrefs();
+      renderDrawer();
+      if (prefs.live) {
+        runBacktest(prefs.lastStrategy, { silent: true });
+      }
     };
 
     var stratSel = drawerEl.querySelector('#cqBtStrategy');
@@ -848,14 +911,23 @@
     }
   }
 
-  function runBacktest(strategyId) {
+  function runBacktest(strategyId, opts) {
     ensureDrawer();
+    opts = opts || {};
     if (strategyId) {
       prefs.lastStrategy = strategyId;
       persistPrefs();
     }
     var strat = findStrategyById(prefs.lastStrategy);
     var candles = getCandles();
+    var sig = buildRunSig(candles);
+    if (opts.userTriggered) {
+      lastStatusNote = (sig === lastRunSig && lastResult && lastResult.hasData) ? 'Up to date' : 'Fresh data';
+    } else if (sig !== lastRunSig) {
+      lastStatusNote = '';
+    }
+    lastRunSig = sig;
+    lastUpdatedStr = fmtNowClock();
     lastResult = runSimulation(strat, candles, prefs);
     renderDrawer();
     return lastResult;
@@ -953,8 +1025,8 @@
     injectStyles();
     enableTopNavButton();
     ensureMobileMenuItem();
-    // Auto-refresh results if the drawer is open and the user switches symbol/timeframe
-    var lastLen = 0, lastTime = null;
+    // Auto-refresh results if the drawer is open, Live is ON, and symbol/timeframe/price changes (debounced ~2s)
+    var lastLen = 0, lastTime = null, lastClose = null;
     setInterval(function () {
       if (!navBtn || navBtn.dataset.cqBtWired !== '1') {
         enableTopNavButton();
@@ -962,16 +1034,23 @@
       if (!document.getElementById('moreBacktestBtn')) {
         ensureMobileMenuItem();
       }
+      if (!prefs.live || !drawerEl || !drawerEl.classList.contains('open')) return;
       var c = getCandles();
-      var lt = c.length ? c[c.length - 1].time : null;
-      if (c.length !== lastLen || lt !== lastTime) {
+      var last = c.length ? c[c.length - 1] : null;
+      var lt = last ? last.time : null;
+      var lc = last ? last.close : null;
+      if (c.length !== lastLen || lt !== lastTime || lc !== lastClose) {
         lastLen = c.length;
         lastTime = lt;
-        if (drawerEl && drawerEl.classList.contains('open')) {
-          runBacktest(prefs.lastStrategy);
-        }
+        lastClose = lc;
+        if (liveDebounceTimer) clearTimeout(liveDebounceTimer);
+        liveDebounceTimer = setTimeout(function () {
+          if (prefs.live && drawerEl && drawerEl.classList.contains('open')) {
+            runBacktest(prefs.lastStrategy, { silent: true });
+          }
+        }, 2000);
       }
-    }, 1500);
+    }, 1000);
   }
 
   if (typeof document !== 'undefined') {
