@@ -8021,45 +8021,52 @@ This software incorporates several parts of tslib (https://github.com/Microsoft/
     wickDownColor: COLORS.red
   });
 
-  // Wavy Tunnel Lines (Classic Setup: EMA 12 Filter + 34 H/C/L Wave + 144/169 Tunnel)
+  // Legacy Wavy Tunnel lines (disabled & hidden; replaced by Wavy Tunnel Elite)
+  const _legacyWt = indicatorConfig.wavyTunnel || {};
   const emaFilter = priceChart.addSeries(LightweightCharts.LineSeries, {
-    color: indicatorConfig.wavyTunnel.filterColor,
-    lineWidth: indicatorConfig.wavyTunnel.filterWidth,
+    color: _legacyWt.filterColor || '#ef4444',
+    lineWidth: _legacyWt.filterWidth || 2,
+    visible: false,
     priceLineVisible: false,
     lastValueVisible: false,
     crosshairMarkerVisible: false
   });
   const emaWaveHigh = priceChart.addSeries(LightweightCharts.LineSeries, {
-    color: indicatorConfig.wavyTunnel.waveHighColor,
-    lineWidth: indicatorConfig.wavyTunnel.waveHighWidth,
+    color: _legacyWt.waveHighColor || '#B66CFF',
+    lineWidth: _legacyWt.waveHighWidth || 1,
+    visible: false,
     priceLineVisible: false,
     lastValueVisible: false,
     crosshairMarkerVisible: false
   });
   const emaWaveClose = priceChart.addSeries(LightweightCharts.LineSeries, {
-    color: indicatorConfig.wavyTunnel.waveCloseColor,
-    lineWidth: indicatorConfig.wavyTunnel.waveCloseWidth,
+    color: _legacyWt.waveCloseColor || '#B66CFF',
+    lineWidth: _legacyWt.waveCloseWidth || 2,
+    visible: false,
     priceLineVisible: false,
     lastValueVisible: false,
     crosshairMarkerVisible: false
   });
   const emaWaveLow = priceChart.addSeries(LightweightCharts.LineSeries, {
-    color: indicatorConfig.wavyTunnel.waveLowColor,
-    lineWidth: indicatorConfig.wavyTunnel.waveLowWidth,
+    color: _legacyWt.waveLowColor || '#B66CFF',
+    lineWidth: _legacyWt.waveLowWidth || 1,
+    visible: false,
     priceLineVisible: false,
     lastValueVisible: false,
     crosshairMarkerVisible: false
   });
   const emaTunnelFast = priceChart.addSeries(LightweightCharts.LineSeries, {
-    color: indicatorConfig.wavyTunnel.tunnelFastColor,
-    lineWidth: indicatorConfig.wavyTunnel.tunnelFastWidth,
+    color: _legacyWt.tunnelFastColor || '#FFB547',
+    lineWidth: _legacyWt.tunnelFastWidth || 2,
+    visible: false,
     priceLineVisible: false,
     lastValueVisible: false,
     crosshairMarkerVisible: false
   });
   const emaTunnelSlow = priceChart.addSeries(LightweightCharts.LineSeries, {
-    color: indicatorConfig.wavyTunnel.tunnelSlowColor,
-    lineWidth: indicatorConfig.wavyTunnel.tunnelSlowWidth,
+    color: _legacyWt.tunnelSlowColor || '#F58B46',
+    lineWidth: _legacyWt.tunnelSlowWidth || 1,
+    visible: false,
     priceLineVisible: false,
     lastValueVisible: false,
     crosshairMarkerVisible: false
