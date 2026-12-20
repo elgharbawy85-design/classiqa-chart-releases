@@ -81,9 +81,12 @@
       'indicators.title': 'ClassiQa Indicators',
       'indicators.search_placeholder': 'Search indicators...',
       'indicators.cat_technicals': 'Technicals',
+      'indicators.cat_classiqa': 'ClassiQa Indicators',
       'indicators.cat_scripts': 'My Scripts',
       'indicators.wavy_tunnel': 'Wavy Tunnel',
+      'indicators.wavy_tunnel_elite': 'Wavy Tunnel Elite',
       'indicators.smc_ema_pp': 'SMC+EMA+PP',
+      'indicators.ema_stack': 'Ramy85 EMA 10 / 20 / 50 / 100 / 200',
       'indicators.ewo': 'Elliott Wave Oscillator (EWO)',
       'settings.title': 'Settings',
       'settings.tab_inputs': 'Inputs',
@@ -258,7 +261,98 @@
       'about.community_title': 'Join Our Community',
       'about.community_sub': 'Be part of our growing community',
       'about.footer_tagline': 'Trade Smarter... with ClassiQa',
-      'about.copyright': 'All rights reserved.'
+      'about.copyright': 'All rights reserved.',
+
+      // Opportunity Scanner
+      'scanner.title': 'Scanner',
+      'scanner.market_egx': 'EGX',
+      'scanner.market_crypto': 'Crypto',
+      'scanner.market_forex': 'Forex',
+      'scanner.market_metals': 'Metals',
+      'scanner.tf_15m': '15m',
+      'scanner.tf_1h': '1h',
+      'scanner.tf_4h': '4h',
+      'scanner.tf_1d': '1D',
+      'scanner.full_title': 'Opportunity Scanner',
+      'scanner.subtitle': 'Scan EGX & Watchlist setups locally',
+      'scanner.open_btn': 'Open Scanner',
+      'scanner.strategies_label': 'Strategies',
+      'scanner.market_bias': 'Market Bias',
+      'scanner.match_mode_label': 'Match',
+      'scanner.match_or': 'Any (OR)',
+      'scanner.match_and': 'All (AND)',
+      'scanner.dir_all': 'All',
+      'scanner.dir_bullish': 'Bullish',
+      'scanner.dir_bearish': 'Bearish',
+      'scanner.scan_now': 'Scan Now',
+      'scanner.scanning': 'Scanning {done}/{total}...',
+      'scanner.scan_done': 'Scanned {total} symbols · {found} opportunities',
+      'scanner.empty_idle': 'Tap Scan Now to scan EGX & Watchlist symbols for active setups.',
+      'scanner.empty_none': 'No matching opportunities found with the current filters.',
+      'scanner.no_strategy': 'Enable at least one strategy to scan.',
+      'scanner.view_chart': 'View Chart',
+      'scanner.back_to_opportunities': 'Opportunities',
+      'scanner.entry': 'Entry',
+      'scanner.line_entry': 'Entry',
+      'scanner.line_target': 'Target',
+      'scanner.line_sl': 'Stop Loss',
+      'scanner.target': 'Target',
+      'scanner.stop_loss': 'Stop Loss',
+      'scanner.buy_label': 'Buy',
+      'scanner.sell_label': 'Sell',
+      'scanner.wte_filter_all': 'All',
+      'scanner.wte_filter_bo': 'BO',
+      'scanner.wte_filter_pw': 'PW',
+      'scanner.wte_filter_fg': 'FG',
+      'scanner.wte_badge_bo1': 'BO-1 • Tunnel Breakout',
+      'scanner.wte_badge_bo2': 'BO-2 • Tunnel Bounce',
+      'scanner.wte_badge_bo3': 'BO-3 • Wave Pullback',
+      'scanner.wte_badge_bo4': 'BO-4 • Wave 4 Bounce',
+      'scanner.wte_badge_pw': 'PW • Price to Wave',
+      'scanner.wte_badge_fg': 'FG • Fill the Gap',
+      'scanner.wte_cat_trend': 'Trend Following',
+      'scanner.wte_cat_eot': 'End of Trend',
+      'scanner.wte_confidence': 'Confidence',
+      'scanner.wte_rr': 'R:R',
+      'scanner.wte_tp1': 'TP1 (BE)',
+      'scanner.wte_tp2': 'TP2',
+      'scanner.wte_tp2_trail': 'TP2 (Trail)',
+      'scanner.wte_tp3': 'TP3 (PPA)',
+      'scanner.wte_sl': 'SL',
+      'scanner.bias_aligned': 'Aligned with Market Bias',
+      'scanner.bias_unavailable': 'Bias: N/A',
+      'scanner.reason.insufficient_data': 'Insufficient history (need {min}+ bars)',
+      'scanner.reason.missing_indicator_lib': 'Indicator module unavailable',
+      'scanner.reason.eval_error': 'Evaluation error',
+      'scanner.reason.no_setup': 'No active setup',
+      'scanner.reason.wt_bull_break': 'Wave 34 breakout above tunnel with positive EWO & EMA 10',
+      'scanner.reason.wt_bull_bounce': 'Bullish bounce off Wave 34 above Golden Tunnel + EWO > 0',
+      'scanner.reason.wt_bull_trend': 'Bullish Golden Tunnel alignment + EMA 10 & EWO',
+      'scanner.reason.wt_bear_break': 'Wave 34 breakdown below tunnel with negative EWO & EMA 10',
+      'scanner.reason.wt_bear_bounce': 'Bearish rejection off Wave 34 below Golden Tunnel + EWO < 0',
+      'scanner.reason.wt_bear_trend': 'Bearish Golden Tunnel alignment + EMA 10 & EWO',
+      'scanner.reason.smc_bull_choch': 'Bullish CHoCH structure shift',
+      'scanner.reason.smc_bull_bos': 'Bullish BOS structure break',
+      'scanner.reason.smc_bull_ob': 'Price testing bullish Order Block zone',
+      'scanner.reason.smc_bull_pivot': 'Bullish reaction at {level} Pivot',
+      'scanner.reason.smc_bear_choch': 'Bearish CHoCH structure shift',
+      'scanner.reason.smc_bear_bos': 'Bearish BOS structure break',
+      'scanner.reason.smc_bear_ob': 'Price testing bearish Order Block zone',
+      'scanner.reason.smc_bear_pivot': 'Bearish rejection at {level} Pivot',
+      'scanner.ema_signal.bullish_stack': 'Bullish Stack',
+      'scanner.ema_signal.bearish_stack': 'Bearish Stack',
+      'scanner.ema_signal.bullish_pullback': 'Bullish Pullback',
+      'scanner.ema_signal.bearish_pullback': 'Bearish Pullback',
+      'scanner.ema_signal.bullish_cross': 'Early Cross',
+      'scanner.ema_signal.bearish_cross': 'Early Cross',
+      'scanner.ema_signal.neutral': 'Compression',
+      'scanner.reason.ema_bull_stack': 'Full bullish EMA 10/20/50/100/200 stack',
+      'scanner.reason.ema_bear_stack': 'Full bearish EMA 10/20/50/100/200 stack',
+      'scanner.reason.ema_bull_pullback': 'Bullish pullback bounce in EMA 20–50 zone',
+      'scanner.reason.ema_bear_pullback': 'Bearish pullback rejection in EMA 20–50 zone',
+      'scanner.reason.ema_bull_cross': 'Early bullish EMA 10/20 cross above EMA 50',
+      'scanner.reason.ema_bear_cross': 'Early bearish EMA 10/20 cross below EMA 50',
+      'scanner.reason.ema_compression': 'Compression / sideways EMAs ({spread}% spread)'
     },
 
     ar: {
@@ -336,9 +430,12 @@
       'indicators.title': 'مؤشرات ClassiQa',
       'indicators.search_placeholder': 'ابحث في المؤشرات...',
       'indicators.cat_technicals': 'المؤشرات الفنية',
+      'indicators.cat_classiqa': 'مؤشرات ClassiQa',
       'indicators.cat_scripts': 'سكربتاتي',
       'indicators.wavy_tunnel': 'Wavy Tunnel',
+      'indicators.wavy_tunnel_elite': 'Wavy Tunnel Elite',
       'indicators.smc_ema_pp': 'SMC+EMA+PP',
+      'indicators.ema_stack': 'Ramy85 EMA 10 / 20 / 50 / 100 / 200',
       'indicators.ewo': 'مؤشر موجة إليوت (EWO)',
       'settings.title': 'الإعدادات',
       'settings.tab_inputs': 'المدخلات',
@@ -513,7 +610,98 @@
       'about.community_title': 'انضم إلى مجتمعنا',
       'about.community_sub': 'كن جزءاً من مجتمعنا المتنامي',
       'about.footer_tagline': 'تداول بذكاء... مع ClassiQa',
-      'about.copyright': 'جميع الحقوق محفوظة.'
+      'about.copyright': 'جميع الحقوق محفوظة.',
+
+      // Opportunity Scanner (ماسح الفرص)
+      'scanner.title': 'ماسح الفرص',
+      'scanner.market_egx': 'البورصة المصرية',
+      'scanner.market_crypto': 'كريبتو',
+      'scanner.market_forex': 'فوركس',
+      'scanner.market_metals': 'معادن',
+      'scanner.tf_15m': '15د',
+      'scanner.tf_1h': '1س',
+      'scanner.tf_4h': '4س',
+      'scanner.tf_1d': 'يومي',
+      'scanner.full_title': 'ماسح الفرص',
+      'scanner.subtitle': 'فحص فوري لفرص البورصة المصرية وقائمة المتابعة',
+      'scanner.open_btn': 'فتح ماسح الفرص',
+      'scanner.strategies_label': 'الاستراتيجيات',
+      'scanner.market_bias': 'اتجاه السوق',
+      'scanner.match_mode_label': 'التطابق',
+      'scanner.match_or': 'أي استراتيجية (OR)',
+      'scanner.match_and': 'كل الاستراتيجيات (AND)',
+      'scanner.dir_all': 'الكل',
+      'scanner.dir_bullish': 'صاعد',
+      'scanner.dir_bearish': 'هابط',
+      'scanner.scan_now': 'ابدأ الفحص',
+      'scanner.scanning': 'جاري الفحص {done}/{total}...',
+      'scanner.scan_done': 'تم فحص {total} سهم · {found} فرصة',
+      'scanner.empty_idle': 'اضغط "ابدأ الفحص" للبحث عن الفرص النشطة في البورصة المصرية وقائمة المتابعة.',
+      'scanner.empty_none': 'لا توجد فرص مطابقة للفلاتر الحالية.',
+      'scanner.no_strategy': 'فعّل استراتيجية واحدة على الأقل للبدء.',
+      'scanner.view_chart': 'عرض الشارت',
+      'scanner.back_to_opportunities': 'الفرص',
+      'scanner.entry': 'الدخول',
+      'scanner.line_entry': 'دخول',
+      'scanner.line_target': 'هدف',
+      'scanner.line_sl': 'وقف خسارة',
+      'scanner.target': 'الهدف',
+      'scanner.stop_loss': 'وقف الخسارة',
+      'scanner.buy_label': 'شراء',
+      'scanner.sell_label': 'بيع',
+      'scanner.wte_filter_all': 'الكل',
+      'scanner.wte_filter_bo': 'اختراق BO',
+      'scanner.wte_filter_pw': 'السعر للموجة PW',
+      'scanner.wte_filter_fg': 'ملء الفجوة FG',
+      'scanner.wte_badge_bo1': 'BO-1 • اختراق النفق',
+      'scanner.wte_badge_bo2': 'BO-2 • ارتداد النفق',
+      'scanner.wte_badge_bo3': 'BO-3 • ارتداد الموجة',
+      'scanner.wte_badge_bo4': 'BO-4 • ارتداد موجة 4',
+      'scanner.wte_badge_pw': 'PW • السعر للموجة',
+      'scanner.wte_badge_fg': 'FG • ملء الفجوة',
+      'scanner.wte_cat_trend': 'مع الاتجاه',
+      'scanner.wte_cat_eot': 'نهاية اتجاه',
+      'scanner.wte_confidence': 'الثقة',
+      'scanner.wte_rr': 'العائد/المخاطرة',
+      'scanner.wte_tp1': 'TP1 (BE)',
+      'scanner.wte_tp2': 'TP2',
+      'scanner.wte_tp2_trail': 'TP2 (Trail)',
+      'scanner.wte_tp3': 'TP3 (PPA)',
+      'scanner.wte_sl': 'SL',
+      'scanner.bias_aligned': 'متوافق مع اتجاه السوق',
+      'scanner.bias_unavailable': 'اتجاه السوق: غير متاح',
+      'scanner.reason.insufficient_data': 'بيانات تاريخية غير كافية (يتطلب {min}+ شمعة)',
+      'scanner.reason.missing_indicator_lib': 'مكتبة المؤشرات غير متوفرة',
+      'scanner.reason.eval_error': 'خطأ أثناء التقييم',
+      'scanner.reason.no_setup': 'لا يوجد إعداد نشط',
+      'scanner.reason.wt_bull_break': 'اختراق موجة 34 أعلى النفق الذهبي مع إيجابية EWO و EMA 10',
+      'scanner.reason.wt_bull_bounce': 'ارتداد صاعد من موجة 34 أعلى النفق الذهبي مع EWO إيجابي',
+      'scanner.reason.wt_bull_trend': 'توافق صاعد للنفق الذهبي مع EMA 10 و EWO',
+      'scanner.reason.wt_bear_break': 'كسر موجة 34 أسفل النفق الذهبي مع سلبية EWO و EMA 10',
+      'scanner.reason.wt_bear_bounce': 'رفض هابط من موجة 34 أسفل النفق الذهبي مع EWO سلبي',
+      'scanner.reason.wt_bear_trend': 'توافق هابط للنفق الذهبي مع EMA 10 و EWO',
+      'scanner.reason.smc_bull_choch': 'تغيّر هيكل صاعد (CHoCH)',
+      'scanner.reason.smc_bull_bos': 'كسر هيكل صاعد (BOS)',
+      'scanner.reason.smc_bull_ob': 'اختبار منطقة طلب (Order Block) صاعدة',
+      'scanner.reason.smc_bull_pivot': 'ارتداد صاعد عند مستوى بيفوت {level}',
+      'scanner.reason.smc_bear_choch': 'تغيّر هيكل هابط (CHoCH)',
+      'scanner.reason.smc_bear_bos': 'كسر هيكل هابط (BOS)',
+      'scanner.reason.smc_bear_ob': 'اختبار منطقة عرض (Order Block) هابطة',
+      'scanner.reason.smc_bear_pivot': 'رفض هابط عند مستوى بيفوت {level}',
+      'scanner.ema_signal.bullish_stack': 'ترتيب صاعد',
+      'scanner.ema_signal.bearish_stack': 'ترتيب هابط',
+      'scanner.ema_signal.bullish_pullback': 'ارتداد شرائي',
+      'scanner.ema_signal.bearish_pullback': 'ارتداد بيعي',
+      'scanner.ema_signal.bullish_cross': 'تقاطع مبكر',
+      'scanner.ema_signal.bearish_cross': 'تقاطع مبكر',
+      'scanner.ema_signal.neutral': 'تذبذب عرضي',
+      'scanner.reason.ema_bull_stack': 'ترتيب صاعد كامل للمتوسطات 10/20/50/100/200',
+      'scanner.reason.ema_bear_stack': 'ترتيب هابط كامل للمتوسطات 10/20/50/100/200',
+      'scanner.reason.ema_bull_pullback': 'ارتداد شرائي من منطقة EMA 20–50',
+      'scanner.reason.ema_bear_pullback': 'ارتداد بيعي من منطقة EMA 20–50',
+      'scanner.reason.ema_bull_cross': 'تقاطع صاعد مبكر EMA 10/20 أعلى EMA 50',
+      'scanner.reason.ema_bear_cross': 'تقاطع هابط مبكر EMA 10/20 أدنى EMA 50',
+      'scanner.reason.ema_compression': 'تذبذب عرضي وتداخل المتوسطات (نطاق {spread}%)'
     }
   };
 
@@ -641,15 +829,55 @@
     return next;
   }
 
+  function toggleLang() {
+    return setLang(getLang() === 'ar' ? 'en' : 'ar');
+  }
+
+  function wireDesktopLangButton() {
+    if (typeof document === 'undefined') return;
+    let btn = document.getElementById('desktopLangToggleBtn');
+    if (!btn) {
+      const topRight = document.querySelector('.top-right');
+      if (topRight) {
+        btn = document.createElement('button');
+        btn.type = 'button';
+        btn.className = 'icon-btn';
+        btn.id = 'desktopLangToggleBtn';
+        btn.title = 'Switch Language (AR/EN)';
+        btn.setAttribute('aria-label', 'Switch Language');
+        btn.style.cssText = 'font-size:11px;font-weight:800;min-width:32px;padding:0 6px;letter-spacing:0.4px;';
+        const themeBtn = document.getElementById('themeToggleBtn');
+        if (themeBtn && themeBtn.parentNode === topRight) {
+          topRight.insertBefore(btn, themeBtn);
+        } else {
+          topRight.appendChild(btn);
+        }
+      }
+    }
+    if (!btn) return;
+    const syncBtn = () => {
+      btn.textContent = getLang() === 'ar' ? 'EN' : 'AR';
+    };
+    syncBtn();
+    if (btn.dataset.cqLangWired !== '1') {
+      btn.dataset.cqLangWired = '1';
+      btn.addEventListener('click', toggleLang);
+      if (typeof window !== 'undefined') {
+        window.addEventListener('cq:lang-changed', syncBtn);
+      }
+    }
+  }
+
   if (typeof document !== 'undefined') {
-    if (document.readyState === 'loading') {
-      document.addEventListener('DOMContentLoaded', () => {
-        applyDirection();
-        applyTranslations(document);
-      });
-    } else {
+    const onReady = () => {
       applyDirection();
       applyTranslations(document);
+      wireDesktopLangButton();
+    };
+    if (document.readyState === 'loading') {
+      document.addEventListener('DOMContentLoaded', onReady);
+    } else {
+      onReady();
     }
   }
 
@@ -661,6 +889,7 @@
     t,
     getLang,
     setLang,
+    toggleLang,
     applyTranslations
   };
 
