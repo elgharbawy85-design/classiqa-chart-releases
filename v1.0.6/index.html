@@ -5056,8 +5056,14 @@ body.cq-touch #priceChart div[style*="row-resize"][style*="z-index: 50"] { top: 
       </div>
 
       <div class="drawer-panel" id="panelWatchlist" data-drawer-panel="watchlist" role="region" aria-label="Watchlist and asset details">
-        <!-- Watchlist Section with Real Binance Ticker Data -->
+        <!-- Watchlist Section with Multi-Market Tabs -->
         <div class="watchlist-section">
+        <div class="wl-market-tabs" id="desktopWlMarketTabs" role="tablist" aria-label="Watchlist markets">
+          <button type="button" class="desk-ind-cat-btn active" data-wl-market="crypto" role="tab" aria-selected="true">Crypto</button>
+          <button type="button" class="desk-ind-cat-btn" data-wl-market="egx" role="tab" aria-selected="false">EGX</button>
+          <button type="button" class="desk-ind-cat-btn" data-wl-market="forex" role="tab" aria-selected="false">Forex</button>
+          <button type="button" class="desk-ind-cat-btn" data-wl-market="metals" role="tab" aria-selected="false">Metals</button>
+        </div>
         <div class="watchlist-search">
           <span class="wl-search-emoji" style="color:var(--muted-dark);margin-right:6px">🔍</span>
           <span class="wl-search-svg" aria-hidden="true"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4.35-4.35"/></svg></span>
@@ -14608,5 +14614,95 @@ This software incorporates several parts of tslib (https://github.com/Microsoft/
 <script src="mobile/pine-editor.js"></script>
 <script src="news/NewsFeedAPI.js"></script>
 <script src="news/NewsPanel.js"></script>
+<style>
+.wl-market-tabs{display:flex;gap:4px;padding:6px 8px;border-bottom:1px solid var(--border,rgba(255,255,255,.08));}
+.wl-market-tabs .desk-ind-cat-btn{flex:1;padding:4px 6px;font-size:11px;font-weight:600;border-radius:6px;border:1px solid transparent;background:transparent;color:var(--muted,#8a94a6);cursor:pointer;}
+.wl-market-tabs .desk-ind-cat-btn.active{background:rgba(38,184,255,.14);color:#26B8FF;border-color:rgba(38,184,255,.35);}
+</style>
+<script>
+(function(){
+  const tabsEl = document.getElementById('desktopWlMarketTabs');
+  const bodyEl = document.getElementById('watchlistBody');
+  if (!tabsEl || !bodyEl) return;
+  let activeMarket = 'crypto';
+  let cryptoSnapshot = '';
+  const FALLBACK_PRESETS = {
+    egx: ['EGX:EGX30','EGX:COMI','EGX:TMGH','EGX:SWDY','EGX:FWRY','EGX:ABUK','EGX:HRHO','EGX:ESRS'],
+    forex: ['EURUSD','GBPUSD','USDJPY','USDCAD','AUDUSD','USDCHF','USDEGP'],
+    metals: ['XAUUSD','XAGUSD','XPTUSD','XPDUSD']
+  };
+  function getPresets(market) {
+    const p = window.cqEgxProvider;
+    if (p) {
+      if (market === 'egx' && (p.EGX_PRESETS || p.PRESETS)) return p.EGX_PRESETS || p.PRESETS;
+      if (market === 'forex' && p.FOREX_PRESETS) return p.FOREX_PRESETS;
+      if (market === 'metals' && p.METALS_PRESETS) return p.METALS_PRESETS;
+    }
+    return FALLBACK_PRESETS[market] || [];
+  }
+  function fmtPrice(v) {
+    if (!Number.isFinite(v)) return '—';
+    return v >= 100 ? v.toFixed(2) : v >= 1 ? v.toFixed(4) : v.toFixed(5);
+  }
+  function renderMarketRows(market, quotes) {
+    const items = getPresets(market);
+    if (!items.length) {
+      bodyEl.innerHTML = '<tr><td colspan="4" style="text-align:center;color:var(--muted);padding:14px">No symbols available</td></tr>';
+      return;
+    }
+    bodyEl.innerHTML = items.map(item => {
+      const sym = typeof item === 'string' ? item : (item.symbol || item.id || '');
+      const label = typeof item === 'string' ? sym.replace(/^EGX:/,'') : (item.short || item.label || sym.replace(/^EGX:/,''));
+      const q = quotes && (quotes[sym] || quotes[sym.replace(/^EGX:/,'')]);
+      const last = q && Number.isFinite(q.lastPrice) ? fmtPrice(q.lastPrice) : '—';
+      const chg = q && Number.isFinite(q.priceChange) ? (q.priceChange >= 0 ? '+' : '') + fmtPrice(q.priceChange) : '—';
+      const pct = q && Number.isFinite(q.priceChangePercent) ? (q.priceChangePercent >= 0 ? '+' : '') + q.priceChangePercent.toFixed(2) + '%' : '—';
+      const cls = q && Number.isFinite(q.priceChangePercent) ? (q.priceChangePercent >= 0 ? 'pos' : 'neg') : '';
+      return '<tr class="wl-market-row" data-symbol="' + sym + '" style="cursor:pointer">' +
+        '<td><strong>' + label + '</strong></td>' +
+        '<td>' + last + '</td>' +
+        '<td class="' + cls + '">' + chg + '</td>' +
+        '<td class="' + cls + '">' + pct + '</td>' +
+      '</tr>';
+    }).join('');
+    bodyEl.querySelectorAll('.wl-market-row').forEach(row => {
+      row.addEventListener('click', () => {
+        const sym = row.getAttribute('data-symbol');
+        if (!sym) return;
+        if (typeof window.switchSymbol === 'function') window.switchSymbol(sym);
+        else if (typeof switchSymbol === 'function') switchSymbol(sym);
+        else {
+          const inp = document.getElementById('symbolInput') || document.getElementById('searchInput');
+          if (inp) { inp.value = sym; inp.dispatchEvent(new Event('change')); }
+        }
+      });
+    });
+  }
+  tabsEl.querySelectorAll('[data-wl-market]').forEach(btn => {
+    btn.addEventListener('click', () => {
+      const market = btn.getAttribute('data-wl-market') || 'crypto';
+      if (market === activeMarket) return;
+      if (activeMarket === 'crypto') cryptoSnapshot = bodyEl.innerHTML;
+      activeMarket = market;
+      tabsEl.querySelectorAll('[data-wl-market]').forEach(b => {
+        const on = b === btn;
+        b.classList.toggle('active', on);
+        b.setAttribute('aria-selected', on ? 'true' : 'false');
+      });
+      if (market === 'crypto') {
+        if (cryptoSnapshot) bodyEl.innerHTML = cryptoSnapshot;
+        if (typeof renderWatchlist === 'function') renderWatchlist();
+        return;
+      }
+      renderMarketRows(market, null);
+      if (window.cqEgxProvider && typeof window.cqEgxProvider.fetchPresetQuotes === 'function') {
+        window.cqEgxProvider.fetchPresetQuotes(market).then(quotes => {
+          if (activeMarket === market) renderMarketRows(market, quotes || {});
+        }).catch(() => {});
+      }
+    });
+  });
+})();
+</script>
 </body>
 </html>

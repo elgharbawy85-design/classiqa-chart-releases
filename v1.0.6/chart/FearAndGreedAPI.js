@@ -128,35 +128,47 @@
 
   async function fetchYahooDailyCandles(yahooSymbol, timeoutMs = DEFAULT_TIMEOUT_MS) {
     if (typeof fetch !== 'function') return [];
-    const url = `https://query1.finance.yahoo.com/v8/finance/chart/${encodeURIComponent(yahooSymbol)}?interval=1d&range=1y`;
-    const controller = typeof AbortController !== 'undefined' ? new AbortController() : null;
-    const timer = controller ? setTimeout(() => controller.abort(), timeoutMs) : null;
-    try {
-      const resp = await fetch(url, controller ? { signal: controller.signal } : undefined);
-      if (!resp || !resp.ok) return [];
-      const json = await resp.json();
-      const result = json && json.chart && Array.isArray(json.chart.result) ? json.chart.result[0] : null;
-      if (!result || !Array.isArray(result.timestamp)) return [];
-      const quote = result.indicators && result.indicators.quote && result.indicators.quote[0] ? result.indicators.quote[0] : {};
-      const closes = Array.isArray(quote.close) ? quote.close : [];
-      const highs = Array.isArray(quote.high) ? quote.high : [];
-      const lows = Array.isArray(quote.low) ? quote.low : [];
-      const opens = Array.isArray(quote.open) ? quote.open : [];
-      const candles = [];
-      for (let i = 0; i < result.timestamp.length; i++) {
-        const c = closes[i];
-        const h = highs[i];
-        const l = lows[i];
-        const o = opens[i];
-        if (c == null || h == null || l == null || isNaN(c) || isNaN(h) || isNaN(l)) continue;
-        candles.push({ time: result.timestamp[i], open: o != null ? o : c, high: h, low: l, close: c });
+    const rawUrl = `https://query1.finance.yahoo.com/v8/finance/chart/${encodeURIComponent(yahooSymbol)}?interval=1d&range=1y`;
+    const isBrowser = typeof window !== 'undefined' && !window.Capacitor;
+    const candidates = isBrowser
+      ? [
+          rawUrl,
+          `https://classiqa-proxy.elgharbawy85.workers.dev/?url=${encodeURIComponent(rawUrl)}`,
+          `https://corsproxy.io/?url=${encodeURIComponent(rawUrl)}`
+        ]
+      : [rawUrl];
+
+    for (const url of candidates) {
+      const controller = typeof AbortController !== 'undefined' ? new AbortController() : null;
+      const timer = controller ? setTimeout(() => controller.abort(), timeoutMs) : null;
+      try {
+        const resp = await fetch(url, controller ? { signal: controller.signal } : undefined);
+        if (!resp || !resp.ok) continue;
+        const json = await resp.json();
+        const result = json && json.chart && Array.isArray(json.chart.result) ? json.chart.result[0] : null;
+        if (!result || !Array.isArray(result.timestamp)) continue;
+        const quote = result.indicators && result.indicators.quote && result.indicators.quote[0] ? result.indicators.quote[0] : {};
+        const closes = Array.isArray(quote.close) ? quote.close : [];
+        const highs = Array.isArray(quote.high) ? quote.high : [];
+        const lows = Array.isArray(quote.low) ? quote.low : [];
+        const opens = Array.isArray(quote.open) ? quote.open : [];
+        const candles = [];
+        for (let i = 0; i < result.timestamp.length; i++) {
+          const c = closes[i];
+          const h = highs[i];
+          const l = lows[i];
+          const o = opens[i];
+          if (c == null || h == null || l == null || isNaN(c) || isNaN(h) || isNaN(l)) continue;
+          candles.push({ time: result.timestamp[i], open: o != null ? o : c, high: h, low: l, close: c });
+        }
+        if (candles.length > 0) return candles;
+      } catch (_) {
+        // Try next candidate
+      } finally {
+        if (timer) clearTimeout(timer);
       }
-      return candles;
-    } catch (_) {
-      return [];
-    } finally {
-      if (timer) clearTimeout(timer);
     }
+    return [];
   }
 
   let _goldCachedResult = null;
@@ -345,35 +357,47 @@
 
   async function fetchYahooDailyCandles(yahooSymbol, timeoutMs = DEFAULT_TIMEOUT_MS) {
     if (typeof fetch !== 'function') return [];
-    const url = `https://query1.finance.yahoo.com/v8/finance/chart/${encodeURIComponent(yahooSymbol)}?interval=1d&range=1y`;
-    const controller = typeof AbortController !== 'undefined' ? new AbortController() : null;
-    const timer = controller ? setTimeout(() => controller.abort(), timeoutMs) : null;
-    try {
-      const resp = await fetch(url, controller ? { signal: controller.signal } : undefined);
-      if (!resp || !resp.ok) return [];
-      const json = await resp.json();
-      const result = json && json.chart && Array.isArray(json.chart.result) ? json.chart.result[0] : null;
-      if (!result || !Array.isArray(result.timestamp)) return [];
-      const quote = result.indicators && result.indicators.quote && result.indicators.quote[0] ? result.indicators.quote[0] : {};
-      const closes = Array.isArray(quote.close) ? quote.close : [];
-      const highs = Array.isArray(quote.high) ? quote.high : [];
-      const lows = Array.isArray(quote.low) ? quote.low : [];
-      const opens = Array.isArray(quote.open) ? quote.open : [];
-      const candles = [];
-      for (let i = 0; i < result.timestamp.length; i++) {
-        const c = closes[i];
-        const h = highs[i];
-        const l = lows[i];
-        const o = opens[i];
-        if (c == null || h == null || l == null || isNaN(c) || isNaN(h) || isNaN(l)) continue;
-        candles.push({ time: result.timestamp[i], open: o != null ? o : c, high: h, low: l, close: c });
+    const rawUrl = `https://query1.finance.yahoo.com/v8/finance/chart/${encodeURIComponent(yahooSymbol)}?interval=1d&range=1y`;
+    const isBrowser = typeof window !== 'undefined' && !window.Capacitor;
+    const candidates = isBrowser
+      ? [
+          rawUrl,
+          `https://classiqa-proxy.elgharbawy85.workers.dev/?url=${encodeURIComponent(rawUrl)}`,
+          `https://corsproxy.io/?url=${encodeURIComponent(rawUrl)}`
+        ]
+      : [rawUrl];
+
+    for (const url of candidates) {
+      const controller = typeof AbortController !== 'undefined' ? new AbortController() : null;
+      const timer = controller ? setTimeout(() => controller.abort(), timeoutMs) : null;
+      try {
+        const resp = await fetch(url, controller ? { signal: controller.signal } : undefined);
+        if (!resp || !resp.ok) continue;
+        const json = await resp.json();
+        const result = json && json.chart && Array.isArray(json.chart.result) ? json.chart.result[0] : null;
+        if (!result || !Array.isArray(result.timestamp)) continue;
+        const quote = result.indicators && result.indicators.quote && result.indicators.quote[0] ? result.indicators.quote[0] : {};
+        const closes = Array.isArray(quote.close) ? quote.close : [];
+        const highs = Array.isArray(quote.high) ? quote.high : [];
+        const lows = Array.isArray(quote.low) ? quote.low : [];
+        const opens = Array.isArray(quote.open) ? quote.open : [];
+        const candles = [];
+        for (let i = 0; i < result.timestamp.length; i++) {
+          const c = closes[i];
+          const h = highs[i];
+          const l = lows[i];
+          const o = opens[i];
+          if (c == null || h == null || l == null || isNaN(c) || isNaN(h) || isNaN(l)) continue;
+          candles.push({ time: result.timestamp[i], open: o != null ? o : c, high: h, low: l, close: c });
+        }
+        if (candles.length > 0) return candles;
+      } catch (_) {
+        // Try next candidate
+      } finally {
+        if (timer) clearTimeout(timer);
       }
-      return candles;
-    } catch (_) {
-      return [];
-    } finally {
-      if (timer) clearTimeout(timer);
     }
+    return [];
   }
 
   let _goldCachedResult = null;
@@ -563,35 +587,47 @@
 
   async function fetchYahooDailyCandles(yahooSymbol, timeoutMs = DEFAULT_TIMEOUT_MS) {
     if (typeof fetch !== 'function') return [];
-    const url = `https://query1.finance.yahoo.com/v8/finance/chart/${encodeURIComponent(yahooSymbol)}?interval=1d&range=1y`;
-    const controller = typeof AbortController !== 'undefined' ? new AbortController() : null;
-    const timer = controller ? setTimeout(() => controller.abort(), timeoutMs) : null;
-    try {
-      const resp = await fetch(url, controller ? { signal: controller.signal } : undefined);
-      if (!resp || !resp.ok) return [];
-      const json = await resp.json();
-      const result = json && json.chart && Array.isArray(json.chart.result) ? json.chart.result[0] : null;
-      if (!result || !Array.isArray(result.timestamp)) return [];
-      const quote = result.indicators && result.indicators.quote && result.indicators.quote[0] ? result.indicators.quote[0] : {};
-      const closes = Array.isArray(quote.close) ? quote.close : [];
-      const highs = Array.isArray(quote.high) ? quote.high : [];
-      const lows = Array.isArray(quote.low) ? quote.low : [];
-      const opens = Array.isArray(quote.open) ? quote.open : [];
-      const candles = [];
-      for (let i = 0; i < result.timestamp.length; i++) {
-        const c = closes[i];
-        const h = highs[i];
-        const l = lows[i];
-        const o = opens[i];
-        if (c == null || h == null || l == null || isNaN(c) || isNaN(h) || isNaN(l)) continue;
-        candles.push({ time: result.timestamp[i], open: o != null ? o : c, high: h, low: l, close: c });
+    const rawUrl = `https://query1.finance.yahoo.com/v8/finance/chart/${encodeURIComponent(yahooSymbol)}?interval=1d&range=1y`;
+    const isBrowser = typeof window !== 'undefined' && !window.Capacitor;
+    const candidates = isBrowser
+      ? [
+          rawUrl,
+          `https://classiqa-proxy.elgharbawy85.workers.dev/?url=${encodeURIComponent(rawUrl)}`,
+          `https://corsproxy.io/?url=${encodeURIComponent(rawUrl)}`
+        ]
+      : [rawUrl];
+
+    for (const url of candidates) {
+      const controller = typeof AbortController !== 'undefined' ? new AbortController() : null;
+      const timer = controller ? setTimeout(() => controller.abort(), timeoutMs) : null;
+      try {
+        const resp = await fetch(url, controller ? { signal: controller.signal } : undefined);
+        if (!resp || !resp.ok) continue;
+        const json = await resp.json();
+        const result = json && json.chart && Array.isArray(json.chart.result) ? json.chart.result[0] : null;
+        if (!result || !Array.isArray(result.timestamp)) continue;
+        const quote = result.indicators && result.indicators.quote && result.indicators.quote[0] ? result.indicators.quote[0] : {};
+        const closes = Array.isArray(quote.close) ? quote.close : [];
+        const highs = Array.isArray(quote.high) ? quote.high : [];
+        const lows = Array.isArray(quote.low) ? quote.low : [];
+        const opens = Array.isArray(quote.open) ? quote.open : [];
+        const candles = [];
+        for (let i = 0; i < result.timestamp.length; i++) {
+          const c = closes[i];
+          const h = highs[i];
+          const l = lows[i];
+          const o = opens[i];
+          if (c == null || h == null || l == null || isNaN(c) || isNaN(h) || isNaN(l)) continue;
+          candles.push({ time: result.timestamp[i], open: o != null ? o : c, high: h, low: l, close: c });
+        }
+        if (candles.length > 0) return candles;
+      } catch (_) {
+        // Try next candidate
+      } finally {
+        if (timer) clearTimeout(timer);
       }
-      return candles;
-    } catch (_) {
-      return [];
-    } finally {
-      if (timer) clearTimeout(timer);
     }
+    return [];
   }
 
   let _goldCachedResult = null;
@@ -779,35 +815,47 @@
 
   async function fetchYahooDailyCandles(yahooSymbol, timeoutMs = DEFAULT_TIMEOUT_MS) {
     if (typeof fetch !== 'function') return [];
-    const url = `https://query1.finance.yahoo.com/v8/finance/chart/${encodeURIComponent(yahooSymbol)}?interval=1d&range=1y`;
-    const controller = typeof AbortController !== 'undefined' ? new AbortController() : null;
-    const timer = controller ? setTimeout(() => controller.abort(), timeoutMs) : null;
-    try {
-      const resp = await fetch(url, controller ? { signal: controller.signal } : undefined);
-      if (!resp || !resp.ok) return [];
-      const json = await resp.json();
-      const result = json && json.chart && Array.isArray(json.chart.result) ? json.chart.result[0] : null;
-      if (!result || !Array.isArray(result.timestamp)) return [];
-      const quote = result.indicators && result.indicators.quote && result.indicators.quote[0] ? result.indicators.quote[0] : {};
-      const closes = Array.isArray(quote.close) ? quote.close : [];
-      const highs = Array.isArray(quote.high) ? quote.high : [];
-      const lows = Array.isArray(quote.low) ? quote.low : [];
-      const opens = Array.isArray(quote.open) ? quote.open : [];
-      const candles = [];
-      for (let i = 0; i < result.timestamp.length; i++) {
-        const c = closes[i];
-        const h = highs[i];
-        const l = lows[i];
-        const o = opens[i];
-        if (c == null || h == null || l == null || isNaN(c) || isNaN(h) || isNaN(l)) continue;
-        candles.push({ time: result.timestamp[i], open: o != null ? o : c, high: h, low: l, close: c });
+    const rawUrl = `https://query1.finance.yahoo.com/v8/finance/chart/${encodeURIComponent(yahooSymbol)}?interval=1d&range=1y`;
+    const isBrowser = typeof window !== 'undefined' && !window.Capacitor;
+    const candidates = isBrowser
+      ? [
+          rawUrl,
+          `https://classiqa-proxy.elgharbawy85.workers.dev/?url=${encodeURIComponent(rawUrl)}`,
+          `https://corsproxy.io/?url=${encodeURIComponent(rawUrl)}`
+        ]
+      : [rawUrl];
+
+    for (const url of candidates) {
+      const controller = typeof AbortController !== 'undefined' ? new AbortController() : null;
+      const timer = controller ? setTimeout(() => controller.abort(), timeoutMs) : null;
+      try {
+        const resp = await fetch(url, controller ? { signal: controller.signal } : undefined);
+        if (!resp || !resp.ok) continue;
+        const json = await resp.json();
+        const result = json && json.chart && Array.isArray(json.chart.result) ? json.chart.result[0] : null;
+        if (!result || !Array.isArray(result.timestamp)) continue;
+        const quote = result.indicators && result.indicators.quote && result.indicators.quote[0] ? result.indicators.quote[0] : {};
+        const closes = Array.isArray(quote.close) ? quote.close : [];
+        const highs = Array.isArray(quote.high) ? quote.high : [];
+        const lows = Array.isArray(quote.low) ? quote.low : [];
+        const opens = Array.isArray(quote.open) ? quote.open : [];
+        const candles = [];
+        for (let i = 0; i < result.timestamp.length; i++) {
+          const c = closes[i];
+          const h = highs[i];
+          const l = lows[i];
+          const o = opens[i];
+          if (c == null || h == null || l == null || isNaN(c) || isNaN(h) || isNaN(l)) continue;
+          candles.push({ time: result.timestamp[i], open: o != null ? o : c, high: h, low: l, close: c });
+        }
+        if (candles.length > 0) return candles;
+      } catch (_) {
+        // Try next candidate
+      } finally {
+        if (timer) clearTimeout(timer);
       }
-      return candles;
-    } catch (_) {
-      return [];
-    } finally {
-      if (timer) clearTimeout(timer);
     }
+    return [];
   }
 
   let _goldCachedResult = null;
@@ -996,35 +1044,47 @@
 
   async function fetchYahooDailyCandles(yahooSymbol, timeoutMs = DEFAULT_TIMEOUT_MS) {
     if (typeof fetch !== 'function') return [];
-    const url = `https://query1.finance.yahoo.com/v8/finance/chart/${encodeURIComponent(yahooSymbol)}?interval=1d&range=1y`;
-    const controller = typeof AbortController !== 'undefined' ? new AbortController() : null;
-    const timer = controller ? setTimeout(() => controller.abort(), timeoutMs) : null;
-    try {
-      const resp = await fetch(url, controller ? { signal: controller.signal } : undefined);
-      if (!resp || !resp.ok) return [];
-      const json = await resp.json();
-      const result = json && json.chart && Array.isArray(json.chart.result) ? json.chart.result[0] : null;
-      if (!result || !Array.isArray(result.timestamp)) return [];
-      const quote = result.indicators && result.indicators.quote && result.indicators.quote[0] ? result.indicators.quote[0] : {};
-      const closes = Array.isArray(quote.close) ? quote.close : [];
-      const highs = Array.isArray(quote.high) ? quote.high : [];
-      const lows = Array.isArray(quote.low) ? quote.low : [];
-      const opens = Array.isArray(quote.open) ? quote.open : [];
-      const candles = [];
-      for (let i = 0; i < result.timestamp.length; i++) {
-        const c = closes[i];
-        const h = highs[i];
-        const l = lows[i];
-        const o = opens[i];
-        if (c == null || h == null || l == null || isNaN(c) || isNaN(h) || isNaN(l)) continue;
-        candles.push({ time: result.timestamp[i], open: o != null ? o : c, high: h, low: l, close: c });
+    const rawUrl = `https://query1.finance.yahoo.com/v8/finance/chart/${encodeURIComponent(yahooSymbol)}?interval=1d&range=1y`;
+    const isBrowser = typeof window !== 'undefined' && !window.Capacitor;
+    const candidates = isBrowser
+      ? [
+          rawUrl,
+          `https://classiqa-proxy.elgharbawy85.workers.dev/?url=${encodeURIComponent(rawUrl)}`,
+          `https://corsproxy.io/?url=${encodeURIComponent(rawUrl)}`
+        ]
+      : [rawUrl];
+
+    for (const url of candidates) {
+      const controller = typeof AbortController !== 'undefined' ? new AbortController() : null;
+      const timer = controller ? setTimeout(() => controller.abort(), timeoutMs) : null;
+      try {
+        const resp = await fetch(url, controller ? { signal: controller.signal } : undefined);
+        if (!resp || !resp.ok) continue;
+        const json = await resp.json();
+        const result = json && json.chart && Array.isArray(json.chart.result) ? json.chart.result[0] : null;
+        if (!result || !Array.isArray(result.timestamp)) continue;
+        const quote = result.indicators && result.indicators.quote && result.indicators.quote[0] ? result.indicators.quote[0] : {};
+        const closes = Array.isArray(quote.close) ? quote.close : [];
+        const highs = Array.isArray(quote.high) ? quote.high : [];
+        const lows = Array.isArray(quote.low) ? quote.low : [];
+        const opens = Array.isArray(quote.open) ? quote.open : [];
+        const candles = [];
+        for (let i = 0; i < result.timestamp.length; i++) {
+          const c = closes[i];
+          const h = highs[i];
+          const l = lows[i];
+          const o = opens[i];
+          if (c == null || h == null || l == null || isNaN(c) || isNaN(h) || isNaN(l)) continue;
+          candles.push({ time: result.timestamp[i], open: o != null ? o : c, high: h, low: l, close: c });
+        }
+        if (candles.length > 0) return candles;
+      } catch (_) {
+        // Try next candidate
+      } finally {
+        if (timer) clearTimeout(timer);
       }
-      return candles;
-    } catch (_) {
-      return [];
-    } finally {
-      if (timer) clearTimeout(timer);
     }
+    return [];
   }
 
   let _goldCachedResult = null;
@@ -1404,35 +1464,47 @@
 
   async function fetchYahooDailyCandles(yahooSymbol, timeoutMs = DEFAULT_TIMEOUT_MS) {
     if (typeof fetch !== 'function') return [];
-    const url = `https://query1.finance.yahoo.com/v8/finance/chart/${encodeURIComponent(yahooSymbol)}?interval=1d&range=1y`;
-    const controller = typeof AbortController !== 'undefined' ? new AbortController() : null;
-    const timer = controller ? setTimeout(() => controller.abort(), timeoutMs) : null;
-    try {
-      const resp = await fetch(url, controller ? { signal: controller.signal } : undefined);
-      if (!resp || !resp.ok) return [];
-      const json = await resp.json();
-      const result = json && json.chart && Array.isArray(json.chart.result) ? json.chart.result[0] : null;
-      if (!result || !Array.isArray(result.timestamp)) return [];
-      const quote = result.indicators && result.indicators.quote && result.indicators.quote[0] ? result.indicators.quote[0] : {};
-      const closes = Array.isArray(quote.close) ? quote.close : [];
-      const highs = Array.isArray(quote.high) ? quote.high : [];
-      const lows = Array.isArray(quote.low) ? quote.low : [];
-      const opens = Array.isArray(quote.open) ? quote.open : [];
-      const candles = [];
-      for (let i = 0; i < result.timestamp.length; i++) {
-        const c = closes[i];
-        const h = highs[i];
-        const l = lows[i];
-        const o = opens[i];
-        if (c == null || h == null || l == null || isNaN(c) || isNaN(h) || isNaN(l)) continue;
-        candles.push({ time: result.timestamp[i], open: o != null ? o : c, high: h, low: l, close: c });
+    const rawUrl = `https://query1.finance.yahoo.com/v8/finance/chart/${encodeURIComponent(yahooSymbol)}?interval=1d&range=1y`;
+    const isBrowser = typeof window !== 'undefined' && !window.Capacitor;
+    const candidates = isBrowser
+      ? [
+          rawUrl,
+          `https://classiqa-proxy.elgharbawy85.workers.dev/?url=${encodeURIComponent(rawUrl)}`,
+          `https://corsproxy.io/?url=${encodeURIComponent(rawUrl)}`
+        ]
+      : [rawUrl];
+
+    for (const url of candidates) {
+      const controller = typeof AbortController !== 'undefined' ? new AbortController() : null;
+      const timer = controller ? setTimeout(() => controller.abort(), timeoutMs) : null;
+      try {
+        const resp = await fetch(url, controller ? { signal: controller.signal } : undefined);
+        if (!resp || !resp.ok) continue;
+        const json = await resp.json();
+        const result = json && json.chart && Array.isArray(json.chart.result) ? json.chart.result[0] : null;
+        if (!result || !Array.isArray(result.timestamp)) continue;
+        const quote = result.indicators && result.indicators.quote && result.indicators.quote[0] ? result.indicators.quote[0] : {};
+        const closes = Array.isArray(quote.close) ? quote.close : [];
+        const highs = Array.isArray(quote.high) ? quote.high : [];
+        const lows = Array.isArray(quote.low) ? quote.low : [];
+        const opens = Array.isArray(quote.open) ? quote.open : [];
+        const candles = [];
+        for (let i = 0; i < result.timestamp.length; i++) {
+          const c = closes[i];
+          const h = highs[i];
+          const l = lows[i];
+          const o = opens[i];
+          if (c == null || h == null || l == null || isNaN(c) || isNaN(h) || isNaN(l)) continue;
+          candles.push({ time: result.timestamp[i], open: o != null ? o : c, high: h, low: l, close: c });
+        }
+        if (candles.length > 0) return candles;
+      } catch (_) {
+        // Try next candidate
+      } finally {
+        if (timer) clearTimeout(timer);
       }
-      return candles;
-    } catch (_) {
-      return [];
-    } finally {
-      if (timer) clearTimeout(timer);
     }
+    return [];
   }
 
   let _goldCachedResult = null;
@@ -1928,35 +2000,47 @@
 
   async function fetchYahooDailyCandles(yahooSymbol, timeoutMs = DEFAULT_TIMEOUT_MS) {
     if (typeof fetch !== 'function') return [];
-    const url = `https://query1.finance.yahoo.com/v8/finance/chart/${encodeURIComponent(yahooSymbol)}?interval=1d&range=1y`;
-    const controller = typeof AbortController !== 'undefined' ? new AbortController() : null;
-    const timer = controller ? setTimeout(() => controller.abort(), timeoutMs) : null;
-    try {
-      const resp = await fetch(url, controller ? { signal: controller.signal } : undefined);
-      if (!resp || !resp.ok) return [];
-      const json = await resp.json();
-      const result = json && json.chart && Array.isArray(json.chart.result) ? json.chart.result[0] : null;
-      if (!result || !Array.isArray(result.timestamp)) return [];
-      const quote = result.indicators && result.indicators.quote && result.indicators.quote[0] ? result.indicators.quote[0] : {};
-      const closes = Array.isArray(quote.close) ? quote.close : [];
-      const highs = Array.isArray(quote.high) ? quote.high : [];
-      const lows = Array.isArray(quote.low) ? quote.low : [];
-      const opens = Array.isArray(quote.open) ? quote.open : [];
-      const candles = [];
-      for (let i = 0; i < result.timestamp.length; i++) {
-        const c = closes[i];
-        const h = highs[i];
-        const l = lows[i];
-        const o = opens[i];
-        if (c == null || h == null || l == null || isNaN(c) || isNaN(h) || isNaN(l)) continue;
-        candles.push({ time: result.timestamp[i], open: o != null ? o : c, high: h, low: l, close: c });
+    const rawUrl = `https://query1.finance.yahoo.com/v8/finance/chart/${encodeURIComponent(yahooSymbol)}?interval=1d&range=1y`;
+    const isBrowser = typeof window !== 'undefined' && !window.Capacitor;
+    const candidates = isBrowser
+      ? [
+          rawUrl,
+          `https://classiqa-proxy.elgharbawy85.workers.dev/?url=${encodeURIComponent(rawUrl)}`,
+          `https://corsproxy.io/?url=${encodeURIComponent(rawUrl)}`
+        ]
+      : [rawUrl];
+
+    for (const url of candidates) {
+      const controller = typeof AbortController !== 'undefined' ? new AbortController() : null;
+      const timer = controller ? setTimeout(() => controller.abort(), timeoutMs) : null;
+      try {
+        const resp = await fetch(url, controller ? { signal: controller.signal } : undefined);
+        if (!resp || !resp.ok) continue;
+        const json = await resp.json();
+        const result = json && json.chart && Array.isArray(json.chart.result) ? json.chart.result[0] : null;
+        if (!result || !Array.isArray(result.timestamp)) continue;
+        const quote = result.indicators && result.indicators.quote && result.indicators.quote[0] ? result.indicators.quote[0] : {};
+        const closes = Array.isArray(quote.close) ? quote.close : [];
+        const highs = Array.isArray(quote.high) ? quote.high : [];
+        const lows = Array.isArray(quote.low) ? quote.low : [];
+        const opens = Array.isArray(quote.open) ? quote.open : [];
+        const candles = [];
+        for (let i = 0; i < result.timestamp.length; i++) {
+          const c = closes[i];
+          const h = highs[i];
+          const l = lows[i];
+          const o = opens[i];
+          if (c == null || h == null || l == null || isNaN(c) || isNaN(h) || isNaN(l)) continue;
+          candles.push({ time: result.timestamp[i], open: o != null ? o : c, high: h, low: l, close: c });
+        }
+        if (candles.length > 0) return candles;
+      } catch (_) {
+        // Try next candidate
+      } finally {
+        if (timer) clearTimeout(timer);
       }
-      return candles;
-    } catch (_) {
-      return [];
-    } finally {
-      if (timer) clearTimeout(timer);
     }
+    return [];
   }
 
   let _goldCachedResult = null;
@@ -2593,35 +2677,47 @@
 
   async function fetchYahooDailyCandles(yahooSymbol, timeoutMs = DEFAULT_TIMEOUT_MS) {
     if (typeof fetch !== 'function') return [];
-    const url = `https://query1.finance.yahoo.com/v8/finance/chart/${encodeURIComponent(yahooSymbol)}?interval=1d&range=1y`;
-    const controller = typeof AbortController !== 'undefined' ? new AbortController() : null;
-    const timer = controller ? setTimeout(() => controller.abort(), timeoutMs) : null;
-    try {
-      const resp = await fetch(url, controller ? { signal: controller.signal } : undefined);
-      if (!resp || !resp.ok) return [];
-      const json = await resp.json();
-      const result = json && json.chart && Array.isArray(json.chart.result) ? json.chart.result[0] : null;
-      if (!result || !Array.isArray(result.timestamp)) return [];
-      const quote = result.indicators && result.indicators.quote && result.indicators.quote[0] ? result.indicators.quote[0] : {};
-      const closes = Array.isArray(quote.close) ? quote.close : [];
-      const highs = Array.isArray(quote.high) ? quote.high : [];
-      const lows = Array.isArray(quote.low) ? quote.low : [];
-      const opens = Array.isArray(quote.open) ? quote.open : [];
-      const candles = [];
-      for (let i = 0; i < result.timestamp.length; i++) {
-        const c = closes[i];
-        const h = highs[i];
-        const l = lows[i];
-        const o = opens[i];
-        if (c == null || h == null || l == null || isNaN(c) || isNaN(h) || isNaN(l)) continue;
-        candles.push({ time: result.timestamp[i], open: o != null ? o : c, high: h, low: l, close: c });
+    const rawUrl = `https://query1.finance.yahoo.com/v8/finance/chart/${encodeURIComponent(yahooSymbol)}?interval=1d&range=1y`;
+    const isBrowser = typeof window !== 'undefined' && !window.Capacitor;
+    const candidates = isBrowser
+      ? [
+          rawUrl,
+          `https://classiqa-proxy.elgharbawy85.workers.dev/?url=${encodeURIComponent(rawUrl)}`,
+          `https://corsproxy.io/?url=${encodeURIComponent(rawUrl)}`
+        ]
+      : [rawUrl];
+
+    for (const url of candidates) {
+      const controller = typeof AbortController !== 'undefined' ? new AbortController() : null;
+      const timer = controller ? setTimeout(() => controller.abort(), timeoutMs) : null;
+      try {
+        const resp = await fetch(url, controller ? { signal: controller.signal } : undefined);
+        if (!resp || !resp.ok) continue;
+        const json = await resp.json();
+        const result = json && json.chart && Array.isArray(json.chart.result) ? json.chart.result[0] : null;
+        if (!result || !Array.isArray(result.timestamp)) continue;
+        const quote = result.indicators && result.indicators.quote && result.indicators.quote[0] ? result.indicators.quote[0] : {};
+        const closes = Array.isArray(quote.close) ? quote.close : [];
+        const highs = Array.isArray(quote.high) ? quote.high : [];
+        const lows = Array.isArray(quote.low) ? quote.low : [];
+        const opens = Array.isArray(quote.open) ? quote.open : [];
+        const candles = [];
+        for (let i = 0; i < result.timestamp.length; i++) {
+          const c = closes[i];
+          const h = highs[i];
+          const l = lows[i];
+          const o = opens[i];
+          if (c == null || h == null || l == null || isNaN(c) || isNaN(h) || isNaN(l)) continue;
+          candles.push({ time: result.timestamp[i], open: o != null ? o : c, high: h, low: l, close: c });
+        }
+        if (candles.length > 0) return candles;
+      } catch (_) {
+        // Try next candidate
+      } finally {
+        if (timer) clearTimeout(timer);
       }
-      return candles;
-    } catch (_) {
-      return [];
-    } finally {
-      if (timer) clearTimeout(timer);
     }
+    return [];
   }
 
   let _goldCachedResult = null;
@@ -2821,35 +2917,47 @@
 
   async function fetchYahooDailyCandles(yahooSymbol, timeoutMs = DEFAULT_TIMEOUT_MS) {
     if (typeof fetch !== 'function') return [];
-    const url = `https://query1.finance.yahoo.com/v8/finance/chart/${encodeURIComponent(yahooSymbol)}?interval=1d&range=1y`;
-    const controller = typeof AbortController !== 'undefined' ? new AbortController() : null;
-    const timer = controller ? setTimeout(() => controller.abort(), timeoutMs) : null;
-    try {
-      const resp = await fetch(url, controller ? { signal: controller.signal } : undefined);
-      if (!resp || !resp.ok) return [];
-      const json = await resp.json();
-      const result = json && json.chart && Array.isArray(json.chart.result) ? json.chart.result[0] : null;
-      if (!result || !Array.isArray(result.timestamp)) return [];
-      const quote = result.indicators && result.indicators.quote && result.indicators.quote[0] ? result.indicators.quote[0] : {};
-      const closes = Array.isArray(quote.close) ? quote.close : [];
-      const highs = Array.isArray(quote.high) ? quote.high : [];
-      const lows = Array.isArray(quote.low) ? quote.low : [];
-      const opens = Array.isArray(quote.open) ? quote.open : [];
-      const candles = [];
-      for (let i = 0; i < result.timestamp.length; i++) {
-        const c = closes[i];
-        const h = highs[i];
-        const l = lows[i];
-        const o = opens[i];
-        if (c == null || h == null || l == null || isNaN(c) || isNaN(h) || isNaN(l)) continue;
-        candles.push({ time: result.timestamp[i], open: o != null ? o : c, high: h, low: l, close: c });
+    const rawUrl = `https://query1.finance.yahoo.com/v8/finance/chart/${encodeURIComponent(yahooSymbol)}?interval=1d&range=1y`;
+    const isBrowser = typeof window !== 'undefined' && !window.Capacitor;
+    const candidates = isBrowser
+      ? [
+          rawUrl,
+          `https://classiqa-proxy.elgharbawy85.workers.dev/?url=${encodeURIComponent(rawUrl)}`,
+          `https://corsproxy.io/?url=${encodeURIComponent(rawUrl)}`
+        ]
+      : [rawUrl];
+
+    for (const url of candidates) {
+      const controller = typeof AbortController !== 'undefined' ? new AbortController() : null;
+      const timer = controller ? setTimeout(() => controller.abort(), timeoutMs) : null;
+      try {
+        const resp = await fetch(url, controller ? { signal: controller.signal } : undefined);
+        if (!resp || !resp.ok) continue;
+        const json = await resp.json();
+        const result = json && json.chart && Array.isArray(json.chart.result) ? json.chart.result[0] : null;
+        if (!result || !Array.isArray(result.timestamp)) continue;
+        const quote = result.indicators && result.indicators.quote && result.indicators.quote[0] ? result.indicators.quote[0] : {};
+        const closes = Array.isArray(quote.close) ? quote.close : [];
+        const highs = Array.isArray(quote.high) ? quote.high : [];
+        const lows = Array.isArray(quote.low) ? quote.low : [];
+        const opens = Array.isArray(quote.open) ? quote.open : [];
+        const candles = [];
+        for (let i = 0; i < result.timestamp.length; i++) {
+          const c = closes[i];
+          const h = highs[i];
+          const l = lows[i];
+          const o = opens[i];
+          if (c == null || h == null || l == null || isNaN(c) || isNaN(h) || isNaN(l)) continue;
+          candles.push({ time: result.timestamp[i], open: o != null ? o : c, high: h, low: l, close: c });
+        }
+        if (candles.length > 0) return candles;
+      } catch (_) {
+        // Try next candidate
+      } finally {
+        if (timer) clearTimeout(timer);
       }
-      return candles;
-    } catch (_) {
-      return [];
-    } finally {
-      if (timer) clearTimeout(timer);
     }
+    return [];
   }
 
   let _goldCachedResult = null;
