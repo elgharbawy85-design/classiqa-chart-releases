@@ -928,6 +928,9 @@
     // Auto-refresh results if the drawer is open and the user switches symbol/timeframe
     var lastLen = 0, lastTime = null;
     setInterval(function () {
+      if (!navBtn || navBtn.dataset.cqBtWired !== '1') {
+        enableTopNavButton();
+      }
       var c = getCandles();
       var lt = c.length ? c[c.length - 1].time : null;
       if (c.length !== lastLen || lt !== lastTime) {
