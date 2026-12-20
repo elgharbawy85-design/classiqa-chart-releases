@@ -5,30 +5,46 @@
   if (window.location.hostname !== 'elgharbawy85-design.github.io') return;
 
   var PROXIES = [
-    'https://classiqa-proxy.elgharbawy85.workers.dev/?url=',
-    'https://corsproxy.io/?url=',
-    'https://api.allorigins.win/raw?url='
+    'https://api.allorigins.win/raw?url=',
+    'https://api.codetabs.com/v1/proxy?quest='
   ];
   var PROXIED_HOSTS = {
     'query1.finance.yahoo.com': true,
     'query2.finance.yahoo.com': true,
     'fc.yahoo.com': true
   };
+  var TIMEOUT_MS = 8000;
+  var COOLDOWN_MS = 60000;
+  var failedUntil = {};
 
   var origFetch = window.fetch.bind(window);
+  function fetchWithTimeout(req, init) {
+    if (typeof AbortController === 'undefined') return origFetch(req, init);
+    var ctrl = new AbortController();
+    var timer = setTimeout(function () { ctrl.abort(); }, TIMEOUT_MS);
+    var opts = Object.assign({}, init || {}, { signal: ctrl.signal });
+    return origFetch(req, opts).finally(function () { clearTimeout(timer); });
+  }
+
   function fetchWithFallback(targetUrl, init, input) {
+    var now = Date.now();
+    var list = PROXIES.filter(function (p) { return !failedUntil[p] || failedUntil[p] < now; });
+    if (!list.length) list = PROXIES.slice();
     var i = 0;
     function tryNext(lastErr) {
-      if (i >= PROXIES.length) {
+      if (i >= list.length) {
         return Promise.reject(lastErr || new Error('All CORS proxies failed'));
       }
-      var proxiedUrl = PROXIES[i++] + encodeURIComponent(targetUrl);
+      var proxy = list[i++];
+      var proxiedUrl = proxy + encodeURIComponent(targetUrl);
       var req = (typeof input === 'string') ? proxiedUrl : new Request(proxiedUrl, input);
-      return origFetch(req, init).then(function (res) {
+      return fetchWithTimeout(req, init).then(function (res) {
         if (res && res.ok) return res;
-        if (i < PROXIES.length) return tryNext(new Error('HTTP ' + (res ? res.status : 0)));
+        failedUntil[proxy] = Date.now() + COOLDOWN_MS;
+        if (i < list.length) return tryNext(new Error('HTTP ' + (res ? res.status : 0)));
         return res;
       }, function (err) {
+        failedUntil[proxy] = Date.now() + COOLDOWN_MS;
         return tryNext(err);
       });
     }
