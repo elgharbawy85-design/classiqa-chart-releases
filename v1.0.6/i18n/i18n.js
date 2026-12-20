@@ -860,6 +860,8 @@
     'Open Positions': 'الصفقات المفتوحة',
     'Trade History': 'سجل الصفقات',
     'Equity Curve': 'منحنى الرصيد',
+    'LONG': 'شراء',
+    'SHORT': 'بيع',
     'Open Paper Trade': 'فتح صفقة ورقية',
     'Reset Account': 'إعادة ضبط الحساب',
     'Balance (Cash)': 'الرصيد (نقدي)',
