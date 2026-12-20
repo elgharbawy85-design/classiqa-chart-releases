@@ -17,7 +17,9 @@
     riskPct: 2,
     feePct: 0.1,
     lastStrategy: 'ema_stack',
-    live: true
+    live: true,
+    height: 320,
+    collapsed: false
   };
 
   var BUILTIN_STRATEGIES = [
@@ -152,12 +154,16 @@
     var cap = Number(stored.capital);
     var risk = Number(stored.riskPct);
     var fee = Number(stored.feePct);
+    var h = Number(stored.height);
+    var maxH = typeof window !== 'undefined' ? Math.max(240, Math.floor(window.innerHeight * 0.75)) : 600;
     return {
       capital: (isFinite(cap) && cap > 0) ? cap : DEFAULT_PREFS.capital,
       riskPct: (isFinite(risk) && risk > 0 && risk <= 100) ? risk : DEFAULT_PREFS.riskPct,
       feePct: (isFinite(fee) && fee >= 0 && fee <= 10) ? fee : DEFAULT_PREFS.feePct,
       lastStrategy: typeof stored.lastStrategy === 'string' && stored.lastStrategy ? stored.lastStrategy : DEFAULT_PREFS.lastStrategy,
-      live: typeof stored.live === 'boolean' ? stored.live : DEFAULT_PREFS.live
+      live: typeof stored.live === 'boolean' ? stored.live : DEFAULT_PREFS.live,
+      height: (isFinite(h) && h >= 140) ? Math.min(maxH, Math.max(140, Math.round(h))) : DEFAULT_PREFS.height,
+      collapsed: !!stored.collapsed
     };
   }
 
@@ -657,8 +663,16 @@
     style.id = 'cqBacktestStyle';
     style.textContent = [
       '.nav-tab.cq-bt-active{color:#08D7B0!important;background:rgba(8,215,176,.14)!important;border:1px solid rgba(8,215,176,.55)!important;box-shadow:0 0 14px rgba(8,215,176,.26);}',
-      '.cq-bt-drawer{position:fixed;left:0;right:0;bottom:0;z-index:9985;max-height:54vh;min-height:290px;display:none;flex-direction:column;background:rgba(6,19,33,.97);backdrop-filter:blur(14px);border-top:1px solid rgba(18,214,232,.38);box-shadow:0 -18px 48px rgba(0,0,0,.62);color:#EAF6FF;font-family:Inter,system-ui,sans-serif;}',
+      '.cq-bt-drawer{position:fixed;left:0;right:0;bottom:0;z-index:9985;height:320px;max-height:75vh;min-height:140px;display:none;flex-direction:column;background:rgba(6,19,33,.97);backdrop-filter:blur(14px);border-top:1px solid rgba(18,214,232,.38);box-shadow:0 -18px 48px rgba(0,0,0,.62);color:#EAF6FF;font-family:Inter,system-ui,sans-serif;transition:height .15s ease;}',
+      '.cq-bt-drawer.resizing{transition:none!important;user-select:none;}',
+      '.cq-bt-drawer.collapsed{height:auto!important;min-height:0!important;}',
+      '.cq-bt-drawer.collapsed .cq-bt-kpis,.cq-bt-drawer.collapsed .cq-bt-tabbar,.cq-bt-drawer.collapsed .cq-bt-body{display:none!important;}',
       '.cq-bt-drawer.open{display:flex;}',
+      '.cq-bt-resizer{height:10px;width:100%;cursor:ns-resize;display:flex;align-items:center;justify-content:center;flex-shrink:0;touch-action:none;background:rgba(7,24,39,.98);}',
+      '.cq-bt-resizer::before{content:"";width:44px;height:3px;border-radius:999px;background:rgba(138,165,186,.45);transition:background .15s;}',
+      '.cq-bt-resizer:hover::before,.cq-bt-drawer.resizing .cq-bt-resizer::before{background:#08D7B0;}',
+      '.cq-bt-collapse{background:transparent;border:1px solid #15334A;color:#8AA5BA;border-radius:5px;font-size:14px;line-height:1;width:26px;height:24px;display:inline-flex;align-items:center;justify-content:center;cursor:pointer;margin-left:auto;margin-right:2px;}',
+      '.cq-bt-collapse:hover{color:#08D7B0;border-color:#08D7B0;}',
       '.cq-bt-controls{display:flex;align-items:center;gap:10px;flex-wrap:wrap;padding:10px 14px;border-bottom:1px solid rgba(255,255,255,.08);background:rgba(7,24,39,.95);}',
       '.cq-bt-brand{font-size:13.5px;font-weight:700;color:#EAF6FF;display:flex;align-items:center;gap:7px;margin-right:4px;white-space:nowrap;}',
       '.cq-bt-brand-dot{width:8px;height:8px;border-radius:50%;background:#08D7B0;box-shadow:0 0 8px #08D7B0;}',
@@ -681,7 +695,7 @@
       '@keyframes cqBtLiveDot{0%,100%{opacity:1}50%{opacity:.35}}',
       '@keyframes cqBtPulse{0%{box-shadow:0 0 0 0 rgba(8,215,176,.55);border-color:rgba(8,215,176,.85);}100%{box-shadow:0 0 0 6px rgba(8,215,176,0);border-color:#15334A;}}',
       '.cq-bt-kpis.pulse .cq-bt-kpi{animation:cqBtPulse .55s ease-out;}',
-      '.cq-bt-close{margin-left:auto;background:transparent;border:none;color:#8AA5BA;font-size:22px;line-height:1;cursor:pointer;padding:2px 6px;}',
+      '.cq-bt-close{background:transparent;border:none;color:#8AA5BA;font-size:22px;line-height:1;cursor:pointer;padding:2px 6px;}',
       '.cq-bt-replay{display:flex;align-items:center;gap:7px;flex-wrap:wrap;padding:6px 14px;border-bottom:1px solid rgba(255,255,255,.07);background:rgba(4,13,24,.72);font-size:11px;color:#8AA5BA;}',
       '.cq-bt-rp-lbl{font-weight:700;color:#12D6E8;letter-spacing:.2px;white-space:nowrap;}',
       '.cq-bt-rp-btn{background:rgba(11,32,50,.9);border:1px solid #15334A;color:#EAF6FF;border-radius:5px;padding:3px 9px;font-size:11px;font-weight:600;cursor:pointer;white-space:nowrap;}',
@@ -982,8 +996,38 @@
     saveJSON(PREFS_KEY, prefs);
   }
 
+  function applyDrawerGeometry() {
+    if (!drawerEl) return;
+    var maxH = Math.max(140, Math.floor((typeof window !== 'undefined' ? window.innerHeight : 800) * 0.75));
+    var h = Math.min(maxH, Math.max(140, Math.round(Number(prefs.height) || DEFAULT_PREFS.height)));
+    prefs.height = h;
+    if (prefs.collapsed) {
+      drawerEl.classList.add('collapsed');
+      drawerEl.style.height = 'auto';
+    } else {
+      drawerEl.classList.remove('collapsed');
+      drawerEl.style.height = h + 'px';
+    }
+  }
+
+  function notifyChartAfterLayout() {
+    var chart = root.priceChart || root.chart || null;
+    if (chart) {
+      try {
+        var el = document.getElementById('priceChart');
+        if (el && typeof chart.resize === 'function') {
+          chart.resize(el.clientWidth, el.clientHeight);
+        }
+      } catch (e) {}
+    }
+    if (replayActive && replayFullCandles.length) {
+      focusReplayViewport(replayIndex, false);
+    }
+  }
+
   function renderDrawer() {
     if (!drawerEl) return;
+    applyDrawerGeometry();
     var all = getAllStrategies();
     var selected = findStrategyById(prefs.lastStrategy);
     if (selected && selected.id !== prefs.lastStrategy) prefs.lastStrategy = selected.id;
@@ -1059,6 +1103,7 @@
     }).join('');
 
     drawerEl.innerHTML = [
+      '<div class="cq-bt-resizer" id="cqBtResizer" title="Drag to resize Strategy Tester" aria-label="Resize Strategy Tester"></div>',
       '<div class="cq-bt-controls">',
       '  <div class="cq-bt-brand"><span class="cq-bt-brand-dot"></span>Strategy Tester</div>',
       '  <label class="cq-bt-field">Strategy <select class="cq-bt-select" id="cqBtStrategy">' + optsHtml + '</select></label>',
@@ -1068,6 +1113,7 @@
       '  <label class="cq-bt-field">Fee % <input type="number" class="cq-bt-input sm" id="cqBtFee" min="0" max="10" step="0.05" value="' + prefs.feePct + '"></label>',
       '  <button type="button" class="cq-bt-live ' + (prefs.live ? 'on' : '') + '" id="cqBtLiveBtn" aria-pressed="' + (prefs.live ? 'true' : 'false') + '" title="Auto re-run on live candle, symbol, timeframe, or parameter changes"><span class="dot"></span>Live</button>',
       '  <button type="button" class="cq-bt-run" id="cqBtRunBtn">Run Backtest</button>',
+      '  <button type="button" class="cq-bt-collapse" id="cqBtCollapseBtn" aria-label="' + (prefs.collapsed ? 'Expand Strategy Tester' : 'Collapse Strategy Tester') + '" title="' + (prefs.collapsed ? 'Expand' : 'Minimize') + '">' + (prefs.collapsed ? '⌃' : '⌄') + '</button>',
       '  <button type="button" class="cq-bt-close" id="cqBtCloseBtn" aria-label="Close Backtest">×</button>',
       '</div>',
       '<div class="cq-bt-replay">',
@@ -1122,6 +1168,44 @@
   function bindDrawerEvents() {
     var closeBtn = drawerEl.querySelector('#cqBtCloseBtn');
     if (closeBtn) closeBtn.onclick = closeDrawer;
+
+    var collapseBtn = drawerEl.querySelector('#cqBtCollapseBtn');
+    if (collapseBtn) collapseBtn.onclick = function () {
+      prefs.collapsed = !prefs.collapsed;
+      persistPrefs();
+      renderDrawer();
+      setTimeout(notifyChartAfterLayout, 180);
+    };
+
+    var resizer = drawerEl.querySelector('#cqBtResizer');
+    if (resizer) {
+      resizer.onpointerdown = function (e) {
+        if (prefs.collapsed) return;
+        e.preventDefault();
+        var startY = e.clientY;
+        var startH = drawerEl.getBoundingClientRect().height;
+        var maxH = Math.max(140, Math.floor(window.innerHeight * 0.75));
+        drawerEl.classList.add('resizing');
+        try { resizer.setPointerCapture(e.pointerId); } catch (err) {}
+        var onMove = function (ev) {
+          var nextH = Math.min(maxH, Math.max(140, Math.round(startH + (startY - ev.clientY))));
+          prefs.height = nextH;
+          drawerEl.style.height = nextH + 'px';
+        };
+        var onUp = function (ev) {
+          drawerEl.classList.remove('resizing');
+          try { resizer.releasePointerCapture(ev.pointerId); } catch (err) {}
+          resizer.removeEventListener('pointermove', onMove);
+          resizer.removeEventListener('pointerup', onUp);
+          resizer.removeEventListener('pointercancel', onUp);
+          persistPrefs();
+          notifyChartAfterLayout();
+        };
+        resizer.addEventListener('pointermove', onMove);
+        resizer.addEventListener('pointerup', onUp);
+        resizer.addEventListener('pointercancel', onUp);
+      };
+    }
 
     var runBtn = drawerEl.querySelector('#cqBtRunBtn');
     if (runBtn) runBtn.onclick = function () {
