@@ -585,6 +585,11 @@
       el.onclick = function () {
         var id = el.getAttribute('data-bt');
         try { localStorage.setItem(SELECTED_BT_KEY, id); } catch (e) {}
+        if (root.BacktestPanel && typeof root.BacktestPanel.open === 'function') {
+          closeModal();
+          root.BacktestPanel.open(id, true);
+          return;
+        }
         var btTab = document.getElementById('topNavBacktest');
         if (btTab && !btTab.disabled) {
           closeModal();
