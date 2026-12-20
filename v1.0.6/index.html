@@ -5772,7 +5772,7 @@ body.cq-touch #priceChart div[style*="row-resize"][style*="z-index: 50"] { top: 
 <!-- Floating menus (position: fixed; placed by the layout controller so no toolbar overflow can clip them) -->
 <div class="popup-menu" id="indicatorsMenu" role="menu" aria-label="Indicators" hidden>
   <div class="menu-heading" role="presentation">On the chart</div>
-  <button type="button" class="menu-item" role="menuitemcheckbox" id="tunnelToggle" aria-checked="true"><span class="menu-check" aria-hidden="true"></span>Wavy Tunnel</button>
+  <button type="button" class="menu-item" role="menuitemcheckbox" id="tunnelToggle" aria-checked="false" hidden style="display:none"><span class="menu-check" aria-hidden="true"></span>Wavy Tunnel</button>
   <button type="button" class="menu-item" role="menuitemcheckbox" id="ewoToggle" aria-checked="true"><span class="menu-check" aria-hidden="true"></span>EWO</button>
   <button type="button" class="menu-item" role="menuitemcheckbox" id="rsiToggle" aria-checked="true"><span class="menu-check" aria-hidden="true"></span>RSI</button>
   <button type="button" class="menu-item" role="menuitemcheckbox" id="macdToggle" aria-checked="true"><span class="menu-check" aria-hidden="true"></span>MACD</button>
@@ -6759,7 +6759,7 @@ This software incorporates several parts of tslib (https://github.com/Microsoft/
     pane: 'overlay',
     provenance: 'Classic Wavy Tunnel (EMA 12, 34 H/C/L, 144/169, EWO 5/35)',
     defaultConfig: {
-      enabled: true,
+      enabled: false,
       filterPeriod: 10,
       waveHighPeriod: 34,
       waveClosePeriod: 34,
@@ -8911,10 +8911,6 @@ This software incorporates several parts of tslib (https://github.com/Microsoft/
     const wtEwoSlow = wt.ewoSlowPeriod ?? ewo.slowPeriod ?? 35;
 
     let legendHtml = `
-      <span class="legend-item"><i class="swatch" style="background:${wt.filterColor || '#ef4444'}"></i>Wavy Tunnel EMA ${wtFilter}</span>
-      <span class="legend-item"><i class="swatch" style="background:${wt.waveCloseColor || '#B66CFF'}"></i>${wtWaveLbl}</span>
-      <span class="legend-item"><i class="swatch" style="background:${wt.tunnelFastColor || '#FFB547'}"></i>${wt.tunnelFastPeriod}</span>
-      <span class="legend-item"><i class="swatch" style="background:${wt.tunnelSlowColor || '#F58B46'}"></i>${wt.tunnelSlowPeriod}</span>
       <span class="legend-item"><i class="swatch" style="background:${wt.ewoUpColor || ewo.upColor || '#08D7B0'}"></i>EWO (${wtEwoFast},${wtEwoSlow})</span>
     `;
 
@@ -13868,17 +13864,10 @@ This software incorporates several parts of tslib (https://github.com/Microsoft/
 
     function syncMobileLegend() {
       const wtRow = $('mobileWtLegendRow');
-      if (wtRow && typeof indicatorConfig !== 'undefined' && indicatorConfig.wavyTunnel) {
-        const wt = indicatorConfig.wavyTunnel;
-        const f = wt.filterPeriod ?? 10;
-        const wh = wt.waveHighPeriod ?? wt.wavePeriod ?? 34;
-        const wc = wt.waveClosePeriod ?? wt.wavePeriod ?? 34;
-        const wl = wt.waveLowPeriod ?? wt.wavePeriod ?? 34;
-        const waveLbl = (wh === wc && wc === wl) ? `${wc} H/C/L` : `${wh}/${wc}/${wl} H/C/L`;
-        const ef = wt.ewoFastPeriod ?? 5;
-        const es = wt.ewoSlowPeriod ?? 35;
-        wtRow.classList.toggle('is-muted', !wt.enabled);
-        wtRow.innerHTML = `<span class="mobile-ind-name">Wavy Tunnel</span><span class="mobile-ind-params">EMA ${f} · ${waveLbl} · ${wt.tunnelFastPeriod} · ${wt.tunnelSlowPeriod} · EWO (${ef},${es})</span>`;
+      if (wtRow) {
+        wtRow.hidden = true;
+        wtRow.style.display = 'none';
+        wtRow.innerHTML = '';
       }
       if (!pineOverlayList) return;
       const bi = window.ClassiQaBuiltinIndicators;

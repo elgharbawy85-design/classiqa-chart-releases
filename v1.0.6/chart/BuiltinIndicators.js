@@ -1679,28 +1679,6 @@
   // Note: keep "macd" strictly on the macd entry so searching "MACD" matches exactly 1 indicator.
   const CATALOG = [
     {
-      id: 'wavyTunnel',
-      name: 'Wavy Tunnel',
-      short: 'Wavy Tunnel',
-      sub: 'EMA 34 · 144 · 169 · Overlay',
-      pane: 'overlay',
-      category: 'classiqa',
-      categories: ['classiqa'],
-      keywords: ['wt', 'wavy', 'tunnel', 'ema', 'band'],
-      isCore: true,
-      inputsSchema: [
-        { key: 'wavePeriod', label: 'Wave Period (H/C/L)', type: 'int', min: 2, max: 200, step: 1 },
-        { key: 'tunnelFastPeriod', label: 'Tunnel Fast EMA', type: 'int', min: 5, max: 500, step: 1 },
-        { key: 'tunnelSlowPeriod', label: 'Tunnel Slow EMA', type: 'int', min: 5, max: 500, step: 1 }
-      ],
-      styleSchema: [
-        { type: 'tvPlot', label: 'Wave Close', visibleKey: 'waveCloseVisible', colorKey: 'waveCloseColor', opacityKey: 'waveCloseOpacity', widthKey: 'waveCloseWidth', lineStyleKey: 'waveCloseLineStyle' },
-        { type: 'tvPlot', label: 'Wave High/Low Band', visibleKey: 'waveBandVisible', colorKey: 'waveBandColor', opacityKey: 'waveBandOpacity', widthKey: 'waveBandWidth', lineStyleKey: 'waveBandLineStyle' },
-        { type: 'tvPlot', label: 'Tunnel Fast EMA', visibleKey: 'tunnelFastVisible', colorKey: 'tunnelFastColor', opacityKey: 'tunnelFastOpacity', widthKey: 'tunnelFastWidth', lineStyleKey: 'tunnelFastLineStyle' },
-        { type: 'tvPlot', label: 'Tunnel Slow EMA', visibleKey: 'tunnelSlowVisible', colorKey: 'tunnelSlowColor', opacityKey: 'tunnelSlowOpacity', widthKey: 'tunnelSlowWidth', lineStyleKey: 'tunnelSlowLineStyle' }
-      ]
-    },
-    {
       id: 'smcEmaPivot',
       name: 'SMC + EMA + Pivot Points Ramy85',
       short: 'SMC+EMA+PP',
@@ -2040,7 +2018,7 @@
 
   // --- Multi-Instance Architecture Helpers ---
 
-  const CORE_IDS = ['wavyTunnel', 'volume', 'ewo', 'rsi', 'macd'];
+  const CORE_IDS = ['volume', 'ewo', 'rsi', 'macd'];
   const INSTANCE_COLOR_PALETTE = ['#FFB547', '#26B8FF', '#B66CFF', '#08D7B0', '#FF5268', '#12D6E8', '#F58B46', '#A3E635'];
   const PRIMARY_COLOR_KEY = {
     sma: 'lineColor',

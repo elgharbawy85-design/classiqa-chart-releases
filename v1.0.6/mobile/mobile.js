@@ -888,7 +888,6 @@
         const catalog = (biApi && Array.isArray(biApi.CATALOG))
           ? biApi.CATALOG
           : [
-              { id: 'wavyTunnel', short: 'Wavy Tunnel', isCore: true },
               { id: 'ewo', short: 'EWO', isCore: true },
               { id: 'rsi', short: 'RSI', isCore: true },
               { id: 'macd', short: 'MACD', isCore: true },
@@ -1714,7 +1713,6 @@
     const BUILTIN_INDICATORS = (window.ClassiQaBuiltinIndicators && Array.isArray(window.ClassiQaBuiltinIndicators.CATALOG))
       ? window.ClassiQaBuiltinIndicators.CATALOG
       : [
-          { id: 'wavyTunnel', name: 'Wavy Tunnel', short: 'Wavy Tunnel', sub: 'EMA 34 · 144 · 169 · Overlay', category: 'trend', categories: ['trend'] },
           { id: 'ewo', name: 'Elliott Wave Oscillator (EWO)', short: 'EWO', sub: 'SMA(5) - SMA(34) · Sub-pane', category: 'momentum', categories: ['momentum'] },
           { id: 'rsi', name: 'Relative Strength Index (RSI)', short: 'RSI', sub: 'Wilder RSI 14 · Sub-pane', category: 'momentum', categories: ['momentum'] },
           { id: 'macd', name: 'MACD', short: 'MACD', sub: '12 26 close 9 · Sub-pane', category: 'momentum', categories: ['momentum'] },
@@ -1767,14 +1765,14 @@
       try {
         const raw = localStorage.getItem(FAV_IND_KEY);
         if (raw === null) {
-          const def = ['rsi', 'wavyTunnel'];
+          const def = ['rsi'];
           localStorage.setItem(FAV_IND_KEY, JSON.stringify(def));
           return new Set(def);
         }
         const parsed = JSON.parse(raw);
         return new Set(Array.isArray(parsed) ? parsed : []);
       } catch (e) {
-        return new Set(['rsi', 'wavyTunnel']);
+        return new Set(['rsi']);
       }
     }
     const favIndicators = loadFavInds();
