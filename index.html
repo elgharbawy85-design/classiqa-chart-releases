@@ -9438,6 +9438,9 @@ This software incorporates several parts of tslib (https://github.com/Microsoft/
     calculatedIndicatorData = compatData;
 
     applySeriesStyles();
+    if (window.wavyTunnelEliteController && typeof window.wavyTunnelEliteController.recompute === 'function') {
+      window.wavyTunnelEliteController.recompute(candles);
+    }
     if (typeof ElliottWaveDrawingEngine !== 'undefined') {
       ElliottWaveDrawingEngine.render();
     }
@@ -15667,6 +15670,9 @@ This software incorporates several parts of tslib (https://github.com/Microsoft/
   });
 
   syncWteLegend();
+  if (cfg.enabled && typeof candles !== 'undefined' && Array.isArray(candles) && candles.length) {
+    recompute(candles);
+  }
 })();
 </script>
 <script src="mobile/pwa-cors-proxy.js"></script>
