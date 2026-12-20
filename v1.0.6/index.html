@@ -11167,6 +11167,10 @@ This software incorporates several parts of tslib (https://github.com/Microsoft/
     });
   }
   window.renderWatchlist = renderWatchlist;
+  window.selectSymbol = selectSymbol;
+  window.toggleFavoriteSymbol = toggleFavoriteSymbol;
+  window.cqGetFavorites = () => WATCHLIST_SYMBOLS.slice();
+  window.cqGetActiveSymbol = () => symbol;
 
   function updateWatchlistRow(s, p, chg, chgPct) {
     if (!watchlistData[s]) watchlistData[s] = {};
@@ -14675,6 +14679,8 @@ This software incorporates several parts of tslib (https://github.com/Microsoft/
       bodyEl.innerHTML = '<tr><td colspan="4" style="text-align:center;color:var(--muted);padding:14px">No symbols available</td></tr>';
       return;
     }
+    const favs = (typeof window.cqGetFavorites === 'function') ? window.cqGetFavorites() : [];
+    const curSym = (typeof window.cqGetActiveSymbol === 'function') ? window.cqGetActiveSymbol() : '';
     bodyEl.innerHTML = syms.map(sym => {
       const label = sym.replace(/^EGX:/,'');
       const q = quotes && (quotes[sym] || quotes[label]);
@@ -14684,23 +14690,42 @@ This software incorporates several parts of tslib (https://github.com/Microsoft/
       const last = Number.isFinite(lp) ? fmtPrice(lp) : '—';
       const chg = Number.isFinite(ch) ? (ch >= 0 ? '+' : '') + fmtPrice(ch) : '—';
       const pct = Number.isFinite(pc) ? (pc >= 0 ? '+' : '') + pc.toFixed(2) + '%' : '—';
-      const cls = Number.isFinite(pc) ? (pc >= 0 ? 'pos' : 'neg') : '';
-      return '<tr class="wl-market-row" data-symbol="' + sym + '" style="cursor:pointer">' +
-        '<td><strong>' + label + '</strong></td>' +
+      const cls = Number.isFinite(pc) ? (pc >= 0 ? 'positive' : 'negative') : '';
+      const isFav = favs.includes(sym) || favs.includes(label);
+      const isActive = curSym && (curSym === sym || curSym === label);
+      return '<tr class="wl-row wl-market-row' + (isActive ? ' active' : '') + '" data-symbol="' + sym + '">' +
+        '<td class="wl-symbol">' +
+          '<button type="button" class="wl-fav-btn' + (isFav ? ' active' : '') + '" data-fav-sym="' + sym + '" title="' + (isFav ? 'Remove ' : 'Add ') + label + (isFav ? ' from' : ' to') + ' favorites" aria-label="Toggle favorite ' + label + '">' + (isFav ? '★' : '☆') + '</button>' +
+          '<i class="wl-symbol-dot"></i>' +
+          '<div class="cq-wl-mob-title-wrap"><div class="cq-wl-mob-title-row"><span>' + label + '</span></div></div>' +
+        '</td>' +
         '<td>' + last + '</td>' +
         '<td class="' + cls + '">' + chg + '</td>' +
         '<td class="' + cls + '">' + pct + '</td>' +
       '</tr>';
     }).join('');
+    bodyEl.querySelectorAll('.wl-fav-btn').forEach(btn => {
+      btn.addEventListener('click', e => {
+        e.stopPropagation();
+        const sym = btn.getAttribute('data-fav-sym');
+        if (sym && typeof window.toggleFavoriteSymbol === 'function') {
+          window.toggleFavoriteSymbol(sym);
+          const nowFav = ((typeof window.cqGetFavorites === 'function') ? window.cqGetFavorites() : []).includes(sym);
+          btn.classList.toggle('active', nowFav);
+          btn.textContent = nowFav ? '★' : '☆';
+        }
+      });
+    });
     bodyEl.querySelectorAll('.wl-market-row').forEach(row => {
       row.addEventListener('click', () => {
         const sym = row.getAttribute('data-symbol');
         if (!sym) return;
-        if (typeof window.switchSymbol === 'function') window.switchSymbol(sym);
-        else if (typeof switchSymbol === 'function') switchSymbol(sym);
-        else {
-          const inp = document.getElementById('symbolInput') || document.getElementById('searchInput');
-          if (inp) { inp.value = sym; inp.dispatchEvent(new Event('change')); }
+        bodyEl.querySelectorAll('.wl-market-row').forEach(r => r.classList.toggle('active', r === row));
+        if (typeof window.selectSymbol === 'function') {
+          window.selectSymbol(sym);
+        }
+        if (window.innerWidth < 768 && window.cqLayout && typeof window.cqLayout.closeDrawer === 'function') {
+          window.cqLayout.closeDrawer();
         }
       });
     });
