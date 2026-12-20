@@ -12,12 +12,16 @@
   var VER_TAG = (typeof location !== 'undefined' && /\/v1\.0\.6(\/|$)/.test(location.pathname)) ? 'v106' : 'v112';
   var STORAGE_KEY = 'cq_paper_portfolio_' + VER_TAG;
   var SCHEMA_VERSION = 1;
-  var PRESET_BALANCES = [1000, 5000, 10000];
+  var PRESET_BALANCES_USD = [1000, 5000, 10000];
+  var PRESET_BALANCES_EGP = [10000, 50000, 100000];
+  var DEFAULT_USD_TO_EGP = 50;
 
   var DEFAULT_STATE = function () {
     return {
       schemaVersion: SCHEMA_VERSION,
       version: VER_TAG,
+      currency: 'USD',
+      usdToEgp: DEFAULT_USD_TO_EGP,
       initialBalance: 10000,
       cash: 10000,
       riskPct: 2,
@@ -66,6 +70,8 @@
       var parsed = JSON.parse(raw);
       if (!parsed || typeof parsed !== 'object') return base;
       var initBal = toPositiveNum(parsed.initialBalance, 10000);
+      var currency = parsed.currency === 'EGP' ? 'EGP' : 'USD';
+      var usdToEgp = toPositiveNum(parsed.usdToEgp, DEFAULT_USD_TO_EGP);
       var cash = isFiniteNum(parsed.cash) ? Number(parsed.cash) : initBal;
       var riskPct = clamp(toNum(parsed.riskPct, 2), 0.1, 100);
       var feePct = clamp(toNum(parsed.feePct, 0.1), 0, 10);
@@ -81,6 +87,8 @@
       return {
         schemaVersion: SCHEMA_VERSION,
         version: VER_TAG,
+        currency: currency,
+        usdToEgp: usdToEgp,
         initialBalance: initBal,
         cash: cash,
         riskPct: riskPct,
@@ -177,22 +185,28 @@
   }
 
   // --- Formatting helpers ---
+  function getCurrencyMultiplier() {
+    return state.currency === 'EGP' ? toPositiveNum(state.usdToEgp, DEFAULT_USD_TO_EGP) : 1;
+  }
+
   function fmtMoney(n) {
-    var v = isFinite(Number(n)) ? Number(n) : 0;
+    var v = (isFinite(Number(n)) ? Number(n) : 0) * getCurrencyMultiplier();
     var sign = v < 0 ? '-' : '';
-    return sign + '$' + Math.abs(v).toLocaleString('en-US', {
+    var numStr = Math.abs(v).toLocaleString('en-US', {
       minimumFractionDigits: 2,
       maximumFractionDigits: 2
     });
+    return state.currency === 'EGP' ? (sign + numStr + ' EGP') : (sign + '$' + numStr);
   }
 
   function fmtSignedMoney(n) {
-    var v = isFinite(Number(n)) ? Number(n) : 0;
+    var v = (isFinite(Number(n)) ? Number(n) : 0) * getCurrencyMultiplier();
     var sign = v > 0 ? '+' : (v < 0 ? '-' : '');
-    return sign + '$' + Math.abs(v).toLocaleString('en-US', {
+    var numStr = Math.abs(v).toLocaleString('en-US', {
       minimumFractionDigits: 2,
       maximumFractionDigits: 2
     });
+    return state.currency === 'EGP' ? (sign + numStr + ' EGP') : (sign + '$' + numStr);
   }
 
   function fmtPct(n) {
@@ -868,9 +882,14 @@
     var m = computeMetrics();
     var sizing = calcPositionSizing(orderDraft.entry, orderDraft.stopLoss, state.riskPct, state.feePct);
 
-    var presetBtns = PRESET_BALANCES.map(function (val) {
-      var active = Math.abs(state.initialBalance - val) < 0.01 ? ' active' : '';
-      return '<button type="button" class="cq-pt-preset' + active + '" data-preset="' + val + '">$' + (val / 1000) + 'k</button>';
+    var mult = getCurrencyMultiplier();
+    var presetList = state.currency === 'EGP' ? PRESET_BALANCES_EGP : PRESET_BALANCES_USD;
+    var displayInitBal = Math.round(state.initialBalance * mult * 100) / 100;
+    var presetBtns = presetList.map(function (val) {
+      var usdVal = val / mult;
+      var active = Math.abs(state.initialBalance - usdVal) < 0.01 ? ' active' : '';
+      var lbl = state.currency === 'EGP' ? ((val / 1000) + 'k') : ('$' + (val / 1000) + 'k');
+      return '<button type="button" class="cq-pt-preset' + active + '" data-preset-display="' + val + '" data-preset-usd="' + usdVal + '">' + lbl + '</button>';
     }).join('');
 
     var tabHtml = '';
@@ -889,8 +908,13 @@
       '<div class="cq-pt-resizer" id="cqPtResizer" title="Drag to resize"></div>',
       '<div class="cq-pt-controls">',
       '  <div class="cq-pt-brand"><span class="cq-pt-brand-dot"></span>Paper Trading <span class="cq-pt-ver">' + escapeHtml(VER_TAG) + '</span></div>',
+      '  <select id="cqPtCurrency" class="cq-pt-select" aria-label="Display Currency" title="Portfolio Display Currency">',
+      '    <option value="USD"' + (state.currency === 'USD' ? ' selected' : '') + '>USD ($)</option>',
+      '    <option value="EGP"' + (state.currency === 'EGP' ? ' selected' : '') + '>EGP (\u062c.\u0645)</option>',
+      '  </select>',
+      (state.currency === 'EGP' ? '  <label class="cq-pt-field" title="USD to EGP FX Rate">FX <input id="cqPtFxRate" class="cq-pt-input sm" type="number" min="1" step="0.1" value="' + state.usdToEgp + '"></label>' : ''),
       '  <div class="cq-pt-presets">' + presetBtns + '</div>',
-      '  <label class="cq-pt-field" title="Custom initial virtual balance">Init $ <input id="cqPtInitBal" class="cq-pt-input" type="number" min="10" step="100" value="' + state.initialBalance + '"></label>',
+      '  <label class="cq-pt-field" title="Custom initial virtual balance">Init ' + (state.currency === 'EGP' ? 'EGP' : '$') + ' <input id="cqPtInitBal" class="cq-pt-input" type="number" min="10" step="100" value="' + displayInitBal + '"></label>',
       '  <label class="cq-pt-field" title="Risk per trade (% of equity)">Risk % <input id="cqPtRiskPct" class="cq-pt-input sm" type="number" min="0.1" max="100" step="0.1" value="' + state.riskPct + '"></label>',
       '  <label class="cq-pt-field" title="Fee per side (%)">Fee % <input id="cqPtFeePct" class="cq-pt-input sm" type="number" min="0" max="10" step="0.01" value="' + state.feePct + '"></label>',
       '  <button type="button" class="cq-pt-btn-ghost" id="cqPtResetBtn" title="Reset virtual account">Reset Account</button>',
@@ -1093,24 +1117,46 @@
       closeBtn.addEventListener('click', closeDrawer);
     }
 
-    var presets = drawerEl.querySelectorAll('[data-preset]');
+    var currSel = drawerEl.querySelector('#cqPtCurrency');
+    if (currSel) {
+      currSel.addEventListener('change', function () {
+        state.currency = this.value === 'EGP' ? 'EGP' : 'USD';
+        saveState();
+        renderDrawer();
+      });
+    }
+
+    var fxInput = drawerEl.querySelector('#cqPtFxRate');
+    if (fxInput) {
+      fxInput.addEventListener('change', function () {
+        state.usdToEgp = toPositiveNum(this.value, DEFAULT_USD_TO_EGP);
+        saveState();
+        renderDrawer();
+      });
+    }
+
+    var presets = drawerEl.querySelectorAll('[data-preset-usd]');
     for (var i = 0; i < presets.length; i++) {
       presets[i].addEventListener('click', function () {
-        var val = Number(this.getAttribute('data-preset'));
+        var usdVal = Number(this.getAttribute('data-preset-usd'));
+        var dispVal = Number(this.getAttribute('data-preset-display'));
         if (state.positions.length || state.trades.length) {
-          if (!root.confirm('Reset virtual account to ' + fmtMoney(val) + '? This clears open positions and trade history.')) return;
+          var lbl = state.currency === 'EGP' ? (dispVal.toLocaleString('en-US') + ' EGP') : fmtMoney(usdVal);
+          if (!root.confirm('Reset virtual account to ' + lbl + '? This clears open positions and trade history.')) return;
         }
-        resetAccount(val);
+        resetAccount(usdVal);
       });
     }
 
     var initBalInput = drawerEl.querySelector('#cqPtInitBal');
     if (initBalInput) {
       initBalInput.addEventListener('change', function () {
-        var val = toPositiveNum(this.value, state.initialBalance);
+        var mult = getCurrencyMultiplier();
+        var rawDisplay = toPositiveNum(this.value, state.initialBalance * mult);
+        var val = rawDisplay / mult;
         if (state.positions.length || state.trades.length) {
           if (!root.confirm('Reset virtual account to ' + fmtMoney(val) + '?')) {
-            this.value = state.initialBalance;
+            this.value = Math.round(state.initialBalance * mult * 100) / 100;
             return;
           }
         }
@@ -1139,7 +1185,8 @@
     var resetBtn = drawerEl.querySelector('#cqPtResetBtn');
     if (resetBtn) {
       resetBtn.addEventListener('click', function () {
-        var customBal = initBalInput ? toPositiveNum(initBalInput.value, state.initialBalance) : state.initialBalance;
+        var mult = getCurrencyMultiplier();
+        var customBal = initBalInput ? (toPositiveNum(initBalInput.value, state.initialBalance * mult) / mult) : state.initialBalance;
         if (!root.confirm('Reset virtual portfolio to ' + fmtMoney(customBal) + '? All open positions and history will be cleared.')) return;
         resetAccount(customBal);
       });
@@ -1469,6 +1516,12 @@
     closePosition: closePosition,
     updatePrice: updatePrice,
     resetAccount: resetAccount,
+    setCurrency: function (curr, fxRate) {
+      state.currency = curr === 'EGP' ? 'EGP' : 'USD';
+      if (fxRate != null) state.usdToEgp = toPositiveNum(fxRate, DEFAULT_USD_TO_EGP);
+      saveState();
+      renderDrawer();
+    },
     getState: function () { return JSON.parse(JSON.stringify(state)); },
     getMetrics: computeMetrics,
     clearPositionLines: clearPositionLines
