@@ -1,1 +1,1 @@
-!function(e){"use strict";var o=Object.freeze({version:"1.1.2",date:"Dec. 2026",year:2026,commit:"8b4e0c1",displayLabel:"Version v1.1.2 • Dec. 2026"});e&&(e.CQ_APP_VERSION=o),"undefined"!=typeof module&&module.exports&&(module.exports=o)}("undefined"!=typeof window?window:globalThis);
+!function(e){"use strict";var o=Object.freeze({version:"1.1.2",date:"Dec. 2026",year:2026,commit:"a61750f",displayLabel:"Version v1.1.2 • Dec. 2026"});e&&(e.CQ_APP_VERSION=o),"undefined"!=typeof module&&module.exports&&(module.exports=o)}("undefined"!=typeof window?window:globalThis);

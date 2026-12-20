@@ -11564,6 +11564,8 @@ This software incorporates several parts of tslib (https://github.com/Microsoft/
   }
 
   let desktopWlMarket = 'crypto';
+  let desktopWlRefreshTimer = null;
+  const WL_CACHE_PREFIX_V112 = 'cq_wl_quotes_v112_';
   function getDesktopMarketPresets(market) {
     const p = window.cqEgxProvider;
     if (!p) return [];
@@ -11571,6 +11573,59 @@ This software incorporates several parts of tslib (https://github.com/Microsoft/
     if (market === 'forex') return p.FOREX_PRESETS || [];
     if (market === 'metals') return p.METALS_PRESETS || [];
     return [];
+  }
+  function loadDesktopWlCache(market) {
+    try {
+      const s = localStorage.getItem(WL_CACHE_PREFIX_V112 + market);
+      return s ? JSON.parse(s) : null;
+    } catch (_) { return null; }
+  }
+  function saveDesktopWlCache(market, obj) {
+    try { localStorage.setItem(WL_CACHE_PREFIX_V112 + market, JSON.stringify(obj)); } catch (_) {}
+  }
+  function applyDesktopMarketQuotes(market, quotes) {
+    const cachedObj = {};
+    if (quotes instanceof Map) {
+      quotes.forEach((q, sym) => {
+        if (!q) return;
+        const lp = Number.isFinite(q.price) ? q.price : Number.isFinite(q.lastPrice) ? q.lastPrice : NaN;
+        if (!Number.isFinite(lp)) return;
+        const ch = Number.isFinite(q.change) ? q.change : Number.isFinite(q.priceChange) ? q.priceChange : 0;
+        const pc = Number.isFinite(q.changePct) ? q.changePct : Number.isFinite(q.priceChangePercent) ? q.priceChangePercent : 0;
+        const norm = { lastPrice: lp, priceChange: ch, priceChangePercent: pc };
+        watchlistData[sym] = norm;
+        cachedObj[sym] = norm;
+      });
+    } else if (quotes && typeof quotes === 'object') {
+      Object.entries(quotes).forEach(([sym, q]) => {
+        if (!q) return;
+        const lp = Number.isFinite(q.price) ? q.price : Number.isFinite(q.lastPrice) ? q.lastPrice : NaN;
+        if (!Number.isFinite(lp)) return;
+        const ch = Number.isFinite(q.change) ? q.change : Number.isFinite(q.priceChange) ? q.priceChange : 0;
+        const pc = Number.isFinite(q.changePct) ? q.changePct : Number.isFinite(q.priceChangePercent) ? q.priceChangePercent : 0;
+        const norm = { lastPrice: lp, priceChange: ch, priceChangePercent: pc };
+        watchlistData[sym] = norm;
+        cachedObj[sym] = norm;
+      });
+    }
+    if (Object.keys(cachedObj).length) saveDesktopWlCache(market, cachedObj);
+  }
+  function fetchDesktopMarketQuotes(market) {
+    if (market === 'crypto') return;
+    if (!window.cqEgxProvider || typeof window.cqEgxProvider.fetchPresetQuotes !== 'function') {
+      console.warn('[v1.1.2 WL] cqEgxProvider.fetchPresetQuotes unavailable for market:', market);
+      return;
+    }
+    const syms = getDesktopMarketPresets(market)
+      .map(item => typeof item === 'string' ? item : (item && (item.symbol || item.id) || ''))
+      .filter(Boolean);
+    if (!syms.length) return;
+    window.cqEgxProvider.fetchPresetQuotes(syms).then(quotes => {
+      applyDesktopMarketQuotes(market, quotes);
+      if (desktopWlMarket === market) renderWatchlist();
+    }).catch(err => {
+      console.warn('[v1.1.2 WL] Quote fetch failed for', market, err);
+    });
   }
   document.querySelectorAll('#desktopWlMarketTabs [data-wl-market]').forEach(btn => {
     btn.addEventListener('click', () => {
@@ -11580,15 +11635,14 @@ This software incorporates several parts of tslib (https://github.com/Microsoft/
         b.classList.toggle('active', on);
         b.setAttribute('aria-selected', on ? 'true' : 'false');
       });
-      if (desktopWlMarket !== 'crypto' && window.cqEgxProvider && typeof window.cqEgxProvider.fetchPresetQuotes === 'function') {
-        window.cqEgxProvider.fetchPresetQuotes(desktopWlMarket).then(quotes => {
-          if (quotes && typeof quotes === 'object') {
-            Object.entries(quotes).forEach(([sym, q]) => {
-              if (q && Number.isFinite(q.lastPrice)) watchlistData[sym] = q;
-            });
-          }
-          renderWatchlist();
-        }).catch(() => {});
+      if (desktopWlRefreshTimer) { clearInterval(desktopWlRefreshTimer); desktopWlRefreshTimer = null; }
+      if (desktopWlMarket !== 'crypto') {
+        const cached = loadDesktopWlCache(desktopWlMarket);
+        if (cached) applyDesktopMarketQuotes(desktopWlMarket, cached);
+        fetchDesktopMarketQuotes(desktopWlMarket);
+        desktopWlRefreshTimer = setInterval(() => {
+          if (desktopWlMarket !== 'crypto') fetchDesktopMarketQuotes(desktopWlMarket);
+        }, 45000);
       }
       renderWatchlist();
     });
