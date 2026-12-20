@@ -952,7 +952,11 @@
     }
   }
 
+  let _lastToggleTs = 0;
   function toggleLang() {
+    const now = Date.now();
+    if (now - _lastToggleTs < 120) return getLang();
+    _lastToggleTs = now;
     return setLang(getLang() === 'ar' ? 'en' : 'ar');
   }
 
