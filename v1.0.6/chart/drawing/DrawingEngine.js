@@ -1160,10 +1160,71 @@
             e.stopPropagation();
           }
         }, { capture: true, passive: true });
-        this.chartContainer.addEventListener('touchend', () => {
+        this.chartContainer.addEventListener('touchend', (e) => {
           this._touchOwnsGesture = false;
           this._pokeViewportSync(700);
+          if (e.changedTouches && e.changedTouches.length === 1 && (!e.touches || e.touches.length === 0)) {
+            const t = e.changedTouches[0];
+            const now = Date.now();
+            const prev = this._lastTapInfo;
+            if (prev && (now - prev.time) <= 320 && Math.hypot(t.clientX - prev.x, t.clientY - prev.y) <= 24) {
+              this._lastTapInfo = null;
+              handleDoubleActivate(t.clientX, t.clientY, e.target);
+            } else {
+              this._lastTapInfo = { time: now, x: t.clientX, y: t.clientY };
+            }
+          }
         }, { capture: true, passive: true });
+        const handleDoubleActivate = (clientX, clientY, target) => {
+          if (target?.closest?.('button, input, select, textarea, .drawing-floating-toolbar, #mobileDrawingToolbar, #mobileDrawingPopover, .mobile-indicator-pill, #mobileLegendToggleBtn, .native-pane-header, .cq-bt-drawer, .cq-strat-modal, .modal, .watchlist-panel')) return false;
+          const rect = this.chartContainer.getBoundingClientRect();
+          const rawPos = { x: clientX - rect.left, y: clientY - rect.top };
+          const clamped = this._clampToPlotArea(rawPos);
+          let hit = this._hitTestDrawingAtScreenPos(clamped);
+          if (!hit) {
+            const hitGroup = target?.closest?.('.drawing-group');
+            if (hitGroup) {
+              const gid = hitGroup.getAttribute('data-id');
+              hit = this.drawings.find(x => x.id === gid) || null;
+            }
+          }
+          if (hit && hit.locked) {
+            this.pushUndo();
+            hit.locked = false;
+            this.selectedIds.clear();
+            this.selectedIds.add(hit.id);
+            this.selectedHandleIndex = null;
+            this.state = STATE.SELECTED;
+            this.saveDrawings();
+            this.render();
+            return true;
+          }
+          if (!hit && this.selectedIds.size > 0) {
+            let changed = false;
+            this.drawings.forEach(d => {
+              if (this.selectedIds.has(d.id) && !d.locked) {
+                if (!changed) this.pushUndo();
+                d.locked = true;
+                changed = true;
+              }
+            });
+            if (changed) {
+              this.selectedIds.clear();
+              this.selectedHandleIndex = null;
+              this.state = this.activeToolId === 'crosshair' ? STATE.IDLE : STATE.DRAWING;
+              this.saveDrawings();
+              this.render();
+              return true;
+            }
+          }
+          return false;
+        };
+        this.chartContainer.addEventListener('dblclick', (e) => {
+          if (handleDoubleActivate(e.clientX, e.clientY, e.target)) {
+            e.preventDefault();
+            e.stopPropagation();
+          }
+        }, { capture: true });
         this.chartContainer.addEventListener('touchcancel', () => {
           this._touchOwnsGesture = false;
           this._pokeViewportSync(400);
