@@ -16,7 +16,8 @@
     showMtfTunnel: false,
     showPivots: false,
     showCAO: true,
-    showBungee: false,
+    showBungee: true,
+    showSemaphores: true,
     filterColor: '#22c55e',
     filterWidth: 1.5,
     waveColor: '#a855f7',
@@ -237,6 +238,66 @@
     };
   }
 
+  function calcZigZagSemaphores(candles, depth, backstep, color, level, size) {
+    const n = candles.length;
+    const markers = [];
+    if (n < depth * 2 + 1) return markers;
+    const d = Math.max(1, Math.floor(depth));
+    let lastType = 0; // 1 = high, -1 = low
+    let lastIdx = -1;
+    let lastPrice = 0;
+
+    for (let i = d; i < n - d; i++) {
+      let isHigh = true;
+      let isLow = true;
+      const hi = candles[i].high;
+      const lo = candles[i].low;
+      for (let j = i - d; j <= i + d; j++) {
+        if (j === i) continue;
+        if (candles[j].high >= hi) isHigh = false;
+        if (candles[j].low <= lo) isLow = false;
+      }
+      if (isHigh) {
+        if (lastType === 1) {
+          if (hi > lastPrice) {
+            markers.pop();
+            lastIdx = i;
+            lastPrice = hi;
+            markers.push({ time: candles[i].time, position: 'aboveBar', color, shape: 'diamond', size, level, price: hi });
+          }
+        } else if (lastIdx === -1 || (i - lastIdx) >= Math.max(1, backstep || 1)) {
+          lastType = 1;
+          lastIdx = i;
+          lastPrice = hi;
+          markers.push({ time: candles[i].time, position: 'aboveBar', color, shape: 'diamond', size, level, price: hi });
+        }
+      } else if (isLow) {
+        if (lastType === -1) {
+          if (lo < lastPrice) {
+            markers.pop();
+            lastIdx = i;
+            lastPrice = lo;
+            markers.push({ time: candles[i].time, position: 'belowBar', color, shape: 'diamond', size, level, price: lo });
+          }
+        } else if (lastIdx === -1 || (i - lastIdx) >= Math.max(1, backstep || 1)) {
+          lastType = -1;
+          lastIdx = i;
+          lastPrice = lo;
+          markers.push({ time: candles[i].time, position: 'belowBar', color, shape: 'diamond', size, level, price: lo });
+        }
+      }
+    }
+    return markers;
+  }
+
+  function calcSemaphores(candles) {
+    const arr = Array.isArray(candles) ? candles : [];
+    const l1 = calcZigZagSemaphores(arr, 5, 1, '#3b82f6', 1, 1);
+    const l2 = calcZigZagSemaphores(arr, 13, 5, '#ef4444', 2, 2);
+    const l3 = calcZigZagSemaphores(arr, 34, 13, '#eab308', 3, 3);
+    return l1.concat(l2, l3).sort((a, b) => (a.time - b.time) || (a.level - b.level));
+  }
+
   function computeAll(candles, config, timeframe) {
     const cfg = Object.assign({}, DEFAULT_CONFIG, config || {});
     const arr = Array.isArray(candles) ? candles : [];
@@ -258,7 +319,8 @@
       mtfTunnelSlow: cfg.showMtfTunnel ? calcEMA(closes, mtfSlow) : [],
       pivots: cfg.showPivots ? calcClassicPivots(arr, timeframe) : null,
       cao: cfg.showCAO ? calcCAO(arr) : null,
-      bungee: cfg.showBungee ? calcBungee(arr) : null
+      bungee: cfg.showBungee ? calcBungee(arr) : null,
+      semaphores: cfg.showSemaphores ? calcSemaphores(arr) : []
     };
   }
 
@@ -274,6 +336,7 @@
     calcClassicPivots,
     calcCAO,
     calcBungee,
+    calcSemaphores,
     computeAll
   };
 });

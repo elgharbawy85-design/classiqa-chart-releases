@@ -5,7 +5,7 @@
     "version": "1.1.1",
     "date": "Dec. 2026",
     "year": 2026,
-    "commit": "a268be6",
+    "commit": "ca930f3",
     "displayLabel": "Version v1.1.1 • Dec. 2026"
   });
   if (root) root.CQ_APP_VERSION = info;

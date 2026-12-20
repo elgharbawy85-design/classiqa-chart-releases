@@ -2052,6 +2052,10 @@
     }
 
     function countBuiltinInstances(id) {
+      if (id === 'wavyTunnelElite') {
+        const cfg = window.wavyTunnelEliteController?.getConfig?.() || window.wavyTunnelEliteConfig;
+        return (cfg && cfg.enabled) ? 1 : 0;
+      }
       if (window.builtinIndicatorManager && typeof window.builtinIndicatorManager.countByType === 'function') {
         return window.builtinIndicatorManager.countByType(id);
       }
@@ -2059,6 +2063,17 @@
     }
 
     function addBuiltinIndicatorFromSheet(id) {
+      if (id === 'wavyTunnelElite' && window.wavyTunnelEliteController) {
+        const cfg = window.wavyTunnelEliteController.getConfig?.() || {};
+        if (cfg.enabled) {
+          window.wavyTunnelEliteController.setConfig({ enabled: false });
+          showMobileToast('Removed Wavy Tunnel Elite');
+          return null;
+        }
+        const added = window.wavyTunnelEliteController.enable();
+        showMobileToast('Added Wavy Tunnel Elite');
+        return added;
+      }
       if (window.builtinIndicatorManager && typeof window.builtinIndicatorManager.addInstance === 'function') {
         const added = window.builtinIndicatorManager.addInstance(id);
         if (added) {
@@ -2247,6 +2262,13 @@
       if (gear) {
         e.stopPropagation();
         const type = gear.getAttribute('data-ind-gear');
+        if (type === 'wavyTunnelElite') {
+          indCtrl.close();
+          if (window.wavyTunnelEliteController && typeof window.wavyTunnelEliteController.openSettingsModal === 'function') {
+            window.wavyTunnelEliteController.openSettingsModal();
+          }
+          return;
+        }
         let targetId = type;
         if (window.builtinIndicatorManager) {
           const matches = window.builtinIndicatorManager.getByType(type);
@@ -2711,6 +2733,10 @@
     function openIndicatorSettings(target) {
       if (!indSetModal || !target) return;
       if (target.kind === 'builtin') {
+        if (target.id === 'wavyTunnelElite' && window.wavyTunnelEliteController && typeof window.wavyTunnelEliteController.openSettingsModal === 'function') {
+          window.wavyTunnelEliteController.openSettingsModal();
+          return;
+        }
         const inst = window.builtinIndicatorManager ? window.builtinIndicatorManager.resolve(target.id) : null;
         const cfgObj = inst ? inst.config : window.indicatorConfig?.[target.id];
         if (!cfgObj) return;

@@ -15439,6 +15439,32 @@ This software incorporates several parts of tslib (https://github.com/Microsoft/
       }
       ctx.restore();
     }
+
+    // 3. Optional 3-Level Semaphores (visual cycle markers; may repaint on live bar)
+    if (cfg.showSemaphores && Array.isArray(lastResult.semaphores) && lastResult.semaphores.length) {
+      ctx.save();
+      for (const m of lastResult.semaphores) {
+        if (!m || !Number.isFinite(m.price)) continue;
+        const x = ts.timeToCoordinate(m.time);
+        const yRaw = candleSeries.priceToCoordinate(m.price);
+        if (x === null || yRaw === null || x < -20 || x > w + 20) continue;
+        const r = m.level === 3 ? 7 : (m.level === 2 ? 5 : 3.5);
+        const offset = m.level === 3 ? 16 : (m.level === 2 ? 11 : 7);
+        const y = m.position === 'aboveBar' ? yRaw - offset : yRaw + offset;
+        ctx.beginPath();
+        ctx.moveTo(x, y - r);
+        ctx.lineTo(x + r, y);
+        ctx.lineTo(x, y + r);
+        ctx.lineTo(x - r, y);
+        ctx.closePath();
+        ctx.fillStyle = m.color || '#3b82f6';
+        ctx.fill();
+        ctx.strokeStyle = isLightTheme() ? 'rgba(15,23,42,0.7)' : 'rgba(6,19,33,0.85)';
+        ctx.lineWidth = 1;
+        ctx.stroke();
+      }
+      ctx.restore();
+    }
   }
 
   function scheduleDraw() {
@@ -15493,6 +15519,7 @@ This software incorporates several parts of tslib (https://github.com/Microsoft/
           <label style="display:flex;align-items:center;gap:8px;margin:8px 0;font-size:13px;"><input type="checkbox" data-wte-key="showPivots"> Show Classic 7-Point Pivots</label>
           <label style="display:flex;align-items:center;gap:8px;margin:8px 0;font-size:13px;"><input type="checkbox" data-wte-key="showCAO"> Show CAO Sub-Pane</label>
           <label style="display:flex;align-items:center;gap:8px;margin:8px 0;font-size:13px;"><input type="checkbox" data-wte-key="showBungee"> Show Bungee Sub-Pane</label>
+          <label style="display:flex;align-items:center;gap:8px;margin:8px 0;font-size:13px;"><input type="checkbox" data-wte-key="showSemaphores"> <span>Show 3-Level Semaphores <small style="display:block;color:#8AA5BA;font-size:11px;">Visual cycle markers (may repaint on live bar)</small></span></label>
         </div>`;
       modal.querySelector('[data-wte-close]').addEventListener('click', () => { modal.style.display = 'none'; });
       modal.addEventListener('click', (e) => { if (e.target === modal) modal.style.display = 'none'; });

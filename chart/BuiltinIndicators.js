@@ -1797,7 +1797,8 @@
         { key: 'showMtfTunnel', label: 'Show MTF Tunnel (576/676 · 864/1014)', type: 'bool' },
         { key: 'showPivots', label: 'Show Classic 7-Point Pivots', type: 'bool' },
         { key: 'showCAO', label: 'Show CAO Sub-Pane', type: 'bool' },
-        { key: 'showBungee', label: 'Show Bungee Sub-Pane', type: 'bool' }
+        { key: 'showBungee', label: 'Show Bungee Sub-Pane', type: 'bool' },
+        { key: 'showSemaphores', label: 'Show 3-Level Semaphores (visual cycle markers, may repaint on live bar)', type: 'bool' }
       ],
       styleSchema: []
     },
