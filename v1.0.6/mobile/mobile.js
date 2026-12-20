@@ -3913,18 +3913,33 @@
         return typeof res.data === 'string' ? JSON.parse(res.data) : res.data;
       }
 
-      const ctl = new AbortController();
-      const timer = setTimeout(() => ctl.abort(), timeoutMs);
-      try {
-        const res = await fetch(url, { signal: ctl.signal });
-        if (!res.ok) throw new Error('Yahoo Finance returned HTTP ' + res.status);
-        return await res.json();
-      } catch (e) {
-        if (ctl.signal.aborted) throw new Error('no answer within ' + Math.round(timeoutMs / 1000) + ' s');
-        throw e;
-      } finally {
-        clearTimeout(timer);
+      const encodedUrl = encodeURIComponent(url);
+      const candidates = [
+        `https://classiqa-proxy.elgharbawy85.workers.dev/?url=${encodedUrl}`,
+        `https://corsproxy.io/?url=${encodedUrl}`,
+        `https://api.allorigins.win/raw?url=${encodedUrl}`
+      ];
+
+      let lastErr = null;
+      for (const candidateUrl of candidates) {
+        const ctl = new AbortController();
+        const timer = setTimeout(() => ctl.abort(), timeoutMs);
+        try {
+          const res = await fetch(candidateUrl, { signal: ctl.signal });
+          if (!res.ok) {
+            lastErr = new Error('Yahoo Finance returned HTTP ' + res.status);
+            continue;
+          }
+          return await res.json();
+        } catch (e) {
+          lastErr = ctl.signal.aborted
+            ? new Error('no answer within ' + Math.round(timeoutMs / 1000) + ' s')
+            : e;
+        } finally {
+          clearTimeout(timer);
+        }
       }
+      throw lastErr || new Error('All Yahoo Finance proxies failed for ' + url);
     }
 
     async function fetchYahooChartRaw(yahooSymbol, yfInterval, yfRange, timeoutMs = 20000) {
