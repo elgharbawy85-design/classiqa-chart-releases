@@ -1,1 +1,104 @@
-!function(e,t){"object"==typeof module&&module.exports?module.exports=t(require("../ToolRegistry"),require("../DrawingView")):t(e.ToolRegistry,e.DrawingView)}("undefined"!=typeof self?self:this,function(e,t){"use strict";const o={id:"extended_line",category:"lines",label:"Extended Line",icon:'<svg viewBox="0 0 24 24"><path d="M2 19l20-14" stroke="currentColor" stroke-width="2" fill="none"/><circle cx="7" cy="15.5" r="2.5" fill="currentColor"/><circle cx="17" cy="8.5" r="2.5" fill="currentColor"/></svg>',anchorsCount:2,createMode:"clicks",shortcut:"",defaultStyle:{color:"#12D6E8",lineWidth:2,lineStyle:"solid"},settingsSchema:[{key:"color",type:"color",label:"Color",tab:"style"},{key:"lineWidth",type:"number",label:"Line Width",min:1,max:6,tab:"style"},{key:"lineStyle",type:"select",label:"Line Style",options:["solid","dashed","dotted"],tab:"style"}],render(e,t,n,r){if(!t.anchors||t.anchors.length<2)return;const l=n.toScreen(t.anchors[0]),i=n.toScreen(t.anchors[1]);if(!l||!i)return;const s=Object.assign({},o.defaultStyle,t.style),c=s.color||"#12D6E8",a=Number(s.lineWidth)||2,d=n.getBounds(),h=i.x-l.x,y=i.y-l.y;let u=l.x,f=l.y,x=i.x,g=i.y;if(0!==h||0!==y){const e=2*Math.max(d.width,d.height)/Math.hypot(h,y);u=l.x-h*e,f=l.y-y*e,x=l.x+h*e,g=l.y+y*e}e.save(),e.beginPath(),e.moveTo(u,f),e.lineTo(x,g),e.strokeStyle=c,e.lineWidth=r?a+1:a,e.lineCap="round",function(e,t){"dashed"===t?e.setLineDash([6,4]):"dotted"===t?e.setLineDash([2,3]):e.setLineDash([])}(e,s.lineStyle),r&&(e.shadowColor=c,e.shadowBlur=6),e.stroke(),e.restore()},hitTest(e,o,n){if(!e.anchors||e.anchors.length<2)return!1;const r=n.toScreen(e.anchors[0]),l=n.toScreen(e.anchors[1]);return!(!r||!l)&&t.distToLine(o,r,l)<=8},getHandles:(e,t)=>e.anchors?e.anchors.map((e,o)=>{const n=t.toScreen(e);return n?{x:n.x,y:n.y,index:o}:null}).filter(Boolean):[]};return e&&e.register(o),o});
+/**
+ * ClassiQa Chart — Extended Line Tool
+ * Infinite line extending in both directions.
+ */
+(function(root, factory) {
+  if (typeof module === 'object' && module.exports) {
+    module.exports = factory(require('../ToolRegistry'), require('../DrawingView'));
+  } else {
+    factory(root.ToolRegistry, root.DrawingView);
+  }
+})(typeof self !== 'undefined' ? self : this, function(ToolRegistry, DrawingView) {
+  'use strict';
+
+  function applyDash(ctx, style) {
+    if (style === 'dashed') ctx.setLineDash([6, 4]);
+    else if (style === 'dotted') ctx.setLineDash([2, 3]);
+    else ctx.setLineDash([]);
+  }
+
+  const tool = {
+    id: 'extended_line',
+    category: 'lines',
+    label: 'Extended Line',
+    icon: '<svg viewBox="0 0 24 24"><path d="M2 19l20-14" stroke="currentColor" stroke-width="2" fill="none"/><circle cx="7" cy="15.5" r="2.5" fill="currentColor"/><circle cx="17" cy="8.5" r="2.5" fill="currentColor"/></svg>',
+    anchorsCount: 2,
+    createMode: 'clicks',
+    shortcut: '',
+    defaultStyle: {
+      color: '#12D6E8',
+      lineWidth: 2,
+      lineStyle: 'solid'
+    },
+    settingsSchema: [
+      { key: 'color', type: 'color', label: 'Color', tab: 'style' },
+      { key: 'lineWidth', type: 'number', label: 'Line Width', min: 1, max: 6, tab: 'style' },
+      { key: 'lineStyle', type: 'select', label: 'Line Style', options: ['solid', 'dashed', 'dotted'], tab: 'style' }
+    ],
+
+    render(ctx, drawing, view, isSelected) {
+      if (!drawing.anchors || drawing.anchors.length < 2) return;
+      const p1 = view.toScreen(drawing.anchors[0]);
+      const p2 = view.toScreen(drawing.anchors[1]);
+      if (!p1 || !p2) return;
+
+      const style = Object.assign({}, tool.defaultStyle, drawing.style);
+      const strokeColor = style.color || '#12D6E8';
+      const lineWidth = Number(style.lineWidth) || 2;
+      const bounds = view.getBounds();
+
+      const dx = p2.x - p1.x;
+      const dy = p2.y - p1.y;
+
+      let startX = p1.x;
+      let startY = p1.y;
+      let endX = p2.x;
+      let endY = p2.y;
+
+      if (dx !== 0 || dy !== 0) {
+        const factor = Math.max(bounds.width, bounds.height) * 2 / Math.hypot(dx, dy);
+        startX = p1.x - dx * factor;
+        startY = p1.y - dy * factor;
+        endX = p1.x + dx * factor;
+        endY = p1.y + dy * factor;
+      }
+
+      ctx.save();
+      ctx.beginPath();
+      ctx.moveTo(startX, startY);
+      ctx.lineTo(endX, endY);
+      ctx.strokeStyle = strokeColor;
+      ctx.lineWidth = isSelected ? lineWidth + 1 : lineWidth;
+      ctx.lineCap = 'round';
+      applyDash(ctx, style.lineStyle);
+
+      if (isSelected) {
+        ctx.shadowColor = strokeColor;
+        ctx.shadowBlur = 6;
+      }
+      ctx.stroke();
+      ctx.restore();
+    },
+
+    hitTest(drawing, pt, view) {
+      if (!drawing.anchors || drawing.anchors.length < 2) return false;
+      const p1 = view.toScreen(drawing.anchors[0]);
+      const p2 = view.toScreen(drawing.anchors[1]);
+      if (!p1 || !p2) return false;
+      return DrawingView.distToLine(pt, p1, p2) <= 8;
+    },
+
+    getHandles(drawing, view) {
+      if (!drawing.anchors) return [];
+      return drawing.anchors.map((a, i) => {
+        const pt = view.toScreen(a);
+        return pt ? { x: pt.x, y: pt.y, index: i } : null;
+      }).filter(Boolean);
+    }
+  };
+
+  if (ToolRegistry) {
+    ToolRegistry.register(tool);
+  }
+  return tool;
+});

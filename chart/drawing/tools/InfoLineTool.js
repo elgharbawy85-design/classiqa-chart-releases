@@ -1,1 +1,160 @@
-!function(e,t){"object"==typeof module&&module.exports?module.exports=t(require("../ToolRegistry"),require("../DrawingView")):t(e.ToolRegistry,e.DrawingView)}("undefined"!=typeof self?self:this,function(e,t){"use strict";const o={id:"info_line",category:"lines",label:"Info Line",icon:'<svg viewBox="0 0 24 24"><path d="M4 18l16-12" stroke="currentColor" stroke-width="2" fill="none"/><circle cx="4" cy="18" r="2.5" fill="currentColor"/><circle cx="20" cy="6" r="2.5" fill="currentColor"/><circle cx="12" cy="12" r="3" fill="var(--cyan,#12D6E8)"/></svg>',anchorsCount:2,createMode:"clicks",shortcut:"",defaultStyle:{color:"#12D6E8",lineWidth:2,lineStyle:"solid",showPriceChange:!0,showPercent:!0,showBars:!0,showTime:!0,showAngle:!0},settingsSchema:[{key:"color",type:"color",label:"Color",tab:"style"},{key:"lineWidth",type:"number",label:"Line Width",min:1,max:6,tab:"style"},{key:"showPriceChange",type:"boolean",label:"Show Price Change",tab:"style"},{key:"showPercent",type:"boolean",label:"Show Percent",tab:"style"},{key:"showBars",type:"boolean",label:"Show Bars",tab:"style"},{key:"showTime",type:"boolean",label:"Show Time",tab:"style"},{key:"showAngle",type:"boolean",label:"Show Angle",tab:"style"}],render(e,t,n,r){if(!t.anchors||t.anchors.length<2)return;const l=t.anchors[0],s=t.anchors[1],i=n.toScreen(l),a=n.toScreen(s);if(!i||!a)return;const c=Object.assign({},o.defaultStyle,t.style),h=c.color||"#12D6E8",y=Number(c.lineWidth)||2;e.save(),e.beginPath(),e.moveTo(i.x,i.y),e.lineTo(a.x,a.y),e.strokeStyle=h,e.lineWidth=r?y+1:y,r&&(e.shadowColor=h,e.shadowBlur=6),e.stroke();const u=s.price-l.price,d=0!==l.price?u/l.price*100:0,f=s.time-l.time,g=n.getCandles();let b=0;if(g&&g.length>1){const e=(g[g.length-1].time-g[0].time)/(g.length-1);b=Math.round(f/(e||60))}const w=a.x-i.x,x=a.y-i.y,m=(180*-Math.atan2(x,w)/Math.PI).toFixed(1),p=[];if(c.showPriceChange&&p.push((u>=0?"+":"")+u.toFixed(2)),c.showPercent&&p.push((d>=0?"+":"")+d.toFixed(2)+"%"),c.showBars&&p.push(`${Math.abs(b)} bars`),c.showTime&&p.push(function(e){const t=Math.abs(e),o=Math.floor(t/86400),n=Math.floor(t%86400/3600),r=Math.floor(t%3600/60);return o>0?`${o}d ${n}h`:n>0?`${n}h ${r}m`:`${r}m`}(f)),c.showAngle&&p.push(`${m}°`),p.length>0){const t=p.join(" · ");e.font="600 11px sans-serif";const o=e.measureText(t).width,n=(i.x+a.x)/2,r=(i.y+a.y)/2-16;e.shadowBlur=0,e.fillStyle="rgba(6, 19, 33, 0.9)",e.strokeStyle=h,e.lineWidth=1,e.beginPath(),e.roundRect?e.roundRect(n-o/2-8,r-10,o+16,20,4):e.rect(n-o/2-8,r-10,o+16,20),e.fill(),e.stroke(),e.fillStyle=u>=0?"#08D7B0":"#FF5268",e.textAlign="center",e.textBaseline="middle",e.fillText(t,n,r)}e.restore()},hitTest(e,o,n){if(!e.anchors||e.anchors.length<2)return!1;const r=n.toScreen(e.anchors[0]),l=n.toScreen(e.anchors[1]);return!(!r||!l)&&t.distToSegment(o,r,l)<=8},getHandles:(e,t)=>e.anchors?e.anchors.map((e,o)=>{const n=t.toScreen(e);return n?{x:n.x,y:n.y,index:o}:null}).filter(Boolean):[]};return e&&e.register(o),o});
+/**
+ * ClassiQa Chart — Info Line Tool
+ * Displays price delta, %, bar count, time duration, and angle.
+ */
+(function(root, factory) {
+  if (typeof module === 'object' && module.exports) {
+    module.exports = factory(require('../ToolRegistry'), require('../DrawingView'));
+  } else {
+    factory(root.ToolRegistry, root.DrawingView);
+  }
+})(typeof self !== 'undefined' ? self : this, function(ToolRegistry, DrawingView) {
+  'use strict';
+
+  function formatDuration(seconds) {
+    const s = Math.abs(seconds);
+    const days = Math.floor(s / 86400);
+    const hours = Math.floor((s % 86400) / 3600);
+    const mins = Math.floor((s % 3600) / 60);
+    if (days > 0) return `${days}d ${hours}h`;
+    if (hours > 0) return `${hours}h ${mins}m`;
+    return `${mins}m`;
+  }
+
+  const tool = {
+    id: 'info_line',
+    category: 'lines',
+    label: 'Info Line',
+    icon: '<svg viewBox="0 0 24 24"><path d="M4 18l16-12" stroke="currentColor" stroke-width="2" fill="none"/><circle cx="4" cy="18" r="2.5" fill="currentColor"/><circle cx="20" cy="6" r="2.5" fill="currentColor"/><circle cx="12" cy="12" r="3" fill="var(--cyan,#12D6E8)"/></svg>',
+    anchorsCount: 2,
+    createMode: 'clicks',
+    shortcut: '',
+    defaultStyle: {
+      color: '#12D6E8',
+      lineWidth: 2,
+      lineStyle: 'solid',
+      showPriceChange: true,
+      showPercent: true,
+      showBars: true,
+      showTime: true,
+      showAngle: true
+    },
+    settingsSchema: [
+      { key: 'color', type: 'color', label: 'Color', tab: 'style' },
+      { key: 'lineWidth', type: 'number', label: 'Line Width', min: 1, max: 6, tab: 'style' },
+      { key: 'showPriceChange', type: 'boolean', label: 'Show Price Change', tab: 'style' },
+      { key: 'showPercent', type: 'boolean', label: 'Show Percent', tab: 'style' },
+      { key: 'showBars', type: 'boolean', label: 'Show Bars', tab: 'style' },
+      { key: 'showTime', type: 'boolean', label: 'Show Time', tab: 'style' },
+      { key: 'showAngle', type: 'boolean', label: 'Show Angle', tab: 'style' }
+    ],
+
+    render(ctx, drawing, view, isSelected) {
+      if (!drawing.anchors || drawing.anchors.length < 2) return;
+      const a1 = drawing.anchors[0];
+      const a2 = drawing.anchors[1];
+      const p1 = view.toScreen(a1);
+      const p2 = view.toScreen(a2);
+      if (!p1 || !p2) return;
+
+      const style = Object.assign({}, tool.defaultStyle, drawing.style);
+      const strokeColor = style.color || '#12D6E8';
+      const lineWidth = Number(style.lineWidth) || 2;
+
+      ctx.save();
+
+      // 1. Line
+      ctx.beginPath();
+      ctx.moveTo(p1.x, p1.y);
+      ctx.lineTo(p2.x, p2.y);
+      ctx.strokeStyle = strokeColor;
+      ctx.lineWidth = isSelected ? lineWidth + 1 : lineWidth;
+      if (isSelected) {
+        ctx.shadowColor = strokeColor;
+        ctx.shadowBlur = 6;
+      }
+      ctx.stroke();
+
+      // 2. Info Badge Calculations
+      const dPrice = a2.price - a1.price;
+      const pct = a1.price !== 0 ? (dPrice / a1.price) * 100 : 0;
+      const dTime = a2.time - a1.time;
+
+      // Estimate bar count from time and candles
+      const candles = view.getCandles();
+      let barCount = 0;
+      if (candles && candles.length > 1) {
+        const dt = (candles[candles.length - 1].time - candles[0].time) / (candles.length - 1);
+        barCount = Math.round(dTime / (dt || 60));
+      }
+
+      const dx = p2.x - p1.x;
+      const dy = p2.y - p1.y;
+      const angleDeg = (-Math.atan2(dy, dx) * 180 / Math.PI).toFixed(1);
+
+      const parts = [];
+      if (style.showPriceChange) {
+        parts.push((dPrice >= 0 ? '+' : '') + dPrice.toFixed(2));
+      }
+      if (style.showPercent) {
+        parts.push((pct >= 0 ? '+' : '') + pct.toFixed(2) + '%');
+      }
+      if (style.showBars) {
+        parts.push(`${Math.abs(barCount)} bars`);
+      }
+      if (style.showTime) {
+        parts.push(formatDuration(dTime));
+      }
+      if (style.showAngle) {
+        parts.push(`${angleDeg}°`);
+      }
+
+      if (parts.length > 0) {
+        const text = parts.join(' · ');
+        ctx.font = '600 11px sans-serif';
+        const textWidth = ctx.measureText(text).width;
+        const midX = (p1.x + p2.x) / 2;
+        const midY = (p1.y + p2.y) / 2 - 16;
+
+        ctx.shadowBlur = 0;
+        ctx.fillStyle = 'rgba(6, 19, 33, 0.9)';
+        ctx.strokeStyle = strokeColor;
+        ctx.lineWidth = 1;
+
+        ctx.beginPath();
+        ctx.roundRect ? ctx.roundRect(midX - textWidth / 2 - 8, midY - 10, textWidth + 16, 20, 4)
+                      : ctx.rect(midX - textWidth / 2 - 8, midY - 10, textWidth + 16, 20);
+        ctx.fill();
+        ctx.stroke();
+
+        ctx.fillStyle = dPrice >= 0 ? '#08D7B0' : '#FF5268';
+        ctx.textAlign = 'center';
+        ctx.textBaseline = 'middle';
+        ctx.fillText(text, midX, midY);
+      }
+
+      ctx.restore();
+    },
+
+    hitTest(drawing, pt, view) {
+      if (!drawing.anchors || drawing.anchors.length < 2) return false;
+      const p1 = view.toScreen(drawing.anchors[0]);
+      const p2 = view.toScreen(drawing.anchors[1]);
+      if (!p1 || !p2) return false;
+      return DrawingView.distToSegment(pt, p1, p2) <= 8;
+    },
+
+    getHandles(drawing, view) {
+      if (!drawing.anchors) return [];
+      return drawing.anchors.map((a, i) => {
+        const pt = view.toScreen(a);
+        return pt ? { x: pt.x, y: pt.y, index: i } : null;
+      }).filter(Boolean);
+    }
+  };
+
+  if (ToolRegistry) {
+    ToolRegistry.register(tool);
+  }
+  return tool;
+});

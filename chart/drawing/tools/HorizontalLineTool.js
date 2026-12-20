@@ -1,1 +1,107 @@
-!function(e,t){"object"==typeof module&&module.exports?module.exports=t(require("../ToolRegistry"),require("../DrawingView")):t(e.ToolRegistry,e.DrawingView)}("undefined"!=typeof self?self:this,function(e,t){"use strict";const o={id:"horizontal_line",category:"lines",label:"Horizontal Line",icon:'<svg viewBox="0 0 24 24"><path d="M2 12h20" stroke="currentColor" stroke-width="2" fill="none"/><circle cx="12" cy="12" r="2.5" fill="currentColor"/></svg>',anchorsCount:1,createMode:"clicks",shortcut:"Alt+H",defaultStyle:{color:"#12D6E8",lineWidth:2,lineStyle:"solid",showPriceLabel:!0},settingsSchema:[{key:"color",type:"color",label:"Color",tab:"style"},{key:"lineWidth",type:"number",label:"Line Width",min:1,max:6,tab:"style"},{key:"lineStyle",type:"select",label:"Line Style",options:["solid","dashed","dotted"],tab:"style"},{key:"showPriceLabel",type:"boolean",label:"Show Price Label",tab:"style"}],render(e,t,i,n){if(!t.anchors||!t.anchors.length)return;const l=t.anchors[0],r=i.priceToY(l.price);if(null===r)return;const s=Object.assign({},o.defaultStyle,t.style),c=s.color||"#12D6E8",a=Number(s.lineWidth)||2,d=i.getBounds();if(e.save(),e.beginPath(),e.moveTo(0,r),e.lineTo(d.width,r),e.strokeStyle=c,e.lineWidth=n?a+1:a,function(e,t){"dashed"===t?e.setLineDash([6,4]):"dotted"===t?e.setLineDash([2,3]):e.setLineDash([])}(e,s.lineStyle),!n||"undefined"!=typeof window&&window.innerWidth<768||(e.shadowColor=c,e.shadowBlur=6),e.stroke(),!1!==s.showPriceLabel){const t=Number(l.price).toFixed(2);e.font="bold 10px sans-serif";const o=e.measureText(t).width,i=d.width-o-12;e.shadowBlur=0,e.fillStyle=c,e.fillRect(i,r-9,o+10,18),e.fillStyle="#040D18",e.textAlign="center",e.textBaseline="middle",e.fillText(t,i+(o+10)/2,r)}e.restore()},hitTest(e,t,o){if(!e.anchors||!e.anchors.length)return!1;const i=o.priceToY(e.anchors[0].price);if(null===i)return!1;const n="undefined"!=typeof window&&window.innerWidth<768?20:8;return Math.abs(t.y-i)<=n},getHandles(e,t){if(!e.anchors||!e.anchors.length)return[];const o=t.priceToY(e.anchors[0].price);if(null===o)return[];return[{x:t.timeToX(e.anchors[0].time)||t.getBounds().width/2,y:o,index:0}]}};return e&&e.register(o),o});
+/**
+ * ClassiQa Chart — Horizontal Line Tool (Alt+H)
+ * Infinite horizontal line at specified price with price pill.
+ */
+(function(root, factory) {
+  if (typeof module === 'object' && module.exports) {
+    module.exports = factory(require('../ToolRegistry'), require('../DrawingView'));
+  } else {
+    factory(root.ToolRegistry, root.DrawingView);
+  }
+})(typeof self !== 'undefined' ? self : this, function(ToolRegistry, DrawingView) {
+  'use strict';
+
+  function applyDash(ctx, style) {
+    if (style === 'dashed') ctx.setLineDash([6, 4]);
+    else if (style === 'dotted') ctx.setLineDash([2, 3]);
+    else ctx.setLineDash([]);
+  }
+
+  const tool = {
+    id: 'horizontal_line',
+    category: 'lines',
+    label: 'Horizontal Line',
+    icon: '<svg viewBox="0 0 24 24"><path d="M2 12h20" stroke="currentColor" stroke-width="2" fill="none"/><circle cx="12" cy="12" r="2.5" fill="currentColor"/></svg>',
+    anchorsCount: 1,
+    createMode: 'clicks',
+    shortcut: 'Alt+H',
+    defaultStyle: {
+      color: '#12D6E8',
+      lineWidth: 2,
+      lineStyle: 'solid',
+      showPriceLabel: true
+    },
+    settingsSchema: [
+      { key: 'color', type: 'color', label: 'Color', tab: 'style' },
+      { key: 'lineWidth', type: 'number', label: 'Line Width', min: 1, max: 6, tab: 'style' },
+      { key: 'lineStyle', type: 'select', label: 'Line Style', options: ['solid', 'dashed', 'dotted'], tab: 'style' },
+      { key: 'showPriceLabel', type: 'boolean', label: 'Show Price Label', tab: 'style' }
+    ],
+
+    render(ctx, drawing, view, isSelected) {
+      if (!drawing.anchors || !drawing.anchors.length) return;
+      const anchor = drawing.anchors[0];
+      const y = view.priceToY(anchor.price);
+      if (y === null) return;
+
+      const style = Object.assign({}, tool.defaultStyle, drawing.style);
+      const strokeColor = style.color || '#12D6E8';
+      const lineWidth = Number(style.lineWidth) || 2;
+      const bounds = view.getBounds();
+
+      ctx.save();
+      ctx.beginPath();
+      ctx.moveTo(0, y);
+      ctx.lineTo(bounds.width, y);
+      ctx.strokeStyle = strokeColor;
+      ctx.lineWidth = isSelected ? lineWidth + 1 : lineWidth;
+      applyDash(ctx, style.lineStyle);
+
+      if (isSelected && !(typeof window !== 'undefined' && window.innerWidth < 768)) {
+        ctx.shadowColor = strokeColor;
+        ctx.shadowBlur = 6;
+      }
+      ctx.stroke();
+
+      // Right axis price badge
+      if (style.showPriceLabel !== false) {
+        const text = Number(anchor.price).toFixed(2);
+        ctx.font = 'bold 10px sans-serif';
+        const tw = ctx.measureText(text).width;
+        const bx = bounds.width - tw - 12;
+
+        ctx.shadowBlur = 0;
+        ctx.fillStyle = strokeColor;
+        ctx.fillRect(bx, y - 9, tw + 10, 18);
+
+        ctx.fillStyle = '#040D18';
+        ctx.textAlign = 'center';
+        ctx.textBaseline = 'middle';
+        ctx.fillText(text, bx + (tw + 10) / 2, y);
+      }
+
+      ctx.restore();
+    },
+
+    hitTest(drawing, pt, view) {
+      if (!drawing.anchors || !drawing.anchors.length) return false;
+      const y = view.priceToY(drawing.anchors[0].price);
+      if (y === null) return false;
+      const tol = (typeof window !== 'undefined' && window.innerWidth < 768) ? 20 : 8;
+      return Math.abs(pt.y - y) <= tol;
+    },
+
+    getHandles(drawing, view) {
+      if (!drawing.anchors || !drawing.anchors.length) return [];
+      const y = view.priceToY(drawing.anchors[0].price);
+      if (y === null) return [];
+      const x = view.timeToX(drawing.anchors[0].time) || (view.getBounds().width / 2);
+      return [{ x, y, index: 0 }];
+    }
+  };
+
+  if (ToolRegistry) {
+    ToolRegistry.register(tool);
+  }
+  return tool;
+});

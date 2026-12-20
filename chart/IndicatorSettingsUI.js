@@ -1,1 +1,950 @@
-!function(e){"use strict";const t=[["#ffffff","#d1d4dc","#b2b5be","#9598a1","#787b86","#5d606b","#434651","#2a2e39","#131722","#000000"],["#f23645","#ff9800","#ffeb3b","#4caf50","#089981","#00bcd4","#2962ff","#673ab7","#9c27b0","#e91e63"],["#fccbcd","#ffe0b2","#fff9c4","#c8e6c9","#ace5dc","#b2ebf2","#bbd9fb","#d1c4e9","#e1bee7","#f8bbd0"],["#faa1a4","#ffcc80","#fff59d","#a5d6a7","#70ccbd","#80deea","#90bff9","#b39ddb","#ce93d8","#f48fb1"],["#f77c80","#ffb74d","#fff176","#81c784","#42bda8","#4dd0e1","#5b9cf6","#9575cd","#ba68c8","#f06292"],["#f7525f","#ffa726","#ffee58","#66bb6a","#22ab94","#26c6da","#3179f5","#7e57c2","#ab47bc","#ec407a"],["#b22833","#f57c00","#fbc02d","#388e3c","#066654","#0097a7","#1848cc","#512da8","#7b1fa2","#c2185b"],["#801922","#e65100","#f57f17","#1b5e20","#054035","#006064","#0c3299","#311b92","#4a148c","#880e4f"]],n=[{id:"line",label:"Line",svg:'<svg viewBox="0 0 24 18" aria-hidden="true"><path d="M2 13L8 7L14 11L22 4" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>'},{id:"line_breaks",label:"Line with breaks",svg:'<svg viewBox="0 0 24 18" aria-hidden="true"><path d="M2 13L8 7M14 11L22 4" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/><line x1="11" y1="2" x2="11" y2="16" stroke="currentColor" stroke-width="1.2" stroke-dasharray="2.5 2.5"/></svg>'},{id:"step_line",label:"Step line",svg:'<svg viewBox="0 0 24 18" aria-hidden="true"><path d="M2 13H7V6H12V13H17V5H22" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="miter"/></svg>'},{id:"step_line_breaks",label:"Step line with breaks",svg:'<svg viewBox="0 0 24 18" aria-hidden="true"><path d="M2 13H7V6H9M14 13H17V5H22" fill="none" stroke="currentColor" stroke-width="1.7"/><line x1="11.5" y1="2" x2="11.5" y2="16" stroke="currentColor" stroke-width="1.2" stroke-dasharray="2.5 2.5"/></svg>'},{id:"step_line_diamonds",label:"Step line with diamonds",svg:'<svg viewBox="0 0 24 18" aria-hidden="true"><path d="M3 13H8V6H16V12H21" fill="none" stroke="currentColor" stroke-width="1.5"/><polygon points="8,3.5 10.5,6 8,8.5 5.5,6" fill="currentColor"/><polygon points="16,9.5 18.5,12 16,14.5 13.5,12" fill="currentColor"/></svg>'},{id:"histogram",label:"Histogram",svg:'<svg viewBox="0 0 24 18" aria-hidden="true"><line x1="3" y1="15" x2="3" y2="9" stroke="currentColor" stroke-width="1.8"/><line x1="7" y1="15" x2="7" y2="5" stroke="currentColor" stroke-width="1.8"/><line x1="11" y1="15" x2="11" y2="10" stroke="currentColor" stroke-width="1.8"/><line x1="15" y1="15" x2="15" y2="3" stroke="currentColor" stroke-width="1.8"/><line x1="19" y1="15" x2="19" y2="7" stroke="currentColor" stroke-width="1.8"/></svg>'},{id:"cross",label:"Cross",svg:'<svg viewBox="0 0 24 18" aria-hidden="true"><path d="M6 10V16M3 13H9M13 3V9M10 6H16M18 9V15M15 12H21" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>'},{id:"area",label:"Area",svg:'<svg viewBox="0 0 24 18" aria-hidden="true"><path d="M2 14L8 7L14 10L22 4V15H2Z" fill="currentColor" fill-opacity="0.22"/><path d="M2 14L8 7L14 10L22 4V15H2Z" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/></svg>'},{id:"area_breaks",label:"Area with breaks",svg:'<svg viewBox="0 0 24 18" aria-hidden="true"><path d="M2 14L8 7V15H2Z" fill="currentColor" fill-opacity="0.2"/><path d="M14 10L22 4V15H14Z" fill="currentColor" fill-opacity="0.2"/><path d="M2 14L8 7M14 10L22 4" fill="none" stroke="currentColor" stroke-width="1.5"/><line x1="11" y1="2" x2="11" y2="16" stroke="currentColor" stroke-width="1.2" stroke-dasharray="2.5 2.5"/></svg>'},{id:"columns",label:"Columns",svg:'<svg viewBox="0 0 24 18" aria-hidden="true"><rect x="3" y="8" width="4" height="7" fill="none" stroke="currentColor" stroke-width="1.5"/><rect x="10" y="3" width="4" height="12" fill="none" stroke="currentColor" stroke-width="1.5"/><rect x="17" y="10" width="4" height="5" fill="none" stroke="currentColor" stroke-width="1.5"/></svg>'},{id:"circles",label:"Circles",svg:'<svg viewBox="0 0 24 18" aria-hidden="true"><circle cx="6" cy="12" r="2.2" fill="none" stroke="currentColor" stroke-width="1.6"/><circle cx="12" cy="6" r="2.2" fill="none" stroke="currentColor" stroke-width="1.6"/><circle cx="18" cy="11" r="2.2" fill="none" stroke="currentColor" stroke-width="1.6"/></svg>'}];function i(e){return n.find(t=>t.id===e)||n[0]}function o(e){return String(e??"").replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;")}function l(e,t="#2962ff"){if("string"!=typeof e)return t;const n=e.trim();if(/^#[0-9a-f]{6}$/i.test(n))return n.toLowerCase();let i=/^#([0-9a-f]{3})$/i.exec(n);if(i)return("#"+i[1][0]+i[1][0]+i[1][1]+i[1][1]+i[1][2]+i[1][2]).toLowerCase();if(i=/^rgba?\(\s*(\d+(?:\.\d+)?)\s*,\s*(\d+(?:\.\d+)?)\s*,\s*(\d+(?:\.\d+)?)/i.exec(n),i){const e=e=>Math.max(0,Math.min(255,Math.round(Number(e)))).toString(16).padStart(2,"0");return`#${e(i[1])}${e(i[2])}${e(i[3])}`}return t}function a(e,t){const n=l(e,"#2962ff");return`rgba(${parseInt(n.slice(1,3),16)}, ${parseInt(n.slice(3,5),16)}, ${parseInt(n.slice(5,7),16)}, ${Math.max(0,Math.min(1,(Number(t)||0)/100))})`}let s=null,c=null,r=[];function d(){for(s&&s.parentNode&&s.parentNode.removeChild(s),c&&c.classList.remove("is-popover-open"),s=null,c=null;r.length;){const e=r.pop();try{e()}catch(e){}}}function p(e,t){const n=window.innerWidth||360,i=window.innerHeight||800,o=t.getBoundingClientRect(),l=e.offsetWidth||260,a=e.offsetHeight||280;let s=o.right-l;s<8&&(s=Math.max(8,o.left)),s+l>n-8&&(s=Math.max(8,n-l-8));let c=o.bottom+6;if(c+a>i-8){const e=o.top-a-6;c=e>=8?e:Math.max(8,i-a-8)}e.style.left=Math.round(s)+"px",e.style.top=Math.round(c)+"px"}function u(e,t){const n=n=>{e.contains(n.target)||t.contains(n.target)||d()},i=e=>{"Escape"===e.key&&d()},o=setTimeout(()=>{document.addEventListener("pointerdown",n,!0),document.addEventListener("keydown",i,!0)},0);r.push(()=>{clearTimeout(o),document.removeEventListener("pointerdown",n,!0),document.removeEventListener("keydown",i,!0)})}function h(e,t,n){const i=Math.max(1,Math.min(4,Number(t)||2)),l="dashed"===n?'stroke-dasharray="5 3"':"dotted"===n?'stroke-dasharray="1.8 2.6" stroke-linecap="round"':"";return`<svg viewBox="0 0 36 12" aria-hidden="true"><line x1="2" y1="6" x2="34" y2="6" stroke="${o(e)}" stroke-width="${i}" ${l}/></svg>`}function y(e,n){const i=c===e&&s;if(d(),i)return;const a=!1!==n.showThickness,r=!1!==n.showLineStyle;let h=l(n.color,"#f23645"),y=Math.max(0,Math.min(100,parseInt(n.opacity??100,10)||0)),b=Math.max(1,Math.min(4,parseInt(n.thickness??2,10)||2)),v=n.lineStyle||"solid";const m=document.createElement("div");m.className="cq-tv-popover cq-color-popover",m.setAttribute("role","dialog"),m.setAttribute("aria-label","Color and line style");const f=t.map(e=>e.map(e=>`<button type="button" class="cq-color-cell${e===h?" is-selected":""}" data-color="${e}" style="background:${e}" aria-label="Color ${e}"></button>`).join("")).join(""),g=a?`\n      <div class="cq-pop-section">\n        <div class="cq-pop-label">Thickness</div>\n        <div class="cq-seg-group cq-thick-group">\n          ${[1,2,3,4].map(e=>`\n            <button type="button" class="cq-seg-btn${b===e?" is-active":""}" data-thickness="${e}" aria-label="Thickness ${e}px">\n              <span class="cq-thick-bar" style="height:${e}px"></span>\n            </button>`).join("")}\n        </div>\n      </div>`:"",k=r?`\n      <div class="cq-pop-section">\n        <div class="cq-pop-label">Line style</div>\n        <div class="cq-seg-group cq-style-group">\n          <button type="button" class="cq-seg-btn${"solid"===v?" is-active":""}" data-line-style="solid" aria-label="Solid line">\n            <svg viewBox="0 0 36 12" aria-hidden="true"><line x1="4" y1="6" x2="32" y2="6" stroke="currentColor" stroke-width="1.8"/></svg>\n          </button>\n          <button type="button" class="cq-seg-btn${"dashed"===v?" is-active":""}" data-line-style="dashed" aria-label="Dashed line">\n            <svg viewBox="0 0 36 12" aria-hidden="true"><line x1="4" y1="6" x2="32" y2="6" stroke="currentColor" stroke-width="1.8" stroke-dasharray="4 3"/></svg>\n          </button>\n          <button type="button" class="cq-seg-btn${"dotted"===v?" is-active":""}" data-line-style="dotted" aria-label="Dotted line">\n            <svg viewBox="0 0 36 12" aria-hidden="true"><line x1="4" y1="6" x2="32" y2="6" stroke="currentColor" stroke-width="1.8" stroke-dasharray="1.6 3" stroke-linecap="round"/></svg>\n          </button>\n        </div>\n      </div>`:"";m.innerHTML=`\n      <div class="cq-color-grid">${f}</div>\n      <div class="cq-pop-divider"></div>\n      <div class="cq-custom-color-row">\n        <label class="cq-custom-color-btn" title="Custom color" aria-label="Custom color">\n          <span>+</span>\n          <input type="color" class="cq-custom-color-input" data-custom-color-input value="${o(h)}" />\n        </label>\n      </div>\n      <div class="cq-pop-section">\n        <div class="cq-pop-label">Opacity</div>\n        <div class="cq-opacity-row">\n          <div class="cq-opacity-track">\n            <div class="cq-opacity-grad" style="background:linear-gradient(to right, rgba(0,0,0,0), ${o(h)})"></div>\n            <input type="range" class="cq-opacity-slider" data-opacity-slider min="0" max="100" step="1" value="${y}" aria-label="Opacity" />\n          </div>\n          <span class="cq-opacity-val" data-opacity-val>${y}%</span>\n        </div>\n      </div>\n      ${g}\n      ${k}\n    `,document.body.appendChild(m),s=m,c=e,e.classList.add("is-popover-open"),p(m,e),u(m,e);const w=m.querySelector(".cq-opacity-grad"),q=e=>{h=l(e,h),m.querySelectorAll(".cq-color-cell").forEach(e=>{e.classList.toggle("is-selected",e.dataset.color===h)});const t=m.querySelector(".cq-custom-color-input");t&&(t.value=h),w&&(w.style.background=`linear-gradient(to right, rgba(0,0,0,0), ${h})`),n.onColor?.(h)};m.querySelectorAll(".cq-color-cell").forEach(e=>{e.addEventListener("click",()=>q(e.dataset.color))});const $=m.querySelector(".cq-custom-color-input");$&&($.addEventListener("input",e=>q(e.target.value)),$.addEventListener("change",e=>q(e.target.value)));const L=m.querySelector(".cq-opacity-slider"),x=m.querySelector("[data-opacity-val]");if(L){const e=e=>{y=Math.max(0,Math.min(100,parseInt(e.target.value,10)||0)),x&&(x.textContent=`${y}%`),n.onOpacity?.(y)};L.addEventListener("input",e),L.addEventListener("change",e)}m.querySelectorAll("[data-thickness]").forEach(e=>{e.addEventListener("click",()=>{b=parseInt(e.dataset.thickness,10)||1,m.querySelectorAll("[data-thickness]").forEach(t=>t.classList.toggle("is-active",t===e)),n.onThickness?.(b)})}),m.querySelectorAll("[data-line-style]").forEach(e=>{e.addEventListener("click",()=>{v=e.dataset.lineStyle||"solid",m.querySelectorAll("[data-line-style]").forEach(t=>t.classList.toggle("is-active",t===e)),n.onLineStyle?.(v)})})}function b(e,t){const i=c===e&&s;if(d(),i)return;let l=t.plotType||"line",a=Boolean(t.priceLineVisible);const r=document.createElement("div");r.className="cq-tv-popover cq-plottype-popover",r.setAttribute("role","dialog"),r.setAttribute("aria-label","Plot type and price line");const h=n.map(e=>`\n      <button type="button" class="cq-plottype-item${e.id===l?" is-active":""}" data-plot-type="${e.id}">\n        <span class="cq-plottype-ico">${e.svg}</span>\n        <span class="cq-plottype-lbl">${o(e.label)}</span>\n      </button>\n    `).join("");r.innerHTML=`\n      <div class="cq-priceline-row">\n        <span class="cq-priceline-lbl">Price line</span>\n        <button type="button" role="switch" aria-checked="${a?"true":"false"}" class="cq-tv-switch${a?" is-on":""}" data-price-line-toggle aria-label="Price line">\n          <span class="cq-tv-switch-thumb"></span>\n        </button>\n      </div>\n      <div class="cq-pop-divider"></div>\n      <div class="cq-plottype-list">${h}</div>\n    `,document.body.appendChild(r),s=r,c=e,e.classList.add("is-popover-open"),p(r,e),u(r,e);const y=r.querySelector("[data-price-line-toggle]");y&&y.addEventListener("click",()=>{a=!a,y.classList.toggle("is-on",a),y.setAttribute("aria-checked",a?"true":"false"),t.onPriceLine?.(a)}),r.querySelectorAll("[data-plot-type]").forEach(e=>{e.addEventListener("click",()=>{l=e.dataset.plotType||"line",r.querySelectorAll("[data-plot-type]").forEach(t=>t.classList.toggle("is-active",t===e)),t.onPlotType?.(l),d()})})}function v(e,t){const n=c===e&&s;if(d(),n||!t)return;const i=document.createElement("div");i.className="cq-tv-popover cq-tooltip-popover",i.setAttribute("role","tooltip"),i.textContent=t,document.body.appendChild(i),s=i,c=e,e.classList.add("is-popover-open"),p(i,e),u(i,e)}function m(e,t){if(!e)return!1;const n=String(t.smoothingType||"none").toLowerCase();switch(e){case"smoothingNone":return"none"===n;case"notSmaBb":return"sma_bb"!==n;case"hasSmoothing":return"none"!==n;case"isSmaBb":return"sma_bb"===n;default:return!1}}e.ClassiQaIndicatorSettingsUI={TV_COLOR_PALETTE:t,PLOT_TYPE_DEFS:n,IndicatorPlotPrimitive:class{constructor(){this._chart=null,this._series=null,this._request=null,this._mode=null,this._color="#FFB547",this._lineWidth=2,this._points=[],this._visible=!0,this._basePrice=null;const e=this;this._view={zOrder:()=>"top",renderer:()=>({draw:t=>{e._chart&&e._series&&e._visible&&e._mode&&e._points.length&&t.useMediaCoordinateSpace(t=>e._draw(t.context,t.mediaSize))}})}}attached(e){this._chart=e.chart,this._series=e.series,this._request=e.requestUpdate}detached(){this._chart=null,this._series=null,this._request=null}updateAllViews(){}paneViews(){return this._visible&&this._mode&&this._points.length?[this._view]:[]}setConfig(e){const t=e||{};void 0!==t.mode&&(this._mode=t.mode),void 0!==t.color&&(this._color=t.color),void 0!==t.lineWidth&&(this._lineWidth=Math.max(1,Number(t.lineWidth)||2)),void 0!==t.points&&(this._points=Array.isArray(t.points)?t.points:[]),void 0!==t.visible&&(this._visible=Boolean(t.visible)),void 0!==t.basePrice&&(this._basePrice=t.basePrice),this.redraw()}getState(){return{mode:this._mode,color:this._color,lineWidth:this._lineWidth,visible:this._visible,pointCount:this._points.length}}redraw(){if(this._request)try{this._request()}catch(e){}}_draw(e,t){const n=this._chart.timeScale(),i=this._series,o=this._points,l=this._mode,a=this._color||"#FFB547",s=Math.max(1,this._lineWidth||2);let c=t.height;if("histogram"===l&&null!==this._basePrice&&void 0!==this._basePrice){const e=i.priceToCoordinate(this._basePrice);null!==e&&Number.isFinite(e)&&(c=e)}if(e.save(),e.fillStyle=a,e.strokeStyle=a,"cross"===l){e.lineWidth=Math.max(1.4,.85*s),e.lineCap="round";const l=Math.max(3.5,s+2);e.beginPath();for(let a=0;a<o.length;a++){const s=o[a];if(!s||void 0===s.value||null===s.value||!Number.isFinite(s.value))continue;const c=n.timeToCoordinate(s.time);if(null===c||c<-20||c>t.width+20)continue;const r=i.priceToCoordinate(s.value);null!==r&&Number.isFinite(r)&&(e.moveTo(c-l,r),e.lineTo(c+l,r),e.moveTo(c,r-l),e.lineTo(c,r+l))}e.stroke()}else if("circles"===l){const l=Math.max(2.4,s+.8);for(let a=0;a<o.length;a++){const s=o[a];if(!s||void 0===s.value||null===s.value||!Number.isFinite(s.value))continue;const c=n.timeToCoordinate(s.time);if(null===c||c<-20||c>t.width+20)continue;const r=i.priceToCoordinate(s.value);null!==r&&Number.isFinite(r)&&(e.beginPath(),e.arc(c,r,l,0,2*Math.PI),e.fill())}}else if("step_line_diamonds"===l){const l=Math.max(3,s+1.5);e.beginPath();for(let a=0;a<o.length;a++){const s=o[a];if(!s||void 0===s.value||null===s.value||!Number.isFinite(s.value))continue;const c=n.timeToCoordinate(s.time);if(null===c||c<-20||c>t.width+20)continue;const r=i.priceToCoordinate(s.value);null!==r&&Number.isFinite(r)&&(e.moveTo(c,r-l),e.lineTo(c+l,r),e.lineTo(c,r+l),e.lineTo(c-l,r),e.closePath())}e.fill()}else if("histogram"===l){const l=Math.max(1.5,s),a=.5*l;for(let s=0;s<o.length;s++){const r=o[s];if(!r||void 0===r.value||null===r.value||!Number.isFinite(r.value))continue;const d=n.timeToCoordinate(r.time);if(null===d||d<-20||d>t.width+20)continue;const p=i.priceToCoordinate(r.value);if(null===p||!Number.isFinite(p))continue;const u=Math.min(p,c),h=Math.max(1,Math.abs(c-p));e.fillRect(d-a,u,l,h)}}e.restore()}},getPlotTypeDef:i,openColorPickerPopover:y,openPlotTypePopover:b,openTooltipPopover:v,closePopovers:d,renderInputsTab:function(e,t,n,i){if(!e||!t||!n)return;const{idPrefix:l="",onChange:a,onRerenderStyle:s}=i||{};e.innerHTML="";const c=[],r=()=>{c.forEach(({rule:e,input:t,row:i})=>{const o=m(e,n);t.disabled=o,i.classList.toggle("is-disabled",o)})},d=Array.isArray(t.inputsSchema)?t.inputsSchema:[];if(!d.length){const t=document.createElement("div");return t.className="cq-empty-note",t.textContent="This indicator has no configurable inputs.",void e.appendChild(t)}d.forEach(t=>{if("section"===t.type){const n=document.createElement("div");return n.className="mob-set-section-label cq-tv-section-label",n.textContent=t.label,void e.appendChild(n)}const i=l?`${l}in_${t.key}`:"";if("checkbox"===t.type){const l=document.createElement("label");return l.className="mob-set-check-row cq-tv-check-row",l.innerHTML=`<input type="checkbox" ${i?`id="${o(i)}"`:""} data-input-key="${o(t.key)}" ${!1!==n[t.key]?"checked":""} /><span>${o(t.label)}</span>`,l.querySelector("input").addEventListener("change",e=>{n[t.key]=e.target.checked,a?.()}),void e.appendChild(l)}const d=document.createElement("div");d.className="mob-set-row cq-tv-row",d.setAttribute("data-input-row",t.key);const p=t.tooltip?`<button type="button" class="cq-tv-info-btn" data-tooltip-for="${o(t.key)}" aria-label="${o(t.label)} info" title="${o(t.tooltip)}">${"help"===t.tooltipIcon?"?":"i"}</button>`:"";if("select"===t.type){const e=(t.options||[]).map(e=>{const i=e.value??e,l=e.label??e;return`<option value="${o(i)}"${String(i)===String(n[t.key])?" selected":""}>${o(l)}</option>`}).join("");d.innerHTML=`\n          <span class="mob-set-label">${o(t.label)}</span>\n          <div class="cq-tv-control-wrap">\n            <select class="mob-set-select cq-tv-select" ${i?`id="${o(i)}"`:""} data-input-key="${o(t.key)}">${e}</select>\n            ${p}\n          </div>`;d.querySelector("select").addEventListener("change",e=>{n[t.key]=e.target.value,r(),s?.(),a?.()})}else{const e=t.step||("float"===t.type?.1:1);d.innerHTML=`\n          <span class="mob-set-label">${o(t.label)}</span>\n          <div class="cq-tv-control-wrap">\n            <input type="number" class="tv-mob-set-input cq-tv-num-input" ${i?`id="${o(i)}"`:""} data-input-key="${o(t.key)}" value="${o(n[t.key])}" ${null!=t.min?`min="${t.min}"`:""} ${null!=t.max?`max="${t.max}"`:""} step="${e}" />\n            ${p}\n          </div>`;const l=d.querySelector("input");l.addEventListener("input",()=>{const e="float"===t.type?parseFloat(l.value):parseInt(l.value,10);!isNaN(e)&&(null==t.min||e>=t.min)&&(null==t.max||e<=t.max)?(l.classList.remove("invalid"),n[t.key]=e,a?.()):l.classList.add("invalid")}),t.disabledWhen&&c.push({rule:t.disabledWhen,input:l,row:d})}const u=d.querySelector(".cq-tv-info-btn");u&&u.addEventListener("click",e=>{e.stopPropagation(),v(u,t.tooltip)}),e.appendChild(d)}),r()},renderStyleTab:function(t,n,s,c){if(!t||!n||!s)return;const{idPrefix:r="",onChange:d}=c||{},p=e.ClassiQaBuiltinIndicators;t.innerHTML="";const u=Array.isArray(n.styleSchema)?n.styleSchema:[];if(!u.some(e=>"tvPlot"===e.type||"tvFill"===e.type)){const e=document.createElement("label");e.className="mob-set-check-row",e.innerHTML=`<input type="checkbox" ${s.enabled?"checked":""} /><span>Show ${o(n.short||n.id)}</span>`,e.querySelector("input").addEventListener("change",e=>{s.enabled=e.target.checked,d?.()}),t.appendChild(e)}if(u.forEach(e=>{if(!e.showWhen||m(e.showWhen,s)){if("tvPlot"===e.type){const n=document.createElement("div");n.className="mob-set-row cq-tv-plot-row",n.setAttribute("data-plot-key",e.colorKey);const c=l(s[e.colorKey],"#2962ff"),p=s[e.opacityKey]??100,u=s[e.widthKey]??2,v=s[e.lineStyleKey]||"solid",m=e.plotTypeKey?s[e.plotTypeKey]||"line":null,f=a(c,p),g=e.visibleKey?!1!==s[e.visibleKey]:!1!==s.enabled,k=r?`${r}st_${e.colorKey}`:"";n.innerHTML=`\n          <label class="mob-set-check-row cq-tv-plot-check">\n            <input type="checkbox" data-plot-vis-key="${o(e.visibleKey||"enabled")}" ${g?"checked":""} />\n            <span class="mob-set-label">${o(e.label)}</span>\n          </label>\n          <div class="mob-set-line-controls">\n            <button type="button" class="cq-swatch-line-btn" data-color-trigger="${o(e.colorKey)}" aria-label="${o(e.label)} color and line settings">\n              <span class="cq-swatch-checker"><span class="mob-swatch-fill" style="background:${o(f)}"></span></span>\n              <span class="cq-line-preview">${h(f,u,v)}</span>\n            </button>\n            <input type="color" ${k?`id="${o(k)}"`:""} class="cq-hidden-color-input" data-color-hidden="${o(e.colorKey)}" value="${o(c)}" tabindex="-1" aria-hidden="true" />\n            ${e.plotTypeKey?`<button type="button" class="cq-plot-type-btn" data-plot-type-trigger="${o(e.plotTypeKey)}" aria-label="${o(e.label)} plot type">${i(m).svg}</button>`:""}\n          </div>`;n.querySelector("[data-plot-vis-key]").addEventListener("change",t=>{e.visibleKey?s[e.visibleKey]=t.target.checked:s.enabled=t.target.checked,d?.()});const w=n.querySelector("[data-color-trigger]"),q=n.querySelector(".mob-swatch-fill"),$=n.querySelector(".cq-line-preview"),L=n.querySelector(".cq-hidden-color-input"),x=()=>{const t=a(s[e.colorKey],s[e.opacityKey]??100);q&&(q.style.background=t),$&&($.innerHTML=h(t,s[e.widthKey]??2,s[e.lineStyleKey]||"solid")),L&&(L.value=l(s[e.colorKey],"#2962ff"))};L.addEventListener("input",t=>{s[e.colorKey]=l(t.target.value,c),x(),d?.()}),w.addEventListener("click",t=>{t.stopPropagation(),y(w,{color:s[e.colorKey],opacity:s[e.opacityKey]??100,thickness:s[e.widthKey]??2,lineStyle:s[e.lineStyleKey]||"solid",showThickness:Boolean(e.widthKey),showLineStyle:Boolean(e.lineStyleKey),onColor:t=>{s[e.colorKey]=t,x(),d?.()},onOpacity:t=>{e.opacityKey&&(s[e.opacityKey]=t),x(),d?.()},onThickness:t=>{e.widthKey&&(s[e.widthKey]=t),x(),d?.()},onLineStyle:t=>{e.lineStyleKey&&(s[e.lineStyleKey]=t),x(),d?.()}})});const S=n.querySelector("[data-plot-type-trigger]");return S&&e.plotTypeKey&&S.addEventListener("click",t=>{t.stopPropagation(),b(S,{plotType:s[e.plotTypeKey]||"line",priceLineVisible:!!e.priceLineKey&&Boolean(s[e.priceLineKey]),onPlotType:t=>{s[e.plotTypeKey]=t,S.innerHTML=i(t).svg,d?.()},onPriceLine:t=>{e.priceLineKey&&(s[e.priceLineKey]=t),d?.()}})}),void t.appendChild(n)}if("tvFill"===e.type){const n=document.createElement("div");n.className="mob-set-row cq-tv-plot-row",n.setAttribute("data-plot-key",e.colorKey);const i=a(l(s[e.colorKey],"#08d7b0"),s[e.opacityKey]??10),c=!1!==s[e.visibleKey];n.innerHTML=`\n          <label class="mob-set-check-row cq-tv-plot-check">\n            <input type="checkbox" data-plot-vis-key="${o(e.visibleKey)}" ${c?"checked":""} />\n            <span class="mob-set-label">${o(e.label)}</span>\n          </label>\n          <div class="mob-set-line-controls">\n            <button type="button" class="cq-swatch-line-btn cq-swatch-only" data-color-trigger="${o(e.colorKey)}" aria-label="${o(e.label)} color and opacity">\n              <span class="cq-swatch-checker"><span class="mob-swatch-fill" style="background:${o(i)}"></span></span>\n            </button>\n          </div>`,n.querySelector('input[type="checkbox"]').addEventListener("change",t=>{s[e.visibleKey]=t.target.checked,d?.()});const r=n.querySelector("[data-color-trigger]"),p=n.querySelector(".mob-swatch-fill");return r.addEventListener("click",t=>{t.stopPropagation(),y(r,{color:s[e.colorKey],opacity:s[e.opacityKey]??10,showThickness:!1,showLineStyle:!1,onColor:t=>{s[e.colorKey]=t,p.style.background=a(s[e.colorKey],s[e.opacityKey]??10),d?.()},onOpacity:t=>{s[e.opacityKey]=t,p.style.background=a(s[e.colorKey],s[e.opacityKey]??10),d?.()}})}),void t.appendChild(n)}if("checkbox"===e.type){const n=document.createElement("label");n.className="mob-set-check-row",n.innerHTML=`<input type="checkbox" ${!1!==s[e.key]?"checked":""} /><span>${o(e.label)}</span>`,n.querySelector("input").addEventListener("change",t=>{s[e.key]=t.target.checked,d?.()}),t.appendChild(n)}else if("num"===e.type){const n=document.createElement("div");n.className="mob-set-row",n.innerHTML=`<span class="mob-set-label">${o(e.label)}</span><input type="number" class="tv-mob-set-input" value="${o(s[e.key])}" min="${e.min}" max="${e.max}" step="${e.step||1}" />`;const i=n.querySelector("input");i.addEventListener("input",()=>{const t=parseInt(i.value,10);!isNaN(t)&&(null==e.min||t>=e.min)&&(null==e.max||t<=e.max)?(i.classList.remove("invalid"),s[e.key]=t,d?.()):i.classList.add("invalid")}),t.appendChild(n)}}}),n.hasOutputInputSections){const e=p&&p.PRECISION_OPTIONS||[{value:"default",label:"Default"},{value:"0",label:"1/1"},{value:"1",label:"1/10"},{value:"2",label:"1/100"},{value:"3",label:"1/1000"},{value:"4",label:"1/10000"},{value:"5",label:"1/100000"},{value:"6",label:"1/1000000"},{value:"7",label:"1/10000000"},{value:"8",label:"1/100000000"}],n=document.createElement("div");n.className="mob-set-section-label cq-tv-section-label",n.textContent="OUTPUT VALUES",t.appendChild(n);const i=document.createElement("div");i.className="mob-set-row cq-tv-row",i.innerHTML=`\n        <span class="mob-set-label">Precision</span>\n        <select class="mob-set-select cq-tv-select" data-style-key="precision">\n          ${e.map(e=>`<option value="${o(e.value)}"${String(e.value)===String(s.precision||"default")?" selected":""}>${o(e.label)}</option>`).join("")}\n        </select>`,i.querySelector("select").addEventListener("change",e=>{s.precision=e.target.value,d?.()}),t.appendChild(i);const l=document.createElement("label");l.className="mob-set-check-row cq-tv-check-row",l.innerHTML=`<input type="checkbox" data-style-key="labelsOnPriceScale" ${!1!==s.labelsOnPriceScale?"checked":""} /><span>Labels on price scale</span>`,l.querySelector("input").addEventListener("change",e=>{s.labelsOnPriceScale=e.target.checked,d?.()}),t.appendChild(l);const a=document.createElement("label");a.className="mob-set-check-row cq-tv-check-row",a.innerHTML=`<input type="checkbox" data-style-key="valuesInStatusLine" ${!1!==s.valuesInStatusLine?"checked":""} /><span>Values in status line</span>`,a.querySelector("input").addEventListener("change",e=>{s.valuesInStatusLine=e.target.checked,d?.()}),t.appendChild(a);const c=document.createElement("div");c.className="mob-set-section-label cq-tv-section-label",c.textContent="INPUT VALUES",t.appendChild(c);const r=document.createElement("label");r.className="mob-set-check-row cq-tv-check-row",r.innerHTML=`<input type="checkbox" data-style-key="inputsInStatusLine" ${!1!==s.inputsInStatusLine?"checked":""} /><span>Inputs in status line</span>`,r.querySelector("input").addEventListener("change",e=>{s.inputsInStatusLine=e.target.checked,d?.()}),t.appendChild(r)}}}}("undefined"!=typeof window?window:globalThis);
+/**
+ * ClassiQa Chart — Shared TradingView-style Indicator Settings UI & Plot Primitive
+ * Universal browser module (window.ClassiQaIndicatorSettingsUI) shared by Mobile & Desktop.
+ */
+(function (root) {
+  'use strict';
+
+  const TV_COLOR_PALETTE = [
+    ['#ffffff', '#d1d4dc', '#b2b5be', '#9598a1', '#787b86', '#5d606b', '#434651', '#2a2e39', '#131722', '#000000'],
+    ['#f23645', '#ff9800', '#ffeb3b', '#4caf50', '#089981', '#00bcd4', '#2962ff', '#673ab7', '#9c27b0', '#e91e63'],
+    ['#fccbcd', '#ffe0b2', '#fff9c4', '#c8e6c9', '#ace5dc', '#b2ebf2', '#bbd9fb', '#d1c4e9', '#e1bee7', '#f8bbd0'],
+    ['#faa1a4', '#ffcc80', '#fff59d', '#a5d6a7', '#70ccbd', '#80deea', '#90bff9', '#b39ddb', '#ce93d8', '#f48fb1'],
+    ['#f77c80', '#ffb74d', '#fff176', '#81c784', '#42bda8', '#4dd0e1', '#5b9cf6', '#9575cd', '#ba68c8', '#f06292'],
+    ['#f7525f', '#ffa726', '#ffee58', '#66bb6a', '#22ab94', '#26c6da', '#3179f5', '#7e57c2', '#ab47bc', '#ec407a'],
+    ['#b22833', '#f57c00', '#fbc02d', '#388e3c', '#066654', '#0097a7', '#1848cc', '#512da8', '#7b1fa2', '#c2185b'],
+    ['#801922', '#e65100', '#f57f17', '#1b5e20', '#054035', '#006064', '#0c3299', '#311b92', '#4a148c', '#880e4f']
+  ];
+
+  const PLOT_TYPE_DEFS = [
+    {
+      id: 'line',
+      label: 'Line',
+      svg: '<svg viewBox="0 0 24 18" aria-hidden="true"><path d="M2 13L8 7L14 11L22 4" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>'
+    },
+    {
+      id: 'line_breaks',
+      label: 'Line with breaks',
+      svg: '<svg viewBox="0 0 24 18" aria-hidden="true"><path d="M2 13L8 7M14 11L22 4" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/><line x1="11" y1="2" x2="11" y2="16" stroke="currentColor" stroke-width="1.2" stroke-dasharray="2.5 2.5"/></svg>'
+    },
+    {
+      id: 'step_line',
+      label: 'Step line',
+      svg: '<svg viewBox="0 0 24 18" aria-hidden="true"><path d="M2 13H7V6H12V13H17V5H22" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="miter"/></svg>'
+    },
+    {
+      id: 'step_line_breaks',
+      label: 'Step line with breaks',
+      svg: '<svg viewBox="0 0 24 18" aria-hidden="true"><path d="M2 13H7V6H9M14 13H17V5H22" fill="none" stroke="currentColor" stroke-width="1.7"/><line x1="11.5" y1="2" x2="11.5" y2="16" stroke="currentColor" stroke-width="1.2" stroke-dasharray="2.5 2.5"/></svg>'
+    },
+    {
+      id: 'step_line_diamonds',
+      label: 'Step line with diamonds',
+      svg: '<svg viewBox="0 0 24 18" aria-hidden="true"><path d="M3 13H8V6H16V12H21" fill="none" stroke="currentColor" stroke-width="1.5"/><polygon points="8,3.5 10.5,6 8,8.5 5.5,6" fill="currentColor"/><polygon points="16,9.5 18.5,12 16,14.5 13.5,12" fill="currentColor"/></svg>'
+    },
+    {
+      id: 'histogram',
+      label: 'Histogram',
+      svg: '<svg viewBox="0 0 24 18" aria-hidden="true"><line x1="3" y1="15" x2="3" y2="9" stroke="currentColor" stroke-width="1.8"/><line x1="7" y1="15" x2="7" y2="5" stroke="currentColor" stroke-width="1.8"/><line x1="11" y1="15" x2="11" y2="10" stroke="currentColor" stroke-width="1.8"/><line x1="15" y1="15" x2="15" y2="3" stroke="currentColor" stroke-width="1.8"/><line x1="19" y1="15" x2="19" y2="7" stroke="currentColor" stroke-width="1.8"/></svg>'
+    },
+    {
+      id: 'cross',
+      label: 'Cross',
+      svg: '<svg viewBox="0 0 24 18" aria-hidden="true"><path d="M6 10V16M3 13H9M13 3V9M10 6H16M18 9V15M15 12H21" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>'
+    },
+    {
+      id: 'area',
+      label: 'Area',
+      svg: '<svg viewBox="0 0 24 18" aria-hidden="true"><path d="M2 14L8 7L14 10L22 4V15H2Z" fill="currentColor" fill-opacity="0.22"/><path d="M2 14L8 7L14 10L22 4V15H2Z" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/></svg>'
+    },
+    {
+      id: 'area_breaks',
+      label: 'Area with breaks',
+      svg: '<svg viewBox="0 0 24 18" aria-hidden="true"><path d="M2 14L8 7V15H2Z" fill="currentColor" fill-opacity="0.2"/><path d="M14 10L22 4V15H14Z" fill="currentColor" fill-opacity="0.2"/><path d="M2 14L8 7M14 10L22 4" fill="none" stroke="currentColor" stroke-width="1.5"/><line x1="11" y1="2" x2="11" y2="16" stroke="currentColor" stroke-width="1.2" stroke-dasharray="2.5 2.5"/></svg>'
+    },
+    {
+      id: 'columns',
+      label: 'Columns',
+      svg: '<svg viewBox="0 0 24 18" aria-hidden="true"><rect x="3" y="8" width="4" height="7" fill="none" stroke="currentColor" stroke-width="1.5"/><rect x="10" y="3" width="4" height="12" fill="none" stroke="currentColor" stroke-width="1.5"/><rect x="17" y="10" width="4" height="5" fill="none" stroke="currentColor" stroke-width="1.5"/></svg>'
+    },
+    {
+      id: 'circles',
+      label: 'Circles',
+      svg: '<svg viewBox="0 0 24 18" aria-hidden="true"><circle cx="6" cy="12" r="2.2" fill="none" stroke="currentColor" stroke-width="1.6"/><circle cx="12" cy="6" r="2.2" fill="none" stroke="currentColor" stroke-width="1.6"/><circle cx="18" cy="11" r="2.2" fill="none" stroke="currentColor" stroke-width="1.6"/></svg>'
+    }
+  ];
+
+  function getPlotTypeDef(id) {
+    return PLOT_TYPE_DEFS.find(p => p.id === id) || PLOT_TYPE_DEFS[0];
+  }
+
+  function esc(str) {
+    return String(str ?? '')
+      .replace(/&/g, '&amp;')
+      .replace(/</g, '&lt;')
+      .replace(/>/g, '&gt;')
+      .replace(/"/g, '&quot;');
+  }
+
+  function normalizeHex(color, fallback = '#2962ff') {
+    if (typeof color !== 'string') return fallback;
+    const s = color.trim();
+    if (/^#[0-9a-f]{6}$/i.test(s)) return s.toLowerCase();
+    let m = /^#([0-9a-f]{3})$/i.exec(s);
+    if (m) return ('#' + m[1][0] + m[1][0] + m[1][1] + m[1][1] + m[1][2] + m[1][2]).toLowerCase();
+    m = /^rgba?\(\s*(\d+(?:\.\d+)?)\s*,\s*(\d+(?:\.\d+)?)\s*,\s*(\d+(?:\.\d+)?)/i.exec(s);
+    if (m) {
+      const h = n => Math.max(0, Math.min(255, Math.round(Number(n)))).toString(16).padStart(2, '0');
+      return `#${h(m[1])}${h(m[2])}${h(m[3])}`;
+    }
+    return fallback;
+  }
+
+  function hexToRgbaCss(hex, opacityPct) {
+    const clean = normalizeHex(hex, '#2962ff');
+    const r = parseInt(clean.slice(1, 3), 16);
+    const g = parseInt(clean.slice(3, 5), 16);
+    const b = parseInt(clean.slice(5, 7), 16);
+    const a = Math.max(0, Math.min(1, (Number(opacityPct) || 0) / 100));
+    return `rgba(${r}, ${g}, ${b}, ${a})`;
+  }
+
+  // --- Lightweight Charts v5 Canvas Series Primitive for custom Plot Types ---
+  class IndicatorPlotPrimitive {
+    constructor() {
+      this._chart = null;
+      this._series = null;
+      this._request = null;
+      this._mode = null; // 'step_line_diamonds' | 'cross' | 'circles' | 'histogram' | null
+      this._color = '#FFB547';
+      this._lineWidth = 2;
+      this._points = [];
+      this._visible = true;
+      this._basePrice = null;
+      const self = this;
+      this._view = {
+        zOrder: () => 'top',
+        renderer: () => ({
+          draw: target => {
+            if (!self._chart || !self._series || !self._visible || !self._mode || !self._points.length) return;
+            target.useMediaCoordinateSpace(scope => self._draw(scope.context, scope.mediaSize));
+          }
+        })
+      };
+    }
+
+    attached(param) {
+      this._chart = param.chart;
+      this._series = param.series;
+      this._request = param.requestUpdate;
+    }
+
+    detached() {
+      this._chart = null;
+      this._series = null;
+      this._request = null;
+    }
+
+    updateAllViews() {}
+
+    paneViews() {
+      return (this._visible && this._mode && this._points.length) ? [this._view] : [];
+    }
+
+    setConfig(cfg) {
+      const c = cfg || {};
+      if (c.mode !== undefined) this._mode = c.mode;
+      if (c.color !== undefined) this._color = c.color;
+      if (c.lineWidth !== undefined) this._lineWidth = Math.max(1, Number(c.lineWidth) || 2);
+      if (c.points !== undefined) this._points = Array.isArray(c.points) ? c.points : [];
+      if (c.visible !== undefined) this._visible = Boolean(c.visible);
+      if (c.basePrice !== undefined) this._basePrice = c.basePrice;
+      this.redraw();
+    }
+
+    getState() {
+      return {
+        mode: this._mode,
+        color: this._color,
+        lineWidth: this._lineWidth,
+        visible: this._visible,
+        pointCount: this._points.length
+      };
+    }
+
+    redraw() {
+      if (this._request) {
+        try { this._request(); } catch (_) {}
+      }
+    }
+
+    _draw(ctx, size) {
+      const ts = this._chart.timeScale();
+      const s = this._series;
+      const pts = this._points;
+      const mode = this._mode;
+      const color = this._color || '#FFB547';
+      const lw = Math.max(1, this._lineWidth || 2);
+
+      let yBase = size.height;
+      if (mode === 'histogram' && this._basePrice !== null && this._basePrice !== undefined) {
+        const bp = s.priceToCoordinate(this._basePrice);
+        if (bp !== null && Number.isFinite(bp)) yBase = bp;
+      }
+
+      ctx.save();
+      ctx.fillStyle = color;
+      ctx.strokeStyle = color;
+
+      if (mode === 'cross') {
+        ctx.lineWidth = Math.max(1.4, lw * 0.85);
+        ctx.lineCap = 'round';
+        const arm = Math.max(3.5, lw + 2);
+        ctx.beginPath();
+        for (let i = 0; i < pts.length; i++) {
+          const pt = pts[i];
+          if (!pt || pt.value === undefined || pt.value === null || !Number.isFinite(pt.value)) continue;
+          const x = ts.timeToCoordinate(pt.time);
+          if (x === null || x < -20 || x > size.width + 20) continue;
+          const y = s.priceToCoordinate(pt.value);
+          if (y === null || !Number.isFinite(y)) continue;
+          ctx.moveTo(x - arm, y);
+          ctx.lineTo(x + arm, y);
+          ctx.moveTo(x, y - arm);
+          ctx.lineTo(x, y + arm);
+        }
+        ctx.stroke();
+      } else if (mode === 'circles') {
+        const r = Math.max(2.4, lw + 0.8);
+        for (let i = 0; i < pts.length; i++) {
+          const pt = pts[i];
+          if (!pt || pt.value === undefined || pt.value === null || !Number.isFinite(pt.value)) continue;
+          const x = ts.timeToCoordinate(pt.time);
+          if (x === null || x < -20 || x > size.width + 20) continue;
+          const y = s.priceToCoordinate(pt.value);
+          if (y === null || !Number.isFinite(y)) continue;
+          ctx.beginPath();
+          ctx.arc(x, y, r, 0, Math.PI * 2);
+          ctx.fill();
+        }
+      } else if (mode === 'step_line_diamonds') {
+        const r = Math.max(3, lw + 1.5);
+        ctx.beginPath();
+        for (let i = 0; i < pts.length; i++) {
+          const pt = pts[i];
+          if (!pt || pt.value === undefined || pt.value === null || !Number.isFinite(pt.value)) continue;
+          const x = ts.timeToCoordinate(pt.time);
+          if (x === null || x < -20 || x > size.width + 20) continue;
+          const y = s.priceToCoordinate(pt.value);
+          if (y === null || !Number.isFinite(y)) continue;
+          ctx.moveTo(x, y - r);
+          ctx.lineTo(x + r, y);
+          ctx.lineTo(x, y + r);
+          ctx.lineTo(x - r, y);
+          ctx.closePath();
+        }
+        ctx.fill();
+      } else if (mode === 'histogram') {
+        const barW = Math.max(1.5, lw);
+        const half = barW * 0.5;
+        for (let i = 0; i < pts.length; i++) {
+          const pt = pts[i];
+          if (!pt || pt.value === undefined || pt.value === null || !Number.isFinite(pt.value)) continue;
+          const x = ts.timeToCoordinate(pt.time);
+          if (x === null || x < -20 || x > size.width + 20) continue;
+          const y = s.priceToCoordinate(pt.value);
+          if (y === null || !Number.isFinite(y)) continue;
+          const top = Math.min(y, yBase);
+          const h = Math.max(1, Math.abs(yBase - y));
+          ctx.fillRect(x - half, top, barW, h);
+        }
+      }
+      ctx.restore();
+    }
+  }
+
+  // --- Floating Popover Manager ---
+  let activePopoverEl = null;
+  let activeAnchorEl = null;
+  let cleanupFns = [];
+
+  function closePopovers() {
+    if (activePopoverEl && activePopoverEl.parentNode) {
+      activePopoverEl.parentNode.removeChild(activePopoverEl);
+    }
+    if (activeAnchorEl) {
+      activeAnchorEl.classList.remove('is-popover-open');
+    }
+    activePopoverEl = null;
+    activeAnchorEl = null;
+    while (cleanupFns.length) {
+      const fn = cleanupFns.pop();
+      try { fn(); } catch (_) {}
+    }
+  }
+
+  function positionPopover(pop, anchorEl) {
+    const margin = 8;
+    const vw = window.innerWidth || 360;
+    const vh = window.innerHeight || 800;
+    const rect = anchorEl.getBoundingClientRect();
+    const popW = pop.offsetWidth || 260;
+    const popH = pop.offsetHeight || 280;
+
+    let left = rect.right - popW;
+    if (left < margin) left = Math.max(margin, rect.left);
+    if (left + popW > vw - margin) left = Math.max(margin, vw - popW - margin);
+
+    let top = rect.bottom + 6;
+    if (top + popH > vh - margin) {
+      const above = rect.top - popH - 6;
+      if (above >= margin) {
+        top = above;
+      } else {
+        top = Math.max(margin, vh - popH - margin);
+      }
+    }
+    pop.style.left = Math.round(left) + 'px';
+    pop.style.top = Math.round(top) + 'px';
+  }
+
+  function registerDismissHandlers(pop, anchorEl) {
+    const onDocDown = e => {
+      if (!pop.contains(e.target) && !anchorEl.contains(e.target)) {
+        closePopovers();
+      }
+    };
+    const onKey = e => {
+      if (e.key === 'Escape') closePopovers();
+    };
+    // Defer listener binding to next tick so the opening click doesn't close it immediately
+    const timer = setTimeout(() => {
+      document.addEventListener('pointerdown', onDocDown, true);
+      document.addEventListener('keydown', onKey, true);
+    }, 0);
+    cleanupFns.push(() => {
+      clearTimeout(timer);
+      document.removeEventListener('pointerdown', onDocDown, true);
+      document.removeEventListener('keydown', onKey, true);
+    });
+  }
+
+  function buildLineSvgPreview(colorCss, thickness, lineStyle) {
+    const h = Math.max(1, Math.min(4, Number(thickness) || 2));
+    const dash = lineStyle === 'dashed' ? 'stroke-dasharray="5 3"' : (lineStyle === 'dotted' ? 'stroke-dasharray="1.8 2.6" stroke-linecap="round"' : '');
+    return `<svg viewBox="0 0 36 12" aria-hidden="true"><line x1="2" y1="6" x2="34" y2="6" stroke="${esc(colorCss)}" stroke-width="${h}" ${dash}/></svg>`;
+  }
+
+  function openColorPickerPopover(anchorEl, opts) {
+    const wasSame = activeAnchorEl === anchorEl && activePopoverEl;
+    closePopovers();
+    if (wasSame) return;
+
+    const showThickness = opts.showThickness !== false;
+    const showLineStyle = opts.showLineStyle !== false;
+    let curColor = normalizeHex(opts.color, '#f23645');
+    let curOpacity = Math.max(0, Math.min(100, parseInt(opts.opacity ?? 100, 10) || 0));
+    let curThickness = Math.max(1, Math.min(4, parseInt(opts.thickness ?? 2, 10) || 2));
+    let curLineStyle = opts.lineStyle || 'solid';
+
+    const pop = document.createElement('div');
+    pop.className = 'cq-tv-popover cq-color-popover';
+    pop.setAttribute('role', 'dialog');
+    pop.setAttribute('aria-label', 'Color and line style');
+
+    const gridHtml = TV_COLOR_PALETTE.map(row =>
+      row.map(hex => `<button type="button" class="cq-color-cell${hex === curColor ? ' is-selected' : ''}" data-color="${hex}" style="background:${hex}" aria-label="Color ${hex}"></button>`).join('')
+    ).join('');
+
+    const thickHtml = showThickness ? `
+      <div class="cq-pop-section">
+        <div class="cq-pop-label">Thickness</div>
+        <div class="cq-seg-group cq-thick-group">
+          ${[1, 2, 3, 4].map(w => `
+            <button type="button" class="cq-seg-btn${curThickness === w ? ' is-active' : ''}" data-thickness="${w}" aria-label="Thickness ${w}px">
+              <span class="cq-thick-bar" style="height:${w}px"></span>
+            </button>`).join('')}
+        </div>
+      </div>` : '';
+
+    const styleHtml = showLineStyle ? `
+      <div class="cq-pop-section">
+        <div class="cq-pop-label">Line style</div>
+        <div class="cq-seg-group cq-style-group">
+          <button type="button" class="cq-seg-btn${curLineStyle === 'solid' ? ' is-active' : ''}" data-line-style="solid" aria-label="Solid line">
+            <svg viewBox="0 0 36 12" aria-hidden="true"><line x1="4" y1="6" x2="32" y2="6" stroke="currentColor" stroke-width="1.8"/></svg>
+          </button>
+          <button type="button" class="cq-seg-btn${curLineStyle === 'dashed' ? ' is-active' : ''}" data-line-style="dashed" aria-label="Dashed line">
+            <svg viewBox="0 0 36 12" aria-hidden="true"><line x1="4" y1="6" x2="32" y2="6" stroke="currentColor" stroke-width="1.8" stroke-dasharray="4 3"/></svg>
+          </button>
+          <button type="button" class="cq-seg-btn${curLineStyle === 'dotted' ? ' is-active' : ''}" data-line-style="dotted" aria-label="Dotted line">
+            <svg viewBox="0 0 36 12" aria-hidden="true"><line x1="4" y1="6" x2="32" y2="6" stroke="currentColor" stroke-width="1.8" stroke-dasharray="1.6 3" stroke-linecap="round"/></svg>
+          </button>
+        </div>
+      </div>` : '';
+
+    pop.innerHTML = `
+      <div class="cq-color-grid">${gridHtml}</div>
+      <div class="cq-pop-divider"></div>
+      <div class="cq-custom-color-row">
+        <label class="cq-custom-color-btn" title="Custom color" aria-label="Custom color">
+          <span>+</span>
+          <input type="color" class="cq-custom-color-input" data-custom-color-input value="${esc(curColor)}" />
+        </label>
+      </div>
+      <div class="cq-pop-section">
+        <div class="cq-pop-label">Opacity</div>
+        <div class="cq-opacity-row">
+          <div class="cq-opacity-track">
+            <div class="cq-opacity-grad" style="background:linear-gradient(to right, rgba(0,0,0,0), ${esc(curColor)})"></div>
+            <input type="range" class="cq-opacity-slider" data-opacity-slider min="0" max="100" step="1" value="${curOpacity}" aria-label="Opacity" />
+          </div>
+          <span class="cq-opacity-val" data-opacity-val>${curOpacity}%</span>
+        </div>
+      </div>
+      ${thickHtml}
+      ${styleHtml}
+    `;
+
+    document.body.appendChild(pop);
+    activePopoverEl = pop;
+    activeAnchorEl = anchorEl;
+    anchorEl.classList.add('is-popover-open');
+    positionPopover(pop, anchorEl);
+    registerDismissHandlers(pop, anchorEl);
+
+    const gradEl = pop.querySelector('.cq-opacity-grad');
+    const syncColorSelection = nextHex => {
+      curColor = normalizeHex(nextHex, curColor);
+      pop.querySelectorAll('.cq-color-cell').forEach(btn => {
+        btn.classList.toggle('is-selected', btn.dataset.color === curColor);
+      });
+      const customInp = pop.querySelector('.cq-custom-color-input');
+      if (customInp) customInp.value = curColor;
+      if (gradEl) gradEl.style.background = `linear-gradient(to right, rgba(0,0,0,0), ${curColor})`;
+      opts.onColor?.(curColor);
+    };
+
+    pop.querySelectorAll('.cq-color-cell').forEach(btn => {
+      btn.addEventListener('click', () => syncColorSelection(btn.dataset.color));
+    });
+
+    const customInp = pop.querySelector('.cq-custom-color-input');
+    if (customInp) {
+      customInp.addEventListener('input', e => syncColorSelection(e.target.value));
+      customInp.addEventListener('change', e => syncColorSelection(e.target.value));
+    }
+
+    const opSlider = pop.querySelector('.cq-opacity-slider');
+    const opValEl = pop.querySelector('[data-opacity-val]');
+    if (opSlider) {
+      const onOp = e => {
+        curOpacity = Math.max(0, Math.min(100, parseInt(e.target.value, 10) || 0));
+        if (opValEl) opValEl.textContent = `${curOpacity}%`;
+        opts.onOpacity?.(curOpacity);
+      };
+      opSlider.addEventListener('input', onOp);
+      opSlider.addEventListener('change', onOp);
+    }
+
+    pop.querySelectorAll('[data-thickness]').forEach(btn => {
+      btn.addEventListener('click', () => {
+        curThickness = parseInt(btn.dataset.thickness, 10) || 1;
+        pop.querySelectorAll('[data-thickness]').forEach(b => b.classList.toggle('is-active', b === btn));
+        opts.onThickness?.(curThickness);
+      });
+    });
+
+    pop.querySelectorAll('[data-line-style]').forEach(btn => {
+      btn.addEventListener('click', () => {
+        curLineStyle = btn.dataset.lineStyle || 'solid';
+        pop.querySelectorAll('[data-line-style]').forEach(b => b.classList.toggle('is-active', b === btn));
+        opts.onLineStyle?.(curLineStyle);
+      });
+    });
+  }
+
+  function openPlotTypePopover(anchorEl, opts) {
+    const wasSame = activeAnchorEl === anchorEl && activePopoverEl;
+    closePopovers();
+    if (wasSame) return;
+
+    let curPlotType = opts.plotType || 'line';
+    let curPriceLine = Boolean(opts.priceLineVisible);
+
+    const pop = document.createElement('div');
+    pop.className = 'cq-tv-popover cq-plottype-popover';
+    pop.setAttribute('role', 'dialog');
+    pop.setAttribute('aria-label', 'Plot type and price line');
+
+    const itemsHtml = PLOT_TYPE_DEFS.map(pt => `
+      <button type="button" class="cq-plottype-item${pt.id === curPlotType ? ' is-active' : ''}" data-plot-type="${pt.id}">
+        <span class="cq-plottype-ico">${pt.svg}</span>
+        <span class="cq-plottype-lbl">${esc(pt.label)}</span>
+      </button>
+    `).join('');
+
+    pop.innerHTML = `
+      <div class="cq-priceline-row">
+        <span class="cq-priceline-lbl">Price line</span>
+        <button type="button" role="switch" aria-checked="${curPriceLine ? 'true' : 'false'}" class="cq-tv-switch${curPriceLine ? ' is-on' : ''}" data-price-line-toggle aria-label="Price line">
+          <span class="cq-tv-switch-thumb"></span>
+        </button>
+      </div>
+      <div class="cq-pop-divider"></div>
+      <div class="cq-plottype-list">${itemsHtml}</div>
+    `;
+
+    document.body.appendChild(pop);
+    activePopoverEl = pop;
+    activeAnchorEl = anchorEl;
+    anchorEl.classList.add('is-popover-open');
+    positionPopover(pop, anchorEl);
+    registerDismissHandlers(pop, anchorEl);
+
+    const sw = pop.querySelector('[data-price-line-toggle]');
+    if (sw) {
+      sw.addEventListener('click', () => {
+        curPriceLine = !curPriceLine;
+        sw.classList.toggle('is-on', curPriceLine);
+        sw.setAttribute('aria-checked', curPriceLine ? 'true' : 'false');
+        opts.onPriceLine?.(curPriceLine);
+      });
+    }
+
+    pop.querySelectorAll('[data-plot-type]').forEach(btn => {
+      btn.addEventListener('click', () => {
+        curPlotType = btn.dataset.plotType || 'line';
+        pop.querySelectorAll('[data-plot-type]').forEach(b => b.classList.toggle('is-active', b === btn));
+        opts.onPlotType?.(curPlotType);
+        closePopovers();
+      });
+    });
+  }
+
+  function openTooltipPopover(anchorEl, text) {
+    const wasSame = activeAnchorEl === anchorEl && activePopoverEl;
+    closePopovers();
+    if (wasSame || !text) return;
+
+    const pop = document.createElement('div');
+    pop.className = 'cq-tv-popover cq-tooltip-popover';
+    pop.setAttribute('role', 'tooltip');
+    pop.textContent = text;
+    document.body.appendChild(pop);
+    activePopoverEl = pop;
+    activeAnchorEl = anchorEl;
+    anchorEl.classList.add('is-popover-open');
+    positionPopover(pop, anchorEl);
+    registerDismissHandlers(pop, anchorEl);
+  }
+
+  // --- Shared Inputs & Style Tab Renderers ---
+
+  function evalCondition(cond, cfg) {
+    if (!cond) return false;
+    const smType = String(cfg.smoothingType || 'none').toLowerCase();
+    switch (cond) {
+      case 'smoothingNone': return smType === 'none';
+      case 'notSmaBb': return smType !== 'sma_bb';
+      case 'hasSmoothing': return smType !== 'none';
+      case 'isSmaBb': return smType === 'sma_bb';
+      default: return false;
+    }
+  }
+
+  function renderInputsTab(container, meta, cfg, hooks) {
+    if (!container || !meta || !cfg) return;
+    const { idPrefix = '', onChange, onRerenderStyle } = hooks || {};
+    container.innerHTML = '';
+
+    const disabledRefs = [];
+    const syncDisabledStates = () => {
+      disabledRefs.forEach(({ rule, input, row }) => {
+        const dis = evalCondition(rule, cfg);
+        input.disabled = dis;
+        row.classList.toggle('is-disabled', dis);
+      });
+    };
+
+    const inputsSchema = Array.isArray(meta.inputsSchema) ? meta.inputsSchema : [];
+    if (!inputsSchema.length) {
+      const note = document.createElement('div');
+      note.className = 'cq-empty-note';
+      note.textContent = 'This indicator has no configurable inputs.';
+      container.appendChild(note);
+      return;
+    }
+
+    inputsSchema.forEach(inp => {
+      if (inp.type === 'section') {
+        const sec = document.createElement('div');
+        sec.className = 'mob-set-section-label cq-tv-section-label';
+        sec.textContent = inp.label;
+        container.appendChild(sec);
+        return;
+      }
+
+      const fid = idPrefix ? `${idPrefix}in_${inp.key}` : '';
+
+      if (inp.type === 'checkbox') {
+        const lbl = document.createElement('label');
+        lbl.className = 'mob-set-check-row cq-tv-check-row';
+        lbl.innerHTML = `<input type="checkbox" ${fid ? `id="${esc(fid)}"` : ''} data-input-key="${esc(inp.key)}" ${cfg[inp.key] !== false ? 'checked' : ''} /><span>${esc(inp.label)}</span>`;
+        lbl.querySelector('input').addEventListener('change', e => {
+          cfg[inp.key] = e.target.checked;
+          onChange?.();
+        });
+        container.appendChild(lbl);
+        return;
+      }
+
+      const row = document.createElement('div');
+      row.className = 'mob-set-row cq-tv-row';
+      row.setAttribute('data-input-row', inp.key);
+
+      const infoBtnHtml = inp.tooltip
+        ? `<button type="button" class="cq-tv-info-btn" data-tooltip-for="${esc(inp.key)}" aria-label="${esc(inp.label)} info" title="${esc(inp.tooltip)}">${inp.tooltipIcon === 'help' ? '?' : 'i'}</button>`
+        : '';
+
+      if (inp.type === 'select') {
+        const optsHtml = (inp.options || []).map(o => {
+          const val = o.value ?? o;
+          const lbl = o.label ?? o;
+          return `<option value="${esc(val)}"${String(val) === String(cfg[inp.key]) ? ' selected' : ''}>${esc(lbl)}</option>`;
+        }).join('');
+        row.innerHTML = `
+          <span class="mob-set-label">${esc(inp.label)}</span>
+          <div class="cq-tv-control-wrap">
+            <select class="mob-set-select cq-tv-select" ${fid ? `id="${esc(fid)}"` : ''} data-input-key="${esc(inp.key)}">${optsHtml}</select>
+            ${infoBtnHtml}
+          </div>`;
+        const sel = row.querySelector('select');
+        sel.addEventListener('change', e => {
+          cfg[inp.key] = e.target.value;
+          syncDisabledStates();
+          onRerenderStyle?.();
+          onChange?.();
+        });
+      } else {
+        const step = inp.step || (inp.type === 'float' ? 0.1 : 1);
+        row.innerHTML = `
+          <span class="mob-set-label">${esc(inp.label)}</span>
+          <div class="cq-tv-control-wrap">
+            <input type="number" class="tv-mob-set-input cq-tv-num-input" ${fid ? `id="${esc(fid)}"` : ''} data-input-key="${esc(inp.key)}" value="${esc(cfg[inp.key])}" ${inp.min != null ? `min="${inp.min}"` : ''} ${inp.max != null ? `max="${inp.max}"` : ''} step="${step}" />
+            ${infoBtnHtml}
+          </div>`;
+        const numEl = row.querySelector('input');
+        numEl.addEventListener('input', () => {
+          const v = inp.type === 'float' ? parseFloat(numEl.value) : parseInt(numEl.value, 10);
+          if (!isNaN(v) && (inp.min == null || v >= inp.min) && (inp.max == null || v <= inp.max)) {
+            numEl.classList.remove('invalid');
+            cfg[inp.key] = v;
+            onChange?.();
+          } else {
+            numEl.classList.add('invalid');
+          }
+        });
+        if (inp.disabledWhen) {
+          disabledRefs.push({ rule: inp.disabledWhen, input: numEl, row });
+        }
+      }
+
+      const infoBtn = row.querySelector('.cq-tv-info-btn');
+      if (infoBtn) {
+        infoBtn.addEventListener('click', e => {
+          e.stopPropagation();
+          openTooltipPopover(infoBtn, inp.tooltip);
+        });
+      }
+
+      container.appendChild(row);
+    });
+
+    syncDisabledStates();
+  }
+
+  function renderStyleTab(container, meta, cfg, hooks) {
+    if (!container || !meta || !cfg) return;
+    const { idPrefix = '', onChange } = hooks || {};
+    const bi = root.ClassiQaBuiltinIndicators;
+    container.innerHTML = '';
+
+    const styleSchema = Array.isArray(meta.styleSchema) ? meta.styleSchema : [];
+    const usesTvPlots = styleSchema.some(st => st.type === 'tvPlot' || st.type === 'tvFill');
+
+    if (!usesTvPlots) {
+      // Legacy built-in style layout fallback
+      const visChk = document.createElement('label');
+      visChk.className = 'mob-set-check-row';
+      visChk.innerHTML = `<input type="checkbox" ${cfg.enabled ? 'checked' : ''} /><span>Show ${esc(meta.short || meta.id)}</span>`;
+      visChk.querySelector('input').addEventListener('change', e => { cfg.enabled = e.target.checked; onChange?.(); });
+      container.appendChild(visChk);
+    }
+
+    styleSchema.forEach(st => {
+      if (st.showWhen && !evalCondition(st.showWhen, cfg)) {
+        return;
+      }
+
+      if (st.type === 'tvPlot') {
+        const row = document.createElement('div');
+        row.className = 'mob-set-row cq-tv-plot-row';
+        row.setAttribute('data-plot-key', st.colorKey);
+
+        const hex = normalizeHex(cfg[st.colorKey], '#2962ff');
+        const op = cfg[st.opacityKey] ?? 100;
+        const lw = cfg[st.widthKey] ?? 2;
+        const ls = cfg[st.lineStyleKey] || 'solid';
+        const pt = st.plotTypeKey ? (cfg[st.plotTypeKey] || 'line') : null;
+        const rgba = hexToRgbaCss(hex, op);
+        const visChecked = st.visibleKey ? (cfg[st.visibleKey] !== false) : (cfg.enabled !== false);
+        const fid = idPrefix ? `${idPrefix}st_${st.colorKey}` : '';
+
+        row.innerHTML = `
+          <label class="mob-set-check-row cq-tv-plot-check">
+            <input type="checkbox" data-plot-vis-key="${esc(st.visibleKey || 'enabled')}" ${visChecked ? 'checked' : ''} />
+            <span class="mob-set-label">${esc(st.label)}</span>
+          </label>
+          <div class="mob-set-line-controls">
+            <button type="button" class="cq-swatch-line-btn" data-color-trigger="${esc(st.colorKey)}" aria-label="${esc(st.label)} color and line settings">
+              <span class="cq-swatch-checker"><span class="mob-swatch-fill" style="background:${esc(rgba)}"></span></span>
+              <span class="cq-line-preview">${buildLineSvgPreview(rgba, lw, ls)}</span>
+            </button>
+            <input type="color" ${fid ? `id="${esc(fid)}"` : ''} class="cq-hidden-color-input" data-color-hidden="${esc(st.colorKey)}" value="${esc(hex)}" tabindex="-1" aria-hidden="true" />
+            ${st.plotTypeKey ? `<button type="button" class="cq-plot-type-btn" data-plot-type-trigger="${esc(st.plotTypeKey)}" aria-label="${esc(st.label)} plot type">${getPlotTypeDef(pt).svg}</button>` : ''}
+          </div>`;
+
+        const visInput = row.querySelector('[data-plot-vis-key]');
+        visInput.addEventListener('change', e => {
+          if (st.visibleKey) cfg[st.visibleKey] = e.target.checked;
+          else cfg.enabled = e.target.checked;
+          onChange?.();
+        });
+
+        const swatchBtn = row.querySelector('[data-color-trigger]');
+        const fillEl = row.querySelector('.mob-swatch-fill');
+        const previewEl = row.querySelector('.cq-line-preview');
+        const hiddenColor = row.querySelector('.cq-hidden-color-input');
+        const refreshSwatchPreview = () => {
+          const nextRgba = hexToRgbaCss(cfg[st.colorKey], cfg[st.opacityKey] ?? 100);
+          if (fillEl) fillEl.style.background = nextRgba;
+          if (previewEl) previewEl.innerHTML = buildLineSvgPreview(nextRgba, cfg[st.widthKey] ?? 2, cfg[st.lineStyleKey] || 'solid');
+          if (hiddenColor) hiddenColor.value = normalizeHex(cfg[st.colorKey], '#2962ff');
+        };
+
+        hiddenColor.addEventListener('input', e => {
+          cfg[st.colorKey] = normalizeHex(e.target.value, hex);
+          refreshSwatchPreview();
+          onChange?.();
+        });
+
+        swatchBtn.addEventListener('click', e => {
+          e.stopPropagation();
+          openColorPickerPopover(swatchBtn, {
+            color: cfg[st.colorKey],
+            opacity: cfg[st.opacityKey] ?? 100,
+            thickness: cfg[st.widthKey] ?? 2,
+            lineStyle: cfg[st.lineStyleKey] || 'solid',
+            showThickness: Boolean(st.widthKey),
+            showLineStyle: Boolean(st.lineStyleKey),
+            onColor: nextHex => {
+              cfg[st.colorKey] = nextHex;
+              refreshSwatchPreview();
+              onChange?.();
+            },
+            onOpacity: nextOp => {
+              if (st.opacityKey) cfg[st.opacityKey] = nextOp;
+              refreshSwatchPreview();
+              onChange?.();
+            },
+            onThickness: nextW => {
+              if (st.widthKey) cfg[st.widthKey] = nextW;
+              refreshSwatchPreview();
+              onChange?.();
+            },
+            onLineStyle: nextLs => {
+              if (st.lineStyleKey) cfg[st.lineStyleKey] = nextLs;
+              refreshSwatchPreview();
+              onChange?.();
+            }
+          });
+        });
+
+        const plotBtn = row.querySelector('[data-plot-type-trigger]');
+        if (plotBtn && st.plotTypeKey) {
+          plotBtn.addEventListener('click', e => {
+            e.stopPropagation();
+            openPlotTypePopover(plotBtn, {
+              plotType: cfg[st.plotTypeKey] || 'line',
+              priceLineVisible: st.priceLineKey ? Boolean(cfg[st.priceLineKey]) : false,
+              onPlotType: nextPt => {
+                cfg[st.plotTypeKey] = nextPt;
+                plotBtn.innerHTML = getPlotTypeDef(nextPt).svg;
+                onChange?.();
+              },
+              onPriceLine: nextPl => {
+                if (st.priceLineKey) cfg[st.priceLineKey] = nextPl;
+                onChange?.();
+              }
+            });
+          });
+        }
+
+        container.appendChild(row);
+        return;
+      }
+
+      if (st.type === 'tvFill') {
+        const row = document.createElement('div');
+        row.className = 'mob-set-row cq-tv-plot-row';
+        row.setAttribute('data-plot-key', st.colorKey);
+        const hex = normalizeHex(cfg[st.colorKey], '#08d7b0');
+        const op = cfg[st.opacityKey] ?? 10;
+        const rgba = hexToRgbaCss(hex, op);
+        const visChecked = cfg[st.visibleKey] !== false;
+
+        row.innerHTML = `
+          <label class="mob-set-check-row cq-tv-plot-check">
+            <input type="checkbox" data-plot-vis-key="${esc(st.visibleKey)}" ${visChecked ? 'checked' : ''} />
+            <span class="mob-set-label">${esc(st.label)}</span>
+          </label>
+          <div class="mob-set-line-controls">
+            <button type="button" class="cq-swatch-line-btn cq-swatch-only" data-color-trigger="${esc(st.colorKey)}" aria-label="${esc(st.label)} color and opacity">
+              <span class="cq-swatch-checker"><span class="mob-swatch-fill" style="background:${esc(rgba)}"></span></span>
+            </button>
+          </div>`;
+
+        row.querySelector('input[type="checkbox"]').addEventListener('change', e => {
+          cfg[st.visibleKey] = e.target.checked;
+          onChange?.();
+        });
+        const swatchBtn = row.querySelector('[data-color-trigger]');
+        const fillEl = row.querySelector('.mob-swatch-fill');
+        swatchBtn.addEventListener('click', e => {
+          e.stopPropagation();
+          openColorPickerPopover(swatchBtn, {
+            color: cfg[st.colorKey],
+            opacity: cfg[st.opacityKey] ?? 10,
+            showThickness: false,
+            showLineStyle: false,
+            onColor: nextHex => {
+              cfg[st.colorKey] = nextHex;
+              fillEl.style.background = hexToRgbaCss(cfg[st.colorKey], cfg[st.opacityKey] ?? 10);
+              onChange?.();
+            },
+            onOpacity: nextOp => {
+              cfg[st.opacityKey] = nextOp;
+              fillEl.style.background = hexToRgbaCss(cfg[st.colorKey], cfg[st.opacityKey] ?? 10);
+              onChange?.();
+            }
+          });
+        });
+        container.appendChild(row);
+        return;
+      }
+
+      if (st.type === 'checkbox') {
+        const lbl = document.createElement('label');
+        lbl.className = 'mob-set-check-row';
+        lbl.innerHTML = `<input type="checkbox" ${cfg[st.key] !== false ? 'checked' : ''} /><span>${esc(st.label)}</span>`;
+        lbl.querySelector('input').addEventListener('change', e => { cfg[st.key] = e.target.checked; onChange?.(); });
+        container.appendChild(lbl);
+      } else if (st.type === 'num') {
+        const row = document.createElement('div');
+        row.className = 'mob-set-row';
+        row.innerHTML = `<span class="mob-set-label">${esc(st.label)}</span><input type="number" class="tv-mob-set-input" value="${esc(cfg[st.key])}" min="${st.min}" max="${st.max}" step="${st.step || 1}" />`;
+        const inp = row.querySelector('input');
+        inp.addEventListener('input', () => {
+          const v = parseInt(inp.value, 10);
+          if (!isNaN(v) && (st.min == null || v >= st.min) && (st.max == null || v <= st.max)) {
+            inp.classList.remove('invalid');
+            cfg[st.key] = v;
+            onChange?.();
+          } else {
+            inp.classList.add('invalid');
+          }
+        });
+        container.appendChild(row);
+      }
+    });
+
+    if (meta.hasOutputInputSections) {
+      const precOpts = (bi && bi.PRECISION_OPTIONS) || [
+        { value: 'default', label: 'Default' },
+        { value: '0', label: '1/1' },
+        { value: '1', label: '1/10' },
+        { value: '2', label: '1/100' },
+        { value: '3', label: '1/1000' },
+        { value: '4', label: '1/10000' },
+        { value: '5', label: '1/100000' },
+        { value: '6', label: '1/1000000' },
+        { value: '7', label: '1/10000000' },
+        { value: '8', label: '1/100000000' }
+      ];
+
+      const secOut = document.createElement('div');
+      secOut.className = 'mob-set-section-label cq-tv-section-label';
+      secOut.textContent = 'OUTPUT VALUES';
+      container.appendChild(secOut);
+
+      const precRow = document.createElement('div');
+      precRow.className = 'mob-set-row cq-tv-row';
+      precRow.innerHTML = `
+        <span class="mob-set-label">Precision</span>
+        <select class="mob-set-select cq-tv-select" data-style-key="precision">
+          ${precOpts.map(o => `<option value="${esc(o.value)}"${String(o.value) === String(cfg.precision || 'default') ? ' selected' : ''}>${esc(o.label)}</option>`).join('')}
+        </select>`;
+      precRow.querySelector('select').addEventListener('change', e => {
+        cfg.precision = e.target.value;
+        onChange?.();
+      });
+      container.appendChild(precRow);
+
+      const lblScale = document.createElement('label');
+      lblScale.className = 'mob-set-check-row cq-tv-check-row';
+      lblScale.innerHTML = `<input type="checkbox" data-style-key="labelsOnPriceScale" ${cfg.labelsOnPriceScale !== false ? 'checked' : ''} /><span>Labels on price scale</span>`;
+      lblScale.querySelector('input').addEventListener('change', e => {
+        cfg.labelsOnPriceScale = e.target.checked;
+        onChange?.();
+      });
+      container.appendChild(lblScale);
+
+      const valStatus = document.createElement('label');
+      valStatus.className = 'mob-set-check-row cq-tv-check-row';
+      valStatus.innerHTML = `<input type="checkbox" data-style-key="valuesInStatusLine" ${cfg.valuesInStatusLine !== false ? 'checked' : ''} /><span>Values in status line</span>`;
+      valStatus.querySelector('input').addEventListener('change', e => {
+        cfg.valuesInStatusLine = e.target.checked;
+        onChange?.();
+      });
+      container.appendChild(valStatus);
+
+      const secInVal = document.createElement('div');
+      secInVal.className = 'mob-set-section-label cq-tv-section-label';
+      secInVal.textContent = 'INPUT VALUES';
+      container.appendChild(secInVal);
+
+      const inStatus = document.createElement('label');
+      inStatus.className = 'mob-set-check-row cq-tv-check-row';
+      inStatus.innerHTML = `<input type="checkbox" data-style-key="inputsInStatusLine" ${cfg.inputsInStatusLine !== false ? 'checked' : ''} /><span>Inputs in status line</span>`;
+      inStatus.querySelector('input').addEventListener('change', e => {
+        cfg.inputsInStatusLine = e.target.checked;
+        onChange?.();
+      });
+      container.appendChild(inStatus);
+    }
+  }
+
+  root.ClassiQaIndicatorSettingsUI = {
+    TV_COLOR_PALETTE,
+    PLOT_TYPE_DEFS,
+    IndicatorPlotPrimitive,
+    getPlotTypeDef,
+    openColorPickerPopover,
+    openPlotTypePopover,
+    openTooltipPopover,
+    closePopovers,
+    renderInputsTab,
+    renderStyleTab
+  };
+})(typeof window !== 'undefined' ? window : globalThis);

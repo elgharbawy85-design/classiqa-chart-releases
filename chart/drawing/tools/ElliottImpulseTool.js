@@ -1,1 +1,267 @@
-!function(e,t){"object"==typeof module&&module.exports?module.exports=t(require("../ToolRegistry"),require("../DrawingView")):t(e.ToolRegistry,e.DrawingView)}("undefined"!=typeof self?self:this,function(e,t){"use strict";function r(e){return e&&"roman"===e.labelStyle?["I","II","III","IV","V"]:["1","2","3","4","5"]}const l={id:"elliott_impulse",category:"patterns",label:"Elliott Impulse Wave (1-2-3-4-5)",icon:'<span style="font-weight:bold;color:var(--cyan,#12D6E8);font-size:12px;">1-5</span>',anchorsCount:5,createMode:"clicks",shortcut:"",defaultStyle:{color:"#12D6E8",showWaveLines:!0,lineWidth:2,degree:"Minor",labelStyle:"numbers",showLabels:!0,showHandles:!0},settingsSchema:[{key:"color",type:"color",label:"Color",tab:"style"},{key:"lineWidth",type:"number",label:"Line Width",min:1,max:6,tab:"style"},{key:"showWaveLines",type:"boolean",label:"Show Wave Lines",tab:"style"},{key:"degree",type:"select",label:"Degree",options:["Submicro","Micro","Subminuette","Minuette","Subminor","Minor","Intermediate","Primary","Cycle","Supercycle","Grand Supercycle"],tab:"style"},{key:"labelStyle",type:"select",label:"Label Style",options:["numbers","roman"],tab:"style"},{key:"showLabels",type:"boolean",label:"Show Labels",tab:"style"},{key:"showHandles",type:"boolean",label:"Show Handles",tab:"style"}],render(e,t,s,n){if(!t.anchors||t.anchors.length<2)return;const o=t.anchors.map(e=>s.toScreen(e));if(o.filter(Boolean).length<2)return;const i=Object.assign({},l.defaultStyle,t.style),a=i.color||"#12D6E8",c=Number(i.lineWidth)||2,d=r(i);if(e.save(),!1!==i.showWaveLines){e.beginPath();let t=!1;o.forEach(r=>{r&&(t?e.lineTo(r.x,r.y):(e.moveTo(r.x,r.y),t=!0))}),e.strokeStyle=a,e.lineWidth=n?c+1:c,e.lineJoin="round",e.lineCap="round",n&&(e.shadowColor=a,e.shadowBlur=6),e.stroke()}!1!==i.showLabels&&(e.font="bold 11px sans-serif",e.textAlign="center",e.textBaseline="middle",o.forEach((t,r)=>{if(!t)return;const l=r>0&&r<o.length-1&&o[r-1]&&o[r+1]&&t.y<o[r-1].y&&t.y<o[r+1].y?-18:18,s=t.x,n=t.y+l;e.shadowBlur=0,e.fillStyle="rgba(6, 19, 33, 0.85)",e.fillRect(s-9,n-9,18,18),e.strokeStyle=a,e.lineWidth=1,e.strokeRect(s-9,n-9,18,18),e.fillStyle=a,e.fillText(d[r]||r+1,s,n)})),e.restore()},hitTest(e,r,l){if(!e.anchors||e.anchors.length<2)return!1;const s=e.anchors.map(e=>l.toScreen(e));for(let e=0;e<s.length-1;e++){const l=s[e],n=s[e+1];if(l&&n&&t.distToSegment(r,l,n)<=10)return!0}for(let e=0;e<s.length;e++)if(s[e]&&t.dist(r,s[e])<=12)return!0;return!1},getHandles:(e,t)=>e.anchors?e.anchors.map((e,r)=>{const l=t.toScreen(e);return l?{x:l.x,y:l.y,index:r}:null}).filter(Boolean):[],renderSvg(e,t,s,n,o,i){const a=t.anchors.map(e=>s.toScreen(e));if(a.filter(e=>null!==e).length<2)return;const c=Object.assign({},l.defaultStyle,t.style),d=r(c),u=c.color||"#12D6E8",h=Number(c.lineWidth)||2,w=document.createElementNS("http://www.w3.org/2000/svg","g");w.setAttribute("class","drawing-group impulse"+(n?" selected":"")),w.setAttribute("data-id",t.id);let p="";a.forEach(e=>{e&&(p+=(""===p?"M ":" L ")+e.x.toFixed(1)+" "+e.y.toFixed(1))});const y=document.createElementNS("http://www.w3.org/2000/svg","path");if(y.setAttribute("d",p),y.setAttribute("class","drawing-hit-path"),w.appendChild(y),!1!==c.showWaveLines){const e=document.createElementNS("http://www.w3.org/2000/svg","path");e.setAttribute("d",p),e.setAttribute("class","drawing-path impulse"+(n?" selected":"")),e.style.stroke=u,e.style.strokeWidth=(n?h+1:h)+"px",n&&(e.style.filter=`drop-shadow(0 0 6px ${u})`),w.appendChild(e)}if(!1!==c.showLabels){const e=document.createElementNS("http://www.w3.org/2000/svg","g");e.setAttribute("class","drawing-labels-layer"),a.forEach((t,r)=>{if(!t)return;const l=null!=d[r]?d[r]:r+1,s=document.createElementNS("http://www.w3.org/2000/svg","g");s.setAttribute("class","drawing-label-group");const n=r>0&&r<a.length-1&&a[r-1]&&a[r+1]&&t.y<a[r-1].y&&t.y<a[r+1].y?-18:18,o=t.x,i=t.y+n,c=document.createElementNS("http://www.w3.org/2000/svg","rect");c.setAttribute("x",(o-9).toFixed(1)),c.setAttribute("y",(i-9).toFixed(1)),c.setAttribute("width","18"),c.setAttribute("height","18"),c.setAttribute("class","drawing-label-rect impulse"),c.style.stroke=u;const h=document.createElementNS("http://www.w3.org/2000/svg","text");h.setAttribute("x",o.toFixed(1)),h.setAttribute("y",i.toFixed(1)),h.setAttribute("class","drawing-label-text impulse"),h.style.fill=u,h.textContent=l,s.appendChild(c),s.appendChild(h),e.appendChild(s)}),w.appendChild(e)}const b=document.createElementNS("http://www.w3.org/2000/svg","g");b.setAttribute("class","drawing-anchors-layer"),a.forEach((e,r)=>{if(!e)return;const l=i&&i.drawingId===t.id&&i.anchorIndex===r,s=n&&o===r,a=document.createElementNS("http://www.w3.org/2000/svg","g");a.setAttribute("class","drawing-anchor-group");const d=document.createElementNS("http://www.w3.org/2000/svg","circle");d.setAttribute("cx",e.x.toFixed(1)),d.setAttribute("cy",e.y.toFixed(1)),d.setAttribute("r","18"),d.setAttribute("class","drawing-anchor-hit"),d.setAttribute("data-id",t.id),d.setAttribute("data-index",r);const h=document.createElementNS("http://www.w3.org/2000/svg","circle");h.setAttribute("cx",e.x.toFixed(1)),h.setAttribute("cy",e.y.toFixed(1));let w="drawing-anchor impulse";n&&(w+=" selected"),s&&(w+=" active-anchor"),l&&(w+=" active-drag-anchor"),h.setAttribute("class",w),h.setAttribute("data-id",t.id),h.setAttribute("data-index",r),h.style.stroke=u,n&&(h.style.filter=`drop-shadow(0 0 5px ${u})`),!1!==c.showHandles||n||(h.style.display="none"),a.appendChild(d),a.appendChild(h),b.appendChild(a)}),w.appendChild(b),e.appendChild(w)}};return e&&e.register(l),l});
+/**
+ * ClassiQa Chart — Elliott Impulse Wave Tool (1-2-3-4-5)
+ */
+(function(root, factory) {
+  if (typeof module === 'object' && module.exports) {
+    module.exports = factory(require('../ToolRegistry'), require('../DrawingView'));
+  } else {
+    factory(root.ToolRegistry, root.DrawingView);
+  }
+})(typeof self !== 'undefined' ? self : this, function(ToolRegistry, DrawingView) {
+  'use strict';
+
+  function getLabels(style) {
+    if (style && style.labelStyle === 'roman') {
+      return ['I', 'II', 'III', 'IV', 'V'];
+    }
+    return ['1', '2', '3', '4', '5'];
+  }
+
+  const tool = {
+    id: 'elliott_impulse',
+    category: 'patterns',
+    label: 'Elliott Impulse Wave (1-2-3-4-5)',
+    icon: '<span style="font-weight:bold;color:var(--cyan,#12D6E8);font-size:12px;">1-5</span>',
+    anchorsCount: 5,
+    createMode: 'clicks',
+    shortcut: '',
+    defaultStyle: {
+      color: '#12D6E8',
+      showWaveLines: true,
+      lineWidth: 2,
+      degree: 'Minor',
+      labelStyle: 'numbers',
+      showLabels: true,
+      showHandles: true
+    },
+    settingsSchema: [
+      { key: 'color', type: 'color', label: 'Color', tab: 'style' },
+      { key: 'lineWidth', type: 'number', label: 'Line Width', min: 1, max: 6, tab: 'style' },
+      { key: 'showWaveLines', type: 'boolean', label: 'Show Wave Lines', tab: 'style' },
+      { key: 'degree', type: 'select', label: 'Degree', options: ['Submicro', 'Micro', 'Subminuette', 'Minuette', 'Subminor', 'Minor', 'Intermediate', 'Primary', 'Cycle', 'Supercycle', 'Grand Supercycle'], tab: 'style' },
+      { key: 'labelStyle', type: 'select', label: 'Label Style', options: ['numbers', 'roman'], tab: 'style' },
+      { key: 'showLabels', type: 'boolean', label: 'Show Labels', tab: 'style' },
+      { key: 'showHandles', type: 'boolean', label: 'Show Handles', tab: 'style' }
+    ],
+
+    render(ctx, drawing, view, isSelected) {
+      if (!drawing.anchors || drawing.anchors.length < 2) return;
+      const pts = drawing.anchors.map(a => view.toScreen(a));
+      const valid = pts.filter(Boolean);
+      if (valid.length < 2) return;
+
+      const style = Object.assign({}, tool.defaultStyle, drawing.style);
+      const strokeColor = style.color || '#12D6E8';
+      const lineWidth = Number(style.lineWidth) || 2;
+      const labels = getLabels(style);
+
+      ctx.save();
+
+      // 1. Draw Wave lines
+      if (style.showWaveLines !== false) {
+        ctx.beginPath();
+        let started = false;
+        pts.forEach(p => {
+          if (!p) return;
+          if (!started) { ctx.moveTo(p.x, p.y); started = true; }
+          else { ctx.lineTo(p.x, p.y); }
+        });
+        ctx.strokeStyle = strokeColor;
+        ctx.lineWidth = isSelected ? lineWidth + 1 : lineWidth;
+        ctx.lineJoin = 'round';
+        ctx.lineCap = 'round';
+        if (isSelected) {
+          ctx.shadowColor = strokeColor;
+          ctx.shadowBlur = 6;
+        }
+        ctx.stroke();
+      }
+
+      // 2. Draw Labels
+      if (style.showLabels !== false) {
+        ctx.font = 'bold 11px sans-serif';
+        ctx.textAlign = 'center';
+        ctx.textBaseline = 'middle';
+
+        pts.forEach((p, idx) => {
+          if (!p) return;
+          const isPeak = idx > 0 && idx < pts.length - 1 &&
+            pts[idx - 1] && pts[idx + 1] &&
+            p.y < pts[idx - 1].y && p.y < pts[idx + 1].y;
+          const yOffset = isPeak ? -18 : 18;
+          const lx = p.x;
+          const ly = p.y + yOffset;
+
+          // Box
+          ctx.shadowBlur = 0;
+          ctx.fillStyle = 'rgba(6, 19, 33, 0.85)';
+          ctx.fillRect(lx - 9, ly - 9, 18, 18);
+          ctx.strokeStyle = strokeColor;
+          ctx.lineWidth = 1;
+          ctx.strokeRect(lx - 9, ly - 9, 18, 18);
+
+          // Text
+          ctx.fillStyle = strokeColor;
+          ctx.fillText(labels[idx] || (idx + 1), lx, ly);
+        });
+      }
+
+      ctx.restore();
+    },
+
+    hitTest(drawing, pt, view) {
+      if (!drawing.anchors || drawing.anchors.length < 2) return false;
+      const pts = drawing.anchors.map(a => view.toScreen(a));
+      for (let i = 0; i < pts.length - 1; i++) {
+        const a = pts[i];
+        const b = pts[i + 1];
+        if (a && b) {
+          if (DrawingView.distToSegment(pt, a, b) <= 10) return true;
+        }
+      }
+      for (let i = 0; i < pts.length; i++) {
+        if (pts[i] && DrawingView.dist(pt, pts[i]) <= 12) return true;
+      }
+      return false;
+    },
+
+    getHandles(drawing, view) {
+      if (!drawing.anchors) return [];
+      return drawing.anchors.map((a, idx) => {
+        const pt = view.toScreen(a);
+        return pt ? { x: pt.x, y: pt.y, index: idx } : null;
+      }).filter(Boolean);
+    },
+
+    // SVG projection method for exact backward compatibility with test suites inspecting DOM
+    renderSvg(svgParent, drawing, view, isSelected, selectedAnchorIndex, dragState) {
+      const screenCoords = drawing.anchors.map(a => view.toScreen(a));
+      const valid = screenCoords.filter(p => p !== null);
+      if (valid.length < 2) return;
+
+      const style = Object.assign({}, tool.defaultStyle, drawing.style);
+      const labels = getLabels(style);
+      const strokeColor = style.color || '#12D6E8';
+      const lineWidth = Number(style.lineWidth) || 2;
+
+      const group = document.createElementNS('http://www.w3.org/2000/svg', 'g');
+      group.setAttribute('class', 'drawing-group impulse' + (isSelected ? ' selected' : ''));
+      group.setAttribute('data-id', drawing.id);
+
+      let pathD = '';
+      screenCoords.forEach(pt => {
+        if (!pt) return;
+        pathD += (pathD === '' ? 'M ' : ' L ') + pt.x.toFixed(1) + ' ' + pt.y.toFixed(1);
+      });
+
+      // Hit path
+      const hitPath = document.createElementNS('http://www.w3.org/2000/svg', 'path');
+      hitPath.setAttribute('d', pathD);
+      hitPath.setAttribute('class', 'drawing-hit-path');
+      group.appendChild(hitPath);
+
+      // Visible path
+      if (style.showWaveLines !== false) {
+        const path = document.createElementNS('http://www.w3.org/2000/svg', 'path');
+        path.setAttribute('d', pathD);
+        path.setAttribute('class', 'drawing-path impulse' + (isSelected ? ' selected' : ''));
+        path.style.stroke = strokeColor;
+        path.style.strokeWidth = (isSelected ? lineWidth + 1 : lineWidth) + 'px';
+        if (isSelected) {
+          path.style.filter = `drop-shadow(0 0 6px ${strokeColor})`;
+        }
+        group.appendChild(path);
+      }
+
+      // Labels
+      if (style.showLabels !== false) {
+        const labelsGroup = document.createElementNS('http://www.w3.org/2000/svg', 'g');
+        labelsGroup.setAttribute('class', 'drawing-labels-layer');
+        screenCoords.forEach((pt, idx) => {
+          if (!pt) return;
+          const labelText = labels[idx] != null ? labels[idx] : (idx + 1);
+          const labelG = document.createElementNS('http://www.w3.org/2000/svg', 'g');
+          labelG.setAttribute('class', 'drawing-label-group');
+
+          const isPeak = idx > 0 && idx < screenCoords.length - 1 &&
+            screenCoords[idx - 1] && screenCoords[idx + 1] &&
+            pt.y < screenCoords[idx - 1].y && pt.y < screenCoords[idx + 1].y;
+          const yOffset = isPeak ? -18 : 18;
+          const lx = pt.x;
+          const ly = pt.y + yOffset;
+
+          const rect = document.createElementNS('http://www.w3.org/2000/svg', 'rect');
+          rect.setAttribute('x', (lx - 9).toFixed(1));
+          rect.setAttribute('y', (ly - 9).toFixed(1));
+          rect.setAttribute('width', '18');
+          rect.setAttribute('height', '18');
+          rect.setAttribute('class', 'drawing-label-rect impulse');
+          rect.style.stroke = strokeColor;
+
+          const text = document.createElementNS('http://www.w3.org/2000/svg', 'text');
+          text.setAttribute('x', lx.toFixed(1));
+          text.setAttribute('y', ly.toFixed(1));
+          text.setAttribute('class', 'drawing-label-text impulse');
+          text.style.fill = strokeColor;
+          text.textContent = labelText;
+
+          labelG.appendChild(rect);
+          labelG.appendChild(text);
+          labelsGroup.appendChild(labelG);
+        });
+        group.appendChild(labelsGroup);
+      }
+
+      // Anchors
+      const anchorsGroup = document.createElementNS('http://www.w3.org/2000/svg', 'g');
+      anchorsGroup.setAttribute('class', 'drawing-anchors-layer');
+
+      screenCoords.forEach((pt, idx) => {
+        if (!pt) return;
+        const isDraggingThisAnchor = dragState && dragState.drawingId === drawing.id && dragState.anchorIndex === idx;
+        const isThisAnchorSelected = isSelected && selectedAnchorIndex === idx;
+
+        const anchorG = document.createElementNS('http://www.w3.org/2000/svg', 'g');
+        anchorG.setAttribute('class', 'drawing-anchor-group');
+
+        const hitCircle = document.createElementNS('http://www.w3.org/2000/svg', 'circle');
+        hitCircle.setAttribute('cx', pt.x.toFixed(1));
+        hitCircle.setAttribute('cy', pt.y.toFixed(1));
+        hitCircle.setAttribute('r', '18');
+        hitCircle.setAttribute('class', 'drawing-anchor-hit');
+        hitCircle.setAttribute('data-id', drawing.id);
+        hitCircle.setAttribute('data-index', idx);
+
+        const anchor = document.createElementNS('http://www.w3.org/2000/svg', 'circle');
+        anchor.setAttribute('cx', pt.x.toFixed(1));
+        anchor.setAttribute('cy', pt.y.toFixed(1));
+        let anchorClass = 'drawing-anchor impulse';
+        if (isSelected) anchorClass += ' selected';
+        if (isThisAnchorSelected) anchorClass += ' active-anchor';
+        if (isDraggingThisAnchor) anchorClass += ' active-drag-anchor';
+        anchor.setAttribute('class', anchorClass);
+        anchor.setAttribute('data-id', drawing.id);
+        anchor.setAttribute('data-index', idx);
+        anchor.style.stroke = strokeColor;
+        if (isSelected) {
+          anchor.style.filter = `drop-shadow(0 0 5px ${strokeColor})`;
+        }
+        if (style.showHandles === false && !isSelected) {
+          anchor.style.display = 'none';
+        }
+
+        anchorG.appendChild(hitCircle);
+        anchorG.appendChild(anchor);
+        anchorsGroup.appendChild(anchorG);
+      });
+      group.appendChild(anchorsGroup);
+
+      svgParent.appendChild(group);
+    }
+  };
+
+  if (ToolRegistry) {
+    ToolRegistry.register(tool);
+  }
+  return tool;
+});

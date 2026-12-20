@@ -2612,6 +2612,85 @@ button:focus-visible, select:focus-visible, input:focus-visible {
   body.theme-light .legend-inst-label {
     color: #0f172a;
   }
+  /* Wavy Tunnel Elite on-chart legend strip (Desktop & Mobile 360px safe) */
+  .legend-wte-chip {
+    pointer-events: auto;
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    padding: 1px 6px;
+    border-radius: 4px;
+    background: rgba(11, 32, 50, 0.78);
+    border: 1px solid rgba(168, 85, 247, 0.45);
+    font-size: 11px;
+    line-height: 1.3;
+    max-width: 100%;
+    white-space: nowrap;
+  }
+  .legend-wte-chip.is-muted {
+    opacity: 0.48;
+  }
+  .legend-wte-params {
+    color: var(--muted);
+    font-weight: 400;
+    font-variant-numeric: tabular-nums;
+  }
+  body.theme-light .legend-wte-chip {
+    background: rgba(241, 245, 249, 0.92);
+    border-color: rgba(148, 163, 184, 0.65);
+  }
+  .mobile-wte-legend-row {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    max-width: 100%;
+    padding: 2px 6px;
+    border-radius: 4px;
+    background: rgba(11, 32, 50, 0.78);
+    border: 1px solid rgba(168, 85, 247, 0.4);
+    font-size: 11px;
+    line-height: 1.25;
+    white-space: nowrap;
+    pointer-events: auto;
+  }
+  .mobile-wte-legend-row[hidden] {
+    display: none !important;
+  }
+  .mobile-wte-legend-row.is-muted {
+    opacity: 0.48;
+  }
+  .mobile-wte-legend-row .mobile-wte-text {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    min-width: 0;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    cursor: pointer;
+  }
+  .mobile-wte-legend-row .mobile-wte-actions {
+    display: inline-flex;
+    align-items: center;
+    gap: 1px;
+    flex: 0 0 auto;
+    margin-left: 2px;
+  }
+  .mobile-wte-legend-row .legend-inst-btn {
+    padding: 1px 4px;
+    font-size: 11px;
+    min-width: 20px;
+    min-height: 20px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+  }
+  body.legend-hidden .mobile-wte-legend-row {
+    display: none !important;
+  }
+  body.theme-light .mobile-wte-legend-row {
+    background: rgba(241, 245, 249, 0.92);
+    border-color: rgba(148, 163, 184, 0.65);
+  }
   .mobile-ind-swatch {
     width: 8px;
     height: 8px;
@@ -3971,7 +4050,7 @@ body.cq-touch #priceChart div[style*="row-resize"][style*="z-index: 50"] { top: 
     overflow: hidden;
     text-overflow: ellipsis;
     white-space: nowrap;
-    max-width: 62%;
+    max-width: 90%;
     font-size: 12px;
     line-height: 1.2;
     font-weight: 600;
@@ -4996,7 +5075,7 @@ body.cq-touch #priceChart div[style*="row-resize"][style*="z-index: 50"] { top: 
                 </div>
                 <div class="legend-line" dir="ltr" style="text-align:left;">
                   <div class="indicator-legend-strip" id="legend"></div>
-                  <div class="mobile-wt-legend-row" id="mobileWtLegendRow" data-indicator-kind="builtin" data-indicator-id="wavyTunnel" role="button" tabindex="0" aria-label="Wavy Tunnel indicator options"></div>
+                  <div class="mobile-wte-legend-row" id="mobileWteLegendRow" hidden></div>
                   <div class="mobile-pine-overlay-list" id="mobilePineOverlayList"></div>
                 </div>
               </div>
@@ -5980,7 +6059,6 @@ body.cq-touch #priceChart div[style*="row-resize"][style*="z-index: 50"] { top: 
 <!-- Floating menus (position: fixed; placed by the layout controller so no toolbar overflow can clip them) -->
 <div class="popup-menu" id="indicatorsMenu" role="menu" aria-label="Indicators" hidden>
   <div class="menu-heading" role="presentation">On the chart</div>
-  <button type="button" class="menu-item" role="menuitemcheckbox" id="tunnelToggle" aria-checked="true"><span class="menu-check" aria-hidden="true"></span>Wavy Tunnel</button>
   <button type="button" class="menu-item" role="menuitemcheckbox" id="ewoToggle" aria-checked="true"><span class="menu-check" aria-hidden="true"></span>EWO</button>
   <button type="button" class="menu-item" role="menuitemcheckbox" id="rsiToggle" aria-checked="true"><span class="menu-check" aria-hidden="true"></span>RSI</button>
   <button type="button" class="menu-item" role="menuitemcheckbox" id="macdToggle" aria-checked="true"><span class="menu-check" aria-hidden="true"></span>MACD</button>
@@ -6102,8 +6180,8 @@ body.cq-touch #priceChart div[style*="row-resize"][style*="z-index: 50"] { top: 
         <div id="presetStatusMsg" class="preset-msg"></div>
       </section>
 
-      <!-- Group 1: Wavy Tunnel -->
-      <section class="settings-group" id="settingsGroup_wavyTunnel" aria-labelledby="headingWavy">
+      <!-- Group 1: Wavy Tunnel (legacy removed) -->
+      <section class="settings-group" id="settingsGroup_wavyTunnel" aria-labelledby="headingWavy" hidden>
         <div class="group-header">
           <div class="group-title" id="headingWavy">
             <label style="display:flex;align-items:center;gap:6px;cursor:pointer">
@@ -7462,7 +7540,6 @@ This software incorporates several parts of tslib (https://github.com/Microsoft/
 
   /* Initialize Registry */
   const indicatorRegistry = new IndicatorRegistry();
-  indicatorRegistry.register(wavyTunnelDef);
   indicatorRegistry.register(ewoDef);
   indicatorRegistry.register(rsiDef);
   indicatorRegistry.register(macdDef);
@@ -7654,7 +7731,7 @@ This software incorporates several parts of tslib (https://github.com/Microsoft/
 
   function syncLegacyConfigMirrors() {
     const bi = getBuiltinApi();
-    const coreSet = new Set((bi && bi.CORE_IDS) || ['wavyTunnel', 'volume', 'ewo', 'rsi', 'macd']);
+    const coreSet = new Set((bi && bi.CORE_IDS) || ['volume', 'ewo', 'rsi', 'macd']);
     for (const def of indicatorRegistry.getAll()) {
       if (coreSet.has(def.id)) {
         const primary = builtinState.instances.find(i => i.id === def.id);
@@ -8098,10 +8175,6 @@ This software incorporates several parts of tslib (https://github.com/Microsoft/
   }
 
   // Register primary core runtimes (keeping original LWC series references intact)
-  runtimeMap.set('wavyTunnel', {
-    id: 'wavyTunnel', type: 'wavyTunnel', isPrimaryCore: true, paneId: null,
-    series: { filter: emaFilter, waveHigh: emaWaveHigh, waveClose: emaWaveClose, waveLow: emaWaveLow, tunnelFast: emaTunnelFast, tunnelSlow: emaTunnelSlow }
-  });
   runtimeMap.set('volume', {
     id: 'volume', type: 'volume', isPrimaryCore: true, paneId: null,
     series: { bars: volumeSeries, ma: volumeMaSeries }
@@ -8425,7 +8498,7 @@ This software incorporates several parts of tslib (https://github.com/Microsoft/
     getAll: () => builtinState.instances.slice(),
     getActiveOnChart: () => {
       const bi = getBuiltinApi();
-      const coreSet = new Set((bi && bi.CORE_IDS) || ['wavyTunnel', 'volume', 'ewo', 'rsi', 'macd']);
+      const coreSet = new Set((bi && bi.CORE_IDS) || ['volume', 'ewo', 'rsi', 'macd']);
       return builtinState.instances.filter(inst => !coreSet.has(inst.id) || (inst.config && inst.config.enabled) || coreSet.has(inst.id));
     },
     get: (id) => builtinState.instances.find(i => i.id === id) || null,
@@ -8450,7 +8523,7 @@ This software incorporates several parts of tslib (https://github.com/Microsoft/
       const def = indicatorRegistry.get(type);
       const bi = getBuiltinApi();
       if (!def) return null;
-      const coreSet = new Set((bi && bi.CORE_IDS) || ['wavyTunnel', 'volume', 'ewo', 'rsi', 'macd']);
+      const coreSet = new Set((bi && bi.CORE_IDS) || ['volume', 'ewo', 'rsi', 'macd']);
       if ((coreSet.has(type) || opts.dedupe) && !opts.forceNew) {
         const primary = builtinState.instances.find(i => i.id === type || i.type === type);
         if (primary) {
@@ -9016,28 +9089,11 @@ This software incorporates several parts of tslib (https://github.com/Microsoft/
   }
 
   function syncWavyTunnelToEwo() {
-    const wtInst = builtinIndicatorManager.resolve('wavyTunnel');
-    const ewoInst = builtinIndicatorManager.resolve('ewo');
-    if (!wtInst || !wtInst.config || !ewoInst || !ewoInst.config) return;
-    const wt = wtInst.config;
-    if (wt.enabled) {
-      ewoInst.config.enabled = true;
-      if (Number.isInteger(wt.ewoFastPeriod) && wt.ewoFastPeriod >= 1) ewoInst.config.fastPeriod = wt.ewoFastPeriod;
-      if (Number.isInteger(wt.ewoSlowPeriod) && wt.ewoSlowPeriod >= 1) ewoInst.config.slowPeriod = wt.ewoSlowPeriod;
-      if (wt.ewoUpColor) ewoInst.config.upColor = wt.ewoUpColor;
-      if (wt.ewoDownColor) ewoInst.config.downColor = wt.ewoDownColor;
-    } else if (syncWavyTunnelToEwo._lastWtEnabled === true) {
-      ewoInst.config.enabled = false;
-    }
-    syncWavyTunnelToEwo._lastWtEnabled = Boolean(wt.enabled);
-    if (indicatorConfig && indicatorConfig.ewo) {
-      Object.assign(indicatorConfig.ewo, ewoInst.config);
-    }
+    // Legacy Wavy Tunnel removed; EWO is controlled independently.
   }
 
   function applySeriesStyles() {
     syncLegacyConfigMirrors();
-    syncWavyTunnelToEwo();
     syncBuiltinSeriesAliases();
 
     for (const inst of builtinState.instances) {
@@ -9046,7 +9102,6 @@ This software incorporates several parts of tslib (https://github.com/Microsoft/
     }
 
     // Update Toolbar Toggle Button States (primary core indicators)
-    setIndicatorToggleState('tunnelToggle', indicatorConfig.wavyTunnel.enabled);
     setIndicatorToggleState('ewoToggle', indicatorConfig.ewo.enabled);
     setIndicatorToggleState('rsiToggle', indicatorConfig.rsi.enabled);
     setIndicatorToggleState('macdToggle', indicatorConfig.macd.enabled);
@@ -9127,27 +9182,35 @@ This software incorporates several parts of tslib (https://github.com/Microsoft/
 
   /* Dynamic on-chart legends and subpane headers */
   function updateLegendAndHeaders() {
-    const wt = indicatorConfig.wavyTunnel;
     const ewo = indicatorConfig.ewo;
     const rsi = indicatorConfig.rsi;
     const macd = indicatorConfig.macd;
     const bi = getBuiltinApi();
 
-    const wtFilter = wt.filterPeriod ?? 10;
-    const wtWh = wt.waveHighPeriod ?? wt.wavePeriod ?? 34;
-    const wtWc = wt.waveClosePeriod ?? wt.wavePeriod ?? 34;
-    const wtWl = wt.waveLowPeriod ?? wt.wavePeriod ?? 34;
-    const wtWaveLbl = (wtWh === wtWc && wtWc === wtWl) ? `${wtWc} H/C/L` : `${wtWh}/${wtWc}/${wtWl} H/C/L`;
-    const wtEwoFast = wt.ewoFastPeriod ?? ewo.fastPeriod ?? 5;
-    const wtEwoSlow = wt.ewoSlowPeriod ?? ewo.slowPeriod ?? 35;
-
-    let legendHtml = `
-      <span class="legend-item"><i class="swatch" style="background:${wt.filterColor || '#ef4444'}"></i>Wavy Tunnel EMA ${wtFilter}</span>
-      <span class="legend-item"><i class="swatch" style="background:${wt.waveCloseColor || '#B66CFF'}"></i>${wtWaveLbl}</span>
-      <span class="legend-item"><i class="swatch" style="background:${wt.tunnelFastColor || '#FFB547'}"></i>${wt.tunnelFastPeriod}</span>
-      <span class="legend-item"><i class="swatch" style="background:${wt.tunnelSlowColor || '#F58B46'}"></i>${wt.tunnelSlowPeriod}</span>
-      <span class="legend-item"><i class="swatch" style="background:${wt.ewoUpColor || ewo.upColor || '#08D7B0'}"></i>EWO (${wtEwoFast},${wtEwoSlow})</span>
-    `;
+    let legendHtml = '';
+    if (window.wavyTunnelEliteConfig && window.wavyTunnelEliteConfig.enabled) {
+      const wteCfg = window.wavyTunnelEliteConfig;
+      const wteVis = (window.wavyTunnelEliteController && typeof window.wavyTunnelEliteController.isVisible === 'function')
+        ? window.wavyTunnelEliteController.isVisible()
+        : true;
+      const wteMuted = wteVis ? '' : ' is-muted';
+      const wteFilter = wteCfg.filterPeriod ?? 12;
+      const wteWave = wteCfg.wavePeriod ?? 34;
+      const wteFast = wteCfg.tunnelFastPeriod ?? 144;
+      const wteSlow = wteCfg.tunnelSlowPeriod ?? 169;
+      legendHtml += `
+        <span class="legend-item legend-wte-chip${wteMuted}" data-legend-wte="1">
+          <i class="swatch" style="background:${escHtmlBuiltin(wteCfg.waveColor || '#a855f7')}"></i>
+          <span class="legend-inst-label">Wavy Tunnel Elite</span>
+          <span class="legend-wte-params">${wteFilter} · ${wteWave} H/C/L · ${wteFast}/${wteSlow}</span>
+          <span class="legend-inst-actions">
+            <button type="button" class="legend-inst-btn" data-wte-action="toggle" title="${wteVis ? 'Hide' : 'Show'}" aria-label="${wteVis ? 'Hide' : 'Show'} Wavy Tunnel Elite">${wteVis ? '👁' : '🚫'}</button>
+            <button type="button" class="legend-inst-btn" data-wte-action="settings" title="Settings" aria-label="Wavy Tunnel Elite settings">⚙</button>
+            <button type="button" class="legend-inst-btn btn-remove" data-wte-action="remove" title="Remove" aria-label="Remove Wavy Tunnel Elite">×</button>
+          </span>
+        </span>
+      `;
+    }
 
     for (const inst of builtinState.instances) {
       if (inst.id === 'wavyTunnel' || inst.id === 'volume') continue;
@@ -10233,7 +10296,7 @@ This software incorporates several parts of tslib (https://github.com/Microsoft/
 
     /* ---------------- momentum matrix ---------------- */
     indicatorPeriods() {
-      const wt = (typeof indicatorConfig !== 'undefined' && indicatorConfig.wavyTunnel) ? indicatorConfig.wavyTunnel : indicatorRegistry.get('wavyTunnel').defaultConfig;
+      const wt = (typeof indicatorConfig !== 'undefined' && indicatorConfig.wavyTunnel) ? indicatorConfig.wavyTunnel : { filterPeriod: 10, wavePeriod: 34, tunnelFastPeriod: 144, tunnelSlowPeriod: 169 };
       const ewo = (typeof indicatorConfig !== 'undefined' && indicatorConfig.ewo) ? indicatorConfig.ewo : indicatorRegistry.get('ewo').defaultConfig;
       const rsi = (typeof indicatorConfig !== 'undefined' && indicatorConfig.rsi) ? indicatorConfig.rsi : indicatorRegistry.get('rsi').defaultConfig;
       const wave = wt.wavePeriod || 34, fast = wt.tunnelFastPeriod || 144, slow = wt.tunnelSlowPeriod || 169;
@@ -11689,41 +11752,43 @@ This software incorporates several parts of tslib (https://github.com/Microsoft/
     const macd = cfg.macd;
     const vol = cfg.volume;
 
-    // 1. Wavy Tunnel
+    // 1. Wavy Tunnel (legacy removed — safe guard)
     const posInt = (v, fb) => {
       const n = parseInt(v, 10);
       return (Number.isInteger(n) && n >= 1) ? n : fb;
     };
-    $('checkWavyEnabled').checked = Boolean(wt.enabled);
-    $('inputFilterPeriod').value = posInt(wt.filterPeriod, 10);
-    $('inputWaveHighPeriod').value = posInt(wt.waveHighPeriod ?? wt.wavePeriod, 34);
-    $('inputWaveClosePeriod').value = posInt(wt.waveClosePeriod ?? wt.wavePeriod, 34);
-    $('inputWaveLowPeriod').value = posInt(wt.waveLowPeriod ?? wt.wavePeriod, 34);
-    $('inputTunnelFast').value = posInt(wt.tunnelFastPeriod, 144);
-    $('inputTunnelSlow').value = posInt(wt.tunnelSlowPeriod, 169);
-    $('inputWtEwoFast').value = wt.ewoFastPeriod ?? ewo.fastPeriod ?? 5;
-    $('inputWtEwoSlow').value = wt.ewoSlowPeriod ?? ewo.slowPeriod ?? 35;
+    if (wt && $('checkWavyEnabled')) {
+      $('checkWavyEnabled').checked = Boolean(wt.enabled);
+      $('inputFilterPeriod').value = posInt(wt.filterPeriod, 10);
+      $('inputWaveHighPeriod').value = posInt(wt.waveHighPeriod ?? wt.wavePeriod, 34);
+      $('inputWaveClosePeriod').value = posInt(wt.waveClosePeriod ?? wt.wavePeriod, 34);
+      $('inputWaveLowPeriod').value = posInt(wt.waveLowPeriod ?? wt.wavePeriod, 34);
+      $('inputTunnelFast').value = posInt(wt.tunnelFastPeriod, 144);
+      $('inputTunnelSlow').value = posInt(wt.tunnelSlowPeriod, 169);
+      $('inputWtEwoFast').value = wt.ewoFastPeriod ?? ewo.fastPeriod ?? 5;
+      $('inputWtEwoSlow').value = wt.ewoSlowPeriod ?? ewo.slowPeriod ?? 35;
 
-    $('checkFilterVisible').checked = wt.filterVisible !== false;
-    $('inputFilterColor').value = wt.filterColor || '#ef4444';
-    $('inputFilterWidth').value = wt.filterWidth ?? 2;
-    $('checkWaveHighVisible').checked = wt.waveHighVisible !== false;
-    $('inputWaveHighColor').value = wt.waveHighColor || '#B66CFF';
-    $('inputWaveHighWidth').value = wt.waveHighWidth ?? 1;
-    $('checkWaveCloseVisible').checked = wt.waveCloseVisible !== false;
-    $('inputWaveCloseColor').value = wt.waveCloseColor || '#B66CFF';
-    $('inputWaveCloseWidth').value = wt.waveCloseWidth ?? 2;
-    $('checkWaveLowVisible').checked = wt.waveLowVisible !== false;
-    $('inputWaveLowColor').value = wt.waveLowColor || '#B66CFF';
-    $('inputWaveLowWidth').value = wt.waveLowWidth ?? 1;
-    $('checkTunnelFastVisible').checked = wt.tunnelFastVisible !== false;
-    $('inputTunnelFastColor').value = wt.tunnelFastColor || '#FFB547';
-    $('inputTunnelFastWidth').value = wt.tunnelFastWidth ?? 2;
-    $('checkTunnelSlowVisible').checked = wt.tunnelSlowVisible !== false;
-    $('inputTunnelSlowColor').value = wt.tunnelSlowColor || '#F58B46';
-    $('inputTunnelSlowWidth').value = wt.tunnelSlowWidth ?? 1;
-    $('inputWtEwoUpColor').value = wt.ewoUpColor || ewo.upColor || '#08D7B0';
-    $('inputWtEwoDownColor').value = wt.ewoDownColor || ewo.downColor || '#FF5268';
+      $('checkFilterVisible').checked = wt.filterVisible !== false;
+      $('inputFilterColor').value = wt.filterColor || '#ef4444';
+      $('inputFilterWidth').value = wt.filterWidth ?? 2;
+      $('checkWaveHighVisible').checked = wt.waveHighVisible !== false;
+      $('inputWaveHighColor').value = wt.waveHighColor || '#B66CFF';
+      $('inputWaveHighWidth').value = wt.waveHighWidth ?? 1;
+      $('checkWaveCloseVisible').checked = wt.waveCloseVisible !== false;
+      $('inputWaveCloseColor').value = wt.waveCloseColor || '#B66CFF';
+      $('inputWaveCloseWidth').value = wt.waveCloseWidth ?? 2;
+      $('checkWaveLowVisible').checked = wt.waveLowVisible !== false;
+      $('inputWaveLowColor').value = wt.waveLowColor || '#B66CFF';
+      $('inputWaveLowWidth').value = wt.waveLowWidth ?? 1;
+      $('checkTunnelFastVisible').checked = wt.tunnelFastVisible !== false;
+      $('inputTunnelFastColor').value = wt.tunnelFastColor || '#FFB547';
+      $('inputTunnelFastWidth').value = wt.tunnelFastWidth ?? 2;
+      $('checkTunnelSlowVisible').checked = wt.tunnelSlowVisible !== false;
+      $('inputTunnelSlowColor').value = wt.tunnelSlowColor || '#F58B46';
+      $('inputTunnelSlowWidth').value = wt.tunnelSlowWidth ?? 1;
+      $('inputWtEwoUpColor').value = wt.ewoUpColor || ewo.upColor || '#08D7B0';
+      $('inputWtEwoDownColor').value = wt.ewoDownColor || ewo.downColor || '#FF5268';
+    }
 
     // 2. EWO
     $('checkEwoEnabled').checked = Boolean(ewo.enabled);
@@ -11913,50 +11978,19 @@ This software incorporates several parts of tslib (https://github.com/Microsoft/
   }
 
   function readConfigFromForm() {
-    const wtEnabled = $('checkWavyEnabled').checked;
-    const wtEwoFast = parseInt($('inputWtEwoFast').value, 10);
-    const wtEwoSlow = parseInt($('inputWtEwoSlow').value, 10);
-    const wtEwoUp = $('inputWtEwoUpColor').value;
-    const wtEwoDown = $('inputWtEwoDownColor').value;
+    const wtEnabled = false;
+    const wtEwoFast = NaN;
+    const wtEwoSlow = NaN;
+    const wtEwoUp = '';
+    const wtEwoDown = '';
     const res = {
-      wavyTunnel: {
-        enabled: wtEnabled,
-        filterPeriod: parseInt($('inputFilterPeriod').value, 10),
-        waveHighPeriod: parseInt($('inputWaveHighPeriod').value, 10),
-        waveClosePeriod: parseInt($('inputWaveClosePeriod').value, 10),
-        waveLowPeriod: parseInt($('inputWaveLowPeriod').value, 10),
-        tunnelFastPeriod: parseInt($('inputTunnelFast').value, 10),
-        tunnelSlowPeriod: parseInt($('inputTunnelSlow').value, 10),
-        ewoFastPeriod: wtEwoFast,
-        ewoSlowPeriod: wtEwoSlow,
-        filterVisible: $('checkFilterVisible').checked,
-        filterColor: $('inputFilterColor').value,
-        filterWidth: parseInt($('inputFilterWidth').value, 10),
-        waveHighVisible: $('checkWaveHighVisible').checked,
-        waveHighColor: $('inputWaveHighColor').value,
-        waveHighWidth: parseInt($('inputWaveHighWidth').value, 10),
-        waveCloseVisible: $('checkWaveCloseVisible').checked,
-        waveCloseColor: $('inputWaveCloseColor').value,
-        waveCloseWidth: parseInt($('inputWaveCloseWidth').value, 10),
-        waveLowVisible: $('checkWaveLowVisible').checked,
-        waveLowColor: $('inputWaveLowColor').value,
-        waveLowWidth: parseInt($('inputWaveLowWidth').value, 10),
-        tunnelFastVisible: $('checkTunnelFastVisible').checked,
-        tunnelFastColor: $('inputTunnelFastColor').value,
-        tunnelFastWidth: parseInt($('inputTunnelFastWidth').value, 10),
-        tunnelSlowVisible: $('checkTunnelSlowVisible').checked,
-        tunnelSlowColor: $('inputTunnelSlowColor').value,
-        tunnelSlowWidth: parseInt($('inputTunnelSlowWidth').value, 10),
-        ewoUpColor: wtEwoUp,
-        ewoDownColor: wtEwoDown
-      },
       ewo: {
-        enabled: wtEnabled ? true : $('checkEwoEnabled').checked,
-        fastPeriod: Number.isInteger(wtEwoFast) ? wtEwoFast : parseInt($('inputEwoFast').value, 10),
-        slowPeriod: Number.isInteger(wtEwoSlow) ? wtEwoSlow : parseInt($('inputEwoSlow').value, 10),
+        enabled: $('checkEwoEnabled').checked,
+        fastPeriod: parseInt($('inputEwoFast').value, 10),
+        slowPeriod: parseInt($('inputEwoSlow').value, 10),
         source: $('inputEwoSource').value,
-        upColor: wtEwoUp || $('inputEwoUpColor').value,
-        downColor: wtEwoDown || $('inputEwoDownColor').value
+        upColor: $('inputEwoUpColor').value,
+        downColor: $('inputEwoDownColor').value
       },
       rsi: {
         enabled: $('checkRsiEnabled').checked,
@@ -12031,7 +12065,7 @@ This software incorporates several parts of tslib (https://github.com/Microsoft/
 
   function applyCleanedConfigToState(clean) {
     const bi = getBuiltinApi();
-    const coreSet = new Set((bi && bi.CORE_IDS) || ['wavyTunnel', 'volume', 'ewo', 'rsi', 'macd']);
+    const coreSet = new Set((bi && bi.CORE_IDS) || ['volume', 'ewo', 'rsi', 'macd']);
     Object.keys(clean).forEach(type => {
       const nextCfg = clean[type];
       if (!nextCfg) return;
@@ -12200,15 +12234,11 @@ This software incorporates several parts of tslib (https://github.com/Microsoft/
   });
   setActiveTimeframeUi(interval);
 
-  // Wavy Tunnel visibility toggle (auto-syncs EWO sub-pane)
-  $('tunnelToggle').addEventListener('click', () => {
-    const nextEnabled = !indicatorConfig.wavyTunnel.enabled;
-    indicatorConfig.wavyTunnel.enabled = nextEnabled;
-    indicatorConfig.ewo.enabled = nextEnabled;
-    saveStoredConfig(indicatorConfig);
-    applySeriesStyles();
-    recalc();
-  });
+  // Wavy Tunnel visibility toggle removed (legacy replaced by Wavy Tunnel Elite)
+  const _legacyTunnelToggle = $('tunnelToggle');
+  if (_legacyTunnelToggle) {
+    _legacyTunnelToggle.addEventListener('click', () => {});
+  }
 
   // EWO visibility toggle
   $('ewoToggle').addEventListener('click', () => {
@@ -14307,18 +14337,24 @@ This software incorporates several parts of tslib (https://github.com/Microsoft/
     const EYE_CLOSED_SVG = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M17.94 17.94A10.94 10.94 0 0 1 12 19c-7 0-11-7-11-7a21.77 21.77 0 0 1 5.06-5.94"/><path d="M9.9 4.24A9.12 9.12 0 0 1 12 4c7 0 11 7 11 7a21.8 21.8 0 0 1-2.16 3.19"/><path d="M14.12 14.12a3 3 0 1 1-4.24-4.24"/><path d="M1 1l22 22"/></svg>';
 
     function syncMobileLegend() {
-      const wtRow = $('mobileWtLegendRow');
-      if (wtRow && typeof indicatorConfig !== 'undefined' && indicatorConfig.wavyTunnel) {
-        const wt = indicatorConfig.wavyTunnel;
-        const f = wt.filterPeriod ?? 10;
-        const wh = wt.waveHighPeriod ?? wt.wavePeriod ?? 34;
-        const wc = wt.waveClosePeriod ?? wt.wavePeriod ?? 34;
-        const wl = wt.waveLowPeriod ?? wt.wavePeriod ?? 34;
-        const waveLbl = (wh === wc && wc === wl) ? `${wc} H/C/L` : `${wh}/${wc}/${wl} H/C/L`;
-        const ef = wt.ewoFastPeriod ?? 5;
-        const es = wt.ewoSlowPeriod ?? 35;
-        wtRow.classList.toggle('is-muted', !wt.enabled);
-        wtRow.innerHTML = `<span class="mobile-ind-name">Wavy Tunnel</span><span class="mobile-ind-params">EMA ${f} · ${waveLbl} · ${wt.tunnelFastPeriod} · ${wt.tunnelSlowPeriod} · EWO (${ef},${es})</span>`;
+      const wteRow = $('mobileWteLegendRow');
+      if (wteRow) {
+        const wteCfg = window.wavyTunnelEliteConfig;
+        const wteOn = Boolean(wteCfg && wteCfg.enabled);
+        wteRow.hidden = !wteOn;
+        if (wteOn) {
+          const wteVis = (window.wavyTunnelEliteController && typeof window.wavyTunnelEliteController.isVisible === 'function')
+            ? window.wavyTunnelEliteController.isVisible()
+            : true;
+          const wteFilter = wteCfg.filterPeriod ?? 12;
+          const wteWave = wteCfg.wavePeriod ?? 34;
+          const wteFast = wteCfg.tunnelFastPeriod ?? 144;
+          const wteSlow = wteCfg.tunnelSlowPeriod ?? 169;
+          wteRow.classList.toggle('is-muted', !wteVis);
+          wteRow.innerHTML = `<span class="mobile-wte-text" data-wte-action="settings"><span class="mobile-ind-swatch" style="background:${escapeHtml(wteCfg.waveColor || '#a855f7')}"></span><span class="mobile-ind-name">Wavy Tunnel Elite</span><span class="mobile-ind-params">${wteFilter} · ${wteWave} H/C/L · ${wteFast}/${wteSlow}</span></span><span class="mobile-wte-actions"><button type="button" class="legend-inst-btn" data-wte-action="toggle" aria-label="${wteVis ? 'Hide' : 'Show'} Wavy Tunnel Elite">${wteVis ? '👁' : '🚫'}</button><button type="button" class="legend-inst-btn" data-wte-action="settings" aria-label="Wavy Tunnel Elite settings">⚙</button><button type="button" class="legend-inst-btn btn-remove" data-wte-action="remove" aria-label="Remove Wavy Tunnel Elite">×</button></span>`;
+        } else {
+          wteRow.innerHTML = '';
+        }
       }
       if (!pineOverlayList) return;
       const bi = window.ClassiQaBuiltinIndicators;
@@ -14563,12 +14599,15 @@ This software incorporates several parts of tslib (https://github.com/Microsoft/
         openIndicatorPill({ kind: 'builtin', id: 'volume', paneId: null, label: 'Vol', anchorEl: volRowTarget });
         return;
       }
-      const legendTarget = e.target.closest('#mobileWtLegendRow') || e.target.closest('#legend');
-      if (legendTarget) {
+      const wteActionBtn = e.target.closest('[data-wte-action]');
+      if (wteActionBtn) {
         e.stopPropagation();
-        const wt = (typeof indicatorConfig !== 'undefined' && indicatorConfig.wavyTunnel) ? indicatorConfig.wavyTunnel : null;
-        const lbl = wt ? `Wavy Tunnel (${wt.wavePeriod}/${wt.tunnelFastPeriod}/${wt.tunnelSlowPeriod})` : 'Wavy Tunnel';
-        openIndicatorPill({ kind: 'builtin', id: 'wavyTunnel', paneId: null, label: lbl, anchorEl: legendTarget });
+        const act = wteActionBtn.getAttribute('data-wte-action');
+        if (window.wavyTunnelEliteController) {
+          if (act === 'settings') window.wavyTunnelEliteController.openSettingsModal();
+          else if (act === 'toggle') window.wavyTunnelEliteController.setVisible(!window.wavyTunnelEliteController.isVisible());
+          else if (act === 'remove') window.wavyTunnelEliteController.setConfig({ enabled: false });
+        }
         return;
       }
       const builtinOverlayRow = e.target.closest('.mobile-pine-overlay-row[data-builtin-overlay-id]');
@@ -15157,7 +15196,7 @@ This software incorporates several parts of tslib (https://github.com/Microsoft/
     if (!caoPaneRegistered) {
       const header = document.createElement('div');
       header.className = 'subpane-header';
-      header.innerHTML = '<div class="subpane-title"><span>CAO</span> <span class="subpane-meta">(5/34/5)</span></div>';
+      header.innerHTML = '<div class="subpane-title"><span>CAO</span> <span class="subpane-meta">(5,34,5)</span></div>';
       paneHost.registerPane('wte_cao', {
         order: 40,
         title: 'CAO',
@@ -15209,7 +15248,7 @@ This software incorporates several parts of tslib (https://github.com/Microsoft/
     if (!bungeePaneRegistered) {
       const header = document.createElement('div');
       header.className = 'subpane-header';
-      header.innerHTML = '<div class="subpane-title"><span>Bungee</span> <span class="subpane-meta">(76/34/16/8/W%R6/RSI2)</span></div>';
+      header.innerHTML = '<div class="subpane-title"><span>Bungee</span></div>';
       paneHost.registerPane('wte_bungee', {
         order: 41,
         title: 'Bungee',
@@ -15242,7 +15281,7 @@ This software incorporates several parts of tslib (https://github.com/Microsoft/
               lineWidth: 1,
               lineStyle: LS.Dashed,
               axisLabelVisible: true,
-              title: String(level)
+              title: ''
             });
           } catch (_) {}
         });
@@ -15487,11 +15526,19 @@ This software incorporates several parts of tslib (https://github.com/Microsoft/
     return lastResult;
   }
 
+  function syncWteLegend() {
+    try {
+      if (typeof updateLegendAndHeaders === 'function') updateLegendAndHeaders();
+      if (window.cqMobile && typeof window.cqMobile.syncMobileLegend === 'function') window.cqMobile.syncMobileLegend();
+    } catch (_) {}
+  }
+
   function enable() {
     cfg.enabled = true;
     visible = true;
     saveCfg();
     recompute();
+    syncWteLegend();
     return { id: 'wavyTunnelElite', type: 'wavyTunnelElite', config: cfg };
   }
 
@@ -15500,6 +15547,7 @@ This software incorporates several parts of tslib (https://github.com/Microsoft/
     lastCandles = [];
     syncSeries();
     scheduleDraw();
+    syncWteLegend();
   }
 
   function openSettingsModal() {
@@ -15529,6 +15577,7 @@ This software incorporates several parts of tslib (https://github.com/Microsoft/
           cfg[k] = Boolean(el.checked);
           saveCfg();
           recompute();
+          syncWteLegend();
         });
       });
       document.body.appendChild(modal);
@@ -15585,18 +15634,34 @@ This software incorporates several parts of tslib (https://github.com/Microsoft/
     recompute,
     clear,
     openSettingsModal,
+    isVisible: () => visible,
     getConfig: () => cfg,
     setConfig: (patch) => {
       Object.assign(cfg, patch || {});
       saveCfg();
       recompute();
+      syncWteLegend();
     },
     setVisible: (v) => {
       visible = Boolean(v);
       syncSeries();
       scheduleDraw();
+      syncWteLegend();
     }
   };
+
+  // Delegate desktop legend action buttons for Wavy Tunnel Elite
+  document.addEventListener('click', (e) => {
+    const btn = e.target.closest('.legend-wte-chip [data-wte-action]');
+    if (!btn) return;
+    e.stopPropagation();
+    const act = btn.getAttribute('data-wte-action');
+    if (act === 'settings') openSettingsModal();
+    else if (act === 'toggle') window.wavyTunnelEliteController.setVisible(!visible);
+    else if (act === 'remove') window.wavyTunnelEliteController.setConfig({ enabled: false });
+  });
+
+  syncWteLegend();
 })();
 </script>
 <script src="mobile/pwa-cors-proxy.js"></script>

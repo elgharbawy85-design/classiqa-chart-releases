@@ -1,1 +1,592 @@
-!function(e){"use strict";const t="classiqa_npane_h_",i="__cq_park_",s="classiqa_npane_price_floor";class a{constructor(t){this.chart=t.chart,this.container=t.container,this.headerLayer=t.headerLayer,this.minPaneHeight=t.minPaneHeight||60,this.minPriceHeight=t.minPriceHeight||240,this.onLayout="function"==typeof t.onLayout?t.onLayout:null,this.panes=new Map,this._orderSeq=0,this.maximizedId=null,this._lastApplied=null,this._layoutRaf=0,this._headerRaf=0,this._dragging=!1,this._observed=new Set,this._priceFloorOverride=null;try{const t=JSON.parse(e.localStorage.getItem(s)||"null");t&&Number.isFinite(t.h)&&t.h>=this.minPaneHeight&&"string"==typeof t.sig&&(this._priceFloorOverride=t)}catch(e){}this.stats={layouts:0,dragCaptures:0,clampCorrections:0},this.ro=new ResizeObserver(()=>this._onResize()),this.ro.observe(this.container),this.container.addEventListener("pointerdown",t=>{if(0!==t.button)return;const i=t.target&&e.getComputedStyle?e.getComputedStyle(t.target).cursor:"";"row-resize"!==i&&"ns-resize"!==i||(this._dragging=!0,this._beginCascade(t))},!0);const i=()=>{this._dragging&&(this._dragging=!1,this._cascade=null,requestAnimationFrame(()=>requestAnimationFrame(()=>this._captureDrag())))};e.addEventListener("pointerup",i,!0),e.addEventListener("pointercancel",i,!0),e.addEventListener("mousemove",e=>{this._dragging&&this._enforceFloorLive(e)},!1),e.addEventListener("touchmove",e=>{this._dragging&&e.touches&&e.touches.length&&this._enforceFloorLive({clientY:e.touches[0].clientY})},{passive:!0}),e.addEventListener("resize",()=>{this._dragging||this.requestLayout()})}static cascadeHeights(e,t,i,s){const a=e.slice(),r=i>0;let n=Math.abs(Math.round(i)),h=0;const o=r?t:t+1;for(let i=r?t+1:t;(r?i<a.length:i>=0)&&!(n<=0);i+=r?1:-1){const t=Math.min(n,Math.max(0,a[i]-Math.min(s,e[i])));a[i]-=t,n-=t,h+=t}return a[o]+=h,a}setMinPaneHeight(e){(e=Math.max(40,Math.round(e)||60))!==this.minPaneHeight&&(this.minPaneHeight=e,this.requestLayout())}_beginCascade(e){if(this._cascade=null,this.maximizedId)return;const t=this._shown();if(t.length<2)return;let i=-1,s=1e9;t.forEach((a,r)=>{if(r>=t.length-1)return;const n=a.pane.getHTMLElement();if(!n)return;const h=Math.abs(e.clientY-n.getBoundingClientRect().bottom);h<s&&(s=h,i=r)}),i<0||s>("touch"===e.pointerType?36:8)||(this._cascade={s:i,startY:e.clientY,base:t.map(e=>{try{return e.pane.getStretchFactor()}catch(e){return 0}}),panes:t.map(e=>e.pane)})}_enforceFloorLive(e){const t=this._cascade;if(!t||this.maximizedId||!e)return;const i=this._shown();if(i.length!==t.panes.length||i.some((e,i)=>e.pane!==t.panes[i]))return;const s=a.cascadeHeights(t.base,t.s,e.clientY-t.startY,this.minPaneHeight);i.forEach((e,t)=>{try{e.pane.getStretchFactor()!==s[t]&&e.pane.setStretchFactor(s[t])}catch(e){}}),this.stats.liveClamps=(this.stats.liveClamps||0)+1}registerPane(i,s={}){if(this.panes.has(i))return this.panes.get(i);let a=null;try{a=parseInt(e.localStorage.getItem(t+i),10)}catch(e){}const r={id:i,isMain:"main"===i,order:null!=s.order?s.order:"main"===i?0:1e3+ ++this._orderSeq,header:s.header||null,title:s.title||i,desiredH:Number.isFinite(a)&&a>0?a:s.defaultHeight||105,visible:!1!==s.visible,priceScale:s.priceScale||null,series:[],parked:!1};return this.panes.set(i,r),r.header&&this._decorateHeader(r),r}_dropPriceFloorOverride(){if(null!==this._priceFloorOverride){this._priceFloorOverride=null;try{e.localStorage.removeItem(s)}catch(e){}}}unregisterPane(e){const t=this.panes.get(e);if(t){for(const e of t.series)try{this.chart.removeSeries(e.series)}catch(e){}t.series=[],t.header&&t.header.parentNode&&t.header.parentNode.removeChild(t.header),this.panes.delete(e),this.maximizedId===e&&this._setMaximized(null),this.layoutNow()}}has(e){return this.panes.has(e)}addSeries(e,t,s={}){const a=this.panes.get(e);if(!a)throw new Error("NativePaneHost: unknown pane "+e);if(a.isMain){const e=this.chart.addSeries(t,s,0);return a.series.push({series:e,priceScaleId:e.options().priceScaleId}),e}const r=this.paneApi(e);let n;if(!a.visible||a.parked)return n=this.chart.addSeries(t,{...s,visible:!1,priceScaleId:i+e},0),a.series.push({series:n,priceScaleId:s.priceScaleId||"right"}),a.parked=!0,n;if(r)n=this.chart.addSeries(t,s,r.paneIndex());else{n=this.chart.addSeries(t,s,this.chart.panes().length);const e=this._targetIndex(a),i=n.getPane();i.paneIndex()!==e&&i.moveTo(e),this._applyPaneScale(a)}return a.series.push({series:n,priceScaleId:n.options().priceScaleId}),this.layoutNow(),n}replaceSeries(e,t,i,s={}){const a=this.panes.get(e);if(!a)throw new Error("NativePaneHost: unknown pane "+e);const r=this.addSeries(e,i,s);if(t){a.series=a.series.filter(e=>e.series!==t);try{this.chart.removeSeries(t)}catch(e){}}return this.layoutNow(),r}paneApi(e){const t=this.panes.get(e);if(!t)return null;if(t.isMain)return this.chart.panes()[0]||null;if(t.parked||!t.series.length)return null;try{return t.series[0].series.getPane()}catch(e){return null}}paneIndex(e){const t=this.paneApi(e);return t?t.paneIndex():-1}priceScale(e){const t=this.paneIndex(e);return t<0?null:this.chart.priceScale("right",t)}setVisible(e,t){const i=this.panes.get(e);i&&!i.isMain&&(t=!!t,i.visible!==t||i.parked!==!t?(i.visible=t,t?this._unpark(i):this._park(i),t||this.maximizedId!==e||this._setMaximized(null),this.layoutNow()):this._refreshHeaders())}isVisible(e){const t=this.panes.get(e);return!(!t||!(t.isMain||t.visible&&!t.parked))}_park(e){if(!e.parked){for(const t of e.series)try{t.priceScaleId=t.series.options().priceScaleId||"right",t.series.applyOptions({visible:!1,priceScaleId:i+e.id}),t.series.moveToPane(0)}catch(e){}e.parked=!0}}_unpark(e){if(!e.parked)return;if(e.parked=!1,!e.series.length)return;const t=this._targetIndex(e),i=e.series[0];i.series.moveToPane(this.chart.panes().length);const s=i.series.getPane();s.paneIndex()!==t&&s.moveTo(t);const a=i.series.getPane().paneIndex();for(const t of e.series)t!==i&&t.series.moveToPane(a),t.series.applyOptions({visible:!0,priceScaleId:t.priceScaleId||"right"});this._applyPaneScale(e)}_applyPaneScale(e){if(!e.priceScale)return;const t=this.paneIndex(e.id);if(t>=0)try{this.chart.priceScale("right",t).applyOptions(e.priceScale)}catch(e){}}_targetIndex(e){let t=0;for(const i of this.panes.values())i!==e&&i.order<e.order&&(i.isMain||!i.parked&&i.series.length)&&t++;return t}_shown(){const e=[];for(const t of this.panes.values()){const i=this.paneApi(t.id);i&&e.push({st:t,pane:i,index:i.paneIndex()})}return e.sort((e,t)=>e.index-t.index)}toggleMaximize(e){return this.maximizedId===e||null==e?this._setMaximized(null):this.paneApi(e)&&this._setMaximized(e),this.layoutNow(),this.maximizedId}movePane(e,t){const i=this._shown().filter(e=>!e.st.isMain),s=i.findIndex(t=>t.st.id===e);if(s<0)return!1;const a=s+(t<0?-1:1);if(a<0||a>=i.length)return!1;const r=i[s],n=i[a],h=r.st.order;r.st.order=n.st.order,n.st.order=h;try{r.pane.moveTo(n.index)}catch(e){}return this.layoutNow(),!0}_setMaximized(e){this.maximizedId=e;try{this.chart.applyOptions({layout:{panes:{enableResize:!e}}})}catch(e){}}_available(e){const t=this.chart.chartElement?this.chart.chartElement():this.container,i=t&&t.clientHeight||this.container.clientHeight||0;let s=0;try{s=this.chart.timeScale().height()}catch(e){}return Math.max(0,i-s-Math.max(0,e-1))}plan(){const e=this._shown(),t=this._available(e.length),i=e.map(e=>e.st.isMain?0:Math.max(this.minPaneHeight,e.st.desiredH));if(this.maximizedId)return{shown:e,total:t,heights:e.map(e=>e.st.id===this.maximizedId?t:0),maximized:!0};const s=e.map((e,t)=>e.st.isMain?-1:t).filter(e=>e>=0),a=e.findIndex(e=>e.st.isMain),r=this._priceFloorOverride,n=r&&r.sig===e.map(e=>e.st.id).join("|")?Math.min(this.minPriceHeight,r.h):this.minPriceHeight,h=Math.max(this.minPaneHeight,Math.min(n,t-s.length*this.minPaneHeight));let o=s.reduce((e,t)=>e+i[t],0),d=o+h-t;if(d>0){const e=s.reduce((e,t)=>e+(i[t]-this.minPaneHeight),0),t=e>0?Math.min(1,d/e):0;for(const e of s)i[e]=Math.round(i[e]-(i[e]-this.minPaneHeight)*t);o=s.reduce((e,t)=>e+i[t],0)}return a>=0&&(i[a]=Math.max(1,t-o)),{shown:e,total:t,heights:i,maximized:!1}}requestLayout(){this._layoutRaf||(this._layoutRaf=requestAnimationFrame(()=>{this._layoutRaf=0,this.layoutNow()}))}layoutNow(){const e=this.plan();e.shown.length&&(e.shown.forEach((t,i)=>{const s=e.maximized?e.heights[i]>0?1:0:Math.max(1,e.heights[i]);try{t.pane.getStretchFactor()!==s&&t.pane.setStretchFactor(s)}catch(e){}}),this._lastApplied={ids:e.shown.map(e=>e.st.id),heights:e.heights.slice(),total:e.total,maximized:e.maximized},this._applyMaximizedRows(),this.stats.layouts++,this._observePanes(),this._refreshHeaders())}_applyMaximizedRows(){let e=null;try{e=this.chart.chartElement().querySelector("table")}catch(e){}if(!e)return;const t=Array.from(e.rows);if(!t.length)return;const i=new Set;if(this.maximizedId){const e=this.paneApi(this.maximizedId),s=e&&e.getHTMLElement(),a=s&&s.closest?s.closest("tr"):null;a&&(i.add(a),i.add(t[t.length-1]))}t.forEach(e=>{i.size>0&&!i.has(e)?"none"!==e.style.display&&(e.style.display="none"):"none"===e.style.display&&(e.style.display="")})}_onResize(){this._dragging||this.requestLayout(),this._refreshHeaders()}_captureDrag(){if(!this._lastApplied||this.maximizedId)return;const i=this._shown();if(!i.some(e=>{const t=this._lastApplied.ids.indexOf(e.st.id);return t<0||Math.abs(e.pane.getHeight()-this._lastApplied.heights[t])>1}))return;for(const s of i){if(s.st.isMain)continue;const i=s.pane.getHeight();i<this.minPaneHeight&&this.stats.clampCorrections++,s.st.desiredH=Math.max(this.minPaneHeight,i);try{e.localStorage.setItem(t+s.st.id,String(s.st.desiredH))}catch(e){}}const a=i.find(e=>e.st.isMain);if(a){const t=a.pane.getHeight();if(t<this.minPriceHeight){this._priceFloorOverride={h:Math.max(this.minPaneHeight,Math.floor(t)),sig:i.map(e=>e.st.id).join("|")};try{e.localStorage.setItem(s,JSON.stringify(this._priceFloorOverride))}catch(e){}}else this._dropPriceFloorOverride()}this.stats.dragCaptures++,this.layoutNow()}setPaneHeight(i,s){const a=this.panes.get(i);if(a&&!a.isMain){a.desiredH=Math.max(this.minPaneHeight,Math.round(s));try{e.localStorage.setItem(t+i,String(a.desiredH))}catch(e){}this.layoutNow()}}isSettled(){if(this._layoutRaf||this._headerRaf||this._dragging)return!1;const e=this.plan();return!!e.maximized||e.shown.every((t,i)=>Math.abs(t.pane.getHeight()-e.heights[i])<=1)}info(){const e=this.container.getBoundingClientRect();return this._shown().map(t=>{const i=t.pane.getHTMLElement(),s=i?i.getBoundingClientRect():{top:e.top,height:0},a=t.st.header,r=!(!this.maximizedId||this.maximizedId===t.st.id);return{id:t.st.id,index:t.index,height:t.pane.getHeight(),top:r?0:Math.round(s.top-e.top),desiredH:t.st.desiredH,hidden:r,domHeight:r?0:Math.round(s.height),headerTop:a&&"none"!==a.style.display?parseFloat(a.style.top):null}})}_decorateHeader(e){const t=e.header;t.classList.add("native-pane-header"),t.setAttribute("role","group"),t.setAttribute("aria-label",e.title+" pane"),t.dataset.paneId=e.id,t.querySelectorAll("button").forEach(t=>{t.getAttribute("aria-label")||t.setAttribute("aria-label",(t.title||t.textContent||"Action")+" — "+e.title),t.getAttribute("type")||t.setAttribute("type","button")}),this.headerLayer&&e.visible&&t.parentNode!==this.headerLayer&&this.headerLayer.appendChild(t)}_observePanes(){for(const e of this.chart.panes()){const t=e.getHTMLElement();t&&!this._observed.has(t)&&(this._observed.add(t),this.ro.observe(t))}for(const e of this._observed)e.isConnected||(this.ro.unobserve(e),this._observed.delete(e))}_layoutGrips(e){const t=this.headerLayer;if(!t)return;const i=this.maximizedId?[]:this._shown(),s=Math.max(0,i.length-1);for(this._grips=this._grips||[];this._grips.length<s;){const e=t.ownerDocument.createElement("div");e.className="native-pane-grip",e.setAttribute("aria-hidden","true"),t.appendChild(e),this._grips.push(e)}this._grips.forEach((t,a)=>{const r=a<s&&i[a].pane.getHTMLElement();if(!r)return void(t.style.display="none");const n=r.getBoundingClientRect();let h=0;try{h=this.chart.priceScale("right",i[a].pane.paneIndex()).width()}catch(e){}t.style.display="",t.style.top=Math.round(n.bottom-e.top)+"px",t.style.left=Math.round((n.width-h)/2)+"px"})}_refreshHeaders(){this._headerRaf||(this._headerRaf=requestAnimationFrame(()=>{this._headerRaf=0,this.layoutHeadersNow()}))}layoutHeadersNow(){const e=this.container.getBoundingClientRect();let t=0,i=!1;for(const s of this.panes.values()){const a=this.paneApi(s.id);if(s.isMain&&a&&(t=a.getHeight()),!s.header||s.isMain)continue;if(!a||this.maximizedId&&this.maximizedId!==s.id){s.header.style.display="none";continue}const r=a.getHTMLElement();if(!r){i=!0;continue}const n=r.getBoundingClientRect();let h=0;try{h=this.chart.priceScale("right",a.paneIndex()).width()}catch(e){}this.headerLayer&&s.header.parentNode!==this.headerLayer&&this.headerLayer.appendChild(s.header),s.header.style.display="flex",s.header.style.top=Math.round(n.top-e.top)+"px",s.header.style.width=Math.max(120,Math.round(n.width-h))+"px"}if(this._layoutGrips(e),this.onLayout)try{this.onLayout({pricePaneHeight:t,maximizedId:this.maximizedId})}catch(e){}i&&(this._observePanes(),this._refreshHeaders())}}e.NativePaneHost=a}("undefined"!=typeof window?window:globalThis);
+/**
+ * ClassiQa Chart — NativePaneHost
+ *
+ * Runs every indicator pane (EWO, RSI, MACD, Pine subpanes) as a Lightweight Charts v5 *native pane* of ONE chart,
+ * so pan / zoom / crosshair are one chart by construction (no cross-chart range sync).
+ *
+ * What the library does not provide and this host adds (see spikes/REPORT.md, section D):
+ *   - hide / show a pane without leaving a blank pane: the pane's series are "parked" on pane 0 (visible:false, on a
+ *     private overlay price scale, so they never affect the price scale). Series objects, their data, options and
+ *     price lines stay alive; LWC drops the empty pane. Showing moves them back into a new pane at the right index.
+ *   - pane heights: a layout pass sets every pane's stretch factor to its height in px (exact), honouring a 60 px
+ *     minimum per indicator pane and a price-pane minimum; heights dragged with the built-in separator are captured
+ *     on release, clamped to >= 60 px and persisted per pane (`classiqa_npane_h_<id>`).
+ *   - maximize / restore (stretch factors; the other panes' table rows are display:none - LWC would keep them as 2 px
+ *     slivers - and their headers are hidden; restore re-shows the rows and re-applies the saved heights).
+ *   - the 60 px floor is enforced LIVE while a separator is dragged (LWC itself lets a pane shrink to 30 px).
+ *   - per-pane DOM headers positioned over each pane (ResizeObserver on every pane element + the host element).
+ */
+(function (global) {
+  'use strict';
+
+  const STORAGE_PREFIX = 'classiqa_npane_h_';
+  const PARK_SCALE_PREFIX = '__cq_park_';
+  const PRICE_FLOOR_KEY = 'classiqa_npane_price_floor';
+
+  class NativePaneHost {
+    /**
+     * @param {object} o
+     *   chart            IChartApi (the only chart)
+     *   container        element the chart was created in (#priceChart)
+     *   headerLayer      absolutely positioned element inside `container` that holds the pane headers
+     *   minPaneHeight    floor for indicator panes (default 60)
+     *   minPriceHeight   floor for the price pane while indicator panes can still shrink (default 240)
+     *   onLayout(info)   called after every applied layout / header pass: { pricePaneHeight, heights }
+     */
+    constructor(o) {
+      this.chart = o.chart;
+      this.container = o.container;
+      this.headerLayer = o.headerLayer;
+      this.minPaneHeight = o.minPaneHeight || 60;
+      this.minPriceHeight = o.minPriceHeight || 240;
+      this.onLayout = typeof o.onLayout === 'function' ? o.onLayout : null;
+      this.panes = new Map();          // id -> state
+      this._orderSeq = 0;
+      this.maximizedId = null;
+      this._lastApplied = null;        // { ids:[], heights:[], total }
+      this._layoutRaf = 0;
+      this._headerRaf = 0;
+      this._dragging = false;
+      this._observed = new Set();
+      // Height the PRICE pane was left at by a separator drag when that is below `minPriceHeight` (the user asked for a small
+      // price pane): { h, sig }. Without it the next layout pass would take the "missing" price height back from the OTHER
+      // indicator panes, so a drag would change more than the two panes next to the separator. It only applies while the set of
+      // shown panes is the one it was recorded for (sig = ids joined), and it is persisted with that signature.
+      this._priceFloorOverride = null;
+      try { const o = JSON.parse(global.localStorage.getItem(PRICE_FLOOR_KEY) || 'null'); if (o && Number.isFinite(o.h) && o.h >= this.minPaneHeight && typeof o.sig === 'string') this._priceFloorOverride = o; } catch (e) {}
+      this.stats = { layouts: 0, dragCaptures: 0, clampCorrections: 0 };
+
+      this.ro = new ResizeObserver(() => this._onResize());
+      this.ro.observe(this.container);
+      // A separator drag (built into LWC) is captured when the pointer is released.
+      this.container.addEventListener('pointerdown', e => {
+        if (e.button !== 0) return;
+        const cur = e.target && global.getComputedStyle ? global.getComputedStyle(e.target).cursor : '';
+        if (cur === 'row-resize' || cur === 'ns-resize') { this._dragging = true; this._beginCascade(e); }
+      }, true);
+      const endDrag = () => {
+        if (!this._dragging) return;
+        this._dragging = false;
+        this._cascade = null;
+        // two frames: LWC applies the last mouse move in its own rAF
+        requestAnimationFrame(() => requestAnimationFrame(() => this._captureDrag()));
+      };
+      global.addEventListener('pointerup', endDrag, true);
+      global.addEventListener('pointercancel', endDrag, true);
+      // LIVE floor: LWC's separator drag sets the two neighbouring panes' stretch factors synchronously in its own
+      // (documentElement) mousemove handler and lays them out on the next animation frame. This bubble-phase window
+      // listener runs right after it, so the clamp below lands BEFORE that layout: no frame ever shows a pane < floor.
+      global.addEventListener('mousemove', e => { if (this._dragging) this._enforceFloorLive(e); }, false);
+      // Same for a finger (Task 18a-1): a touch drag fires no mousemove. LWC's separator handles it in a `touchmove` listener on
+      // documentElement, so this bubble-phase window listener again runs right after it, before LWC's animation frame.
+      global.addEventListener('touchmove', e => { if (this._dragging && e.touches && e.touches.length) this._enforceFloorLive({ clientY: e.touches[0].clientY }); }, { passive: true });
+      global.addEventListener('resize', () => { if (!this._dragging) this.requestLayout(); });
+    }
+
+    /**
+     * Pure cascade model of a separator drag (exported through `cascadeHeights` for tests).
+     * `base` = pane heights (px, top to bottom) when the drag started, `s` = the separator between pane s and s+1,
+     * `dy` = pointer travel in px (> 0 down). Dragging DOWN grows pane s and takes the space from pane s+1; when that
+     * pane is at the floor it keeps taking from s+2, s+3 ... Dragging UP grows pane s+1 and takes from s, s-1 ... up to the
+     * price pane. Every pane keeps at least `floor` (a pane that is already below it is simply not shrunk further).
+     * The total never changes.
+     */
+    static cascadeHeights(base, s, dy, floor) {
+      const h = base.slice();
+      const down = dy > 0;
+      let need = Math.abs(Math.round(dy)), taken = 0;
+      const grow = down ? s : s + 1;
+      for (let k = down ? s + 1 : s; down ? k < h.length : k >= 0; k += down ? 1 : -1) {
+        if (need <= 0) break;
+        const t = Math.min(need, Math.max(0, h[k] - Math.min(floor, base[k])));
+        h[k] -= t; need -= t; taken += t;
+      }
+      h[grow] += taken;
+      return h;
+    }
+
+    /** Floor for indicator panes (60 px with a mouse, taller for a finger because the touch pane header is 44 px high). Re-lays out. */
+    setMinPaneHeight(px) {
+      px = Math.max(40, Math.round(px) || 60);
+      if (px === this.minPaneHeight) return;
+      this.minPaneHeight = px;
+      this.requestLayout();
+    }
+
+    /** pointerdown on a separator handle: remember which separator (index of the pane above it) and every pane's height. */
+    _beginCascade(e) {
+      this._cascade = null;
+      if (this.maximizedId) return;
+      const shown = this._shown();
+      if (shown.length < 2) return;
+      let best = -1, bestD = 1e9;
+      shown.forEach((x, i) => {
+        if (i >= shown.length - 1) return;
+        const el = x.pane.getHTMLElement(); if (!el) return;
+        const d = Math.abs(e.clientY - el.getBoundingClientRect().bottom);
+        if (d < bestD) { bestD = d; best = i; }
+      });
+      if (best < 0 || bestD > (e.pointerType === 'touch' ? 36 : 8)) return;     // a finger may hit anywhere in the (taller) touch strip
+      this._cascade = { s: best, startY: e.clientY, base: shown.map(x => { try { return x.pane.getStretchFactor(); } catch (err) { return 0; } }), panes: shown.map(x => x.pane) };
+    }
+
+    /**
+     * While a separator is dragged (runs right after LWC's own mousemove handler, before it lays out): replace LWC's two-pane
+     * result by the cascade result, so every pane keeps >= minPaneHeight in every frame, the price pane included, and the space
+     * is taken from the next panes in the drag direction when the neighbour is at its floor.
+     */
+    _enforceFloorLive(e) {
+      const c = this._cascade;
+      if (!c || this.maximizedId || !e) return;
+      const shown = this._shown();
+      if (shown.length !== c.panes.length || shown.some((x, i) => x.pane !== c.panes[i])) return;     // panes changed mid-drag
+      const h = NativePaneHost.cascadeHeights(c.base, c.s, e.clientY - c.startY, this.minPaneHeight);
+      shown.forEach((x, i) => { try { if (x.pane.getStretchFactor() !== h[i]) x.pane.setStretchFactor(h[i]); } catch (err) {} });
+      this.stats.liveClamps = (this.stats.liveClamps || 0) + 1;
+    }
+
+    /* ---------------- registry ---------------- */
+
+    /**
+     * Register a logical pane. 'main' is the price pane (pane 0) and must be registered first.
+     * opts: { order, header, defaultHeight, priceScale (options for this pane's 'right' scale), title, visible }
+     */
+    registerPane(id, opts = {}) {
+      if (this.panes.has(id)) return this.panes.get(id);
+      let saved = null;
+      try { saved = parseInt(global.localStorage.getItem(STORAGE_PREFIX + id), 10); } catch (e) {}
+      const st = {
+        id,
+        isMain: id === 'main',
+        order: opts.order != null ? opts.order : (id === 'main' ? 0 : 1000 + (++this._orderSeq)),
+        header: opts.header || null,
+        title: opts.title || id,
+        desiredH: Number.isFinite(saved) && saved > 0 ? saved : (opts.defaultHeight || 105),
+        visible: opts.visible !== false,
+        priceScale: opts.priceScale || null,
+        series: [],                     // [{ series, priceScaleId }]
+        parked: false
+      };
+      this.panes.set(id, st);
+      if (st.header) this._decorateHeader(st);
+      return st;
+    }
+
+    /** Remove a pane and every series in it (Pine indicator removed). */
+    _dropPriceFloorOverride() {
+      if (this._priceFloorOverride === null) return;
+      this._priceFloorOverride = null;
+      try { global.localStorage.removeItem(PRICE_FLOOR_KEY); } catch (e) {}
+    }
+
+    unregisterPane(id) {
+      const st = this.panes.get(id);
+      if (!st) return;
+      for (const s of st.series) { try { this.chart.removeSeries(s.series); } catch (e) {} }
+      st.series = [];
+      if (st.header && st.header.parentNode) st.header.parentNode.removeChild(st.header);
+      this.panes.delete(id);
+      if (this.maximizedId === id) this._setMaximized(null);
+      this.layoutNow();
+    }
+
+    has(id) { return this.panes.has(id); }
+
+    /** Add a series to a logical pane (creates the native pane when it has none yet). */
+    addSeries(id, definition, options = {}) {
+      const st = this.panes.get(id);
+      if (!st) throw new Error('NativePaneHost: unknown pane ' + id);
+      if (st.isMain) {
+        const s = this.chart.addSeries(definition, options, 0);
+        st.series.push({ series: s, priceScaleId: s.options().priceScaleId });
+        return s;
+      }
+      const existing = this.paneApi(id);
+      let s;
+      if (!st.visible || st.parked) {
+        // hidden pane: create it parked on pane 0
+        s = this.chart.addSeries(definition, { ...options, visible: false, priceScaleId: PARK_SCALE_PREFIX + id }, 0);
+        st.series.push({ series: s, priceScaleId: options.priceScaleId || 'right' });
+        st.parked = true;
+        return s;
+      }
+      if (existing) {
+        s = this.chart.addSeries(definition, options, existing.paneIndex());
+      } else {
+        s = this.chart.addSeries(definition, options, this.chart.panes().length);   // new pane at the end
+        const target = this._targetIndex(st);
+        const pane = s.getPane();
+        if (pane.paneIndex() !== target) pane.moveTo(target);
+        this._applyPaneScale(st);
+      }
+      st.series.push({ series: s, priceScaleId: s.options().priceScaleId });
+      this.layoutNow();
+      return s;
+    }
+
+    /** Swap one series inside an existing pane without collapsing the pane. */
+    replaceSeries(id, oldSeries, definition, options = {}) {
+      const st = this.panes.get(id);
+      if (!st) throw new Error('NativePaneHost: unknown pane ' + id);
+      const next = this.addSeries(id, definition, options);
+      if (oldSeries) {
+        st.series = st.series.filter(x => x.series !== oldSeries);
+        try { this.chart.removeSeries(oldSeries); } catch (e) {}
+      }
+      this.layoutNow();
+      return next;
+    }
+
+    /** Native pane API object of a logical pane, or null when it is hidden / has no series. */
+    paneApi(id) {
+      const st = this.panes.get(id);
+      if (!st) return null;
+      if (st.isMain) return this.chart.panes()[0] || null;
+      if (st.parked || !st.series.length) return null;
+      try { return st.series[0].series.getPane(); } catch (e) { return null; }
+    }
+
+    paneIndex(id) { const p = this.paneApi(id); return p ? p.paneIndex() : -1; }
+
+    /** Price scale API of a pane's right scale (autoscale buttons etc.). */
+    priceScale(id) { const i = this.paneIndex(id); return i < 0 ? null : this.chart.priceScale('right', i); }
+
+    /* ---------------- visibility ---------------- */
+
+    setVisible(id, visible) {
+      const st = this.panes.get(id);
+      if (!st || st.isMain) return;
+      visible = !!visible;
+      if (st.visible === visible && st.parked === !visible) { this._refreshHeaders(); return; }
+      st.visible = visible;
+      if (!visible) this._park(st); else this._unpark(st);
+      if (!visible && this.maximizedId === id) this._setMaximized(null);
+      this.layoutNow();
+    }
+
+    isVisible(id) { const st = this.panes.get(id); return !!(st && (st.isMain || (st.visible && !st.parked))); }
+
+    _park(st) {
+      if (st.parked) return;
+      for (const s of st.series) {
+        try {
+          s.priceScaleId = s.series.options().priceScaleId || 'right';
+          s.series.applyOptions({ visible: false, priceScaleId: PARK_SCALE_PREFIX + st.id });
+          s.series.moveToPane(0);
+        } catch (e) {}
+      }
+      st.parked = true;
+    }
+
+    _unpark(st) {
+      if (!st.parked) return;
+      st.parked = false;
+      if (!st.series.length) return;
+      const target = this._targetIndex(st);
+      const first = st.series[0];
+      first.series.moveToPane(this.chart.panes().length);          // new pane at the end
+      const pane = first.series.getPane();
+      if (pane.paneIndex() !== target) pane.moveTo(target);
+      const idx = first.series.getPane().paneIndex();
+      for (const s of st.series) {
+        if (s !== first) s.series.moveToPane(idx);
+        s.series.applyOptions({ visible: true, priceScaleId: s.priceScaleId || 'right' });
+      }
+      this._applyPaneScale(st);
+    }
+
+    _applyPaneScale(st) {
+      if (!st.priceScale) return;
+      const i = this.paneIndex(st.id);
+      if (i >= 0) { try { this.chart.priceScale('right', i).applyOptions(st.priceScale); } catch (e) {} }
+    }
+
+    /** Index the pane must have = number of shown panes ordered before it (main counts). */
+    _targetIndex(st) {
+      let n = 0;
+      for (const o of this.panes.values()) {
+        if (o === st) continue;
+        if (o.order < st.order && (o.isMain || (!o.parked && o.series.length))) n++;
+      }
+      return n;
+    }
+
+    /** Shown panes in pane-index order: [{ st, pane, index }] */
+    _shown() {
+      const out = [];
+      for (const st of this.panes.values()) {
+        const pane = this.paneApi(st.id);
+        if (pane) out.push({ st, pane, index: pane.paneIndex() });
+      }
+      return out.sort((a, b) => a.index - b.index);
+    }
+
+    /* ---------------- maximize ---------------- */
+
+    toggleMaximize(id) {
+      if (this.maximizedId === id || id == null) this._setMaximized(null);
+      else if (this.paneApi(id)) this._setMaximized(id);
+      this.layoutNow();
+      return this.maximizedId;
+    }
+
+    /** Move a shown sub-pane up (-1) or down (+1) among shown sub-panes. */
+    movePane(id, delta) {
+      const subs = this._shown().filter(x => !x.st.isMain);
+      const pos = subs.findIndex(x => x.st.id === id);
+      if (pos < 0) return false;
+      const targetPos = pos + (delta < 0 ? -1 : 1);
+      if (targetPos < 0 || targetPos >= subs.length) return false;
+      const cur = subs[pos];
+      const adj = subs[targetPos];
+      const tmpOrder = cur.st.order;
+      cur.st.order = adj.st.order;
+      adj.st.order = tmpOrder;
+      try { cur.pane.moveTo(adj.index); } catch (e) {}
+      this.layoutNow();
+      return true;
+    }
+
+    _setMaximized(id) {
+      this.maximizedId = id;
+      // separators cannot be dragged while one pane is maximized (the others are 2 px slivers)
+      try { this.chart.applyOptions({ layout: { panes: { enableResize: !id } } }); } catch (e) {}
+    }
+
+    /* ---------------- layout ---------------- */
+
+    /** Height available to panes = chart height - time axis - 1 px separators. */
+    _available(nPanes) {
+      const el = this.chart.chartElement ? this.chart.chartElement() : this.container;
+      const h = (el && el.clientHeight) || this.container.clientHeight || 0;
+      let axis = 0;
+      try { axis = this.chart.timeScale().height(); } catch (e) {}
+      return Math.max(0, h - axis - Math.max(0, nPanes - 1));
+    }
+
+    /** Compute the heights for the shown panes (pure; exported for tests via `plan()`). */
+    plan() {
+      const shown = this._shown();
+      const total = this._available(shown.length);
+      const heights = shown.map(x => x.st.isMain ? 0 : Math.max(this.minPaneHeight, x.st.desiredH));
+      if (this.maximizedId) {
+        return { shown, total, heights: shown.map(x => x.st.id === this.maximizedId ? total : 0), maximized: true };
+      }
+      const subIdx = shown.map((x, i) => x.st.isMain ? -1 : i).filter(i => i >= 0);
+      const mainI = shown.findIndex(x => x.st.isMain);
+      const ov = this._priceFloorOverride;
+      const wantPriceMin = (ov && ov.sig === shown.map(x => x.st.id).join('|')) ? Math.min(this.minPriceHeight, ov.h) : this.minPriceHeight;
+      const priceMin = Math.max(this.minPaneHeight, Math.min(wantPriceMin, total - subIdx.length * this.minPaneHeight));
+      let subs = subIdx.reduce((a, i) => a + heights[i], 0);
+      let deficit = subs + priceMin - total;
+      if (deficit > 0) {
+        // shrink indicator panes toward their floor, proportionally to how far above it they are
+        const room = subIdx.reduce((a, i) => a + (heights[i] - this.minPaneHeight), 0);
+        const k = room > 0 ? Math.min(1, deficit / room) : 0;
+        for (const i of subIdx) heights[i] = Math.round(heights[i] - (heights[i] - this.minPaneHeight) * k);
+        subs = subIdx.reduce((a, i) => a + heights[i], 0);
+      }
+      if (mainI >= 0) heights[mainI] = Math.max(1, total - subs);
+      return { shown, total, heights, maximized: false };
+    }
+
+    requestLayout() {
+      if (this._layoutRaf) return;
+      this._layoutRaf = requestAnimationFrame(() => { this._layoutRaf = 0; this.layoutNow(); });
+    }
+
+    layoutNow() {
+      const p = this.plan();
+      if (!p.shown.length) return;
+      p.shown.forEach((x, i) => {
+        // stretch factor == height in px: LWC distributes `total` proportionally, so the result is exact
+        const f = p.maximized ? (p.heights[i] > 0 ? 1 : 0) : Math.max(1, p.heights[i]);
+        try { if (x.pane.getStretchFactor() !== f) x.pane.setStretchFactor(f); } catch (e) {}
+      });
+      this._lastApplied = { ids: p.shown.map(x => x.st.id), heights: p.heights.slice(), total: p.total, maximized: p.maximized };
+      this._applyMaximizedRows();
+      this.stats.layouts++;
+      this._observePanes();
+      this._refreshHeaders();
+    }
+
+    /**
+     * Maximized: LWC cannot lay a pane out below 2 px (stretch factor 0 still gives a 2 px sliver + its 1 px separator, and the
+     * table then overflows the chart by a few px). Hide every row of the chart table except the maximized pane's row and the
+     * time axis (the last row). Not maximized: show all rows again. The pane objects, series and stretch factors are untouched,
+     * so restoring brings back exactly the previous layout.
+     */
+    _applyMaximizedRows() {
+      let table = null;
+      try { table = this.chart.chartElement().querySelector('table'); } catch (e) {}
+      if (!table) return;
+      const rows = Array.from(table.rows);
+      if (!rows.length) return;
+      const keep = new Set();
+      if (this.maximizedId) {
+        const pane = this.paneApi(this.maximizedId);
+        const el = pane && pane.getHTMLElement();
+        const tr = el && el.closest ? el.closest('tr') : null;
+        if (tr) { keep.add(tr); keep.add(rows[rows.length - 1]); }
+      }
+      rows.forEach(r => {
+        const hide = keep.size > 0 && !keep.has(r);
+        if (hide) { if (r.style.display !== 'none') r.style.display = 'none'; }
+        else if (r.style.display === 'none') r.style.display = '';
+      });
+    }
+
+    _onResize() {
+      // while the user drags a separator LWC owns the heights; re-applying our layout would undo the drag.
+      // The result is adopted on release (_captureDrag). Headers still follow every frame.
+      if (!this._dragging) this.requestLayout();
+      this._refreshHeaders();
+    }
+
+    /** After a separator drag: adopt the dragged heights (>= min), persist them, then re-apply the layout. */
+    _captureDrag() {
+      if (!this._lastApplied || this.maximizedId) return;
+      const shown = this._shown();
+      const changed = shown.some(x => {
+        const i = this._lastApplied.ids.indexOf(x.st.id);
+        return i < 0 || Math.abs(x.pane.getHeight() - this._lastApplied.heights[i]) > 1;
+      });
+      if (!changed) return;
+      // Adopt the layout the user now sees for EVERY indicator pane (not only the two next to the separator):
+      // panes that were shrunk to fit keep their visible height, so the next layout pass does not take space back
+      // from the pane that was just dragged. Panes dragged below the floor snap to it.
+      for (const x of shown) {
+        if (x.st.isMain) continue;
+        const h = x.pane.getHeight();
+        if (h < this.minPaneHeight) this.stats.clampCorrections++;
+        x.st.desiredH = Math.max(this.minPaneHeight, h);
+        try { global.localStorage.setItem(STORAGE_PREFIX + x.st.id, String(x.st.desiredH)); } catch (e) {}
+      }
+      // The price pane keeps the height the user dragged it to, also below the usual 240 px minimum (never below the floor).
+      const main = shown.find(x => x.st.isMain);
+      if (main) {
+        const mh = main.pane.getHeight();
+        if (mh < this.minPriceHeight) {
+          this._priceFloorOverride = { h: Math.max(this.minPaneHeight, Math.floor(mh)), sig: shown.map(x => x.st.id).join('|') };
+          try { global.localStorage.setItem(PRICE_FLOOR_KEY, JSON.stringify(this._priceFloorOverride)); } catch (e) {}
+        } else this._dropPriceFloorOverride();
+      }
+      this.stats.dragCaptures++;
+      this.layoutNow();
+    }
+
+    /** Set (and persist) the desired height of an indicator pane. */
+    setPaneHeight(id, h) {
+      const st = this.panes.get(id);
+      if (!st || st.isMain) return;
+      st.desiredH = Math.max(this.minPaneHeight, Math.round(h));
+      try { global.localStorage.setItem(STORAGE_PREFIX + id, String(st.desiredH)); } catch (e) {}
+      this.layoutNow();
+    }
+
+    /** True when the panes have the heights the layout asks for (no resize / relayout still pending). */
+    isSettled() {
+      if (this._layoutRaf || this._headerRaf || this._dragging) return false;
+      const p = this.plan();
+      if (p.maximized) return true;
+      return p.shown.every((x, i) => Math.abs(x.pane.getHeight() - p.heights[i]) <= 1);
+    }
+
+    /** Snapshot for tests / diagnostics. */
+    info() {
+      const cr = this.container.getBoundingClientRect();
+      return this._shown().map(x => {
+        const el = x.pane.getHTMLElement();
+        const r = el ? el.getBoundingClientRect() : { top: cr.top, height: 0 };
+        const hd = x.st.header;
+        const hidden = !!(this.maximizedId && this.maximizedId !== x.st.id);   // its table row is display:none
+        return {
+          id: x.st.id, index: x.index, height: x.pane.getHeight(), top: hidden ? 0 : Math.round(r.top - cr.top), desiredH: x.st.desiredH,
+          hidden, domHeight: hidden ? 0 : Math.round(r.height),
+          headerTop: hd && hd.style.display !== 'none' ? parseFloat(hd.style.top) : null
+        };
+      });
+    }
+
+    /* ---------------- headers ---------------- */
+
+    _decorateHeader(st) {
+      const h = st.header;
+      h.classList.add('native-pane-header');
+      h.setAttribute('role', 'group');
+      h.setAttribute('aria-label', st.title + ' pane');
+      h.dataset.paneId = st.id;
+      h.querySelectorAll('button').forEach(b => {
+        if (!b.getAttribute('aria-label')) b.setAttribute('aria-label', (b.title || b.textContent || 'Action') + ' — ' + st.title);
+        if (!b.getAttribute('type')) b.setAttribute('type', 'button');
+      });
+      if (this.headerLayer && st.visible && h.parentNode !== this.headerLayer) this.headerLayer.appendChild(h);
+    }
+
+    _observePanes() {
+      for (const p of this.chart.panes()) {
+        const el = p.getHTMLElement();
+        if (el && !this._observed.has(el)) { this._observed.add(el); this.ro.observe(el); }
+      }
+      // forget elements LWC dropped
+      for (const el of this._observed) if (!el.isConnected) { this.ro.unobserve(el); this._observed.delete(el); }
+    }
+
+    /** One visible grip (pill) on every separator between two shown panes; CSS shows them in touch mode only. They never take pointer events. */
+    _layoutGrips(cr) {
+      const layer = this.headerLayer;
+      if (!layer) return;
+      const shown = this.maximizedId ? [] : this._shown();
+      const n = Math.max(0, shown.length - 1);
+      this._grips = this._grips || [];
+      while (this._grips.length < n) {
+        const g = layer.ownerDocument.createElement('div');
+        g.className = 'native-pane-grip'; g.setAttribute('aria-hidden', 'true');
+        layer.appendChild(g); this._grips.push(g);
+      }
+      this._grips.forEach((g, i) => {
+        const el = i < n && shown[i].pane.getHTMLElement();
+        if (!el) { g.style.display = 'none'; return; }
+        const r = el.getBoundingClientRect();
+        let scaleW = 0; try { scaleW = this.chart.priceScale('right', shown[i].pane.paneIndex()).width(); } catch (e) {}
+        g.style.display = '';
+        g.style.top = Math.round(r.bottom - cr.top) + 'px';
+        g.style.left = Math.round((r.width - scaleW) / 2) + 'px';
+      });
+    }
+
+    _refreshHeaders() {
+      if (this._headerRaf) return;
+      this._headerRaf = requestAnimationFrame(() => { this._headerRaf = 0; this.layoutHeadersNow(); });
+    }
+
+    layoutHeadersNow() {
+      const cr = this.container.getBoundingClientRect();
+      let priceH = 0, notReady = false;
+      for (const st of this.panes.values()) {
+        const pane = this.paneApi(st.id);
+        if (st.isMain && pane) priceH = pane.getHeight();
+        if (!st.header || st.isMain) continue;
+        const hide = !pane || (this.maximizedId && this.maximizedId !== st.id);
+        if (hide) { st.header.style.display = 'none'; continue; }
+        const el = pane.getHTMLElement();
+        // a pane created in this frame has no element until LWC renders it: try again next frame
+        if (!el) { notReady = true; continue; }
+        const r = el.getBoundingClientRect();
+        let scaleW = 0;
+        try { scaleW = this.chart.priceScale('right', pane.paneIndex()).width(); } catch (e) {}
+        if (this.headerLayer && st.header.parentNode !== this.headerLayer) this.headerLayer.appendChild(st.header);
+        st.header.style.display = 'flex';
+        st.header.style.top = Math.round(r.top - cr.top) + 'px';
+        st.header.style.width = Math.max(120, Math.round(r.width - scaleW)) + 'px';
+      }
+      this._layoutGrips(cr);
+      if (this.onLayout) {
+        try { this.onLayout({ pricePaneHeight: priceH, maximizedId: this.maximizedId }); } catch (e) {}
+      }
+      if (notReady) { this._observePanes(); this._refreshHeaders(); }
+    }
+  }
+
+  global.NativePaneHost = NativePaneHost;
+})(typeof window !== 'undefined' ? window : globalThis);

@@ -1,1 +1,408 @@
-!function(t,e){"object"==typeof module&&module.exports?module.exports=e():t.DrawingView=e()}("undefined"!=typeof self?self:this,function(){"use strict";return class{constructor(t={}){this.chart=t.chart||("undefined"!=typeof window?window.priceChart:null),this.series=t.series||("undefined"!=typeof window?window.candleSeries:null),this.getCandles=t.getCandles||(()=>"undefined"!=typeof window?window.candles:[]),this.getInterval=t.getInterval||(()=>{if("undefined"!=typeof window){if(window.interval)return window.interval;const t=document.querySelector(".tf-btn.active")||document.querySelector('.tf-btn[aria-pressed="true"]');if(t&&t.dataset&&t.dataset.tf)return t.dataset.tf}return"3m"}),this.getTheme=t.getTheme||(()=>"undefined"!=typeof window&&document.body.classList.contains("theme-light")?"day":"night"),this.getBounds=t.getBounds||(()=>({width:800,height:500}))}timeToX(t){if(null==t)return null;if(this.chart&&this.chart.timeScale){const e=this.chart.timeScale().timeToCoordinate(t);if(null!==e)return e}const e=this.getCandles();if(!e||!e.length)return null;let n=0,i=e.length-1;const r=this.chart?this.chart.timeScale():null;if(!r)return null;if(t<=e[0].time){const n=r.timeToCoordinate(e[0].time);if(null===n)return null;if(e.length>1){const i=r.timeToCoordinate(e[1].time);if(null!==i){const r=e[1].time-e[0].time,o=i-n;return n+(t-e[0].time)/(r||1)*o}}return n}if(t>=e[i].time){const n=r.timeToCoordinate(e[i].time);if(null===n)return null;if(i>0){const o=r.timeToCoordinate(e[i-1].time);if(null!==o){const r=e[i].time-e[i-1].time,s=n-o;return n+(t-e[i].time)/(r||1)*s}}return n}for(;n<=i;){const o=n+i>>1;if(e[o].time===t)return r.timeToCoordinate(e[o].time);e[o].time<t?n=o+1:i=o-1}const o=e[i].time,s=e[n].time,l=r.timeToCoordinate(o),a=r.timeToCoordinate(s);if(null!==l&&null!==a){return l+(t-o)/(s-o)*(a-l)}return null!==l?l:a}priceToY(t){return null!=t&&this.series?this.series.priceToCoordinate(t):null}xToTime(t){if(null==t)return null;const e=this.getCandles(),n=this.chart&&this.chart.timeScale?this.chart.timeScale():null;if(n&&"function"==typeof n.coordinateToLogical&&e&&e.length>=2){const i=n.coordinateToLogical(t);if(null!==i&&isFinite(i)){const t=e.length-1,n=Math.max(1,e[t].time-e[t-1].time);if(i<=0)return Math.round(e[0].time+i*n);if(i>=t)return Math.round(e[t].time+(i-t)*n);const r=Math.floor(i),o=Math.min(t,r+1),s=i-r;return Math.round(e[r].time+s*(e[o].time-e[r].time))}}if(n&&"function"==typeof n.coordinateToTime){const e=n.coordinateToTime(t);if(null!==e&&"number"==typeof e)return e}if(!e||!e.length)return null;if(!n)return e[0].time;let i=e[0].time,r=1/0;for(let o=0;o<e.length;o++){const s=n.timeToCoordinate(e[o].time);if(null!==s){const n=Math.abs(s-t);n<r&&(r=n,i=e[o].time)}}return i}yToPrice(t){return null!=t&&this.series?this.series.coordinateToPrice(t):null}toScreen(t){if(!t)return null;const e=this.timeToX(t.time),n=this.priceToY(t.price);return null===e||null===n?null:{x:e,y:n}}toChart(t){if(!t)return null;const e=this.xToTime(t.x),n=this.yToPrice(t.y);return null===e||null===n?null:{time:e,price:n}}snap(t,e,n="none"){const i={x:t,y:e,time:this.xToTime(t),price:this.yToPrice(e),snapped:!1};if(!n||"none"===n)return i;const r=this.getCandles();if(!r||!r.length)return i;const o=i.time,s=i.price;if(null==o||null==s)return i;let l=0,a=r.length-1;for(;l<=a;){const t=l+a>>1;if(r[t].time===o){l=t;break}r[t].time<o?l=t+1:a=t-1}let u=Math.max(0,Math.min(r.length-1,l));a>=0&&a<r.length&&Math.abs(r[a].time-o)<Math.abs(r[u].time-o)&&(u=a);const c=r[u];if(!c)return i;const h=[{key:"open",price:c.open},{key:"high",price:c.high},{key:"low",price:c.low},{key:"close",price:c.close}];let m=h[0],d=Math.abs(m.price-s);for(let t=1;t<h.length;t++){const e=Math.abs(h[t].price-s);e<d&&(d=e,m=h[t])}const y=this.timeToX(c.time),f=this.priceToY(m.price);if(null===y||null===f)return i;if("weak"===n){if(Math.hypot(y-t,f-e)>25)return i}return{x:y,y:f,time:c.time,price:m.price,snapped:!0,source:m.key}}static dist(t,e){return Math.hypot(e.x-t.x,e.y-t.y)}static distToSegment(t,e,n){const i=n.x-e.x,r=n.y-e.y,o=i*i+r*r;if(0===o)return Math.hypot(t.x-e.x,t.y-e.y);const s=Math.max(0,Math.min(1,((t.x-e.x)*i+(t.y-e.y)*r)/o)),l=e.x+s*i,a=e.y+s*r;return Math.hypot(t.x-l,t.y-a)}static distToRay(t,e,n){const i=n.x-e.x,r=n.y-e.y,o=i*i+r*r;if(0===o)return Math.hypot(t.x-e.x,t.y-e.y);const s=Math.max(0,((t.x-e.x)*i+(t.y-e.y)*r)/o),l=e.x+s*i,a=e.y+s*r;return Math.hypot(t.x-l,t.y-a)}static distToLine(t,e,n){const i=n.x-e.x,r=n.y-e.y,o=i*i+r*r;if(0===o)return Math.hypot(t.x-e.x,t.y-e.y);const s=((t.x-e.x)*i+(t.y-e.y)*r)/o,l=e.x+s*i,a=e.y+s*r;return Math.hypot(t.x-l,t.y-a)}static snapAngle(t,e,n=15){const i=e.x-t.x,r=e.y-t.y,o=Math.hypot(i,r);if(0===o)return{...e};let s=Math.atan2(r,i);const l=n*Math.PI/180,a=Math.round(s/l)*l;return{x:t.x+o*Math.cos(a),y:t.y+o*Math.sin(a)}}static constrainAxis(t,e){return Math.abs(e.x-t.x)>=Math.abs(e.y-t.y)?{x:e.x,y:t.y}:{x:t.x,y:e.y}}isDrawingVisible(t){if(!t||!t.visible)return!1;if(!this.isIntervalVisible(t,this.getInterval()))return!1;if("horizontal_line"===t.toolId){const e=this.priceToY(t.anchors[0]?.price);return null!==e&&e>=-50&&e<=this.getBounds().height+50}if("vertical_line"===t.toolId){const e=this.timeToX(t.anchors[0]?.time);return null!==e&&e>=-50&&e<=this.getBounds().width+50}if(!t.anchors||!t.anchors.length)return!1;let e=1/0,n=-1/0;for(let i=0;i<t.anchors.length;i++){const r=t.anchors[i].time;r<e&&(e=r),r>n&&(n=r)}const i=this.getCandles();if(!i||!i.length)return!0;const r=i[0].time,o=i[i.length-1].time,s=.5*(o-r);return!(n<r-s||e>o+s)}parseInterval(t){if(!t)return null;const e=String(t).trim();if(/^t(ick)?s?$/i.test(e)||/^\d+t$/i.test(e))return{category:"ticks",value:1};const n=e.match(/^(\d+)([a-zA-Z]+)$/);if(!n)return null;const i=parseInt(n[1],10),r=n[2];return"s"===r?{category:"seconds",value:i}:"m"===r?{category:"minutes",value:i}:"h"===r?{category:"hours",value:i}:"d"===r.toLowerCase()?{category:"days",value:i}:"w"===r.toLowerCase()?{category:"weeks",value:i}:"M"===r?{category:"months",value:i}:null}isIntervalVisible(t,e){if(!t||!e)return!0;const n=t.visibility;if(!n)return!0;const i=this.parseInterval(e);if(!i)return!0;const{category:r,value:o}=i;return"ticks"===r?!n.ticks||!1!==n.ticks.enabled:"seconds"===r?!(n.seconds&&!n.seconds.enabled)&&(o>=(n.seconds?.min??1)&&o<=(n.seconds?.max??59)):"minutes"===r?!(n.minutes&&!n.minutes.enabled)&&(o>=(n.minutes?.min??1)&&o<=(n.minutes?.max??59)):"hours"===r?!(n.hours&&!n.hours.enabled)&&(o>=(n.hours?.min??1)&&o<=(n.hours?.max??24)):"days"===r?!(n.days&&!n.days.enabled)&&(o>=(n.days?.min??1)&&o<=(n.days?.max??366)):"weeks"===r?!(n.weeks&&!n.weeks.enabled)&&(o>=(n.weeks?.min??1)&&o<=(n.weeks?.max??52)):"months"!==r||!(n.months&&!n.months.enabled)&&(o>=(n.months?.min??1)&&o<=(n.months?.max??12))}}});
+/**
+ * ClassiQa Chart — DrawingView
+ * Coordinates conversion, geometry math, magnet mode, and frustum culling.
+ * Works in browser (window.DrawingView) and Node.js (module.exports).
+ */
+(function(root, factory) {
+  if (typeof module === 'object' && module.exports) {
+    module.exports = factory();
+  } else {
+    root.DrawingView = factory();
+  }
+})(typeof self !== 'undefined' ? self : this, function() {
+  'use strict';
+
+  class DrawingView {
+    constructor(options = {}) {
+      this.chart = options.chart || (typeof window !== 'undefined' ? window.priceChart : null);
+      this.series = options.series || (typeof window !== 'undefined' ? window.candleSeries : null);
+      this.getCandles = options.getCandles || (() => (typeof window !== 'undefined' ? window.candles : []));
+      this.getInterval = options.getInterval || (() => {
+        if (typeof window !== 'undefined') {
+          if (window.interval) return window.interval;
+          const activeBtn = document.querySelector('.tf-btn.active') || document.querySelector('.tf-btn[aria-pressed="true"]');
+          if (activeBtn && activeBtn.dataset && activeBtn.dataset.tf) return activeBtn.dataset.tf;
+        }
+        return '3m';
+      });
+      this.getTheme = options.getTheme || (() => (typeof window !== 'undefined' && document.body.classList.contains('theme-light') ? 'day' : 'night'));
+      this.getBounds = options.getBounds || (() => ({ width: 800, height: 500 }));
+    }
+
+    timeToX(time) {
+      if (time == null) return null;
+      if (this.chart && this.chart.timeScale) {
+        const ts = this.chart.timeScale();
+        const coord = ts.timeToCoordinate(time);
+        if (coord !== null) return coord;
+      }
+
+      // Interpolation / extrapolation fallback
+      const candles = this.getCandles();
+      if (!candles || !candles.length) return null;
+
+      let low = 0, high = candles.length - 1;
+      const ts = this.chart ? this.chart.timeScale() : null;
+      if (!ts) return null;
+
+      if (time <= candles[0].time) {
+        const x0 = ts.timeToCoordinate(candles[0].time);
+        if (x0 === null) return null;
+        if (candles.length > 1) {
+          const x1 = ts.timeToCoordinate(candles[1].time);
+          if (x1 !== null) {
+            const dt = candles[1].time - candles[0].time;
+            const dx = x1 - x0;
+            return x0 + ((time - candles[0].time) / (dt || 1)) * dx;
+          }
+        }
+        return x0;
+      }
+
+      if (time >= candles[high].time) {
+        const xLast = ts.timeToCoordinate(candles[high].time);
+        if (xLast === null) return null;
+        if (high > 0) {
+          const xPrev = ts.timeToCoordinate(candles[high - 1].time);
+          if (xPrev !== null) {
+            const dt = candles[high].time - candles[high - 1].time;
+            const dx = xLast - xPrev;
+            return xLast + ((time - candles[high].time) / (dt || 1)) * dx;
+          }
+        }
+        return xLast;
+      }
+
+      while (low <= high) {
+        const mid = (low + high) >> 1;
+        if (candles[mid].time === time) {
+          return ts.timeToCoordinate(candles[mid].time);
+        }
+        if (candles[mid].time < time) low = mid + 1;
+        else high = mid - 1;
+      }
+
+      const tPrev = candles[high].time;
+      const tNext = candles[low].time;
+      const xPrev = ts.timeToCoordinate(tPrev);
+      const xNext = ts.timeToCoordinate(tNext);
+      if (xPrev !== null && xNext !== null) {
+        const frac = (time - tPrev) / (tNext - tPrev);
+        return xPrev + frac * (xNext - xPrev);
+      }
+      return xPrev !== null ? xPrev : xNext;
+    }
+
+    priceToY(price) {
+      if (price == null || !this.series) return null;
+      return this.series.priceToCoordinate(price);
+    }
+
+    xToTime(x) {
+      if (x == null) return null;
+      const candles = this.getCandles();
+      const ts = this.chart && this.chart.timeScale ? this.chart.timeScale() : null;
+      if (ts && typeof ts.coordinateToLogical === 'function' && candles && candles.length >= 2) {
+        const logical = ts.coordinateToLogical(x);
+        if (logical !== null && isFinite(logical)) {
+          const lastIdx = candles.length - 1;
+          const step = Math.max(1, candles[lastIdx].time - candles[lastIdx - 1].time);
+          if (logical <= 0) return Math.round(candles[0].time + logical * step);
+          if (logical >= lastIdx) return Math.round(candles[lastIdx].time + (logical - lastIdx) * step);
+          const lo = Math.floor(logical);
+          const hi = Math.min(lastIdx, lo + 1);
+          const frac = logical - lo;
+          return Math.round(candles[lo].time + frac * (candles[hi].time - candles[lo].time));
+        }
+      }
+      if (ts && typeof ts.coordinateToTime === 'function') {
+        const t = ts.coordinateToTime(x);
+        if (t !== null && typeof t === 'number') return t;
+      }
+
+      if (!candles || !candles.length) return null;
+      if (!ts) return candles[0].time;
+
+      let bestTime = candles[0].time;
+      let bestDist = Infinity;
+      for (let i = 0; i < candles.length; i++) {
+        const cx = ts.timeToCoordinate(candles[i].time);
+        if (cx !== null) {
+          const dist = Math.abs(cx - x);
+          if (dist < bestDist) {
+            bestDist = dist;
+            bestTime = candles[i].time;
+          }
+        }
+      }
+      return bestTime;
+    }
+
+    yToPrice(y) {
+      if (y == null || !this.series) return null;
+      return this.series.coordinateToPrice(y);
+    }
+
+    toScreen(anchor) {
+      if (!anchor) return null;
+      const x = this.timeToX(anchor.time);
+      const y = this.priceToY(anchor.price);
+      if (x === null || y === null) return null;
+      return { x, y };
+    }
+
+    toChart(point) {
+      if (!point) return null;
+      const time = this.xToTime(point.x);
+      const price = this.yToPrice(point.y);
+      if (time === null || price === null) return null;
+      return { time, price };
+    }
+
+    // Magnet mode: snap to OHLC of nearest bar
+    snap(x, y, magnetMode = 'none') {
+      const defaultPt = {
+        x,
+        y,
+        time: this.xToTime(x),
+        price: this.yToPrice(y),
+        snapped: false
+      };
+
+      if (!magnetMode || magnetMode === 'none') {
+        return defaultPt;
+      }
+
+      const candles = this.getCandles();
+      if (!candles || !candles.length) return defaultPt;
+
+      const cursorTime = defaultPt.time;
+      const cursorPrice = defaultPt.price;
+      if (cursorTime == null || cursorPrice == null) return defaultPt;
+
+      // Binary search to find nearest candle
+      let low = 0, high = candles.length - 1;
+      while (low <= high) {
+        const mid = (low + high) >> 1;
+        if (candles[mid].time === cursorTime) {
+          low = mid;
+          break;
+        }
+        if (candles[mid].time < cursorTime) low = mid + 1;
+        else high = mid - 1;
+      }
+
+      let nearestIdx = Math.max(0, Math.min(candles.length - 1, low));
+      if (high >= 0 && high < candles.length) {
+        if (Math.abs(candles[high].time - cursorTime) < Math.abs(candles[nearestIdx].time - cursorTime)) {
+          nearestIdx = high;
+        }
+      }
+
+      const candle = candles[nearestIdx];
+      if (!candle) return defaultPt;
+
+      const ohlc = [
+        { key: 'open', price: candle.open },
+        { key: 'high', price: candle.high },
+        { key: 'low', price: candle.low },
+        { key: 'close', price: candle.close }
+      ];
+
+      // Find closest price among OHLC
+      let closest = ohlc[0];
+      let minDist = Math.abs(closest.price - cursorPrice);
+      for (let i = 1; i < ohlc.length; i++) {
+        const d = Math.abs(ohlc[i].price - cursorPrice);
+        if (d < minDist) {
+          minDist = d;
+          closest = ohlc[i];
+        }
+      }
+
+      const snapX = this.timeToX(candle.time);
+      const snapY = this.priceToY(closest.price);
+      if (snapX === null || snapY === null) return defaultPt;
+
+      if (magnetMode === 'weak') {
+        // Weak magnet: only snap if within 25 screen pixels
+        const pixelDist = Math.hypot(snapX - x, snapY - y);
+        if (pixelDist > 25) {
+          return defaultPt;
+        }
+      }
+
+      return {
+        x: snapX,
+        y: snapY,
+        time: candle.time,
+        price: closest.price,
+        snapped: true,
+        source: closest.key
+      };
+    }
+
+    // Geometry Helpers
+    static dist(p1, p2) {
+      return Math.hypot(p2.x - p1.x, p2.y - p1.y);
+    }
+
+    static distToSegment(p, a, b) {
+      const dx = b.x - a.x;
+      const dy = b.y - a.y;
+      const lenSq = dx * dx + dy * dy;
+      if (lenSq === 0) return Math.hypot(p.x - a.x, p.y - a.y);
+      const t = Math.max(0, Math.min(1, ((p.x - a.x) * dx + (p.y - a.y) * dy) / lenSq));
+      const projX = a.x + t * dx;
+      const projY = a.y + t * dy;
+      return Math.hypot(p.x - projX, p.y - projY);
+    }
+
+    static distToRay(p, a, b) {
+      const dx = b.x - a.x;
+      const dy = b.y - a.y;
+      const lenSq = dx * dx + dy * dy;
+      if (lenSq === 0) return Math.hypot(p.x - a.x, p.y - a.y);
+      const t = Math.max(0, ((p.x - a.x) * dx + (p.y - a.y) * dy) / lenSq);
+      const projX = a.x + t * dx;
+      const projY = a.y + t * dy;
+      return Math.hypot(p.x - projX, p.y - projY);
+    }
+
+    static distToLine(p, a, b) {
+      const dx = b.x - a.x;
+      const dy = b.y - a.y;
+      const lenSq = dx * dx + dy * dy;
+      if (lenSq === 0) return Math.hypot(p.x - a.x, p.y - a.y);
+      const t = ((p.x - a.x) * dx + (p.y - a.y) * dy) / lenSq;
+      const projX = a.x + t * dx;
+      const projY = a.y + t * dy;
+      return Math.hypot(p.x - projX, p.y - projY);
+    }
+
+    // Shift key angle snapping (15 degree steps)
+    static snapAngle(startPt, curPt, stepDeg = 15) {
+      const dx = curPt.x - startPt.x;
+      const dy = curPt.y - startPt.y;
+      const r = Math.hypot(dx, dy);
+      if (r === 0) return { ...curPt };
+
+      let angle = Math.atan2(dy, dx); // radians [-pi, pi]
+      const stepRad = (stepDeg * Math.PI) / 180;
+      const snappedAngle = Math.round(angle / stepRad) * stepRad;
+
+      return {
+        x: startPt.x + r * Math.cos(snappedAngle),
+        y: startPt.y + r * Math.sin(snappedAngle)
+      };
+    }
+
+    // Constrain to axis (Horizontal or Vertical)
+    static constrainAxis(startPt, curPt) {
+      const dx = Math.abs(curPt.x - startPt.x);
+      const dy = Math.abs(curPt.y - startPt.y);
+      if (dx >= dy) {
+        return { x: curPt.x, y: startPt.y };
+      } else {
+        return { x: startPt.x, y: curPt.y };
+      }
+    }
+
+    // Frustum culling / visible range check
+    isDrawingVisible(drawing) {
+      if (!drawing || !drawing.visible) return false;
+      if (!this.isIntervalVisible(drawing, this.getInterval())) return false;
+
+      // Infinite lines (horizontal/vertical) are always visible if their coordinate is in range
+      if (drawing.toolId === 'horizontal_line') {
+        const y = this.priceToY(drawing.anchors[0]?.price);
+        return y !== null && y >= -50 && y <= this.getBounds().height + 50;
+      }
+      if (drawing.toolId === 'vertical_line') {
+        const x = this.timeToX(drawing.anchors[0]?.time);
+        return x !== null && x >= -50 && x <= this.getBounds().width + 50;
+      }
+
+      if (!drawing.anchors || !drawing.anchors.length) return false;
+
+      // Check time bounding box
+      let minTime = Infinity, maxTime = -Infinity;
+      for (let i = 0; i < drawing.anchors.length; i++) {
+        const t = drawing.anchors[i].time;
+        if (t < minTime) minTime = t;
+        if (t > maxTime) maxTime = t;
+      }
+
+      const candles = this.getCandles();
+      if (!candles || !candles.length) return true;
+
+      const chartStartTime = candles[0].time;
+      const chartEndTime = candles[candles.length - 1].time;
+      const margin = (chartEndTime - chartStartTime) * 0.5;
+
+      if (maxTime < chartStartTime - margin || minTime > chartEndTime + margin) {
+        return false;
+      }
+
+      return true;
+    }
+
+    parseInterval(str) {
+      if (!str) return null;
+      const raw = String(str).trim();
+      if (/^t(ick)?s?$/i.test(raw) || /^\d+t$/i.test(raw)) return { category: 'ticks', value: 1 };
+      const match = raw.match(/^(\d+)([a-zA-Z]+)$/);
+      if (!match) return null;
+      const val = parseInt(match[1], 10);
+      const unit = match[2];
+      if (unit === 's') return { category: 'seconds', value: val };
+      if (unit === 'm') return { category: 'minutes', value: val };
+      if (unit === 'h') return { category: 'hours', value: val };
+      if (unit.toLowerCase() === 'd') return { category: 'days', value: val };
+      if (unit.toLowerCase() === 'w') return { category: 'weeks', value: val };
+      if (unit === 'M') return { category: 'months', value: val };
+      return null;
+    }
+
+    isIntervalVisible(d, currentInterval) {
+      if (!d || !currentInterval) return true;
+      const vis = d.visibility;
+      if (!vis) return true;
+      const parsed = this.parseInterval(currentInterval);
+      if (!parsed) return true;
+
+      const { category, value } = parsed;
+      if (category === 'ticks') {
+        if (vis.ticks && vis.ticks.enabled === false) return false;
+        return true;
+      }
+      if (category === 'seconds') {
+        if (vis.seconds && !vis.seconds.enabled) return false;
+        return value >= (vis.seconds?.min ?? 1) && value <= (vis.seconds?.max ?? 59);
+      }
+      if (category === 'minutes') {
+        if (vis.minutes && !vis.minutes.enabled) return false;
+        return value >= (vis.minutes?.min ?? 1) && value <= (vis.minutes?.max ?? 59);
+      }
+      if (category === 'hours') {
+        if (vis.hours && !vis.hours.enabled) return false;
+        return value >= (vis.hours?.min ?? 1) && value <= (vis.hours?.max ?? 24);
+      }
+      if (category === 'days') {
+        if (vis.days && !vis.days.enabled) return false;
+        return value >= (vis.days?.min ?? 1) && value <= (vis.days?.max ?? 366);
+      }
+      if (category === 'weeks') {
+        if (vis.weeks && !vis.weeks.enabled) return false;
+        return value >= (vis.weeks?.min ?? 1) && value <= (vis.weeks?.max ?? 52);
+      }
+      if (category === 'months') {
+        if (vis.months && !vis.months.enabled) return false;
+        return value >= (vis.months?.min ?? 1) && value <= (vis.months?.max ?? 12);
+      }
+      return true;
+    }
+  }
+
+  return DrawingView;
+});

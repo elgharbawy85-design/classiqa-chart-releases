@@ -888,7 +888,6 @@
         const catalog = (biApi && Array.isArray(biApi.CATALOG))
           ? biApi.CATALOG
           : [
-              { id: 'wavyTunnel', short: 'Wavy Tunnel', isCore: true },
               { id: 'ewo', short: 'EWO', isCore: true },
               { id: 'rsi', short: 'RSI', isCore: true },
               { id: 'macd', short: 'MACD', isCore: true },
@@ -1714,7 +1713,6 @@
     const BUILTIN_INDICATORS = (window.ClassiQaBuiltinIndicators && Array.isArray(window.ClassiQaBuiltinIndicators.CATALOG))
       ? window.ClassiQaBuiltinIndicators.CATALOG
       : [
-          { id: 'wavyTunnel', name: 'Wavy Tunnel', short: 'Wavy Tunnel', sub: 'EMA 34 · 144 · 169 · Overlay', category: 'classiqa', categories: ['classiqa'] },
           { id: 'wavyTunnelElite', name: 'Wavy Tunnel Elite', short: 'WT Elite', sub: 'EMA 12 · 34 Wave · 144/169 · MTF · Pivots · CAO · Bungee', category: 'classiqa', categories: ['classiqa'] },
           { id: 'smcEmaPivot', name: 'SMC + EMA + Pivot Points Ramy85', short: 'SMC+EMA+PP', sub: 'SMC · 5 EMAs · D/W/M Pivots · Overlay', category: 'classiqa', categories: ['classiqa'] },
           { id: 'emaStack', name: 'Ramy85 EMA 10 / 20 / 50 / 100 / 200', short: 'Ramy85 EMA', sub: 'EMA 10 · 20 · 50 · 100 · 200 · Overlay', category: 'classiqa', categories: ['classiqa'] },
@@ -1770,14 +1768,14 @@
       try {
         const raw = localStorage.getItem(FAV_IND_KEY);
         if (raw === null) {
-          const def = ['rsi', 'wavyTunnel'];
+          const def = ['rsi', 'wavyTunnelElite'];
           localStorage.setItem(FAV_IND_KEY, JSON.stringify(def));
           return new Set(def);
         }
         const parsed = JSON.parse(raw);
-        return new Set(Array.isArray(parsed) ? parsed : []);
+        return new Set(Array.isArray(parsed) ? parsed.filter(id => id !== 'wavyTunnel') : []);
       } catch (e) {
-        return new Set(['rsi', 'wavyTunnel']);
+        return new Set(['rsi', 'wavyTunnelElite']);
       }
     }
     const favIndicators = loadFavInds();
@@ -2526,16 +2524,7 @@
         secIn.textContent = (meta ? meta.short : type) + ' SETTINGS';
         indSetPaneInputs.appendChild(secIn);
 
-        if (type === 'wavyTunnel') {
-          indSetPaneInputs.appendChild(createNumRow('Wave Period (H/C/L)', c.wavePeriod, 2, 200, 1, v => { c.wavePeriod = v; applyLive(); }));
-          indSetPaneInputs.appendChild(createNumRow('Tunnel Fast EMA', c.tunnelFastPeriod, 5, 500, 1, v => { c.tunnelFastPeriod = v; applyLive(); }));
-          indSetPaneInputs.appendChild(createNumRow('Tunnel Slow EMA', c.tunnelSlowPeriod, 5, 500, 1, v => { c.tunnelSlowPeriod = v; applyLive(); }));
-          indSetPaneStyle.appendChild(createCheckRow('Show Wavy Tunnel', !!c.enabled, v => { c.enabled = v; applyLive(); }));
-          indSetPaneStyle.appendChild(createColorWidthRow('Wave Close', c.waveCloseColor, c.waveCloseWidth, v => { c.waveCloseColor = v; applyLive(); }, w => { c.waveCloseWidth = w; applyLive(); }));
-          indSetPaneStyle.appendChild(createColorWidthRow('Wave High/Low Band', c.waveBandColor, c.waveBandWidth, v => { c.waveBandColor = v; applyLive(); }, w => { c.waveBandWidth = w; applyLive(); }));
-          indSetPaneStyle.appendChild(createColorWidthRow('Tunnel Fast EMA', c.tunnelFastColor, c.tunnelFastWidth, v => { c.tunnelFastColor = v; applyLive(); }, w => { c.tunnelFastWidth = w; applyLive(); }));
-          indSetPaneStyle.appendChild(createColorWidthRow('Tunnel Slow EMA', c.tunnelSlowColor, c.tunnelSlowWidth, v => { c.tunnelSlowColor = v; applyLive(); }, w => { c.tunnelSlowWidth = w; applyLive(); }));
-        } else if (type === 'ewo') {
+        if (type === 'ewo') {
           indSetPaneInputs.appendChild(createNumRow('Fast SMA Period', c.fastPeriod, 1, 100, 1, v => { c.fastPeriod = v; applyLive(); }));
           indSetPaneInputs.appendChild(createNumRow('Slow SMA Period', c.slowPeriod, 2, 300, 1, v => { c.slowPeriod = v; applyLive(); }));
           indSetPaneInputs.appendChild(createSelectRow('Source', ['hl2', 'close', 'hlc3', 'ohlc4'], c.source || 'hl2', v => { c.source = v; applyLive(); }));
@@ -3429,11 +3418,11 @@
     }
 
     // Track last legend/subpane clicked so #mobilePillSettings opens that exact indicator's full sheet
-    let lastPillIndTarget = { kind: 'builtin', id: 'wavyTunnel' };
+    let lastPillIndTarget = { kind: 'builtin', id: 'wavyTunnelElite' };
     document.addEventListener('click', e => {
       if (!isMobViewport()) return;
-      if (e.target.closest('#mobileWtLegendRow') || e.target.closest('#legend')) {
-        lastPillIndTarget = { kind: 'builtin', id: 'wavyTunnel' };
+      if (e.target.closest('#mobileWteLegendRow') || e.target.closest('.legend-wte-chip')) {
+        lastPillIndTarget = { kind: 'builtin', id: 'wavyTunnelElite' };
         return;
       }
       if (e.target.closest('#mobileVolLegendRow')) {
@@ -3507,14 +3496,14 @@
       e.preventDefault();
       e.stopImmediatePropagation();
       window.cqMobile?.closeIndicatorPill?.();
-      openIndicatorSettings(lastPillIndTarget || { kind: 'builtin', id: 'wavyTunnel' });
+      openIndicatorSettings(lastPillIndTarget || { kind: 'builtin', id: 'wavyTunnelElite' });
     }, true);
 
     if (typeof window.openSettingsModal === 'function') {
       const origOpenSettingsModal = window.openSettingsModal;
       window.openSettingsModal = function() {
         if (isMobViewport()) {
-          openIndicatorSettings({ kind: 'builtin', id: 'wavyTunnel' });
+          openIndicatorSettings({ kind: 'builtin', id: 'wavyTunnelElite' });
           return;
         }
         return origOpenSettingsModal.apply(this, arguments);
@@ -5908,7 +5897,7 @@
     const state = {
       selectedMarket: savedMarket,
       selectedTf: savedTf,
-      enabledStrategies: new Set(['wavy_tunnel', 'wavy_tunnel_elite', 'smc_ema_pp', 'ema_stack']),
+      enabledStrategies: new Set(['wavy_tunnel_elite', 'smc_ema_pp', 'ema_stack']),
       wteFilter: 'all', // 'all' | 'BO' | 'PW' | 'FG'
       useMarketBias: false,
       matchMode: 'OR', // 'OR' | 'AND'
@@ -5979,7 +5968,6 @@
         </div>
 
         <div class="mob-scanner-chip-row" id="mobileScannerStrategyChips" role="group" aria-label="Strategies">
-          <button type="button" class="mob-scanner-chip is-active" data-scanner-strat="wavy_tunnel" aria-pressed="true" data-i18n="indicators.wavy_tunnel">${escapeHtml(t('indicators.wavy_tunnel', 'Wavy Tunnel'))}</button>
           <button type="button" class="mob-scanner-chip is-active" data-scanner-strat="wavy_tunnel_elite" aria-pressed="true" data-i18n="indicators.wavy_tunnel_elite">${escapeHtml(t('indicators.wavy_tunnel_elite', 'Wavy Tunnel Elite'))}</button>
           <button type="button" class="mob-scanner-chip is-active" data-scanner-strat="smc_ema_pp" aria-pressed="true" data-i18n="indicators.smc_ema_pp">${escapeHtml(t('indicators.smc_ema_pp', 'SMC+EMA+PP'))}</button>
           <button type="button" class="mob-scanner-chip is-active" data-scanner-strat="ema_stack" aria-pressed="true" data-i18n="indicators.ema_stack">${escapeHtml(t('indicators.ema_stack', 'Ramy85 EMA 10 / 20 / 50 / 100 / 200'))}</button>
@@ -6211,7 +6199,6 @@
       const STRATEGY_TO_IND = {
         smc_ema_pp: 'smcEmaPivot',
         ema_stack: 'emaStack',
-        wavy_tunnel: 'wavyTunnel',
         wavy_tunnel_elite: 'wavyTunnelElite'
       };
 

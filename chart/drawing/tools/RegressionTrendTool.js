@@ -1,1 +1,171 @@
-!function(e,t){"object"==typeof module&&module.exports?module.exports=t(require("../ToolRegistry"),require("../DrawingView")):t(e.ToolRegistry,e.DrawingView)}("undefined"!=typeof self?self:this,function(e,t){"use strict";const o={id:"regression_trend",category:"lines",label:"Regression Trend",icon:'<svg viewBox="0 0 24 24"><path d="M3 19l18-12M3 14l18-12M3 24l18-12" stroke="currentColor" stroke-width="1.5" fill="none"/><circle cx="5" cy="18" r="2" fill="currentColor"/><circle cx="19" cy="8" r="2" fill="currentColor"/></svg>',anchorsCount:2,createMode:"clicks",shortcut:"",defaultStyle:{color:"#12D6E8",fillColor:"rgba(18, 214, 232, 0.08)",lineWidth:2,mult:2},settingsSchema:[{key:"color",type:"color",label:"Color",tab:"style"},{key:"fillColor",type:"color",label:"Fill Color",tab:"style"},{key:"lineWidth",type:"number",label:"Line Width",min:1,max:6,tab:"style"},{key:"mult",type:"number",label:"Standard Deviation Multiplier",min:.5,max:5,step:.5,tab:"style"}],render(e,t,l,r){if(!t.anchors||t.anchors.length<2)return;const i=t.anchors[0],n=t.anchors[1],s=l.getCandles(),c=Object.assign({},o.defaultStyle,t.style),a=Number(c.mult)||2,u=function(e,t,o,l=2){if(!e||e.length<2)return null;const r=Math.min(t,o),i=Math.max(t,o),n=e.filter(e=>e.time>=r&&e.time<=i),s=n.length;if(s<2)return null;let c=0,a=0,u=0,y=0;for(let e=0;e<s;e++){const t=e,o=n[e].close;c+=t,a+=o,u+=t*o,y+=t*t}const m=s*y-c*c;if(0===m)return null;const h=(s*u-c*a)/m,d=(a-h*c)/s;let f=0;for(let e=0;e<s;e++){const t=h*e+d,o=n[e].close-t;f+=o*o}const x=Math.sqrt(f/s),T=n[0],g=n[s-1],p=d,b=h*(s-1)+d,w=l*x;return{t1:T.time,t2:g.time,mid1:p,mid2:b,up1:p+w,up2:b+w,low1:p-w,low2:b-w}}(s,i.time,n.time,a);if(!u)return;const y={x:l.timeToX(u.t1),y:l.priceToY(u.mid1)},m={x:l.timeToX(u.t2),y:l.priceToY(u.mid2)},h={x:l.timeToX(u.t1),y:l.priceToY(u.up1)},d={x:l.timeToX(u.t2),y:l.priceToY(u.up2)},f={x:l.timeToX(u.t1),y:l.priceToY(u.low1)},x={x:l.timeToX(u.t2),y:l.priceToY(u.low2)};if(!(y.x&&y.y&&m.x&&m.y))return;const T=c.color||"#12D6E8",g=Number(c.lineWidth)||2,p=c.fillColor||"rgba(18, 214, 232, 0.08)";e.save(),e.beginPath(),e.moveTo(h.x,h.y),e.lineTo(d.x,d.y),e.lineTo(x.x,x.y),e.lineTo(f.x,f.y),e.closePath(),e.fillStyle=p,e.fill(),e.beginPath(),e.moveTo(h.x,h.y),e.lineTo(d.x,d.y),e.moveTo(f.x,f.y),e.lineTo(x.x,x.y),e.strokeStyle=T,e.lineWidth=r?g+1:g,r&&(e.shadowColor=T,e.shadowBlur=6),e.stroke(),e.beginPath(),e.setLineDash([4,4]),e.moveTo(y.x,y.y),e.lineTo(m.x,m.y),e.stroke(),e.restore()},hitTest(e,o,l){if(!e.anchors||e.anchors.length<2)return!1;const r=l.toScreen(e.anchors[0]),i=l.toScreen(e.anchors[1]);return!(!r||!i)&&t.distToSegment(o,r,i)<=12},getHandles:(e,t)=>e.anchors?e.anchors.map((e,o)=>{const l=t.toScreen(e);return l?{x:l.x,y:l.y,index:o}:null}).filter(Boolean):[]};return e&&e.register(o),o});
+/**
+ * ClassiQa Chart — Regression Trend Tool
+ * Computes linear regression over candles in selected range with +/- N std dev bands.
+ */
+(function(root, factory) {
+  if (typeof module === 'object' && module.exports) {
+    module.exports = factory(require('../ToolRegistry'), require('../DrawingView'));
+  } else {
+    factory(root.ToolRegistry, root.DrawingView);
+  }
+})(typeof self !== 'undefined' ? self : this, function(ToolRegistry, DrawingView) {
+  'use strict';
+
+  function computeLinearRegression(candles, startTime, endTime, mult = 2.0) {
+    if (!candles || candles.length < 2) return null;
+
+    const minT = Math.min(startTime, endTime);
+    const maxT = Math.max(startTime, endTime);
+
+    const rangeCandles = candles.filter(c => c.time >= minT && c.time <= maxT);
+    const n = rangeCandles.length;
+    if (n < 2) return null;
+
+    let sumX = 0, sumY = 0, sumXY = 0, sumXX = 0;
+    for (let i = 0; i < n; i++) {
+      const x = i;
+      const y = rangeCandles[i].close;
+      sumX += x;
+      sumY += y;
+      sumXY += x * y;
+      sumXX += x * x;
+    }
+
+    const denom = n * sumXX - sumX * sumX;
+    if (denom === 0) return null;
+
+    const slope = (n * sumXY - sumX * sumY) / denom;
+    const intercept = (sumY - slope * sumX) / n;
+
+    // Standard deviation of residuals
+    let sumResSq = 0;
+    for (let i = 0; i < n; i++) {
+      const pred = slope * i + intercept;
+      const res = rangeCandles[i].close - pred;
+      sumResSq += res * res;
+    }
+    const stdDev = Math.sqrt(sumResSq / n);
+
+    const firstCandle = rangeCandles[0];
+    const lastCandle = rangeCandles[n - 1];
+
+    const yStart = intercept;
+    const yEnd = slope * (n - 1) + intercept;
+    const offset = mult * stdDev;
+
+    return {
+      t1: firstCandle.time,
+      t2: lastCandle.time,
+      mid1: yStart,
+      mid2: yEnd,
+      up1: yStart + offset,
+      up2: yEnd + offset,
+      low1: yStart - offset,
+      low2: yEnd - offset
+    };
+  }
+
+  const tool = {
+    id: 'regression_trend',
+    category: 'lines',
+    label: 'Regression Trend',
+    icon: '<svg viewBox="0 0 24 24"><path d="M3 19l18-12M3 14l18-12M3 24l18-12" stroke="currentColor" stroke-width="1.5" fill="none"/><circle cx="5" cy="18" r="2" fill="currentColor"/><circle cx="19" cy="8" r="2" fill="currentColor"/></svg>',
+    anchorsCount: 2,
+    createMode: 'clicks',
+    shortcut: '',
+    defaultStyle: {
+      color: '#12D6E8',
+      fillColor: 'rgba(18, 214, 232, 0.08)',
+      lineWidth: 2,
+      mult: 2.0
+    },
+    settingsSchema: [
+      { key: 'color', type: 'color', label: 'Color', tab: 'style' },
+      { key: 'fillColor', type: 'color', label: 'Fill Color', tab: 'style' },
+      { key: 'lineWidth', type: 'number', label: 'Line Width', min: 1, max: 6, tab: 'style' },
+      { key: 'mult', type: 'number', label: 'Standard Deviation Multiplier', min: 0.5, max: 5.0, step: 0.5, tab: 'style' }
+    ],
+
+    render(ctx, drawing, view, isSelected) {
+      if (!drawing.anchors || drawing.anchors.length < 2) return;
+      const a1 = drawing.anchors[0];
+      const a2 = drawing.anchors[1];
+
+      const candles = view.getCandles();
+      const style = Object.assign({}, tool.defaultStyle, drawing.style);
+      const mult = Number(style.mult) || 2.0;
+
+      const reg = computeLinearRegression(candles, a1.time, a2.time, mult);
+      if (!reg) return;
+
+      const pMid1 = { x: view.timeToX(reg.t1), y: view.priceToY(reg.mid1) };
+      const pMid2 = { x: view.timeToX(reg.t2), y: view.priceToY(reg.mid2) };
+      const pUp1 = { x: view.timeToX(reg.t1), y: view.priceToY(reg.up1) };
+      const pUp2 = { x: view.timeToX(reg.t2), y: view.priceToY(reg.up2) };
+      const pLow1 = { x: view.timeToX(reg.t1), y: view.priceToY(reg.low1) };
+      const pLow2 = { x: view.timeToX(reg.t2), y: view.priceToY(reg.low2) };
+
+      if (!pMid1.x || !pMid1.y || !pMid2.x || !pMid2.y) return;
+
+      const strokeColor = style.color || '#12D6E8';
+      const lineWidth = Number(style.lineWidth) || 2;
+      const fillColor = style.fillColor || 'rgba(18, 214, 232, 0.08)';
+
+      ctx.save();
+
+      // 1. Shaded Fill between Bands
+      ctx.beginPath();
+      ctx.moveTo(pUp1.x, pUp1.y);
+      ctx.lineTo(pUp2.x, pUp2.y);
+      ctx.lineTo(pLow2.x, pLow2.y);
+      ctx.lineTo(pLow1.x, pLow1.y);
+      ctx.closePath();
+      ctx.fillStyle = fillColor;
+      ctx.fill();
+
+      // 2. Upper and Lower Bands
+      ctx.beginPath();
+      ctx.moveTo(pUp1.x, pUp1.y);
+      ctx.lineTo(pUp2.x, pUp2.y);
+      ctx.moveTo(pLow1.x, pLow1.y);
+      ctx.lineTo(pLow2.x, pLow2.y);
+      ctx.strokeStyle = strokeColor;
+      ctx.lineWidth = isSelected ? lineWidth + 1 : lineWidth;
+      if (isSelected) {
+        ctx.shadowColor = strokeColor;
+        ctx.shadowBlur = 6;
+      }
+      ctx.stroke();
+
+      // 3. Center Linear Regression Line (dashed)
+      ctx.beginPath();
+      ctx.setLineDash([4, 4]);
+      ctx.moveTo(pMid1.x, pMid1.y);
+      ctx.lineTo(pMid2.x, pMid2.y);
+      ctx.stroke();
+
+      ctx.restore();
+    },
+
+    hitTest(drawing, pt, view) {
+      if (!drawing.anchors || drawing.anchors.length < 2) return false;
+      const p1 = view.toScreen(drawing.anchors[0]);
+      const p2 = view.toScreen(drawing.anchors[1]);
+      if (!p1 || !p2) return false;
+      return DrawingView.distToSegment(pt, p1, p2) <= 12;
+    },
+
+    getHandles(drawing, view) {
+      if (!drawing.anchors) return [];
+      return drawing.anchors.map((a, i) => {
+        const pt = view.toScreen(a);
+        return pt ? { x: pt.x, y: pt.y, index: i } : null;
+      }).filter(Boolean);
+    }
+  };
+
+  if (ToolRegistry) {
+    ToolRegistry.register(tool);
+  }
+  return tool;
+});
