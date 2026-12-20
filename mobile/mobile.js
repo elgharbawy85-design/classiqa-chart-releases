@@ -3389,9 +3389,10 @@
     });
 
     /* ---------------- 5. Volume Legend Row & Capture-Phase Interceptors (< 768px ONLY) ---------------- */
-    const wtRowEl = document.getElementById('mobileWtLegendRow');
+    try { localStorage.removeItem('cq_default_wavyTunnel'); } catch (_) {}
+    const wteRowEl = document.getElementById('mobileWteLegendRow');
     let volRow = document.getElementById('mobileVolLegendRow');
-    if (wtRowEl && !volRow) {
+    if (wteRowEl && !volRow) {
       volRow = document.createElement('div');
       volRow.id = 'mobileVolLegendRow';
       volRow.className = 'mobile-pine-overlay-row';
@@ -3399,15 +3400,34 @@
       volRow.setAttribute('data-indicator-id', 'volume');
       volRow.setAttribute('role', 'button');
       volRow.setAttribute('tabindex', '0');
-      wtRowEl.insertAdjacentElement('afterend', volRow);
+      wteRowEl.insertAdjacentElement('afterend', volRow);
     }
 
     function syncVolumeLegendRow() {
       if (!volRow || !window.indicatorConfig?.volume) return;
       const vol = window.indicatorConfig.volume;
-      volRow.classList.toggle('is-muted', !vol.enabled);
-      volRow.innerHTML = `<span class="mobile-ind-name">Vol</span><span class="mobile-ind-params">MA ${vol.maPeriod}</span>`;
+      if (!vol.enabled) {
+        volRow.hidden = true;
+        volRow.innerHTML = '';
+        return;
+      }
+      volRow.hidden = false;
+      volRow.classList.remove('is-muted');
+      volRow.innerHTML = `<span class="mobile-ind-name">Vol</span><span class="mobile-ind-params">MA ${vol.maPeriod}</span><button type="button" class="legend-inst-btn btn-remove" data-vol-action="remove" aria-label="Remove Volume" style="margin-left:4px;padding:0 4px;">×</button>`;
     }
+    volRow?.addEventListener('click', (e) => {
+      const rmBtn = e.target.closest('[data-vol-action="remove"]');
+      if (!rmBtn) return;
+      e.stopPropagation();
+      e.preventDefault();
+      if (window.indicatorConfig?.volume) {
+        window.indicatorConfig.volume.enabled = false;
+        if (typeof window.saveStoredConfig === 'function') window.saveStoredConfig(window.indicatorConfig);
+        if (typeof window.applySeriesStyles === 'function') window.applySeriesStyles();
+        if (typeof window.recalc === 'function') window.recalc();
+        syncVolumeLegendRow();
+      }
+    });
     syncVolumeLegendRow();
     if (window.cqMobile && typeof window.cqMobile.syncMobileLegend === 'function') {
       const origSyncLeg = window.cqMobile.syncMobileLegend;

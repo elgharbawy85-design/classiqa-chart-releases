@@ -12112,14 +12112,8 @@ This software incorporates several parts of tslib (https://github.com/Microsoft/
   const WT_DEFAULT_STORAGE_KEY = 'cq_default_wavyTunnel';
 
   function loadUserDefaultWavyTunnel() {
-    try {
-      const raw = localStorage.getItem(WT_DEFAULT_STORAGE_KEY);
-      if (!raw) return null;
-      const parsed = JSON.parse(raw);
-      return (parsed && typeof parsed === 'object') ? parsed : null;
-    } catch (_) {
-      return null;
-    }
+    try { localStorage.removeItem(WT_DEFAULT_STORAGE_KEY); } catch (_) {}
+    return null;
   }
 
   function saveUserDefaultWavyTunnel(wtCfg) {
