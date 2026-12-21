@@ -4678,3 +4678,139 @@ html, body {
     pointer-events: auto !important;
   }
 }
+
+
+/* === Desktop docked Opportunity Scanner styles (restores styles trapped in max-width: 767px) === */
+@media (min-width: 768px) {
+  #panelScanner .cq-docked-scanner {
+    display: flex;
+    flex-direction: column;
+    height: 100%;
+    background: #071827;
+    color: #EAF6FF;
+    font-size: 12px;
+    overflow: hidden;
+  }
+  #panelScanner .cq-docked-scanner .mob-scanner-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    padding: 10px 12px;
+    border-bottom: 1px solid #15334A;
+    background: #061321;
+    flex-shrink: 0;
+  }
+  #panelScanner .cq-docked-scanner .mob-scanner-head-left {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    min-width: 0;
+  }
+  #panelScanner .cq-docked-scanner .tv-mob-sheet-title {
+    margin: 0;
+    font-size: 13.5px;
+    font-weight: 700;
+    color: #EAF6FF;
+    white-space: nowrap;
+  }
+  #panelScanner .cq-docked-scanner .tv-mob-close-btn {
+    width: 28px;
+    height: 28px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 6px;
+    border: 1px solid #15334A;
+    background: #0B2032;
+    color: #8AA5BA;
+    font-size: 14px;
+    cursor: pointer;
+    flex-shrink: 0;
+  }
+  #panelScanner .cq-docked-scanner .tv-mob-close-btn:hover {
+    border-color: #12D6E8;
+    color: #EAF6FF;
+  }
+  #panelScanner .cq-docked-scanner .mob-scanner-controls {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    padding: 10px 12px;
+    border-bottom: 1px solid #15334A;
+    background: #061321;
+    flex-shrink: 0;
+  }
+  #panelScanner .cq-docked-scanner .mob-scanner-market-row,
+  #panelScanner .cq-docked-scanner .mob-scanner-tf-row,
+  #panelScanner .cq-docked-scanner .mob-scanner-chip-row,
+  #panelScanner .cq-docked-scanner .mob-scanner-toolbar-row {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 5px;
+  }
+  #panelScanner .cq-docked-scanner .mob-scanner-market-pill,
+  #panelScanner .cq-docked-scanner .mob-scanner-tf-pill,
+  #panelScanner .cq-docked-scanner .mob-scanner-chip,
+  #panelScanner .cq-docked-scanner .mob-scanner-seg-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    padding: 4px 9px;
+    border-radius: 6px;
+    border: 1px solid #15334A;
+    background: #0B2032;
+    color: #A8C2D6;
+    font-size: 11px;
+    font-weight: 600;
+    cursor: pointer;
+    line-height: 1.25;
+  }
+  #panelScanner .cq-docked-scanner .mob-scanner-market-pill:hover,
+  #panelScanner .cq-docked-scanner .mob-scanner-tf-pill:hover,
+  #panelScanner .cq-docked-scanner .mob-scanner-chip:hover,
+  #panelScanner .cq-docked-scanner .mob-scanner-seg-btn:hover {
+    border-color: rgba(18, 214, 232, 0.55);
+    color: #EAF6FF;
+  }
+  #panelScanner .cq-docked-scanner .mob-scanner-market-pill.is-active,
+  #panelScanner .cq-docked-scanner .mob-scanner-tf-pill.is-active,
+  #panelScanner .cq-docked-scanner .mob-scanner-chip.is-active,
+  #panelScanner .cq-docked-scanner .mob-scanner-seg-btn.is-active {
+    background: rgba(18, 214, 232, 0.16);
+    border-color: #12D6E8;
+    color: #12D6E8;
+  }
+  #panelScanner .cq-docked-scanner .mob-scanner-seg {
+    display: inline-flex;
+    gap: 3px;
+  }
+  #panelScanner .cq-docked-scanner .mob-scanner-action-row {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+  #panelScanner .cq-docked-scanner .mob-scanner-run-btn {
+    flex: 1;
+    padding: 7px 12px;
+    border-radius: 7px;
+    border: 1px solid #12D6E8;
+    background: linear-gradient(135deg, rgba(18, 214, 232, 0.25), rgba(8, 215, 176, 0.2));
+    color: #EAF6FF;
+    font-size: 12px;
+    font-weight: 700;
+    cursor: pointer;
+  }
+  #panelScanner .cq-docked-scanner .mob-scanner-run-btn:hover {
+    background: linear-gradient(135deg, rgba(18, 214, 232, 0.38), rgba(8, 215, 176, 0.3));
+  }
+  #panelScanner .cq-docked-scanner .mob-scanner-results {
+    flex: 1;
+    overflow-y: auto;
+    padding: 10px 12px;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+  }
+}
